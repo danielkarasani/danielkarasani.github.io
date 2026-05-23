@@ -950,7 +950,8 @@ async function initDynamicBlogFeed() {
     try {
         const response = await fetch('blog-posts.json');
         if (!response.ok) throw new Error('Failed to load blog posts metadata.');
-        const posts = await response.json();
+        let postsData = await response.json();
+        const posts = Array.isArray(postsData) ? postsData : (postsData.posts || []);
 
         const filteredPosts = posts.filter(post => post.languages && post.languages.includes(lang));
 
