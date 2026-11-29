@@ -56,8 +56,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=11">
-    <script src="script.js?v=11" defer></script>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="script.js?v=12" defer></script>
 
     <script>
         (function(){
@@ -75,7 +75,8 @@ html.preloader-skipped #preloader{display:none!important}
         <style>
             #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
-            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important}.nav-links li{width:auto!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important}}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
         </style>
     </noscript>
 </head>
@@ -106,11 +107,11 @@ html.preloader-skipped #preloader{display:none!important}
             </ul>
             <div class="nav-utilities">
                 <div class="lang-switcher">
-                <a href="blog.html" aria-label="Passa alla lingua inglese">EN</a>
+                <a href="blog.html" data-lang="en" aria-label="Passa alla lingua inglese">EN</a>
                 <span class="divider" aria-hidden="true">|</span>
-                <a href="blog-de.html" aria-label="Passa alla lingua tedesca">DE</a>
+                <a href="blog-de.html" data-lang="de" aria-label="Passa alla lingua tedesca">DE</a>
                 <span class="divider" aria-hidden="true">|</span>
-                <a href="blog-it.html" class="active" aria-current="true" aria-label="Passa alla lingua italiana">IT</a>
+                <a href="blog-it.html" data-lang="it" class="active" aria-current="true" aria-label="Passa alla lingua italiana">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Cerca nel sito (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva tema chiaro e scuro" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
@@ -197,6 +198,8 @@ html.preloader-skipped #preloader{display:none!important}
             <p>Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.</p>
             <div class="footer-legal-row">
                 <button type="button" id="open-privacy-modal" class="footer-legal-btn">Informativa Privacy e Note Legali</button>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Laboratorio Beta</a>
             </div>
         </div>
     </footer>
@@ -214,7 +217,7 @@ html.preloader-skipped #preloader{display:none!important}
                 <p><strong>Hosting:</strong> Questo portfolio statico è ospitato su GitHub Pages (GitHub, Inc.). Il fornitore di hosting può trattare log tecnici di accesso per garantire sicurezza e disponibilità.</p>
                 <p><strong>Statistiche senza cookie:</strong> Il sito utilizza <strong>GoatCounter</strong>, uno strumento di analisi rispettoso della privacy e completamente privo di cookie di profilazione o tracciamento cross-site.</p>
                 <p><strong>Modulo di contatto:</strong> I dati inviati tramite il modulo vengono trasmessi in modo sicuro tramite Web3Forms esclusivamente per rispondere alla Sua richiesta e non vengono ceduti a terzi per scopi commerciali.</p>
-                <p><strong>Preferenze locali:</strong> La scelta del tema chiaro/scuro viene salvata unicamente nel <code>localStorage</code> del Suo browser.</p>
+                <p><strong>Preferenze locali:</strong> Le preferenze di tema chiaro/scuro e lingua vengono salvate unicamente nel <code>localStorage</code> del Suo browser.</p>
             
         </div>
     </div>

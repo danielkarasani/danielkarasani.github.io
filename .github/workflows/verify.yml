@@ -1,0 +1,34 @@
+name: Verify Site Integrity & Syntax
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate JavaScript syntax
+        run: node scripts/verify_js_syntax.js
+
+      - name: Validate CSS syntax
+        run: node scripts/verify_css_syntax.js
+
+      - name: Verify structural & accessibility synchronization
+        run: node scripts/verify_structural_sync.js
+
+      - name: Verify links, anchors, assets & sitemap integrity
+        run: node scripts/verify_integrity.js

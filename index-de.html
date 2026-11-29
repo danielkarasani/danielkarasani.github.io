@@ -56,8 +56,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=11">
-    <script src="script.js?v=11" defer></script>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="script.js?v=12" defer></script>
 
     <script>
         (function(){
@@ -75,7 +75,8 @@ html.preloader-skipped #preloader{display:none!important}
         <style>
             #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
-            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important}.nav-links li{width:auto!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important}}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
         </style>
     </noscript>
 </head>
@@ -106,11 +107,11 @@ html.preloader-skipped #preloader{display:none!important}
             </ul>
             <div class="nav-utilities">
                 <div class="lang-switcher">
-                <a href="index.html" aria-label="Sprache auf Englisch umstellen">EN</a>
+                <a href="index.html" data-lang="en" aria-label="Sprache auf Englisch umstellen">EN</a>
                 <span class="divider" aria-hidden="true">|</span>
-                <a href="index-de.html" class="active" aria-current="true" aria-label="Sprache auf Deutsch umstellen">DE</a>
+                <a href="index-de.html" data-lang="de" class="active" aria-current="true" aria-label="Sprache auf Deutsch umstellen">DE</a>
                 <span class="divider" aria-hidden="true">|</span>
-                <a href="index-it.html" aria-label="Sprache auf Italienisch umstellen">IT</a>
+                <a href="index-it.html" data-lang="it" aria-label="Sprache auf Italienisch umstellen">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Website durchsuchen (Strg+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Licht- und Dunkelmodus umschalten" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
@@ -213,7 +214,12 @@ html.preloader-skipped #preloader{display:none!important}
             <p class="section-lead">Von hardwarenaher Elektronik und Leiterplatten-Entwicklung über industrielle AR-Forschung bis hin zu datenschutzfreundlicher Browser-Software.</p>
             <div class="projects-grid">
             <article class="project-card">
-                <div class="project-image " style="background-image: url('images/air-analyzer-device-diy.webp');"></div>
+                <div class="project-image project-slideshow" data-interval="3600">
+                    <div class="project-slide active" style="background-image: url('images/air-analyzer-real-front.webp');"></div>
+                    <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-pcb-main.webp');"></div>
+                    <div class="project-slide" style="background-image: url('images/air-analyzer-real-angle.webp');"></div>
+                    <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-schematic.webp');"></div>
+                </div>
                 <div class="project-content">
                     <span class="project-tagline">Hardware & Embedded · Okt. 2020 – Mai 2021</span>
                     <h3>Air Analyzer: Präzise Raumluft</h3>
@@ -225,7 +231,12 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image project-image-ar" style="background-image: url('images/ar-maintenance-concept.webp');"></div>
+                <div class="project-image project-slideshow" data-interval="3600">
+                    <div class="project-slide active" style="background-image: url('images/ar-maintenance-concept.webp');"></div>
+                    <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-2.webp');"></div>
+                    <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-4.webp');"></div>
+                    <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-5.webp');"></div>
+                </div>
                 <div class="project-content">
                     <span class="project-tagline">Bachelorarbeit · Forschung</span>
                     <h3>AR in der Instandhaltung</h3>
@@ -237,7 +248,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image " style="background-image: url('images/markdown-editor-preview.webp');"></div>
+                <div class="project-image" style="background-image: url('images/markdown-editor-preview.webp');"></div>
                 <div class="project-content">
                     <span class="project-tagline">Open-Source Web-App · Single-File PWA</span>
                     <h3>Portabler Markdown-Editor</h3>
@@ -628,6 +639,7 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Excel & VBA</span>
                         <span class="skill-tag">Datenanalyse</span>
                         <span class="skill-tag">Datenbanken</span>
+                        <span class="skill-tag">Datenschutz</span>
                     </div>
                 </div>
                 <div class="skill-category">
@@ -656,6 +668,8 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Siemens LOGO!</span>
                         <span class="skill-tag">LTSpice</span>
                         <span class="skill-tag">Maple</span>
+                        <span class="skill-tag">Markdown</span>
+                        <span class="skill-tag">Open-Source-Tools</span>
                         <span class="skill-tag">Git</span>
                         <span class="skill-tag">Visual Studio</span>
                     </div>
@@ -695,6 +709,7 @@ html.preloader-skipped #preloader{display:none!important}
             <span class="keyword-tag">Industrieingenieurwesen</span>
             <span class="keyword-tag">Automatisierung</span>
             <span class="keyword-tag">Digitale Transformation</span>
+            <span class="keyword-tag">Innovation</span>
             <span class="keyword-tag">Industrie 4.0 & 5.0</span>
             <span class="keyword-tag">Künstliche Intelligenz</span>
             <span class="keyword-tag">Prozessoptimierung</span>
@@ -709,6 +724,7 @@ html.preloader-skipped #preloader{display:none!important}
             <span class="keyword-tag">Mensch-Roboter-Kollaboration</span>
             <span class="keyword-tag">Nachhaltigkeit</span>
             <span class="keyword-tag">Kreislaufwirtschaft</span>
+            <span class="keyword-tag">Neue Didaktiksysteme</span>
             <span class="keyword-tag">Persönliches Wissensmanagement</span>
             <span class="keyword-tag">Produktivität</span>
             <span class="keyword-tag">Engineering-Mindset</span>
@@ -764,6 +780,8 @@ html.preloader-skipped #preloader{display:none!important}
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">
                 <button type="button" id="open-privacy-modal" class="footer-legal-btn">Datenschutz & Impressum</button>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta-Labor</a>
             </div>
         </div>
     </footer>
@@ -781,7 +799,7 @@ html.preloader-skipped #preloader{display:none!important}
                 <p><strong>Hosting:</strong> Dieses statische Portfolio wird über GitHub Pages (GitHub, Inc.) bereitgestellt. Technische Zugriffsdaten werden vom Hosting-Anbieter zur Betriebssicherheit verarbeitet.</p>
                 <p><strong>Cookie-freie Analyse:</strong> Diese Website nutzt <strong>GoatCounter</strong> zur datenschutzfreundlichen, vollständig cookie-freien Reichweitenmessung ohne personenbezogenes Tracking.</p>
                 <p><strong>Kontaktformular:</strong> Über das Formular gesendete Angaben werden verschlüsselt über Web3Forms ausschließlich zur Bearbeitung Ihrer Anfrage übermittelt und nicht an Dritte zu Werbezwecken weitergegeben.</p>
-                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
+                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus und der Sprache wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
             
         </div>
     </div>

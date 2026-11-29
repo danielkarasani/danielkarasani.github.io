@@ -15,7 +15,7 @@
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Air Analyzer Fallstudie | Daniel Karasani">
     <meta property="og:description" content="Eigenständig entwickelte Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und 100 % Assembler-Firmware für NXP.">
-    <meta property="og:image" content="https://danielkarasani.github.io/images/air-analyzer-device-diy.webp">
+    <meta property="og:image" content="https://danielkarasani.github.io/images/air-analyzer-real-front.webp">
     <meta property="og:url" content="https://danielkarasani.github.io/air-analyzer-de.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="de_DE">
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Air Analyzer Fallstudie | Daniel Karasani">
     <meta name="twitter:description" content="Eigenständig entwickelte Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und 100 % Assembler-Firmware für NXP.">
-    <meta name="twitter:image" content="https://danielkarasani.github.io/images/air-analyzer-device-diy.webp">
+    <meta name="twitter:image" content="https://danielkarasani.github.io/images/air-analyzer-real-front.webp">
 
     <!-- Icons & PWA -->
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
@@ -39,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="prefetch" href="air-analyzer.html">
     <link rel="prefetch" href="air-analyzer-it.html">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyzer: Präzise Raumluftüberwachung","description":"Eigenständig entwickelte Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und 100 % Assembler-Firmware für NXP.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-device-diy.webp","inLanguage":"de"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyzer: Präzise Raumluftüberwachung","description":"Eigenständig entwickelte Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und 100 % Assembler-Firmware für NXP.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-real-front.webp","inLanguage":"de"}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -55,8 +55,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=11">
-    <script src="script.js?v=11" defer></script>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="script.js?v=12" defer></script>
 
     <script>
         (function(){
@@ -74,7 +74,8 @@ html.preloader-skipped #preloader{display:none!important}
         <style>
             #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
-            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important}.nav-links li{width:auto!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important}}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
         </style>
     </noscript>
 </head>
@@ -105,11 +106,11 @@ html.preloader-skipped #preloader{display:none!important}
             </ul>
             <div class="nav-utilities">
                 <div class="lang-switcher">
-                <a href="air-analyzer.html" aria-label="Sprache auf Englisch umstellen">EN</a>
+                <a href="air-analyzer.html" data-lang="en" aria-label="Sprache auf Englisch umstellen">EN</a>
                 <span class="divider" aria-hidden="true">|</span>
-                <a href="air-analyzer-de.html" class="active" aria-current="true" aria-label="Sprache auf Deutsch umstellen">DE</a>
+                <a href="air-analyzer-de.html" data-lang="de" class="active" aria-current="true" aria-label="Sprache auf Deutsch umstellen">DE</a>
                 <span class="divider" aria-hidden="true">|</span>
-                <a href="air-analyzer-it.html" aria-label="Sprache auf Italienisch umstellen">IT</a>
+                <a href="air-analyzer-it.html" data-lang="it" aria-label="Sprache auf Italienisch umstellen">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Website durchsuchen (Strg+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Licht- und Dunkelmodus umschalten" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
@@ -163,28 +164,32 @@ html.preloader-skipped #preloader{display:none!important}
             <li><strong>HMI-Platine (HMI Board):</strong> Integriert das 2,8-Zoll SPI-TFT-Farbdisplay, Bedientaster, Potentiometer für die Hintergrundbeleuchtung, einen 90-dB-Piezo-Summer für Grenzwertalarme und Status-LEDs.</li>
         </ul>
 
-        <h2>Hardware-Entwicklung & Montage-Galerie</h2>
-        <p style="font-size:0.92rem; margin-bottom:12px;">Klicken Sie auf ein Bild für die vergrößerte Vollansicht.</p>
+        <h2>Original-Hardwarefotos & EAGLE-Dokumentation</h2>
+        <p style="font-size:0.92rem; margin-bottom:12px;">Direkt aus der Matura-Projektdokumentation 2021 extrahiert. Klicken Sie auf eine Abbildung für die Vollansicht.</p>
         <div class="project-gallery">
-            <button type="button" class="gallery-trigger" aria-label="Individuell geroutetes PCB-Design in Autodesk EAGLE">
-                <img src="images/air-analyzer-pcb.webp" alt="Individuell geroutetes PCB-Design in Autodesk EAGLE" class="gallery-img" width="1024" height="1024" loading="lazy" decoding="async">
-                <span class="gallery-caption-bar">EAGLE PCB-Layout</span>
+            <button type="button" class="gallery-trigger" aria-label="Fertiges Air-Analyzer-Gerät im Betrieb mit aktivem 2,8-Zoll-TFT-Startbildschirm und Status-LEDs">
+                <img src="images/air-analyzer-real-front.webp" alt="Fertiges Air-Analyzer-Gerät im Betrieb mit aktivem 2,8-Zoll-TFT-Startbildschirm und Status-LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Endgerät · Aktives TFT & Status-LEDs</span>
             </button>
-            <button type="button" class="gallery-trigger" aria-label="Interne Hardware-Montage und Sensor-Verkabelung">
-                <img src="images/air-analyzer-assembly.webp" alt="Interne Hardware-Montage und Sensor-Verkabelung" class="gallery-img" width="1024" height="1024" loading="lazy" decoding="async">
-                <span class="gallery-caption-bar">Interne Montage & Verkabelung</span>
+            <button type="button" class="gallery-trigger" aria-label="Schrägansicht des fertigen Air-Analyzer-Gehäuses mit seitlichem Stromanschluss und Bedienelementen">
+                <img src="images/air-analyzer-real-angle.webp" alt="Schrägansicht des fertigen Air-Analyzer-Gehäuses mit seitlichem Stromanschluss und Bedienelementen" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Gehäuseperspektive & Stromversorgung</span>
             </button>
-            <button type="button" class="gallery-trigger" aria-label="DIY-Hardware-Prototyp mit Breadboard-Layout">
-                <img src="images/air-analyzer-device-diy.webp" alt="DIY-Hardware-Prototyp mit Breadboard-Layout" class="gallery-img" width="1024" height="1024" loading="lazy" decoding="async">
-                <span class="gallery-caption-bar">Breadboard-Validierung</span>
+            <button type="button" class="gallery-trigger" aria-label="Zweilagiges Hauptplatinen-Layout V2.0 in Autodesk EAGLE mit NXP MC9S08AW32 und Sensirion-Anschlüssen">
+                <img src="images/air-analyzer-real-pcb-main.webp" alt="Zweilagiges Hauptplatinen-Layout V2.0 in Autodesk EAGLE mit NXP MC9S08AW32 und Sensirion-Anschlüssen" class="gallery-img gallery-img-cad" width="1280" height="1296" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Hauptplatine V2.0 PCB (Autodesk EAGLE)</span>
             </button>
-            <button type="button" class="gallery-trigger" aria-label="DIY-Air-Analyzer-Prototyp mit aktiver Sensorauslesung">
-                <img src="images/air-analyzer-final-diy.webp" alt="DIY-Air-Analyzer-Prototyp mit aktiver Sensorauslesung" class="gallery-img" width="1024" height="1024" loading="lazy" decoding="async">
-                <span class="gallery-caption-bar">Aktiver Sensortest</span>
+            <button type="button" class="gallery-trigger" aria-label="HMI-Platinen-Layout V2.0 in Autodesk EAGLE mit 2,8-Zoll-TFT-Anschluss, 7 Tastern, LEDs und Bestückungsdruck">
+                <img src="images/air-analyzer-real-pcb-hmi.webp" alt="HMI-Platinen-Layout V2.0 in Autodesk EAGLE mit 2,8-Zoll-TFT-Anschluss, 7 Tastern, LEDs und Bestückungsdruck" class="gallery-img gallery-img-cad" width="1280" height="1289" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">HMI-Platine V2.0 PCB & Bestückungsdruck</span>
             </button>
-            <button type="button" class="gallery-trigger" aria-label="Finales Gehäusedesign des Air Analyzers">
-                <img src="images/air-analyzer-final.webp" alt="Finales Gehäusedesign des Air Analyzers" class="gallery-img" width="1024" height="1024" loading="lazy" decoding="async">
-                <span class="gallery-caption-bar">Finales Gehäusekonzept</span>
+            <button type="button" class="gallery-trigger" aria-label="Autodesk EAGLE Schaltplan (Blatt 3/3) mit SHT85, MPL3115A2, KY-037, SGP30, SPS30 und AD8615-Operationsverstärker">
+                <img src="images/air-analyzer-real-schematic.webp" alt="Autodesk EAGLE Schaltplan (Blatt 3/3) mit SHT85, MPL3115A2, KY-037, SGP30, SPS30 und AD8615-Operationsverstärker" class="gallery-img gallery-img-cad" width="1440" height="995" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Sensor-Array & AD8615 Schaltplan (3/3)</span>
+            </button>
+            <button type="button" class="gallery-trigger" aria-label="Blockschaltbild der Stromversorgung und Signalarchitektur vom 9-V-Netzteil über LM1117 5V/3,3V bis zu µC und HMI">
+                <img src="images/air-analyzer-real-block-diagram.webp" alt="Blockschaltbild der Stromversorgung und Signalarchitektur vom 9-V-Netzteil über LM1117 5V/3,3V bis zu µC und HMI" class="gallery-img gallery-img-cad" width="1135" height="893" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Anlagenschema & Blockschaltbild</span>
             </button>
         </div>
 
@@ -213,7 +218,7 @@ html.preloader-skipped #preloader{display:none!important}
         </ul>
 
         <div class="case-study-actions">
-            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Vollständige Dokumentation (PDF · Deutsch)</a>
+            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn js-local-doc-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Vollständige Dokumentation (PDF · Deutsch)</a>
             <a href="https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk" target="_blank" rel="noopener noreferrer" class="btn btn-outline js-cloud-doc-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> In Cloud ansehen (pCloud)</a>
         </div>
     </article>
@@ -233,6 +238,8 @@ html.preloader-skipped #preloader{display:none!important}
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">
                 <button type="button" id="open-privacy-modal" class="footer-legal-btn">Datenschutz & Impressum</button>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta-Labor</a>
             </div>
         </div>
     </footer>
@@ -250,7 +257,7 @@ html.preloader-skipped #preloader{display:none!important}
                 <p><strong>Hosting:</strong> Dieses statische Portfolio wird über GitHub Pages (GitHub, Inc.) bereitgestellt. Technische Zugriffsdaten werden vom Hosting-Anbieter zur Betriebssicherheit verarbeitet.</p>
                 <p><strong>Cookie-freie Analyse:</strong> Diese Website nutzt <strong>GoatCounter</strong> zur datenschutzfreundlichen, vollständig cookie-freien Reichweitenmessung ohne personenbezogenes Tracking.</p>
                 <p><strong>Kontaktformular:</strong> Über das Formular gesendete Angaben werden verschlüsselt über Web3Forms ausschließlich zur Bearbeitung Ihrer Anfrage übermittelt und nicht an Dritte zu Werbezwecken weitergegeben.</p>
-                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
+                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus und der Sprache wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
             
         </div>
     </div>

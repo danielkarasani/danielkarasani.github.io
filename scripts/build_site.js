@@ -31,8 +31,23 @@ const ICONS = {
     linkedin: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>',
     github: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>',
     mail: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>',
-    whatsapp: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.04-.967-.281-.099-.488-.15-.693.148-.205.297-.771.967-.945 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.693-1.67-.948-2.285-.25-.598-.505-.517-.694-.527-.174-.009-.373-.009-.571-.009s-.521.074-.794.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.703.248-1.302.173-1.422-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+    whatsapp: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.04-.967-.281-.099-.488-.15-.693.148-.205.297-.771.967-.945 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.693-1.67-.948-2.285-.25-.598-.505-.517-.694-.527-.174-.009-.373-.009-.571-.009s-.521.074-.794.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.703.248-1.302.173-1.422-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
+    flask: '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg>'
 };
+
+const AIR_SLIDES = [
+    { src: 'images/air-analyzer-real-front.webp', contain: false },
+    { src: 'images/air-analyzer-real-pcb-main.webp', contain: true },
+    { src: 'images/air-analyzer-real-angle.webp', contain: false },
+    { src: 'images/air-analyzer-real-schematic.webp', contain: true }
+];
+
+const AR_SLIDES = [
+    { src: 'images/ar-maintenance-concept.webp', contain: false },
+    { src: 'images/ar-maintenance-concept-2.webp', contain: false },
+    { src: 'images/ar-maintenance-concept-4.webp', contain: false },
+    { src: 'images/ar-maintenance-concept-5.webp', contain: false }
+];
 
 // ============================================================================
 // TRILINGUAL CONTENT MODEL (EN / DE / IT — FORMAL SIE IN DE, FORMAL LEI IN IT)
@@ -131,8 +146,7 @@ const DATA = {
             lead: 'From bare-metal embedded hardware and PCB routing to industrial AR research and privacy-first browser software.',
             items: [
                 {
-                    imgClass: '',
-                    bgImg: 'images/air-analyzer-device-diy.webp',
+                    slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Oct 2020 – May 2021',
                     title: 'Air Analyzer: Precision IAQ',
                     desc: 'End-to-end indoor air quality monitoring station featuring custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and 100% Assembler firmware on an NXP MC9S08AW32 microcontroller.',
@@ -142,8 +156,7 @@ const DATA = {
                     external: false
                 },
                 {
-                    imgClass: 'project-image-ar',
-                    bgImg: 'images/ar-maintenance-concept.webp',
+                    slides: AR_SLIDES,
                     tagline: 'Bachelor Thesis Research · Ongoing',
                     title: 'AR in Industrial Maintenance',
                     desc: 'Investigating digital transformation in food manufacturing by designing a framework that integrates Augmented Reality with AI and Condition Monitoring to minimize unplanned operational downtime.',
@@ -153,7 +166,6 @@ const DATA = {
                     external: false
                 },
                 {
-                    imgClass: '',
                     bgImg: 'images/markdown-editor-preview.webp',
                     tagline: 'Open-Source Web App · Single-File PWA',
                     title: 'Portable Markdown Editor',
@@ -321,7 +333,7 @@ const DATA = {
                 },
                 {
                     title: 'Enterprise Systems & BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Data Analysis', 'Databases']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Data Analysis', 'Databases', 'Data Privacy']
                 },
                 {
                     title: 'Software, CAD & Hardware',
@@ -329,7 +341,7 @@ const DATA = {
                 },
                 {
                     title: 'Automation, Simulation & Code',
-                    tags: ['MATLAB / Simulink', 'C# / Visual Basic', 'SQL', 'Arduino (C/C++)', 'Assembly (Assembler)', 'Siemens Step 7 (PLC)', 'Siemens LOGO!', 'LTSpice', 'Maple', 'Git', 'Visual Studio']
+                    tags: ['MATLAB / Simulink', 'C# / Visual Basic', 'SQL', 'Arduino (C/C++)', 'Assembly (Assembler)', 'Siemens Step 7 (PLC)', 'Siemens LOGO!', 'LTSpice', 'Maple', 'Markdown', 'Open-Source Tools', 'Git', 'Visual Studio']
                 },
                 {
                     title: 'Analytical & Leadership',
@@ -346,7 +358,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Core Expertise & Interests',
-            tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimization', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Digital Twins', 'Human-Robot Collaboration', 'Sustainability', 'Circular Economy', 'Personal Knowledge Management', 'Productivity', 'Engineering Mindset']
+            tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Innovation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimization', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Digital Twins', 'Human-Robot Collaboration', 'Sustainability', 'Circular Economy', 'New Didactic Systems', 'Personal Knowledge Management', 'Productivity', 'Engineering Mindset']
         },
         cta: {
             heading: 'Let’s build something meaningful.',
@@ -368,13 +380,14 @@ const DATA = {
             tagline: 'Designed & Engineered for Performance.',
             copyright: 'Built by Daniel Karasani &copy; 2026. All rights reserved.',
             privacyBtn: 'Privacy & Legal Notice',
+            betaLabel: 'Beta Lab',
             privacyTitle: 'Privacy & Legal Notice',
             privacyHtml: `
                 <p><strong>Site Owner:</strong> Daniel Karasani, Merano (BZ), South Tyrol, Italy — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
                 <p><strong>Hosting:</strong> This static portfolio is hosted on GitHub Pages (GitHub, Inc.). Standard server access logs may be processed by the hosting provider for security and reliability.</p>
                 <p><strong>Cookieless Analytics:</strong> This website uses privacy-friendly, cookieless <strong>GoatCounter</strong> analytics. No personal tracking cookies, ad profiles, or cross-site identifiers are stored on your device.</p>
                 <p><strong>Contact Form:</strong> Messages submitted via the contact form are transmitted securely via Web3Forms solely to respond to your inquiry and are never shared with third parties for marketing.</p>
-                <p><strong>Local Preferences:</strong> Your light/dark theme choice is stored strictly in your browser’s <code>localStorage</code> and never leaves your device.</p>
+                <p><strong>Local Preferences:</strong> Your light/dark theme and language preferences are stored strictly in your browser’s <code>localStorage</code> and never leave your device.</p>
             `
         },
         aboutPage: {
@@ -414,14 +427,15 @@ const DATA = {
                 '<strong>Main Board:</strong> Houses the NXP microcontroller, dual linear voltage regulators (LM1117 5V and 3.3V), and the primary industrial sensor array.',
                 '<strong>HMI Board:</strong> Integrates the 2.8-inch SPI TFT color display, tactile control switches, backlight potentiometer, a 90 dB piezo alarm buzzer for threshold warnings, and status LEDs.'
             ],
-            s2Title: 'Hardware Engineering & Assembly Gallery',
-            galleryHint: 'Click any image to inspect in full resolution.',
+            s2Title: 'Original Hardware Photos & EAGLE Documentation',
+            galleryHint: 'Extracted directly from the 2021 Matura project documentation. Click any figure to inspect in full resolution.',
             gallery: [
-                { src: 'images/air-analyzer-pcb.webp', alt: 'Custom routed PCB design in Autodesk EAGLE', cap: 'Custom EAGLE PCB Routing' },
-                { src: 'images/air-analyzer-assembly.webp', alt: 'Internal hardware assembly and sensor wiring', cap: 'Internal Hardware & Wiring' },
-                { src: 'images/air-analyzer-device-diy.webp', alt: 'DIY hardware prototype with breadboard layout', cap: 'Breadboard Validation Prototype' },
-                { src: 'images/air-analyzer-final-diy.webp', alt: 'DIY Air Analyzer prototype with active sensor readout', cap: 'Active Sensor Readout Test' },
-                { src: 'images/air-analyzer-final.webp', alt: 'Final Air Analyzer enclosure design', cap: 'Final Enclosure Concept' }
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs', cap: 'Finished Unit · Live TFT & Status LEDs' },
+                { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls', cap: 'Enclosure Perspective & Power Input' },
+                { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers', cap: 'Main Board V2.0 PCB (Autodesk EAGLE)' },
+                { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Custom HMI Board V2.0 PCB layout in Autodesk EAGLE with 2.8-inch TFT interface, 7 buttons, LEDs, and custom silkscreen', cap: 'HMI Board V2.0 PCB & Silkscreen' },
+                { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Autodesk EAGLE circuit schematic (Sheet 3/3) detailing SHT85, MPL3115A2, KY-037, SGP30, SPS30, and AD8615 Op-Amp conditioning', cap: 'Sensor Array & AD8615 Schematic (3/3)' },
+                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals', cap: 'System Power & Signal Block Diagram' }
             ],
             s3Title: 'Industrial-Grade Sensor Array',
             s3List: [
@@ -575,8 +589,7 @@ const DATA = {
             lead: 'Von hardwarenaher Elektronik und Leiterplatten-Entwicklung über industrielle AR-Forschung bis hin zu datenschutzfreundlicher Browser-Software.',
             items: [
                 {
-                    imgClass: '',
-                    bgImg: 'images/air-analyzer-device-diy.webp',
+                    slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Okt. 2020 – Mai 2021',
                     title: 'Air Analyzer: Präzise Raumluft',
                     desc: 'Von Grund auf entwickelte Raumluftqualitäts-Messstation mit zwei eigenen EAGLE-PCBs, MCERTS-Feinstaub- & Gassensoren sowie 100 % Assembler-Firmware für NXP MC9S08AW32.',
@@ -586,8 +599,7 @@ const DATA = {
                     external: false
                 },
                 {
-                    imgClass: 'project-image-ar',
-                    bgImg: 'images/ar-maintenance-concept.webp',
+                    slides: AR_SLIDES,
                     tagline: 'Bachelorarbeit · Forschung',
                     title: 'AR in der Instandhaltung',
                     desc: 'Untersuchung der digitalen Transformation in der Lebensmittelproduktion: Entwicklung eines Rahmenwerks zur Integration von Augmented Reality, KI und Zustandsüberwachung zur Reduktion ungeplanter Ausfallzeiten.',
@@ -597,7 +609,6 @@ const DATA = {
                     external: false
                 },
                 {
-                    imgClass: '',
                     bgImg: 'images/markdown-editor-preview.webp',
                     tagline: 'Open-Source Web-App · Single-File PWA',
                     title: 'Portabler Markdown-Editor',
@@ -765,7 +776,7 @@ const DATA = {
                 },
                 {
                     title: 'Enterprise-Systeme & BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Datenanalyse', 'Datenbanken']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Datenanalyse', 'Datenbanken', 'Datenschutz']
                 },
                 {
                     title: 'Software, CAD & Hardware',
@@ -773,7 +784,7 @@ const DATA = {
                 },
                 {
                     title: 'Automatisierung, Simulation & Code',
-                    tags: ['MATLAB / Simulink', 'C# / Visual Basic', 'SQL', 'Arduino (C/C++)', 'Assemblersprache', 'Siemens Step 7 (SPS)', 'Siemens LOGO!', 'LTSpice', 'Maple', 'Git', 'Visual Studio']
+                    tags: ['MATLAB / Simulink', 'C# / Visual Basic', 'SQL', 'Arduino (C/C++)', 'Assemblersprache', 'Siemens Step 7 (SPS)', 'Siemens LOGO!', 'LTSpice', 'Maple', 'Markdown', 'Open-Source-Tools', 'Git', 'Visual Studio']
                 },
                 {
                     title: 'Analytik & Zusammenarbeit',
@@ -790,7 +801,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Themenfelder & Expertise',
-            tags: ['Industrieingenieurwesen', 'Automatisierung', 'Digitale Transformation', 'Industrie 4.0 & 5.0', 'Künstliche Intelligenz', 'Prozessoptimierung', 'Datenanalyse', 'Produktionsprozesse', 'Lean Management', 'Kontinuierliche Verbesserung', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotik', 'Digitale Zwillinge', 'Mensch-Roboter-Kollaboration', 'Nachhaltigkeit', 'Kreislaufwirtschaft', 'Persönliches Wissensmanagement', 'Produktivität', 'Engineering-Mindset']
+            tags: ['Industrieingenieurwesen', 'Automatisierung', 'Digitale Transformation', 'Innovation', 'Industrie 4.0 & 5.0', 'Künstliche Intelligenz', 'Prozessoptimierung', 'Datenanalyse', 'Produktionsprozesse', 'Lean Management', 'Kontinuierliche Verbesserung', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotik', 'Digitale Zwillinge', 'Mensch-Roboter-Kollaboration', 'Nachhaltigkeit', 'Kreislaufwirtschaft', 'Neue Didaktiksysteme', 'Persönliches Wissensmanagement', 'Produktivität', 'Engineering-Mindset']
         },
         cta: {
             heading: 'Lassen Sie uns gemeinsam Großes aufbauen.',
@@ -812,13 +823,14 @@ const DATA = {
             tagline: 'Entworfen und konstruiert für höchste Leistung.',
             copyright: 'Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.',
             privacyBtn: 'Datenschutz & Impressum',
+            betaLabel: 'Beta-Labor',
             privacyTitle: 'Datenschutz & Rechtliche Hinweise',
             privacyHtml: `
                 <p><strong>Verantwortlicher:</strong> Daniel Karasani, Meran (BZ), Südtirol, Italien — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
                 <p><strong>Hosting:</strong> Dieses statische Portfolio wird über GitHub Pages (GitHub, Inc.) bereitgestellt. Technische Zugriffsdaten werden vom Hosting-Anbieter zur Betriebssicherheit verarbeitet.</p>
                 <p><strong>Cookie-freie Analyse:</strong> Diese Website nutzt <strong>GoatCounter</strong> zur datenschutzfreundlichen, vollständig cookie-freien Reichweitenmessung ohne personenbezogenes Tracking.</p>
                 <p><strong>Kontaktformular:</strong> Über das Formular gesendete Angaben werden verschlüsselt über Web3Forms ausschließlich zur Bearbeitung Ihrer Anfrage übermittelt und nicht an Dritte zu Werbezwecken weitergegeben.</p>
-                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
+                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus und der Sprache wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
             `
         },
         aboutPage: {
@@ -858,14 +870,15 @@ const DATA = {
                 '<strong>Hauptplatine (Main Board):</strong> Beherbergt den NXP-Mikrocontroller, zwei lineare Spannungsregler (LM1117 5V und 3,3V) sowie das primäre Industriesensor-Array.',
                 '<strong>HMI-Platine (HMI Board):</strong> Integriert das 2,8-Zoll SPI-TFT-Farbdisplay, Bedientaster, Potentiometer für die Hintergrundbeleuchtung, einen 90-dB-Piezo-Summer für Grenzwertalarme und Status-LEDs.'
             ],
-            s2Title: 'Hardware-Entwicklung & Montage-Galerie',
-            galleryHint: 'Klicken Sie auf ein Bild für die vergrößerte Vollansicht.',
+            s2Title: 'Original-Hardwarefotos & EAGLE-Dokumentation',
+            galleryHint: 'Direkt aus der Matura-Projektdokumentation 2021 extrahiert. Klicken Sie auf eine Abbildung für die Vollansicht.',
             gallery: [
-                { src: 'images/air-analyzer-pcb.webp', alt: 'Individuell geroutetes PCB-Design in Autodesk EAGLE', cap: 'EAGLE PCB-Layout' },
-                { src: 'images/air-analyzer-assembly.webp', alt: 'Interne Hardware-Montage und Sensor-Verkabelung', cap: 'Interne Montage & Verkabelung' },
-                { src: 'images/air-analyzer-device-diy.webp', alt: 'DIY-Hardware-Prototyp mit Breadboard-Layout', cap: 'Breadboard-Validierung' },
-                { src: 'images/air-analyzer-final-diy.webp', alt: 'DIY-Air-Analyzer-Prototyp mit aktiver Sensorauslesung', cap: 'Aktiver Sensortest' },
-                { src: 'images/air-analyzer-final.webp', alt: 'Finales Gehäusedesign des Air Analyzers', cap: 'Finales Gehäusekonzept' }
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Fertiges Air-Analyzer-Gerät im Betrieb mit aktivem 2,8-Zoll-TFT-Startbildschirm und Status-LEDs', cap: 'Endgerät · Aktives TFT & Status-LEDs' },
+                { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Schrägansicht des fertigen Air-Analyzer-Gehäuses mit seitlichem Stromanschluss und Bedienelementen', cap: 'Gehäuseperspektive & Stromversorgung' },
+                { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Zweilagiges Hauptplatinen-Layout V2.0 in Autodesk EAGLE mit NXP MC9S08AW32 und Sensirion-Anschlüssen', cap: 'Hauptplatine V2.0 PCB (Autodesk EAGLE)' },
+                { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'HMI-Platinen-Layout V2.0 in Autodesk EAGLE mit 2,8-Zoll-TFT-Anschluss, 7 Tastern, LEDs und Bestückungsdruck', cap: 'HMI-Platine V2.0 PCB & Bestückungsdruck' },
+                { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Autodesk EAGLE Schaltplan (Blatt 3/3) mit SHT85, MPL3115A2, KY-037, SGP30, SPS30 und AD8615-Operationsverstärker', cap: 'Sensor-Array & AD8615 Schaltplan (3/3)' },
+                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'Blockschaltbild der Stromversorgung und Signalarchitektur vom 9-V-Netzteil über LM1117 5V/3,3V bis zu µC und HMI', cap: 'Anlagenschema & Blockschaltbild' }
             ],
             s3Title: 'Industrietaugliches Sensor-Array',
             s3List: [
@@ -1019,8 +1032,7 @@ const DATA = {
             lead: 'Dalla progettazione elettronica e PCB su misura alla ricerca sulla Realtà Aumentata industriale, fino ad applicazioni web orientate alla privacy.',
             items: [
                 {
-                    imgClass: '',
-                    bgImg: 'images/air-analyzer-device-diy.webp',
+                    slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Ott 2020 – Mag 2021',
                     title: 'Air Analyzer: Qualità dell’Aria',
                     desc: 'Stazione di monitoraggio ambientale sviluppata da zero con doppia scheda PCB in EAGLE, sensori industriali MCERTS PM2.5/TVOC e firmware al 100% in Assembler per NXP MC9S08AW32.',
@@ -1030,8 +1042,7 @@ const DATA = {
                     external: false
                 },
                 {
-                    imgClass: 'project-image-ar',
-                    bgImg: 'images/ar-maintenance-concept.webp',
+                    slides: AR_SLIDES,
                     tagline: 'Ricerca di Tesi · In corso',
                     title: 'AR nella Manutenzione Industriale',
                     desc: 'Analisi della trasformazione digitale nel settore alimentare: definizione di un framework per integrare Realtà Aumentata, IA e Condition Monitoring al fine di ridurre i fermi macchina non pianificati.',
@@ -1041,7 +1052,6 @@ const DATA = {
                     external: false
                 },
                 {
-                    imgClass: '',
                     bgImg: 'images/markdown-editor-preview.webp',
                     tagline: 'Web App Open-Source · PWA Single-File',
                     title: 'Editor Markdown Portatile',
@@ -1209,7 +1219,7 @@ const DATA = {
                 },
                 {
                     title: 'Sistemi Enterprise e BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Analisi dei Dati', 'Database']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Analisi dei Dati', 'Database', 'Privacy dei Dati']
                 },
                 {
                     title: 'Software, CAD e Hardware',
@@ -1217,7 +1227,7 @@ const DATA = {
                 },
                 {
                     title: 'Automazione, Simulazione e Codice',
-                    tags: ['MATLAB / Simulink', 'C# / Visual Basic', 'SQL', 'Arduino (C/C++)', 'Assembler', 'Siemens Step 7 (PLC)', 'Siemens LOGO!', 'LTSpice', 'Maple', 'Git', 'Visual Studio']
+                    tags: ['MATLAB / Simulink', 'C# / Visual Basic', 'SQL', 'Arduino (C/C++)', 'Assembler', 'Siemens Step 7 (PLC)', 'Siemens LOGO!', 'LTSpice', 'Maple', 'Markdown', 'Strumenti Open-Source', 'Git', 'Visual Studio']
                 },
                 {
                     title: 'Analisi e Competenze Trasversali',
@@ -1234,7 +1244,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Ambiti di Specializzazione',
-            tags: ['Ingegneria Industriale', 'Automazione Industriale', 'Trasformazione Digitale', 'Industria 4.0 e 5.0', 'Intelligenza Artificiale', 'Ottimizzazione dei Processi', 'Analisi dei Dati', 'Processi Produttivi', 'Lean Management', 'Miglioramento Continuo', 'Smart Maintenance', 'Realtà Aumentata e Virtuale', 'Robotica', 'Gemelli Digitali', 'Collaborazione Uomo-Robot', 'Sostenibilità', 'Economia Circolare', 'Gestione Conoscenza Personale', 'Produttività', 'Mentalità Ingegneristica']
+            tags: ['Ingegneria Industriale', 'Automazione Industriale', 'Trasformazione Digitale', 'Innovazione', 'Industria 4.0 e 5.0', 'Intelligenza Artificiale', 'Ottimizzazione dei Processi', 'Analisi dei Dati', 'Processi Produttivi', 'Lean Management', 'Miglioramento Continuo', 'Smart Maintenance', 'Realtà Aumentata e Virtuale', 'Robotica', 'Gemelli Digitali', 'Collaborazione Uomo-Robot', 'Sostenibilità', 'Economia Circolare', 'Nuovi Sistemi Didattici', 'Gestione Conoscenza Personale', 'Produttività', 'Mentalità Ingegneristica']
         },
         cta: {
             heading: 'Costruiamo qualcosa di concreto insieme.',
@@ -1256,13 +1266,14 @@ const DATA = {
             tagline: 'Progettato e ingegnerizzato per massime prestazioni.',
             copyright: 'Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.',
             privacyBtn: 'Informativa Privacy e Note Legali',
+            betaLabel: 'Laboratorio Beta',
             privacyTitle: 'Informativa Privacy e Note Legali',
             privacyHtml: `
                 <p><strong>Titolare del sito:</strong> Daniel Karasani, Merano (BZ), Alto Adige, Italia — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
                 <p><strong>Hosting:</strong> Questo portfolio statico è ospitato su GitHub Pages (GitHub, Inc.). Il fornitore di hosting può trattare log tecnici di accesso per garantire sicurezza e disponibilità.</p>
                 <p><strong>Statistiche senza cookie:</strong> Il sito utilizza <strong>GoatCounter</strong>, uno strumento di analisi rispettoso della privacy e completamente privo di cookie di profilazione o tracciamento cross-site.</p>
                 <p><strong>Modulo di contatto:</strong> I dati inviati tramite il modulo vengono trasmessi in modo sicuro tramite Web3Forms esclusivamente per rispondere alla Sua richiesta e non vengono ceduti a terzi per scopi commerciali.</p>
-                <p><strong>Preferenze locali:</strong> La scelta del tema chiaro/scuro viene salvata unicamente nel <code>localStorage</code> del Suo browser.</p>
+                <p><strong>Preferenze locali:</strong> Le preferenze di tema chiaro/scuro e lingua vengono salvate unicamente nel <code>localStorage</code> del Suo browser.</p>
             `
         },
         aboutPage: {
@@ -1302,14 +1313,15 @@ const DATA = {
                 '<strong>Scheda Principale (Main Board):</strong> ospita il microcontrollore NXP, i regolatori di tensione lineari (LM1117 5V e 3,3V) e l’array principale di sensori industriali.',
                 '<strong>Scheda HMI (HMI Board):</strong> integra il display TFT SPI a colori da 2,8 pollici, i pulsanti tattili, il potenziometro per la retroilluminazione, un cicalino piezoelettrico da 90 dB per gli allarmi di soglia e i LED di stato.'
             ],
-            s2Title: 'Ingegnerizzazione Hardware e Galleria Assemblaggio',
-            galleryHint: 'Clicchi su qualsiasi immagine per ingrandirla a schermo intero.',
+            s2Title: 'Foto Hardware Originali e Documentazione EAGLE',
+            galleryHint: 'Estratte direttamente dalla documentazione di maturità 2021. Clicchi su qualsiasi figura per ingrandirla a schermo intero.',
             gallery: [
-                { src: 'images/air-analyzer-pcb.webp', alt: 'Design del PCB sbrogliato su misura in Autodesk EAGLE', cap: 'Sbroglio PCB in EAGLE' },
-                { src: 'images/air-analyzer-assembly.webp', alt: 'Assemblaggio hardware interno e cablaggio sensori', cap: 'Assemblaggio Interno e Cablaggio' },
-                { src: 'images/air-analyzer-device-diy.webp', alt: 'Prototipo hardware fai-da-te su breadboard', cap: 'Validazione su Breadboard' },
-                { src: 'images/air-analyzer-final-diy.webp', alt: 'Prototipo Air Analyzer con lettura sensori attiva', cap: 'Test Lettura Sensori Attiva' },
-                { src: 'images/air-analyzer-final.webp', alt: 'Design finale del contenitore Air Analyzer', cap: 'Concept Finale del Dispositivo' }
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Unità Air Analyzer completata in funzione con display TFT da 2,8 pollici attivo e LED di stato', cap: 'Dispositivo Finale · TFT e LED di Stato' },
+                { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Vista prospettica del contenitore Air Analyzer con ingresso alimentazione DC e comandi', cap: 'Prospettiva Contenitore e Alimentazione' },
+                { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Layout PCB a doppio strato della Main Board V2.0 in Autodesk EAGLE con NXP MC9S08AW32 e sensori Sensirion', cap: 'PCB Main Board V2.0 (Autodesk EAGLE)' },
+                { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Layout PCB della HMI Board V2.0 in Autodesk EAGLE con interfaccia TFT 2,8 pollici, 7 pulsanti, LED e serigrafia', cap: 'PCB HMI Board V2.0 e Serigrafia' },
+                { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Schema elettrico Autodesk EAGLE (Foglio 3/3) con SHT85, MPL3115A2, KY-037, SGP30, SPS30 e amplificatore AD8615', cap: 'Schema Sensori e Op-Amp AD8615 (3/3)' },
+                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'Schema a blocchi di alimentazione e segnali dall’alimentatore 9V ai regolatori LM1117 5V/3,3V fino a µC e HMI', cap: 'Schema a Blocchi di Sistema' }
             ],
             s3Title: 'Array di Sensori di Livello Industriale',
             s3List: [
@@ -1392,13 +1404,17 @@ function renderHead(d, pageKey, extraHead = '') {
     const deHref = DATA.de.pages[pageKey].canonical;
     const itHref = DATA.it.pages[pageKey].canonical;
     const ogImage = pageKey === 'air'
-        ? `${SITE_URL}/images/air-analyzer-device-diy.webp`
+        ? `${SITE_URL}/images/air-analyzer-real-front.webp`
         : `${SITE_URL}/images/daniel-karasani-industrial-engineer.webp`;
 
     const prefetches = ['en', 'de', 'it']
         .filter(l => l !== d.lang)
         .map(l => `    <link rel="prefetch" href="${DATA[l].pages[pageKey].file}">`)
         .join('\n');
+
+    const langRedirect = (pageKey === 'index' && d.lang === 'en')
+        ? `            try{var sl=localStorage.getItem('lang');var q=new URLSearchParams(location.search);if(!q.has('lang')&&(sl==='de'||sl==='it')){location.replace('index-'+sl+'.html'+location.hash);return;}}catch(e){}\n`
+        : '';
 
     return `<!DOCTYPE html>
 <html lang="${d.lang}">
@@ -1445,12 +1461,12 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=11">
-    <script src="script.js?v=11" defer></script>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="script.js?v=12" defer></script>
 
     <script>
         (function(){
-            var t=null,skip=false;
+${langRedirect}            var t=null,skip=false;
             try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
@@ -1464,7 +1480,8 @@ ${extraHead}
         <style>
             #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
-            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important}.nav-links li{width:auto!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important}}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
         </style>
     </noscript>
 </head>`;
@@ -1493,7 +1510,7 @@ function renderNav(d, pageKey) {
         const isCur = code === d.lang;
         const cls = isCur ? ' class="active" aria-current="true"' : '';
         const sep = i < 2 ? '\n                <span class="divider" aria-hidden="true">|</span>' : '';
-        return `                <a href="${target}"${cls} aria-label="${d.langAria[code]}">${code.toUpperCase()}</a>${sep}`;
+        return `                <a href="${target}" data-lang="${code}"${cls} aria-label="${d.langAria[code]}">${code.toUpperCase()}</a>${sep}`;
     }).join('\n');
 
     return `<body>
@@ -1545,6 +1562,8 @@ function renderFooter(d, extraBeforeBodyClose = '') {
             <p>${d.footer.copyright}</p>
             <div class="footer-legal-row">
                 <button type="button" id="open-privacy-modal" class="footer-legal-btn">${d.footer.privacyBtn}</button>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link">${ICONS.flask} ${d.footer.betaLabel}</a>
             </div>
         </div>
     </footer>
@@ -1568,6 +1587,18 @@ ${extraBeforeBodyClose}
 // ============================================================================
 // PAGE GENERATORS
 // ============================================================================
+function renderProjectVisual(pr, extraId = '') {
+    if (Array.isArray(pr.slides) && pr.slides.length > 0) {
+        const slidesHtml = pr.slides.map((s, idx) => {
+            const cls = `project-slide${idx === 0 ? ' active' : ''}${s.contain ? ' project-slide-contain' : ''}`;
+            return `                    <div class="${cls}" style="background-image: url('${s.src}');"></div>`;
+        }).join('\n');
+        const idAttr = extraId ? ` id="${extraId}"` : '';
+        return `                <div${idAttr} class="project-image project-slideshow" data-interval="3600">\n${slidesHtml}\n                </div>`;
+    }
+    return `                <div class="project-image" style="background-image: url('${pr.bgImg}');"></div>`;
+}
+
 function buildIndexPage(d) {
     const personSchema = {
         '@context': 'https://schema.org',
@@ -1615,7 +1646,7 @@ function buildIndexPage(d) {
         const extAttr = pr.external ? ' target="_blank" rel="noopener noreferrer"' : '';
         const icon = pr.external ? ICONS.ext : ICONS.arrowRight;
         return `            <article class="project-card">
-                <div class="project-image ${pr.imgClass}" style="background-image: url('${pr.bgImg}');"></div>
+${renderProjectVisual(pr)}
                 <div class="project-content">
                     <span class="project-tagline">${pr.tagline}</span>
                     <h3>${pr.title}</h3>
@@ -2008,7 +2039,7 @@ function buildAirPage(d) {
         headline: a.h1,
         description: d.pages.air.description,
         author: { '@type': 'Person', name: 'Daniel Karasani', url: `${SITE_URL}/` },
-        image: `${SITE_URL}/images/air-analyzer-device-diy.webp`,
+        image: `${SITE_URL}/images/air-analyzer-real-front.webp`,
         inLanguage: d.lang
     };
 
@@ -2018,7 +2049,7 @@ function buildAirPage(d) {
             </div>`).join('\n');
 
     const galleryHtml = a.gallery.map(g => `            <button type="button" class="gallery-trigger" aria-label="${g.alt}">
-                <img src="${g.src}" alt="${g.alt}" class="gallery-img" width="1024" height="1024" loading="lazy" decoding="async">
+                <img src="${g.src}" alt="${g.alt}" class="gallery-img${g.cad ? ' gallery-img-cad' : ''}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">
                 <span class="gallery-caption-bar">${g.cap}</span>
             </button>`).join('\n');
 
@@ -2071,7 +2102,7 @@ ${a.s5List.map(i => `            <li>${i}</li>`).join('\n')}
         </ul>
 
         <div class="case-study-actions">
-            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn">${ICONS.download} ${a.btnLocalPdf}</a>
+            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn js-local-doc-link">${ICONS.download} ${a.btnLocalPdf}</a>
             <a href="https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk" target="_blank" rel="noopener noreferrer" class="btn btn-outline js-cloud-doc-link">${ICONS.ext} ${a.btnCloudPdf}</a>
         </div>
     </article>
@@ -2151,6 +2182,312 @@ ${noscriptHtml}
 ${renderFooter(d, cdnScripts)}`;
 }
 
+function buildBetaPage() {
+    const d = DATA.en;
+    const airPr = d.projects.items[0];
+    const galleryHtml = d.airPage.gallery.map(g => `                    <button type="button" class="gallery-trigger" aria-label="${g.alt}">
+                        <img src="${g.src}" alt="${g.alt}" class="gallery-img${g.cad ? ' gallery-img-cad' : ''}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">${g.cap}</span>
+                    </button>`).join('\n');
+
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beta Lab — Experimental Feature Sandbox | Daniel Karasani</title>
+    <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behavior before promoting changes to production.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style id="critical-path-css">${CRITICAL_CSS}</style>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="script.js?v=12" defer></script>
+    <script>
+        (function(){
+            var t=null,skip=false;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
+            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
+            window.addEventListener('load',function(){setTimeout(hide,650);});
+            setTimeout(hide,1400);
+        })();
+    </script>
+    <noscript>
+        <style>
+            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+        </style>
+    </noscript>
+</head>
+<body>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-text">INITIALIZING BETA LAB...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Beta Lab navigation">
+        <div class="nav-container">
+            <a href="index.html?lang=en" class="logo">Daniel<span class="logo-last-name">&nbsp;Karasani</span><span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html?lang=en">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="air-analyzer.html">Air Analyzer</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="beta.html" aria-current="page" class="nav-active">Beta Lab</a></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="lang-switcher">
+                    <a href="index.html?lang=en" data-lang="en" aria-label="Switch language to English">EN</a>
+                    <span class="divider" aria-hidden="true">|</span>
+                    <a href="index-de.html" data-lang="de" aria-label="Switch language to German">DE</a>
+                    <span class="divider" aria-hidden="true">|</span>
+                    <a href="index-it.html" data-lang="it" aria-label="Switch language to Italian">IT</a>
+                </div>
+                <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Search site (Ctrl+K)">${ICONS.search}</button>
+                <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Toggle light and dark theme" aria-pressed="false">${ICONS.moon}</button>
+                <button type="button" class="hamburger-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+    </nav>
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">${ICONS.flask} Unlisted Sandbox · Noindex</span>
+            <h1>Beta Testing Lab</h1>
+            <p class="quote">Preview experimental UI, typewriter modes, CTA layouts, and interactive features live before promoting them to production.</p>
+        </div>
+    </section>
+
+    <div id="beta-lab-root">
+        <div class="beta-toolbar">
+            <div class="beta-toolbar-inner">
+                <div class="beta-jump-links">
+                    <a href="#lab-hero" class="beta-jump-link">1. Hero Typewriter &amp; CTA (#11, #13, //)</a>
+                    <a href="#lab-slideshow" class="beta-jump-link">2. Real PDF Slideshow (#1)</a>
+                    <a href="#lab-telemetry" class="beta-jump-link">3. Diagnostics &amp; Effects (#2, #5)</a>
+                </div>
+                <div class="beta-segmented" role="group" aria-label="Preview language">
+                    <button type="button" class="beta-seg-btn active" data-beta-lang data-val="en" aria-pressed="true">Preview: EN</button>
+                    <button type="button" class="beta-seg-btn" data-beta-lang data-val="de" aria-pressed="false">Preview: DE</button>
+                    <button type="button" class="beta-seg-btn" data-beta-lang data-val="it" aria-pressed="false">Preview: IT</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="lab-hero" class="container reveal active" style="padding-top: 42px; padding-bottom: 24px;">
+            <div class="beta-panel">
+                <div class="beta-panel-head">
+                    <div>
+                        <span class="beta-badge">Experiment #11 · #13 · // Sub-Line</span>
+                        <h2>Hero Typewriter &amp; CTA Layout Playground</h2>
+                        <p class="beta-panel-desc">Compare the current production Hero against <strong>#11</strong> (adding “Curious Learner.” &amp; “Problem Solver.”), the prominent <strong><code>// ... |</code></strong> typewriter line underneath, Dual Mode (both simultaneously), and <strong>#13</strong> (Classic 3-button CTA layout with CV “Last updated” subtitle).</p>
+                    </div>
+                </div>
+
+                <div class="beta-controls-grid">
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Typewriter Mode</span>
+                        <div class="beta-segmented" role="group" aria-label="Typewriter mode">
+                            <button type="button" class="beta-seg-btn" data-beta-tw data-val="production" aria-pressed="false">Production (H1 · 5)</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-tw data-val="expanded-11" aria-pressed="true">#11 Expanded (H1 · 7)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-tw data-val="subline" aria-pressed="false">Static H1 + // ... |</button>
+                            <button type="button" class="beta-seg-btn" data-beta-tw data-val="dual" aria-pressed="false">Dual (H1 + // ... |)</button>
+                        </div>
+                    </div>
+
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Typing Cadence</span>
+                        <div class="beta-segmented" role="group" aria-label="Typing speed">
+                            <button type="button" class="beta-seg-btn" data-beta-speed data-val="fast" aria-pressed="false">Fast</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-speed data-val="balanced" aria-pressed="true">Balanced</button>
+                            <button type="button" class="beta-seg-btn" data-beta-speed data-val="calm" aria-pressed="false">Calm</button>
+                        </div>
+                    </div>
+
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Hero CTA &amp; CV Layout (#13)</span>
+                        <div class="beta-segmented" role="group" aria-label="Hero CTA layout">
+                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="current" aria-pressed="false">Current (2 Btns + Strip)</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-cta data-val="classic-13" aria-pressed="true">#13 Classic (3 Btns + Sub)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="hybrid" aria-pressed="false">Hybrid (Exp + CV PDF)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beta-stage">
+                    <div class="hero">
+                        <div class="hero-content">
+                            <div class="hero-text reveal active">
+                                <span id="beta-hero-tagline" class="tagline">${d.hero.tagline}</span>
+                                <h1><span id="beta-h1-line1">${d.hero.h1Line1}</span><br><span class="typing-container"><span id="beta-h1-tw" class="text-gradient typing-text">${d.hero.h1Line2}</span><span id="beta-h1-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
+                                <div id="beta-sub-tw-wrap" class="hero-sub-typewriter" hidden>
+                                    <span class="hero-sub-prefix" aria-hidden="true">//</span>
+                                    <span id="beta-sub-tw">Automating industrial systems</span>
+                                    <span class="hero-sub-caret" aria-hidden="true"></span>
+                                </div>
+                                <div id="beta-hero-pillars" class="hero-pillars"></div>
+                                <p id="beta-hero-quote" class="quote">${d.hero.quote}</p>
+                                <p id="beta-hero-intro">${d.hero.intro}</p>
+                                <div id="beta-hero-cta-slot"></div>
+                            </div>
+                            <div class="hero-image reveal active">
+                                <img src="images/daniel-karasani-industrial-engineer.webp" alt="Daniel Karasani" width="912" height="895" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="beta-phrase-strip" class="beta-phrase-strip" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="lab-slideshow" class="container reveal active" style="padding-top: 12px; padding-bottom: 24px;">
+            <div class="beta-panel">
+                <div class="beta-panel-head">
+                    <div>
+                        <span class="beta-badge">Live Feature #1 · Authentic PDF Media</span>
+                        <h2>Air Analyzer Real PDF Slideshow &amp; Framing Tester</h2>
+                        <p class="beta-panel-desc">All AI-generated Air Analyzer renders have been archived and replaced with real hardware photos, EAGLE PCB layouts, and schematics extracted directly from your 2021 Matura PDF. Test slideshow cadence and CAD framing below (hover pauses playback; dots let visitors jump directly).</p>
+                    </div>
+                </div>
+
+                <div class="beta-controls-grid">
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Slide Interval</span>
+                        <div class="beta-segmented" role="group" aria-label="Slideshow interval">
+                            <button type="button" class="beta-seg-btn" data-beta-slide-ms="2500" aria-pressed="false">2.5s Fast</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-slide-ms="3600" aria-pressed="true">3.6s Default</button>
+                            <button type="button" class="beta-seg-btn" data-beta-slide-ms="5500" aria-pressed="false">5.5s Calm</button>
+                            <button type="button" class="beta-seg-btn" data-beta-slide-ms="0" aria-pressed="false">Paused</button>
+                        </div>
+                    </div>
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">EAGLE PCB / Schematic Framing</span>
+                        <div class="beta-segmented" role="group" aria-label="CAD framing mode">
+                            <button type="button" class="beta-seg-btn active" data-beta-slide-fit="contain" aria-pressed="true">Contain (Full PCB &amp; Traces)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-slide-fit="cover" aria-pressed="false">Cover (Edge-to-Edge Zoom)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beta-slideshow-layout">
+                    <article class="project-card">
+${renderProjectVisual(airPr, 'beta-air-slideshow')}
+                        <div class="project-content">
+                            <span class="project-tagline">${airPr.tagline}</span>
+                            <h3>${airPr.title}</h3>
+                            <p>${airPr.desc}</p>
+                            <div class="project-footer">
+                                <span class="project-chip">${airPr.chip}</span>
+                                <a href="${airPr.linkHref}" class="project-link">${airPr.linkLabel} ${ICONS.arrowRight}</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
+                        <div class="project-gallery" style="margin: 0;">
+${galleryHtml}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lab-telemetry" class="container reveal active" style="padding-top: 12px; padding-bottom: 64px;">
+            <div class="beta-panel">
+                <div class="beta-panel-head">
+                    <div>
+                        <span class="beta-badge">Diagnostics · #2 Redirect · #5 Analytics · Effects</span>
+                        <h2>Browser Telemetry, Storage &amp; Effects Sandbox</h2>
+                        <p class="beta-panel-desc">Verify Firefox privacy-mode animation preservation, test saved language redirect (<code>localStorage.lang</code>), inspect active Service Worker caches, or replay the first-visit preloader on demand.</p>
+                    </div>
+                </div>
+
+                <div class="beta-telemetry-grid">
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Viewport &amp; Pointer</div>
+                        <div id="tel-viewport" class="beta-telemetry-val">Detecting...</div>
+                        <div class="beta-telemetry-note">Cursor halo activates above 990px with a fine pointer.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">prefers-reduced-motion</div>
+                        <div id="tel-motion" class="beta-telemetry-val">Detecting...</div>
+                        <div class="beta-telemetry-note">Animations remain active in Firefox RFP / corporate OS modes.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Saved Language (#2)</div>
+                        <div id="tel-lang" class="beta-telemetry-val">Detecting...</div>
+                        <div class="beta-telemetry-note">Auto-redirects <code>index.html</code> to DE or IT when set.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Service Worker Cache</div>
+                        <div id="tel-sw" class="beta-telemetry-val">Checking...</div>
+                        <div class="beta-telemetry-note">Network-First for HTML/JS/CSS/JSON ensures instant updates.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Cookieless Analytics (#5)</div>
+                        <div id="tel-gc" class="beta-telemetry-val">Checking...</div>
+                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyzer PDF clicks with zero cookies.</div>
+                    </div>
+                </div>
+
+                <div class="beta-action-row">
+                    <button type="button" class="btn btn-sm" data-set-saved-lang="de">Save Lang: DE</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-set-saved-lang="it">Save Lang: IT</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-set-saved-lang="en">Save Lang: EN</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-set-saved-lang="clear">Clear Saved Lang</button>
+                    <a href="index.html" class="btn btn-sm btn-outline">Test index.html Redirect ${ICONS.arrowRight}</a>
+                    <button type="button" id="beta-replay-preloader" class="btn btn-sm btn-outline">Replay Preloader</button>
+                </div>
+                <div id="beta-status-log" class="beta-status-log" role="status">Ready — adjust any toggle above to preview live changes.</div>
+
+                <div class="edu-grid" style="margin-top: 26px;">
+                    <article class="edu-card tilt-card hover-target">
+                        <div class="tilt-inner">
+                            <span class="header-with-logo hover-target" style="cursor: default;">
+                                <div class="logo-group">
+                                    <img src="images/logo-unibz.webp" alt="unibz Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                    <img src="images/logo-unibz-engineering.webp" alt="Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                                </div>
+                                <div>
+                                    <h3 class="entity-title premium-title">3D Tilt + Metallic Shine Test</h3>
+                                    <div class="edu-faculty">Hover across this card to test ±10° perspective &amp; dual-logo slide</div>
+                                </div>
+                            </span>
+                            <p style="margin-top: 10px;">This card mirrors the Education section’s 3D tilt, <code>translateZ(30px)</code> depth, sweeping left accent bar, metallic gradient title, and dual-logo slide-apart micro-interaction.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+    </main>
+
+${renderFooter(d)}`;
+}
+
 function build404Page() {
     return `<!DOCTYPE html>
 <html lang="en">
@@ -2162,7 +2499,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
@@ -2178,7 +2515,7 @@ function build404Page() {
         <h1>Page Not Found</h1>
         <p style="max-width:520px;margin-bottom:28px;">The page you requested could not be found. / Die angeforderte Seite wurde nicht gefunden. / La pagina richiesta non è stata trovata.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-            <a href="index.html" class="btn">English Home</a>
+            <a href="index.html?lang=en" class="btn">English Home</a>
             <a href="index-de.html" class="btn btn-outline">Deutsch Startseite</a>
             <a href="index-it.html" class="btn btn-outline">Italiano Home</a>
         </div>
@@ -2236,9 +2573,10 @@ function main() {
         fs.writeFileSync(path.join(ROOT, d.pages.blog.file), buildBlogPage(d) + '\n', 'utf8');
         console.log(`Built [${lang.toUpperCase()}]: ${d.pages.index.file}, ${d.pages.about.file}, ${d.pages.air.file}, ${d.pages.blog.file}`);
     }
+    fs.writeFileSync(path.join(ROOT, 'beta.html'), buildBetaPage() + '\n', 'utf8');
     fs.writeFileSync(path.join(ROOT, '404.html'), build404Page() + '\n', 'utf8');
     fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(), 'utf8');
-    console.log('Built: 404.html, sitemap.xml');
+    console.log('Built: beta.html, 404.html, sitemap.xml');
 }
 
 main();
