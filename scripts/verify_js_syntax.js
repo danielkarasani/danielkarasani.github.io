@@ -7,8 +7,9 @@ const WORKSPACE_DIR = path.resolve(__dirname, '..');
 const JS_FILES = [
     'script.js',
     'sw.js',
-    'patcher.js',
-    'patch_blog.js',
+    'browser-markdown-editor/sw.js',
+    'scripts/verify_css_syntax.js',
+    'scripts/verify_js_syntax.js',
     'scripts/verify_structural_sync.js',
     'scripts/verify_integrity.js'
 ];
@@ -33,7 +34,8 @@ function checkJsSyntax() {
     for (const file of JS_FILES) {
         const filePath = path.join(WORKSPACE_DIR, file);
         if (!fs.existsSync(filePath)) {
-            console.warn(`⚠️ Warning: JS File missing: ${file}`);
+            console.error(`❌ Error: JS File missing: ${file}`);
+            totalErrors++;
             continue;
         }
 
@@ -54,7 +56,8 @@ function checkJsSyntax() {
     for (const file of HTML_FILES) {
         const filePath = path.join(WORKSPACE_DIR, file);
         if (!fs.existsSync(filePath)) {
-            console.warn(`⚠️ Warning: HTML File missing: ${file}`);
+            console.error(`❌ Error: HTML File missing: ${file}`);
+            totalErrors++;
             continue;
         }
 
@@ -65,6 +68,7 @@ function checkJsSyntax() {
         let match;
         let scriptIndex = 1;
         let hasInlineScripts = false;
+        let fileErrors = 0;
 
         while ((match = scriptTagRegex.exec(html)) !== null) {
             const scriptOpeningTag = match[0].match(/<script\b[^>]*>/i)[0];
@@ -93,19 +97,20 @@ function checkJsSyntax() {
                 const lines = scriptContent.split('\n');
                 const errLine = err.stack ? (err.stack.match(/\[inline #\d+\]:(\d+)/)?.[1] || 1) : 1;
                 const start = Math.max(0, errLine - 3);
-                const end = Math.min(lines.length, parseInt(errLine) + 3);
+                const end = Math.min(lines.length, parseInt(errLine, 10) + 3);
                 
                 console.log("Snippet near error:");
                 for (let i = start; i < end; i++) {
                     console.log(`  Line ${i + 1}: ${lines[i]}`);
                 }
 
+                fileErrors++;
                 totalErrors++;
                 scriptIndex++;
             }
         }
 
-        if (hasInlineScripts && scriptIndex > 1 && totalErrors === 0) {
+        if (hasInlineScripts && scriptIndex > 1 && fileErrors === 0) {
             console.log(`✅ ${file}: All inline scripts (${scriptIndex - 1}) parsed successfully`);
         } else if (!hasInlineScripts) {
             console.log(`ℹ️ ${file}: No inline scripts found`);

@@ -1,4 +1,4 @@
-﻿// ==========================================
+// ==========================================
 // 0. CENTRALIZED CONFIGURATION ("JS Brain")
 // ==========================================
 const APP_CONFIG = {
@@ -6,6 +6,25 @@ const APP_CONFIG = {
     cloudDocLink: "https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk",
     localCvPath: "Daniel_Karasani_CV.pdf"
 };
+
+// Safe Web Storage helpers (prevents SecurityError crashes in restricted environments)
+function safeStorageGet(storageType, key) {
+    try {
+        const storage = storageType === 'session' ? window.sessionStorage : window.localStorage;
+        return storage.getItem(key);
+    } catch {
+        return null;
+    }
+}
+
+function safeStorageSet(storageType, key, value) {
+    try {
+        const storage = storageType === 'session' ? window.sessionStorage : window.localStorage;
+        storage.setItem(key, value);
+    } catch {
+        // Storage unavailable or blocked
+    }
+}
 
 // Reusable high-performance event debouncing utility
 function debounce(func, wait) {
@@ -169,10 +188,10 @@ function initDynamicLinks() {
 
     // Global Language Switcher Listener for local storage sync
     document.querySelectorAll(".lang-switcher a").forEach(link => {
-        link.addEventListener("click", (e) => {
-            const text = e.target.textContent.trim().toLowerCase();
+        link.addEventListener("click", () => {
+            const text = link.textContent.trim().toLowerCase();
             if (text === 'en' || text === 'de' || text === 'it') {
-                localStorage.setItem('lang', text);
+                safeStorageSet('local', 'lang', text);
             }
         });
     });
@@ -188,21 +207,25 @@ if (document.readyState === 'loading') {
 // ==========================================
 // 1. DYNAMIC TAB TITLE (UX Retention)
 // ==========================================
-let originalTitle = document.title;
-let titleBeforeBlur = document.title;
-window.addEventListener("blur", () => {
-    titleBeforeBlur = document.title;
+const originalTitle = document.title;
+let activePageTitle = document.title;
+const awayTitles = {
+    en: "Come back! 👀",
+    de: "Komm zurück! 👀",
+    it: "Torna presto! 👀"
+};
+
+document.addEventListener("visibilitychange", () => {
     const pageLang = document.documentElement.lang || "en";
-    if (pageLang === 'de') {
-        document.title = "Komm zurück! 👀";
-    } else if (pageLang === 'it') {
-        document.title = "Torna presto! 👀";
+    const awayTitle = awayTitles[pageLang] || awayTitles.en;
+    if (document.hidden) {
+        if (!Object.values(awayTitles).includes(document.title)) {
+            activePageTitle = document.title;
+        }
+        document.title = awayTitle;
     } else {
-        document.title = "Come back! 👀";
+        document.title = activePageTitle;
     }
-});
-window.addEventListener("focus", () => {
-    document.title = titleBeforeBlur;
 });
 
 
@@ -217,18 +240,41 @@ function initCommandPalette() {
         palette.remove();
     }
 
+    const pageLang = document.documentElement.lang || "en";
+    const i18n = {
+        en: {
+            placeholder: "Search... (e.g. 'Contact', 'CV', 'About')",
+            searchLabel: "Search site",
+            closeLabel: "Close search",
+            dialogLabel: "Site search"
+        },
+        de: {
+            placeholder: "Suche... (z.B. 'Kontakt', 'Lebenslauf', 'Über mich')",
+            searchLabel: "Website durchsuchen",
+            closeLabel: "Suche schließen",
+            dialogLabel: "Website-Suche"
+        },
+        it: {
+            placeholder: "Cerca... (es. 'Contatti', 'CV', 'Chi Sono')",
+            searchLabel: "Cerca nel sito",
+            closeLabel: "Chiudi ricerca",
+            dialogLabel: "Ricerca nel sito"
+        }
+    };
+    const labels = i18n[pageLang] || i18n.en;
+
     // 1. Dynamically Create & Inject Command Palette
     palette = document.createElement('div');
     palette.id = 'command-palette';
     palette.className = 'palette-hidden';
+    palette.setAttribute('role', 'dialog');
+    palette.setAttribute('aria-modal', 'true');
+    palette.setAttribute('aria-label', labels.dialogLabel);
     palette.style.display = 'none';
 
-    const pageLang = document.documentElement.lang || "en";
-    let placeholder = "Search... (e.g. 'Contact', 'CV', 'About')";
     let itemsHTML = '';
 
     if (pageLang === 'de') {
-        placeholder = "Suche... (z.B. 'Kontakt', 'Lebenslauf', 'Über mich')";
         itemsHTML = `
             <li><a href="index-de.html">Startseite / Home</a></li>
             <li><a href="about-de.html">Über mich</a></li>
@@ -236,11 +282,10 @@ function initCommandPalette() {
             <li><a href="air-analyzer-de.html">Projekt: Air Analyzer</a></li>
             <li><a href="index-de.html#contact">Zum Kontaktformular springen</a></li>
             <li><a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="js-local-cv-link">Lebenslauf (CV) PDF herunterladen</a></li>
-            <li><a href="index.html">Sprache wechseln: Englisch (English)</a></li>
-            <li><a href="index-it.html">Sprache wechseln: Italienisch (Italiano)</a></li>
+            <li><a href="index.html" data-switch-lang="en">Sprache wechseln: Englisch (English)</a></li>
+            <li><a href="index-it.html" data-switch-lang="it">Sprache wechseln: Italienisch (Italiano)</a></li>
         `;
     } else if (pageLang === 'it') {
-        placeholder = "Cerca... (es. 'Contatti', 'CV', 'Chi Sono')";
         itemsHTML = `
             <li><a href="index-it.html">Home Page</a></li>
             <li><a href="about-it.html">Chi sono</a></li>
@@ -248,8 +293,8 @@ function initCommandPalette() {
             <li><a href="air-analyzer-it.html">Progetto: Air Analyzer</a></li>
             <li><a href="index-it.html#contact">Vai al modulo di contatto</a></li>
             <li><a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="js-local-cv-link">Scarica CV PDF</a></li>
-            <li><a href="index.html">Cambia lingua: Inglese (English)</a></li>
-            <li><a href="index-de.html">Cambia lingua: Tedesco (Deutsch)</a></li>
+            <li><a href="index.html" data-switch-lang="en">Cambia lingua: Inglese (English)</a></li>
+            <li><a href="index-de.html" data-switch-lang="de">Cambia lingua: Tedesco (Deutsch)</a></li>
         `;
     } else {
         itemsHTML = `
@@ -259,17 +304,17 @@ function initCommandPalette() {
             <li><a href="air-analyzer.html">Project: Air Analyzer</a></li>
             <li><a href="index.html#contact">Jump to Contact Form</a></li>
             <li><a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="js-local-cv-link">Download CV PDF</a></li>
-            <li><a href="index-de.html">Switch Language: German (Deutsch)</a></li>
-            <li><a href="index-it.html">Switch Language: Italian (Italiano)</a></li>
+            <li><a href="index-de.html" data-switch-lang="de">Switch Language: German (Deutsch)</a></li>
+            <li><a href="index-it.html" data-switch-lang="it">Switch Language: Italian (Italiano)</a></li>
         `;
     }
 
     palette.innerHTML = `
         <div class="palette-content" style="position: relative;">
-            <button id="palette-close" class="hover-target" aria-label="Close search" style="position: absolute; top: 18px; right: 20px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; padding: 0; transition: background 0.2s, transform 0.2s; z-index: 10;">
+            <button id="palette-close" class="hover-target" aria-label="${labels.closeLabel}" style="position: absolute; top: 18px; right: 20px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; padding: 0; transition: background 0.2s, transform 0.2s; z-index: 10;">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; color: var(--text-dark);"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
-            <input type="text" id="palette-input" placeholder="${placeholder}" style="padding-right: 60px !important;">
+            <input type="text" id="palette-input" aria-label="${labels.searchLabel}" placeholder="${labels.placeholder}" style="padding-right: 60px !important;">
             <ul id="palette-results">
                 ${itemsHTML}
             </ul>
@@ -319,14 +364,17 @@ function initCommandPalette() {
     function openPalette() {
         palette.style.display = 'flex';
         void palette.offsetHeight; // Force reflow to register the display style change before opacity transition
+        palette.classList.remove('palette-hidden');
         palette.classList.add('palette-visible');
         document.body.classList.add('no-scroll');
 
         // Auto-dismiss mobile drawer if active to prevent overlapping layouts
+        const nav = document.querySelector('nav');
         const navLinks = document.querySelector('.nav-links');
         const hamburger = document.querySelector('.hamburger-menu');
         if (navLinks && navLinks.classList.contains('active')) {
             navLinks.classList.remove('active');
+            if (nav) nav.classList.remove('menu-open');
             if (hamburger) {
                 hamburger.classList.remove('active');
                 hamburger.setAttribute('aria-expanded', 'false');
@@ -345,6 +393,7 @@ function initCommandPalette() {
 
     function closePalette() {
         palette.classList.remove('palette-visible');
+        palette.classList.add('palette-hidden');
         document.body.classList.remove('no-scroll');
         paletteItems.forEach(item => item.classList.remove('selected'));
         activeSearchIndex = -1;
@@ -363,7 +412,7 @@ function initCommandPalette() {
         const searchBtn = document.createElement('button');
         searchBtn.id = 'search-toggle';
         searchBtn.className = 'hover-target';
-        searchBtn.setAttribute('aria-label', 'Search');
+        searchBtn.setAttribute('aria-label', labels.searchLabel);
 
         // Beautiful, responsive touch target centering & margin matching
         searchBtn.style.cssText = 'background: none; border: none; margin-left: 20px; color: var(--text-dark); transition: var(--transition-fast); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; padding: 0;';
@@ -384,15 +433,19 @@ function initCommandPalette() {
         themeToggle.parentNode.insertBefore(searchBtn, themeToggle);
     }
 
-    // Helper function for handling smooth scrolling to anchors on the same page
+    // Helper function for handling language sync and smooth anchor scrolling
     function handleLinkClick(link, e) {
         if (!link) return false;
+        const switchLang = link.getAttribute('data-switch-lang');
+        if (switchLang === 'en' || switchLang === 'de' || switchLang === 'it') {
+            safeStorageSet('local', 'lang', switchLang);
+        }
         const href = link.getAttribute('href');
         if (href && href.includes('#contact')) {
             const currentPath = window.location.pathname;
             const targetPath = href.split('#')[0];
             // Match current page or jump on index
-            if (currentPath.endsWith(targetPath) || targetPath === '' || currentPath === '/' && targetPath === 'index.html') {
+            if (currentPath.endsWith(targetPath) || targetPath === '' || (currentPath === '/' && targetPath === 'index.html')) {
                 if (e) e.preventDefault();
                 closePalette();
                 const contactEl = document.getElementById('contact');
@@ -408,7 +461,7 @@ function initCommandPalette() {
 
     document.addEventListener('keydown', (e) => {
         const isVisible = palette.classList.contains('palette-visible');
-        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
             if (isVisible) {
                 closePalette();
@@ -499,15 +552,10 @@ if (document.readyState === 'loading') {
 // ==========================================
 // 3. HARDWARE ACCELERATED SCROLL REVEAL
 // ==========================================
-// Close when clicking outside the box
 const hidePreloader = () => {
     if (!document.body.classList.contains('loaded')) {
         document.body.classList.add('loaded');
-        try {
-            sessionStorage.setItem('preloader-completed', 'true');
-        } catch (e) {
-            console.warn("Could not save sessionStorage state:", e);
-        }
+        safeStorageSet('session', 'preloader-completed', 'true');
     }
 };
 
@@ -556,7 +604,21 @@ if (cursorDot && cursorOutline) {
     let isCursorActive = false;
     let isLoopRunning = false;
 
+    const deactivateCursor = () => {
+        if (isCursorActive) {
+            isCursorActive = false;
+            isLoopRunning = false;
+            document.body.classList.remove('custom-cursor-active', 'cursor-hover');
+            cursorDot.style.opacity = '0';
+            cursorOutline.style.opacity = '0';
+        }
+    };
+
     const animateCursor = function () {
+        if (!isCursorActive) {
+            isLoopRunning = false;
+            return;
+        }
         let distX = mouseX - outlineX;
         let distY = mouseY - outlineY;
         outlineX += distX * 0.15;
@@ -577,7 +639,10 @@ if (cursorDot && cursorOutline) {
 
     // Only activate cursor logic on mouse movement above 990px (Desktop)
     window.addEventListener('mousemove', (e) => {
-        if (window.innerWidth <= 990) return;
+        if (window.innerWidth <= 990) {
+            deactivateCursor();
+            return;
+        }
 
         mouseX = e.clientX;
         mouseY = e.clientY;
@@ -585,6 +650,9 @@ if (cursorDot && cursorOutline) {
         cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
 
         if (!isCursorActive) {
+            outlineX = mouseX;
+            outlineY = mouseY;
+            cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
             isCursorActive = true;
             document.body.classList.add('custom-cursor-active');
             cursorDot.style.opacity = '1';
@@ -598,28 +666,28 @@ if (cursorDot && cursorOutline) {
     }, { passive: true });
 
     // Instantly hide custom cursor if touch interaction occurs (Surface/Touchscreen Laptops)
-    window.addEventListener('touchstart', () => {
-        if (isCursorActive) {
-            isCursorActive = false;
-            isLoopRunning = false;
-            document.body.classList.remove('custom-cursor-active');
-            cursorDot.style.opacity = '0';
-            cursorOutline.style.opacity = '0';
+    window.addEventListener('touchstart', deactivateCursor, { passive: true });
+
+    // Deactivate custom cursor cleanly when resizing down to mobile/tablet widths
+    window.addEventListener('resize', debounce(() => {
+        if (window.innerWidth <= 990) {
+            deactivateCursor();
         }
-    }, { passive: true });
+    }, 100), { passive: true });
 
     // High-performance event delegation for hover states
     document.addEventListener('mouseover', (e) => {
-        if (window.innerWidth > 990 && e.target.closest('.hover-target, a, button, input, textarea')) {
+        if (window.innerWidth > 990 && e.target instanceof Element && e.target.closest('.hover-target, a, button, input, textarea, select')) {
             document.body.classList.add('cursor-hover');
         }
     });
 
     document.addEventListener('mouseout', (e) => {
-        const target = e.target.closest('.hover-target, a, button, input, textarea');
+        if (!(e.target instanceof Element)) return;
+        const target = e.target.closest('.hover-target, a, button, input, textarea, select');
         if (window.innerWidth > 990 && target) {
             // Prevent flicker when moving between a parent and its child
-            if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+            if (e.relatedTarget instanceof Node && target.contains(e.relatedTarget)) return;
             document.body.classList.remove('cursor-hover');
         }
     });
@@ -677,6 +745,13 @@ function initTypewriter() {
 // 6. 3D TILT CARDS
 // ==========================================
 function initTiltCards() {
+    if (window.matchMedia && (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        window.matchMedia('(hover: none)').matches
+    )) {
+        return;
+    }
+
     const tiltCards = document.querySelectorAll('.tilt-card');
     tiltCards.forEach(card => {
         let rect = null;
@@ -709,7 +784,7 @@ if (document.readyState === 'loading') {
 // 7. DARK MODE TOGGLE LOGIC
 // ==========================================
 const themeToggleBtn = document.getElementById('theme-toggle');
-const currentTheme = localStorage.getItem('theme');
+const currentTheme = safeStorageGet('local', 'theme');
 const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 function updateThemeMetaTag(isDark) {
@@ -747,7 +822,7 @@ if (themeToggleBtn) {
         } else {
             themeToggleBtn.textContent = '🌙';
         }
-        localStorage.setItem('theme', theme);
+        safeStorageSet('local', 'theme', theme);
         updateThemeMetaTag(isDark);
     });
 }
@@ -755,15 +830,37 @@ if (themeToggleBtn) {
 // ==========================================
 // 8. DYNAMIC BLOG MARKDOWN READER
 // ==========================================
+let currentOpenPost = null;
+let closePostTimer = null;
+
+function initBlogModalListeners() {
+    const modal = document.getElementById('blog-modal');
+    if (!modal || modal.dataset.listenersAttached === 'true') return;
+    modal.dataset.listenersAttached = 'true';
+
+    // Close when clicking the modal backdrop outside .modal-content
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            window.closePost();
+        }
+    });
+
+    // Close when pressing Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            window.closePost();
+        }
+    });
+}
 
 // Handle browser back/forward buttons
-window.addEventListener('popstate', (e) => {
+window.addEventListener('popstate', () => {
     const url = new URL(window.location);
     const postFile = url.searchParams.get('post');
     const modal = document.getElementById('blog-modal');
 
     if (postFile) {
-        if (!modal || !modal.classList.contains('active')) {
+        if (!modal || !modal.classList.contains('active') || currentOpenPost !== postFile) {
             window.openPost(postFile, false);
         }
     } else {
@@ -773,37 +870,41 @@ window.addEventListener('popstate', (e) => {
     }
 });
 
-// Auto-open post if present in URL on load
-document.addEventListener('DOMContentLoaded', () => {
-    const url = new URL(window.location);
-    const postFile = url.searchParams.get('post');
-    if (postFile) {
-        setTimeout(() => window.openPost(postFile, false), 500);
-    }
-});
-
 window.openPost = async function (filename, pushHistory = true) {
     const modal = document.getElementById('blog-modal');
     const reader = document.getElementById('md-reader');
 
     if (!modal || !reader) return;
 
-    // Path traversal protection
-    if (typeof filename !== 'string' || filename.includes('/') || filename.includes('\\') || filename.includes('..')) {
+    // Strict filename validation (prevents path traversal, query/hash injection, or invalid paths)
+    if (typeof filename !== 'string' || !/^[a-zA-Z0-9._-]+\.md$/.test(filename) || filename.includes('..')) {
         console.error("Invalid post filename");
         return;
     }
 
+    // Cancel any pending clear timeout from closePost() to prevent race condition
+    if (closePostTimer) {
+        clearTimeout(closePostTimer);
+        closePostTimer = null;
+    }
+
+    currentOpenPost = filename;
+
     const pageLang = document.documentElement.lang || "en";
+    const blogTitleSuffix = {
+        en: "The Logic Log",
+        de: "Das Logik-Logbuch",
+        it: "Il Diario della Logica"
+    };
     let loadingText = '<i>Fetching data from repository...</i>';
-    let errorHTML = '<h2 style="color: red;">Error 404</h2><p>Could not load the requested document. Ensure the markdown file exists in the /posts directory.</p>';
+    let errorHTML = '<h2 style="color: #d9534f;">Error 404</h2><p>Could not load the requested document. Ensure the markdown file exists in the /posts directory.</p>';
 
     if (pageLang === 'de') {
         loadingText = '<i>Lade Daten aus Repository...</i>';
-        errorHTML = '<h2 style="color: red;">Fehler 404</h2><p>Das angeforderte Dokument konnte nicht geladen werden. Stellen Sie sicher, dass die Markdown-Datei im Verzeichnis /posts existiert.</p>';
+        errorHTML = '<h2 style="color: #d9534f;">Fehler 404</h2><p>Das angeforderte Dokument konnte nicht geladen werden. Stellen Sie sicher, dass die Markdown-Datei im Verzeichnis /posts existiert.</p>';
     } else if (pageLang === 'it') {
         loadingText = '<i>Caricamento in corso dal repository...</i>';
-        errorHTML = '<h2 style="color: red;">Errore 404</h2><p>Impossibile caricare il documento richiesto. Assicurati che il file markdown esista nella cartella /posts.</p>';
+        errorHTML = '<h2 style="color: #d9534f;">Errore 404</h2><p>Impossibile caricare il documento richiesto. Assicurati che il file markdown esista nella cartella /posts.</p>';
     }
 
     modal.classList.add('active');
@@ -824,26 +925,40 @@ window.openPost = async function (filename, pushHistory = true) {
     }
 
     try {
-        const response = await fetch(`posts/${filename}`);
+        const response = await fetch(`posts/${encodeURIComponent(filename)}`);
         if (!response.ok) throw new Error('Post not found on server.');
 
         const markdownText = await response.text();
-        if (typeof window.marked !== 'undefined') {
-            reader.innerHTML = window.marked.parse(markdownText);
+        // Guard against stale async fetch if user already closed or switched posts
+        if (currentOpenPost !== filename || !modal.classList.contains('active')) return;
+
+        if (typeof window.marked !== 'undefined' && typeof window.DOMPurify !== 'undefined') {
+            const rawHtml = window.marked.parse(markdownText);
+            reader.innerHTML = window.DOMPurify.sanitize(rawHtml);
         } else {
-            reader.innerHTML = `<pre style="white-space: pre-wrap; font-family: monospace;">${markdownText.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`;
+            // Fail closed against XSS if DOMPurify or marked failed to load
+            const pre = document.createElement('pre');
+            pre.style.whiteSpace = 'pre-wrap';
+            pre.style.fontFamily = 'monospace';
+            pre.textContent = markdownText;
+            reader.innerHTML = '';
+            reader.appendChild(pre);
         }
 
         // Dynamically extract the article's top-level header and update the browser tab title
         const matchTitle = markdownText.match(/^#\s+(.+)$/m);
         if (matchTitle) {
             const postTitle = matchTitle[1].trim();
-            document.title = `${postTitle} | The Logic Log`;
+            const suffix = blogTitleSuffix[pageLang] || blogTitleSuffix.en;
+            activePageTitle = `${postTitle} | ${suffix}`;
+            document.title = activePageTitle;
         }
 
     } catch (error) {
         console.error(error);
-        reader.innerHTML = errorHTML;
+        if (currentOpenPost === filename) {
+            reader.innerHTML = errorHTML;
+        }
     }
 };
 
@@ -852,14 +967,26 @@ window.closePost = function (pushHistory = true) {
     const modal = document.getElementById('blog-modal');
     const reader = document.getElementById('md-reader');
     if (!modal) return;
+
+    currentOpenPost = null;
     modal.classList.remove('active');
     document.body.classList.remove('no-scroll');
+
+    if (closePostTimer) {
+        clearTimeout(closePostTimer);
+    }
     if (reader) {
-        setTimeout(() => { reader.innerHTML = ''; }, 500);
+        closePostTimer = setTimeout(() => {
+            if (!modal.classList.contains('active')) {
+                reader.innerHTML = '';
+            }
+            closePostTimer = null;
+        }, 500);
     }
 
     // Restore the browser tab title to the original page title
     if (typeof originalTitle !== 'undefined') {
+        activePageTitle = originalTitle;
         document.title = originalTitle;
     }
 
@@ -888,10 +1015,17 @@ function initMobileNav() {
     if (!navContainer || !navLinks || !nav) return;
     if (document.querySelector('.hamburger-menu')) return;
 
+    const pageLang = document.documentElement.lang || "en";
+    const menuAriaLabels = {
+        en: 'Toggle navigation menu',
+        de: 'Navigationsmenü umschalten',
+        it: 'Attiva/disattiva menu di navigazione'
+    };
+
     // 1. Create Hamburger Button
     const hamburger = document.createElement('button');
     hamburger.className = 'hamburger-menu hover-target';
-    hamburger.setAttribute('aria-label', 'Toggle Menu');
+    hamburger.setAttribute('aria-label', menuAriaLabels[pageLang] || menuAriaLabels.en);
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.innerHTML = `
         <span></span>
@@ -1051,7 +1185,7 @@ function initContactForm() {
 
                                     // Reset form values and UI states
                                     contactForm.reset();
-                                    contactForm.style.display = 'block';
+                                    contactForm.style.display = '';
 
                                     // Clean up states
                                     setTimeout(() => {
@@ -1122,22 +1256,28 @@ async function initDynamicBlogFeed() {
 
         function escapeHTML(str) {
             if (!str) return '';
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         let cardsHTML = '';
         filteredPosts.forEach(post => {
-            const dateStr = post.date[lang] || post.date.en;
-            const titleStr = post.title[lang] || post.title.en;
-            const descStr = post.description[lang] || post.description.en;
+            const safeId = escapeHTML(post.id);
+            const dateStr = (post.date && (post.date[lang] || post.date.en)) || '';
+            const titleStr = (post.title && (post.title[lang] || post.title.en)) || '';
+            const descStr = (post.description && (post.description[lang] || post.description.en)) || '';
 
             const catStr = post.category || 'General Topics';
             cardsHTML += `
-                <a href="posts/${post.id}" data-category="${escapeHTML(catStr)}" class="blog-card hover-target" onclick="event.preventDefault(); openPost('${post.id}')">
+                <a href="posts/${encodeURIComponent(post.id)}" data-post-id="${safeId}" data-category="${escapeHTML(catStr)}" class="blog-card hover-target">
                     <span class="blog-date">${escapeHTML(dateStr)}</span>
                     <h3>${escapeHTML(titleStr)}</h3>
                     <p>${escapeHTML(descStr)}</p>
-                    <span class="project-link">${readText} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <span class="project-link">${readText} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                             <polyline points="12 5 19 12 12 19"></polyline>
                         </svg></span>
@@ -1150,14 +1290,26 @@ async function initDynamicBlogFeed() {
             grid.appendChild(noscriptElement);
         }
 
+        // Delegated click handler (avoids inline onclick string interpolation)
+        if (grid.dataset.clickBound !== 'true') {
+            grid.dataset.clickBound = 'true';
+            grid.addEventListener('click', (e) => {
+                const card = e.target instanceof Element ? e.target.closest('.blog-card[data-post-id]') : null;
+                if (card) {
+                    e.preventDefault();
+                    window.openPost(card.dataset.postId);
+                }
+            });
+        }
+
         initBlogSorting();
-        prefetchBlogPosts();
 
         const urlParams = new URLSearchParams(window.location.search);
         const postParam = urlParams.get('post');
         if (postParam) {
-            window.openPost(postParam);
+            window.openPost(postParam, false);
         }
+        prefetchBlogPosts(postParam);
 
     } catch (error) {
         console.error("Error loading dynamic blog feed:", error);
@@ -1182,14 +1334,37 @@ function initBlogSorting() {
     const grid = document.querySelector('.blog-grid');
     if (!grid) return;
 
+    const lang = document.documentElement.lang || "en";
+    const emptyTranslations = {
+        en: "No articles match your current filter or search.",
+        de: "Keine Artikel entsprechen dem aktuellen Filter oder Suchbegriff.",
+        it: "Nessun articolo corrisponde al filtro o alla ricerca corrente."
+    };
+
     // Keep a copy of original card nodes in their initial manual order
     const originalCards = Array.from(grid.querySelectorAll('.blog-card'));
     const filterBtns = document.querySelectorAll('.filter-btn');
     let activeCategory = 'all';
 
+    let emptyMsgEl = grid.querySelector('.blog-empty-message');
+    if (!emptyMsgEl) {
+        emptyMsgEl = document.createElement('div');
+        emptyMsgEl.className = 'blog-empty-message';
+        emptyMsgEl.setAttribute('role', 'status');
+        emptyMsgEl.style.display = 'none';
+        emptyMsgEl.textContent = emptyTranslations[lang] || emptyTranslations.en;
+        const noscriptEl = grid.querySelector('noscript');
+        if (noscriptEl) {
+            grid.insertBefore(emptyMsgEl, noscriptEl);
+        } else {
+            grid.appendChild(emptyMsgEl);
+        }
+    }
+
     function applyFilters() {
         const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
         const cards = grid.querySelectorAll('.blog-card');
+        let visibleCount = 0;
 
         cards.forEach(card => {
             const dateText = (card.querySelector('.blog-date')?.textContent || '').toLowerCase();
@@ -1203,26 +1378,35 @@ function initBlogSorting() {
 
             if (matchesSearch && matchesCategory) {
                 card.style.display = '';
+                visibleCount++;
             } else {
                 card.style.display = 'none';
             }
         });
+
+        if (emptyMsgEl) {
+            emptyMsgEl.style.display = visibleCount === 0 ? '' : 'none';
+        }
     }
 
     if (filterBtns.length > 0) {
         filterBtns.forEach(btn => {
+            btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
             btn.addEventListener('click', (e) => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                e.target.classList.add('active');
-                activeCategory = e.target.dataset.filter;
+                const targetBtn = e.currentTarget;
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                targetBtn.classList.add('active');
+                targetBtn.setAttribute('aria-pressed', 'true');
+                activeCategory = targetBtn.dataset.filter || 'all';
                 applyFilters();
             });
         });
     }
 
-
-
-    // Helper to parse date strings (e.g. "May 19, 2026", "19. Mai 2026", "19 Maggio 2026") into Date objects
+    // Helper to parse date strings (e.g. "May 19, 2026", "19. Mai 2026", "19. März 2026", "19 Maggio 2026") into Date objects
     function parseDate(card) {
         const dateSpan = card.querySelector('.blog-date');
         if (!dateSpan) return new Date(0);
@@ -1232,8 +1416,8 @@ function initBlogSorting() {
             // English
             jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
             january: 0, february: 1, march: 2, april: 3, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
-            // German
-            januar: 0, februar: 1, märz: 2, mai: 4, juni: 5, juli: 6, oktober: 9, dezember: 11,
+            // German (normalized: ä->a, ö->o, ü->u)
+            januar: 0, februar: 1, marz: 2, maerz: 2, mai: 4, juni: 5, juli: 6, oktober: 9, dezember: 11,
             // Italian
             gennaio: 0, febbraio: 1, marzo: 2, aprile: 3, maggio: 4, giugno: 5, luglio: 6, agosto: 7, settembre: 8, ottobre: 9, novembre: 10, dicembre: 11
         };
@@ -1272,12 +1456,12 @@ function initBlogSorting() {
         sortSelect.addEventListener('change', () => {
             const val = sortSelect.value;
             const cards = Array.from(grid.querySelectorAll('.blog-card'));
-            const noscriptElement = grid.querySelector('noscript');
+            const anchorEl = grid.querySelector('.blog-empty-message') || grid.querySelector('noscript');
 
             if (val === 'default') {
                 originalCards.forEach(card => {
-                    if (noscriptElement) {
-                        grid.insertBefore(card, noscriptElement);
+                    if (anchorEl) {
+                        grid.insertBefore(card, anchorEl);
                     } else {
                         grid.appendChild(card);
                     }
@@ -1302,8 +1486,8 @@ function initBlogSorting() {
             });
 
             cards.forEach(card => {
-                if (noscriptElement) {
-                    grid.insertBefore(card, noscriptElement);
+                if (anchorEl) {
+                    grid.insertBefore(card, anchorEl);
                 } else {
                     grid.appendChild(card);
                 }
@@ -1320,23 +1504,26 @@ function initBlogSorting() {
 // ==========================================
 // 11. ZERO-LATENCY BLOG POST PREFETCHING
 // ==========================================
-function prefetchBlogPosts() {
+function prefetchBlogPosts(skipPostId = null) {
     // Scan all blog cards in the grid
     const cards = document.querySelectorAll('.blog-card');
     if (!cards.length) return;
 
+    const skipHref = skipPostId ? `posts/${encodeURIComponent(skipPostId)}` : null;
+
     const runPrefetch = () => {
+        const existingHrefs = new Set(
+            Array.from(document.querySelectorAll('link[rel="prefetch"]')).map(l => l.getAttribute('href'))
+        );
         cards.forEach(card => {
             const href = card.getAttribute('href');
-            if (href && href.startsWith('posts/')) {
-                const prefetchUrl = href;
-                if (!document.querySelector(`link[href="${prefetchUrl}"]`)) {
-                    const link = document.createElement('link');
-                    link.rel = 'prefetch';
-                    link.href = prefetchUrl;
-                    link.as = 'fetch';
-                    document.head.appendChild(link);
-                }
+            if (href && href.startsWith('posts/') && href !== skipHref && !existingHrefs.has(href)) {
+                const link = document.createElement('link');
+                link.rel = 'prefetch';
+                link.href = href;
+                link.as = 'fetch';
+                document.head.appendChild(link);
+                existingHrefs.add(href);
             }
         });
     };
@@ -1354,6 +1541,7 @@ const runInitializations = () => {
     initMobileNav();
     initContactForm();
     initTypewriter();
+    initBlogModalListeners();
 
     // Check if we are on a blog page
     const isBlogPage = document.querySelector('.blog-grid') !== null;
@@ -1375,7 +1563,9 @@ if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
             .then(reg => {
-                console.log('[PWA] ServiceWorker registered successfully with scope:', reg.scope);
+                if (reg && reg.scope) {
+                    console.log('[PWA] ServiceWorker registered successfully with scope:', reg.scope);
+                }
             })
             .catch(err => {
                 console.warn('[PWA] ServiceWorker registration failed:', err);

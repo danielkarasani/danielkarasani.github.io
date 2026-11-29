@@ -20,7 +20,7 @@ A standalone, single-file HTML Markdown editor for restricted environments. No i
 
 You can try the editor live directly in your browser using GitHub Pages:
 
-**[➡️ Try Portable Markdown Editor Live Here!](https://ThinkerDan.github.io/browser-markdown-editor/)**
+**[➡️ Try Portable Markdown Editor Live Here!](https://danielkarasani.github.io/browser-markdown-editor/)**
 
 *   **Note:** This demo uses your browser's `localStorage` for persistence. Your notes will be saved *only* in the browser you use for the demo and will be lost if you clear your browser data or switch browsers/devices. Saving notes using the "Save Current Note" button is the only way to permanently keep them outside the browser's storage.
 *   For the best experience and full feature support (like "Import Folder"), use a modern Chromium-based browser (Chrome, Edge).
@@ -90,7 +90,7 @@ As mentioned, the initial code was AI-assisted. There's a fantastic opportunity 
 
 **How to Contribute:**
 
-1.  **Find an Issue or Suggest One:** Look through the open [Issues](https://github.com/ThinkerDan/browser-markdown-editor/issues) to see what needs attention. If you have a new idea or bug fix, feel free to open a new issue first to discuss it.
+1.  **Find an Issue or Suggest One:** Look through the open [Issues](https://github.com/danielkarasani/browser-markdown-editor/issues) to see what needs attention. If you have a new idea or bug fix, feel free to open a new issue first to discuss it.
 2.  **Fork the Repository:** Create your own copy of the project on GitHub.
 3.  **Create a Branch:** Make a new branch in your fork for your changes (e.g., `git checkout -b feature/add-wikilinks` or `fix/sidebar-rendering-bug`).
 4.  **Make Your Changes:** Implement your feature or fix the bug.

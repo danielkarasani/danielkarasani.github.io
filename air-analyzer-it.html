@@ -2,14 +2,15 @@
 <html lang="it">
 
 <head>
+    <meta charset="UTF-8">
     <!-- Performance Preconnects for Core Web Vitals -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Karasani | Ingegneria industriale meccanica Portfolio (Studente)</title>
-    <meta property="og:title" content="Daniel Karasani | Ingegneria industriale meccanica Portfolio (Studente)">
+    <title>Caso di Studio Air Analyzer | Daniel Karasani</title>
+    <meta property="og:title" content="Caso di Studio Air Analyzer | Daniel Karasani">
     <meta property="og:description" content="Una stazione di monitoraggio della qualità dell'aria progettata end-to-end con PCB personalizzati e array di sensori.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/air-analyzer-device-diy.webp">
     <meta property="og:url" content="https://danielkarasani.github.io/air-analyzer-it.html">
@@ -22,8 +23,15 @@
     <link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/air-analyzer-de.html" />
     <link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/air-analyzer-it.html" /> 
     <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/air-analyzer.html" />
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
+
+    <!-- Zero-Latency Language Switch Prefetching -->
+    <link rel="prefetch" href="air-analyzer.html">
+    <link rel="prefetch" href="air-analyzer-de.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MSX3GD41Z0"></script>
     <script>
@@ -32,29 +40,31 @@
         gtag('js', new Date());
         gtag('config', 'G-MSX3GD41Z0');
     </script>
-    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-    
     <style id="critical-path-css">
 :root {
-    --bg-main: #fcfaf8;       
-    --bg-hero: #ece6dd;       
-    --text-dark: #2c2420;     
-    --text-muted: #5a4f48;    
-    --accent: #c89b72;        
-    --accent-hover: #b3855c;  
+    --bg-main: #fcfaf8;
+    --bg-hero: #ece6dd;
+    --text-dark: #2c2420;
+    --text-muted: #5a4f48;
+    --accent: #c89b72;
+    --accent-hover: #b3855c;
     --white: #ffffff;
-    --nav-bg: rgba(252, 250, 248, 0.7); 
+    --nav-bg: rgba(252, 250, 248, 0.7);
     --gradient-text: linear-gradient(135deg, var(--text-dark), var(--accent));
 }
-body.dark-theme, html.dark-theme body {
-    --bg-main: #1a1512;       
-    --bg-hero: #241e1a;       
-    --text-dark: #fcfaf8;     
-    --text-muted: #b5a89f;    
-    --accent: #d8b08d;        
-    --white: #241e1a;         
-    --nav-bg: rgba(26, 21, 18, 0.85); 
+html.dark-theme {
+    color-scheme: dark;
+}
+html.dark-theme, body.dark-theme, html.dark-theme body {
+    --bg-main: #1a1512;
+    --bg-hero: #241e1a;
+    --text-dark: #fcfaf8;
+    --text-muted: #b5a89f;
+    --accent: #d8b08d;
+    --white: #241e1a;
+    --nav-bg: rgba(26, 21, 18, 0.85);
 }
 body {
     background-color: var(--bg-main);
@@ -66,16 +76,19 @@ body {
     left: 0;
     width: 100%;
     height: 100vh;
-    background: var(--text-dark);
-    z-index: 9999;
+    background: #2c2420;
+    z-index: 10010;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     transition: opacity 0.8s ease, visibility 0.8s;
 }
+html.dark-theme #preloader, body.dark-theme #preloader {
+    background: #1a1512;
+}
 .loader-text {
-    color: var(--white);
+    color: #fcfaf8;
     font-family: 'Courier New', Courier, monospace;
     font-size: 1.2rem;
     letter-spacing: 2px;
@@ -88,7 +101,7 @@ body {
 .loader-bar {
     width: 250px;
     height: 2px;
-    background: rgba(255,255,255,0.2);
+    background: rgba(252, 250, 248, 0.2);
     position: relative;
     overflow: hidden;
 }
@@ -105,6 +118,9 @@ body {
     0% { width: 0%; }
     100% { width: 100%; }
 }
+html.preloader-skipped #preloader {
+    display: none !important;
+}
 .loaded #preloader {
     opacity: 0;
     visibility: hidden;
@@ -113,36 +129,48 @@ body {
 </style>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
-    <style>
-        html.preloader-skipped #preloader { display: none !important; }
-    </style>
+
+    <!-- Theme & Preloader Initializer -->
     <script>
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark-theme');
-        if (sessionStorage.getItem('preloader-completed') === 'true') {
-            document.documentElement.classList.add('preloader-skipped');
-        }
-        
-        // Failsafe: Ensure preloader always hides even if JS fails
-        function fallbackHidePreloader() {
-            var p = document.getElementById('preloader');
-            if (p && (!document.body || !document.body.classList.contains('loaded'))) {
-                p.style.opacity = '0';
-                p.style.visibility = 'hidden';
-                p.style.pointerEvents = 'none';
-                if (document.body) document.body.classList.add('loaded');
-                try { sessionStorage.setItem('preloader-completed', 'true'); } catch(e) {}
+        (function() {
+            var currentTheme = null;
+            var preloaderCompleted = false;
+            try {
+                currentTheme = localStorage.getItem('theme');
+                preloaderCompleted = sessionStorage.getItem('preloader-completed') === 'true';
+            } catch (e) {}
+            var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (currentTheme === 'dark' || (!currentTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark-theme');
             }
-        }
-        window.addEventListener('load', function() { setTimeout(fallbackHidePreloader, 2000); });
-        setTimeout(fallbackHidePreloader, 3500);
+            if (preloaderCompleted) {
+                document.documentElement.classList.add('preloader-skipped');
+            }
+
+            // Failsafe: Ensure preloader always hides even if JS fails
+            function fallbackHidePreloader() {
+                var p = document.getElementById('preloader');
+                if (p && (!document.body || !document.body.classList.contains('loaded'))) {
+                    p.style.opacity = '0';
+                    p.style.visibility = 'hidden';
+                    p.style.pointerEvents = 'none';
+                    if (document.body) document.body.classList.add('loaded');
+                    try { sessionStorage.setItem('preloader-completed', 'true'); } catch (e) {}
+                }
+            }
+            window.addEventListener('load', function() { setTimeout(fallbackHidePreloader, 2000); });
+            setTimeout(fallbackHidePreloader, 3500);
+        })();
     </script>
     <noscript>
         <style>
             #preloader { display: none !important; }
-            .reveal { opacity: 1 !important; transform: translateY(0) !important; }
+            .reveal { opacity: 1 !important; transform: translateY(0) !important; transition: none !important; }
             .cursor-dot, .cursor-outline { display: none !important; }
+            body { overflow: auto !important; }
             * { cursor: auto !important; }
-            a, button, input, textarea { cursor: pointer !important; }
+            a, button { cursor: pointer !important; }
+            input, textarea { cursor: text !important; }
 
             /* Mobile Navigation Fallback when JS is disabled */
             @media (max-width: 990px) {
@@ -188,25 +216,12 @@ body {
             }
         </style>
     </noscript>
-    
-    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
-
-    <!-- Dark Mode Theme Preference Initializer -->
-    <script>
-        (function() {
-            const currentTheme = localStorage.getItem('theme');
-            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (currentTheme === 'dark' || (!currentTheme && systemPrefersDark)) {
-                document.documentElement.classList.add('dark-theme');
-            }
-        })();
-    </script>
 </head>
 
 <body class="">
-    <script>
-        if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
-    </script>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
 
     <div id="preloader">
         <div class="loader-text">INIZIALIZZAZIONE DEL SISTEMA...</div>
@@ -226,11 +241,11 @@ body {
             </ul>
 
             <div class="lang-switcher">
-                <a href="air-analyzer.html" onclick="localStorage.setItem('lang', 'en')" class="hover-target" aria-label="Passa alla lingua inglese">EN</a>
+                <a href="air-analyzer.html" class="hover-target" aria-label="Passa alla lingua inglese">EN</a>
                 <span class="divider">|</span>
-                <a href="air-analyzer-de.html" onclick="localStorage.setItem('lang', 'de')" class="hover-target" aria-label="Passa alla lingua tedesca">DE</a>
+                <a href="air-analyzer-de.html" class="hover-target" aria-label="Passa alla lingua tedesca">DE</a>
                 <span class="divider">|</span>
-                <a href="air-analyzer-it.html" onclick="localStorage.setItem('lang', 'it')" class="active hover-target" aria-label="Passa alla lingua italiana">IT</a>
+                <a href="air-analyzer-it.html" class="active hover-target" aria-label="Passa alla lingua italiana">IT</a>
             </div>
 
             <button id="theme-toggle" class="hover-target" aria-label="Attiva/disattiva tema chiaro e scuro"
@@ -241,6 +256,7 @@ body {
         <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
     </nav>
 
+    <main id="main-content">
     <section class="hero case-study-hero">
         <div class="container reveal">
             <span class="tagline">Progetto di Esame di Stato (Matura) TFO Merano</span>
@@ -260,7 +276,7 @@ body {
             modo trasparente i parametri essenziali dell'aria, l'invisibile diventa tangibile e gestibile.
         </p>
 
-        <h3>Architettura di Sistema e Design Hardware</h3>
+        <h2>Architettura di Sistema e Design Hardware</h2>
         <p>Per garantire il posizionamento ottimale dei componenti e la modularità, l'architettura hardware è stata
             suddivisa in due circuiti stampati (PCB) distinti e con sbroglio personalizzato, collegati tramite un cavo a
             nastro:</p>
@@ -273,22 +289,22 @@ body {
                 per gli allarmi di soglia e i LED di stato.</li>
         </ul>
 
-        <h3>Ingegnerizzazione Hardware e Assemblaggio</h3>
+        <h2>Ingegnerizzazione Hardware e Assemblaggio</h2>
         <div class="project-gallery">
             <img src="images/air-analyzer-pcb.webp" alt="Design del PCB sbrogliato su misura in EAGLE"
-                class="gallery-img hover-target">
+                class="gallery-img hover-target" width="1024" height="1024" loading="lazy" decoding="async">
             <img src="images/air-analyzer-assembly.webp" alt="Assemblaggio hardware interno e cablaggio dei sensori"
-                class="gallery-img hover-target">
+                class="gallery-img hover-target" width="1024" height="1024" loading="lazy" decoding="async">
             <img src="images/air-analyzer-device-diy.webp" alt="Prototipo hardware fai-da-te con layout su breadboard"
-                class="gallery-img hover-target">
+                class="gallery-img hover-target" width="1024" height="1024" loading="lazy" decoding="async">
             <img src="images/air-analyzer-final-diy.webp"
                 alt="Prototipo di Air Analyzer fai-da-te con lettura attiva del sensore"
-                class="gallery-img hover-target">
+                class="gallery-img hover-target" width="1024" height="1024" loading="lazy" decoding="async">
             <img src="images/air-analyzer-final.webp" alt="Design del dispositivo Air Analyzer originale"
-                class="gallery-img hover-target">
+                class="gallery-img hover-target" width="1024" height="1024" loading="lazy" decoding="async">
         </div>
 
-        <h3>Array di Sensori di Livello Industriale</h3>
+        <h2>Array di Sensori di Livello Industriale</h2>
         <ul>
             <li><strong>Sensirion SPS30:</strong> sensore ottico certificato MCERTS che utilizza lo scattering laser per
                 misurazioni altamente precise di PM2.5 (polveri sottili).</li>
@@ -301,7 +317,7 @@ body {
                 livello logico richiesto di 5V.</li>
         </ul>
 
-        <h3>Software Embedded e Integrazione dei Protocolli</h3>
+        <h2>Software Embedded e Integrazione dei Protocolli</h2>
         <p>Il sistema è guidato da un microcontrollore Freescale NXP MC9S08AW32. Invece di affidarsi ad astrazioni di
             alto livello come il C, il software finale è stato scritto interamente in Assembler per massimizzare il
             controllo e l'efficienza.</p>
@@ -318,7 +334,7 @@ body {
             </li>
         </ul>
 
-        <h3>Fattibilità Commerciale e Gestione del Progetto</h3>
+        <h2>Fattibilità Commerciale e Gestione del Progetto</h2>
         <p>Questo progetto è stato eseguito secondo rigorosi schemi di gestione del progetto, utilizzando diagrammi di
             Gantt e Pacchetti di Lavoro (WP) definiti per tracciare i progressi.</p>
         <ul>
@@ -326,7 +342,7 @@ body {
                 ammonta a circa €258,27.</li>
             <li><strong>Tracciamento delle Ore di Lavoro:</strong> il ciclo di sviluppo ha richiesto esattamente 192 ore
                 di lavoro documentate.</li>
-            <li><strong>Proiezioni di Scala:</strong> il costo totale di R&S per l'unità #1 è stato calcolato in
+            <li><strong>Proiezioni di Scala:</strong> il costo totale di R&amp;S per l'unità #1 è stato calcolato in
                 €3.854,77. Tuttavia, le simulazioni di scala hanno dimostrato che una produzione di 1.000 unità
                 ridurrebbe drasticamente il costo unitario.</li>
         </ul>
@@ -340,6 +356,7 @@ body {
         </div>
 
     </section>
+    </main>
 
     <footer>
         <div class="social-links" style="flex-wrap: wrap;">
