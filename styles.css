@@ -91,21 +91,11 @@ html.dark-theme #preloader, body.dark-theme #preloader { background: #1a1512; }
 .preloader-skipped #preloader { display: none !important; }
 .loaded #preloader { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* --- CUSTOM CURSOR (ZOOM EFFECT) --- */
-.cursor-dot { 
-    width: 8px; 
-    height: 8px; 
-    background-color: var(--accent); 
-    border-radius: 50%; 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    transform: translate3d(0, 0, 0) translate(-50%, -50%); 
-    z-index: 10002; 
-    pointer-events: none; 
-    opacity: 0;
-    transition: opacity 0.3s ease, width 0.2s, height 0.2s;
-    will-change: transform, width, height; 
+/* --- CUSTOM CURSOR (SUBTLE HALO COMPANION) --- */
+/* Native OS mouse pointer always stays visible for reliable usability and accessibility;
+   .cursor-outline provides the smooth trailing warm-gold zoom ring on desktop hover. */
+.cursor-dot {
+    display: none;
 }
 .cursor-outline { 
     width: 40px; 
@@ -122,34 +112,7 @@ html.dark-theme #preloader, body.dark-theme #preloader { background: #1a1512; }
     transition: opacity 0.3s ease, width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), height 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.2s; 
     will-change: transform, width, height; 
 }
-.cursor-hover .cursor-dot { width: 0; height: 0; }
 .cursor-hover .cursor-outline { width: 80px; height: 80px; background-color: transparent; border: 2px solid var(--accent); }
-
-@media (min-width: 991px) {
-    /* Hide default mouse pointer only when custom cursor is actively moving */
-    body.custom-cursor-active,
-    body.custom-cursor-active * {
-        cursor: none !important;
-    }
-    
-    body.custom-cursor-active a,
-    body.custom-cursor-active a *,
-    body.custom-cursor-active button,
-    body.custom-cursor-active button *,
-    body.custom-cursor-active [role="button"],
-    body.custom-cursor-active select,
-    body.custom-cursor-active summary,
-    body.custom-cursor-active label[for] {
-        cursor: pointer !important;
-    }
-
-    body.custom-cursor-active input[type="text"],
-    body.custom-cursor-active input[type="email"],
-    body.custom-cursor-active input[type="search"],
-    body.custom-cursor-active textarea {
-        cursor: text !important;
-    }
-}
 
 /* Typography */
 h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--text-dark); word-break: break-word; }
@@ -1184,7 +1147,6 @@ footer { background-color: #1a1512; color: #fcfaf8; text-align: center; padding:
         scroll-behavior: auto !important;
     }
     html.preloader-skipped #preloader, #preloader { display: none !important; }
-    .custom-cursor-active * { cursor: auto !important; }
     .cursor-dot, .cursor-outline { display: none !important; }
     .reveal { opacity: 1 !important; transform: translateY(0) !important; transition: none !important; }
 }

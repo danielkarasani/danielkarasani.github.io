@@ -599,17 +599,22 @@ if (document.readyState === 'loading') {
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
 
-if (cursorDot && cursorOutline) {
+if (cursorOutline) {
     let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
     let isCursorActive = false;
     let isLoopRunning = false;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointerQuery = window.matchMedia('(pointer: fine)');
+
+    const shouldEnableCustomHalo = () =>
+        window.innerWidth > 990 && !reducedMotionQuery.matches && finePointerQuery.matches;
 
     const deactivateCursor = () => {
         if (isCursorActive) {
             isCursorActive = false;
             isLoopRunning = false;
             document.body.classList.remove('custom-cursor-active', 'cursor-hover');
-            cursorDot.style.opacity = '0';
+            if (cursorDot) cursorDot.style.opacity = '0';
             cursorOutline.style.opacity = '0';
         }
     };
@@ -637,9 +642,9 @@ if (cursorDot && cursorOutline) {
         requestAnimationFrame(animateCursor);
     };
 
-    // Only activate cursor logic on mouse movement above 990px (Desktop)
+    // Only activate cursor halo on fine-pointer desktop devices without reduced motion
     window.addEventListener('mousemove', (e) => {
-        if (window.innerWidth <= 990) {
+        if (!shouldEnableCustomHalo()) {
             deactivateCursor();
             return;
         }
@@ -647,7 +652,9 @@ if (cursorDot && cursorOutline) {
         mouseX = e.clientX;
         mouseY = e.clientY;
 
-        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+        if (cursorDot) {
+            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+        }
 
         if (!isCursorActive) {
             outlineX = mouseX;
@@ -655,7 +662,6 @@ if (cursorDot && cursorOutline) {
             cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
             isCursorActive = true;
             document.body.classList.add('custom-cursor-active');
-            cursorDot.style.opacity = '1';
             cursorOutline.style.opacity = '1';
         }
 
@@ -665,19 +671,27 @@ if (cursorDot && cursorOutline) {
         }
     }, { passive: true });
 
-    // Instantly hide custom cursor if touch interaction occurs (Surface/Touchscreen Laptops)
+    // Instantly hide custom halo if touch interaction, window leave, or blur occurs
     window.addEventListener('touchstart', deactivateCursor, { passive: true });
+    document.addEventListener('mouseleave', deactivateCursor);
+    window.addEventListener('blur', deactivateCursor);
 
-    // Deactivate custom cursor cleanly when resizing down to mobile/tablet widths
+    // Deactivate cleanly when resizing down to mobile/tablet widths or toggling reduced motion
     window.addEventListener('resize', debounce(() => {
-        if (window.innerWidth <= 990) {
+        if (!shouldEnableCustomHalo()) {
             deactivateCursor();
         }
     }, 100), { passive: true });
 
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+        reducedMotionQuery.addEventListener('change', () => {
+            if (!shouldEnableCustomHalo()) deactivateCursor();
+        });
+    }
+
     // High-performance event delegation for hover states
     document.addEventListener('mouseover', (e) => {
-        if (window.innerWidth > 990 && e.target instanceof Element && e.target.closest('.hover-target, a, button, input, textarea, select')) {
+        if (shouldEnableCustomHalo() && e.target instanceof Element && e.target.closest('.hover-target, a, button, input, textarea, select')) {
             document.body.classList.add('cursor-hover');
         }
     });
@@ -685,7 +699,7 @@ if (cursorDot && cursorOutline) {
     document.addEventListener('mouseout', (e) => {
         if (!(e.target instanceof Element)) return;
         const target = e.target.closest('.hover-target, a, button, input, textarea, select');
-        if (window.innerWidth > 990 && target) {
+        if (shouldEnableCustomHalo() && target) {
             // Prevent flicker when moving between a parent and its child
             if (e.relatedTarget instanceof Node && target.contains(e.relatedTarget)) return;
             document.body.classList.remove('cursor-hover');
