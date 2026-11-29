@@ -8,6 +8,7 @@ const JS_FILES = [
     'script.js',
     'sw.js',
     'browser-markdown-editor/sw.js',
+    'scripts/build_site.js',
     'scripts/verify_css_syntax.js',
     'scripts/verify_js_syntax.js',
     'scripts/verify_structural_sync.js',
@@ -19,6 +20,7 @@ const HTML_FILES = [
     'about.html', 'about-de.html', 'about-it.html',
     'air-analyzer.html', 'air-analyzer-de.html', 'air-analyzer-it.html',
     'blog.html', 'blog-de.html', 'blog-it.html',
+    '404.html',
     'browser-markdown-editor/index.html'
 ];
 
