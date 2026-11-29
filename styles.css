@@ -397,7 +397,7 @@ body.dark-theme .premium-title {
 /* --- ABOUT PAGE SPLIT LAYOUT --- */
 .about-split { display: flex; gap: 60px; align-items: flex-start; max-width: 1200px; margin: 0 auto; padding: 120px 30px 60px 30px; }
 .about-visual { flex: 1; position: sticky; top: 120px; width: 100%; }
-.about-visual img { width: 100%; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); border: 8px solid var(--white); object-fit: cover; transition: var(--transition); }
+.about-visual img { width: 100%; height: auto; display: block; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.15); border: 8px solid var(--white); object-fit: cover; transition: var(--transition); }
 .about-visual img:hover { transform: scale(1.02); box-shadow: 0 35px 65px rgba(200, 155, 114, 0.25); border-color: var(--bg-hero); }
 .about-narrative { flex: 1.2; min-width: 0; max-width: 100%; }
 .about-narrative h1,
