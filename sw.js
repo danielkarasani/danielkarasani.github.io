@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'daniel-portfolio-cache-';
-const CACHE_NAME = 'daniel-portfolio-cache-v11';
+const CACHE_NAME = 'daniel-portfolio-cache-v12';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -30,6 +30,7 @@ const PRECACHE_ASSETS = [
   './images/logo-frigotherm.webp',
   './images/daniel-karasani-industrial-engineer.webp',
   './images/daniel-fullbody.webp',
+  './images/air-analyzer-real-front.webp',
   './images/markdown-editor-preview.webp'
 ];
 
@@ -55,43 +56,52 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.cache === 'only-if-cached' && event.request.mode !== 'same-origin') return;
+  const purpose = (
+    event.request.headers.get('x-moz') ||
+    event.request.headers.get('purpose') ||
+    event.request.headers.get('sec-purpose') ||
+    ''
+  ).toLowerCase();
+  if (purpose.includes('prefetch')) return;
 
   const url = new URL(event.request.url);
   const isSelfOrigin = url.origin === self.location.origin;
   if (isSelfOrigin && url.pathname.includes('/browser-markdown-editor/')) return;
+  // Let browser <link rel="prefetch"> HTML hints use the native HTTP prefetch cache
+  if (isSelfOrigin && /\.html?$/i.test(url.pathname) && event.request.mode !== 'navigate') return;
 
   const isGoogleFont = url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com';
   const isCDN = url.hostname === 'cdnjs.cloudflare.com' || url.hostname === 'cdn.jsdelivr.net';
   if (!isSelfOrigin && !isGoogleFont && !isCDN) return;
 
-  const isHtmlRequest =
-    event.request.mode === 'navigate' ||
-    (event.request.headers.get('accept') || '').includes('text/html');
-  const isCoreCodeAsset =
-    isSelfOrigin && /\.(js|css|json)$/i.test(url.pathname);
+  const isHtmlRequest = event.request.mode === 'navigate';
+  const isCoreCodeAsset = isSelfOrigin && /\.(js|css|json)$/i.test(url.pathname);
 
   // Network-First for HTML navigation and core JS/CSS/JSON so deployments take effect immediately
   if (isHtmlRequest || isCoreCodeAsset) {
     event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        fetch(event.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-              cache.put(event.request, networkResponse.clone()).catch(() => {});
-            }
-            return networkResponse;
-          })
-          .catch(() =>
-            cache.match(event.request, { ignoreSearch: true }).then((cached) => {
-              if (cached) return cached;
-              if (!isHtmlRequest) return cached;
-              let fallback = './index.html';
-              if (url.pathname.includes('-de.')) fallback = './index-de.html';
-              else if (url.pathname.includes('-it.')) fallback = './index-it.html';
-              return cache.match(fallback);
+      caches.open(CACHE_NAME)
+        .then((cache) =>
+          fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+                cache.put(event.request, networkResponse.clone()).catch(() => {});
+              }
+              return networkResponse;
             })
-          )
-      )
+            .catch(() =>
+              cache.match(event.request, { ignoreSearch: true }).then((cached) => {
+                if (cached) return cached;
+                if (!isHtmlRequest) return new Response('', { status: 504, statusText: 'Offline' });
+                let fallback = './index.html';
+                if (url.pathname.includes('-de.')) fallback = './index-de.html';
+                else if (url.pathname.includes('-it.')) fallback = './index-it.html';
+                return cache.match(fallback).then((fb) => fb || new Response('Offline', { status: 503, statusText: 'Offline' }));
+              })
+            )
+        )
+        .catch(() => fetch(event.request))
     );
     return;
   }

@@ -243,13 +243,62 @@ function initScrollSpy() {
 // ==========================================
 // 4. DYNAMIC LINKS, DURATIONS & TAB TITLE
 // ==========================================
+function trackGoatCounterEvent(eventPath, title) {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        try {
+            window.goatcounter.count({
+                path: eventPath,
+                title: title,
+                event: true
+            });
+        } catch {
+            // Ignore analytics errors
+        }
+    }
+}
+
+function initLanguagePreference() {
+    // Respect explicit ?lang= query param if provided
+    try {
+        const qLang = new URLSearchParams(window.location.search).get('lang');
+        if (qLang === 'en' || qLang === 'de' || qLang === 'it') {
+            safeStorageSet('local', 'lang', qLang);
+        }
+    } catch {
+        // Ignore URLSearchParams errors
+    }
+
+    document.querySelectorAll('.lang-switcher a[data-lang]').forEach(link => {
+        link.addEventListener('click', () => {
+            const targetLang = link.getAttribute('data-lang');
+            if (targetLang === 'en' || targetLang === 'de' || targetLang === 'it') {
+                safeStorageSet('local', 'lang', targetLang);
+            }
+        });
+    });
+}
+
 function initDynamicLinksAndDurations() {
-    document.querySelectorAll('.js-cloud-cv-link').forEach(el => { el.href = APP_CONFIG.cloudCvLink; });
-    document.querySelectorAll('.js-cloud-doc-link').forEach(el => { el.href = APP_CONFIG.cloudDocLink; });
-    document.querySelectorAll('.js-local-cv-link').forEach(el => { el.href = APP_CONFIG.localCvPath; });
+    const pageLang = document.documentElement.lang || 'en';
+    const langTag = pageLang.toUpperCase();
+
+    document.querySelectorAll('.js-cloud-cv-link').forEach(el => {
+        el.href = APP_CONFIG.cloudCvLink;
+        el.addEventListener('click', () => trackGoatCounterEvent('event/cv-view-cloud', `CV View (Cloud) [${langTag}]`));
+    });
+    document.querySelectorAll('.js-cloud-doc-link').forEach(el => {
+        el.href = APP_CONFIG.cloudDocLink;
+        el.addEventListener('click', () => trackGoatCounterEvent('event/air-analyzer-pdf-cloud', `Air Analyzer PDF (Cloud) [${langTag}]`));
+    });
+    document.querySelectorAll('.js-local-cv-link').forEach(el => {
+        el.href = APP_CONFIG.localCvPath;
+        el.addEventListener('click', () => trackGoatCounterEvent('event/cv-download-local', `CV Download (Local PDF) [${langTag}]`));
+    });
+    document.querySelectorAll('.js-local-doc-link').forEach(el => {
+        el.addEventListener('click', () => trackGoatCounterEvent('event/air-analyzer-pdf-local', `Air Analyzer PDF (Local) [${langTag}]`));
+    });
 
     // Dynamically keep "Present" experience durations accurate
-    const pageLang = document.documentElement.lang || 'en';
     const now = new Date();
     document.querySelectorAll('[data-duration-start]').forEach(el => {
         const startStr = el.getAttribute('data-duration-start');
@@ -401,8 +450,9 @@ function initCommandPalette() {
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Download CV (PDF)', blank: true },
                 { type: 'action', action: 'theme', label: 'Toggle Light / Dark Theme' },
                 { type: 'action', action: 'copy-email', label: `Copy Email (${APP_CONFIG.email})` },
-                { type: 'link', href: 'index-de.html', label: 'Switch Language: Deutsch (DE)' },
-                { type: 'link', href: 'index-it.html', label: 'Switch Language: Italiano (IT)' }
+                { type: 'link', href: 'beta.html', label: 'Beta Lab (Feature Experiments)' },
+                { type: 'link', href: 'index-de.html', label: 'Switch Language: Deutsch (DE)', switchLang: 'de' },
+                { type: 'link', href: 'index-it.html', label: 'Switch Language: Italiano (IT)', switchLang: 'it' }
             ]
         },
         de: {
@@ -425,8 +475,9 @@ function initCommandPalette() {
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Lebenslauf (PDF) herunterladen', blank: true },
                 { type: 'action', action: 'theme', label: 'Hell- / Dunkelmodus umschalten' },
                 { type: 'action', action: 'copy-email', label: `E-Mail kopieren (${APP_CONFIG.email})` },
-                { type: 'link', href: 'index.html', label: 'Sprache wechseln: English (EN)' },
-                { type: 'link', href: 'index-it.html', label: 'Sprache wechseln: Italiano (IT)' }
+                { type: 'link', href: 'beta.html', label: 'Beta-Labor (Feature-Tests)' },
+                { type: 'link', href: 'index.html', label: 'Sprache wechseln: English (EN)', switchLang: 'en' },
+                { type: 'link', href: 'index-it.html', label: 'Sprache wechseln: Italiano (IT)', switchLang: 'it' }
             ]
         },
         it: {
@@ -449,8 +500,9 @@ function initCommandPalette() {
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Scarica CV (PDF)', blank: true },
                 { type: 'action', action: 'theme', label: 'Cambia Tema Chiaro / Scuro' },
                 { type: 'action', action: 'copy-email', label: `Copia E-mail (${APP_CONFIG.email})` },
-                { type: 'link', href: 'index.html', label: 'Cambia Lingua: English (EN)' },
-                { type: 'link', href: 'index-de.html', label: 'Cambia Lingua: Deutsch (DE)' }
+                { type: 'link', href: 'beta.html', label: 'Laboratorio Beta (Sperimentazioni)' },
+                { type: 'link', href: 'index.html', label: 'Cambia Lingua: English (EN)', switchLang: 'en' },
+                { type: 'link', href: 'index-de.html', label: 'Cambia Lingua: Deutsch (DE)', switchLang: 'de' }
             ]
         }
     };
@@ -466,8 +518,9 @@ function initCommandPalette() {
         if (item.type === 'action') {
             return `<li><button type="button" data-palette-action="${item.action}">${item.label}</button></li>`;
         }
-        const attrs = item.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
-        return `<li><a href="${item.href}"${attrs}>${item.label}</a></li>`;
+        const blankAttrs = item.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
+        const langAttr = item.switchLang ? ` data-switch-lang="${item.switchLang}"` : '';
+        return `<li><a href="${item.href}"${blankAttrs}${langAttr}>${item.label}</a></li>`;
     }).join('');
 
     palette.innerHTML = `
@@ -582,6 +635,10 @@ function initCommandPalette() {
         }
         const link = e.target.closest('#palette-results a');
         if (link) {
+            const switchLang = link.getAttribute('data-switch-lang');
+            if (switchLang === 'en' || switchLang === 'de' || switchLang === 'it') {
+                safeStorageSet('local', 'lang', switchLang);
+            }
             closePalette();
         }
     });
@@ -840,6 +897,102 @@ function initTiltCards() {
     });
 }
 
+function initProjectSlideshows() {
+    document.querySelectorAll('.project-slideshow').forEach(container => {
+        const slides = Array.from(container.querySelectorAll('.project-slide'));
+        if (slides.length < 2) return;
+
+        let index = slides.findIndex(s => s.classList.contains('active'));
+        if (index < 0) index = 0;
+        let intervalMs = parseInt(container.getAttribute('data-interval') || '3600', 10);
+        let timer = null;
+        let isVisible = true;
+        let isHovered = false;
+
+        // Build subtle interactive progress dots if not already present
+        let dots = Array.from(container.querySelectorAll('.slideshow-dot'));
+        if (!dots.length) {
+            const dotsWrap = document.createElement('div');
+            dotsWrap.className = 'slideshow-dots';
+            dotsWrap.setAttribute('aria-label', 'Slide navigation');
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `slideshow-dot${idx === index ? ' active' : ''}`;
+                dot.setAttribute('aria-label', `Show slide ${idx + 1} of ${slides.length}`);
+                dot.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+                dot.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showSlide(idx);
+                    restart();
+                });
+                dotsWrap.appendChild(dot);
+                dots.push(dot);
+            });
+            container.appendChild(dotsWrap);
+        }
+
+        function showSlide(nextIdx) {
+            index = (nextIdx + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === index));
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+                d.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+            });
+        }
+
+        function stop() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function start() {
+            stop();
+            if (!isVisible || isHovered || intervalMs <= 0) return;
+            timer = setInterval(() => {
+                showSlide(index + 1);
+            }, intervalMs);
+        }
+
+        function restart() {
+            stop();
+            start();
+        }
+
+        container.addEventListener('mouseenter', () => {
+            isHovered = true;
+            stop();
+        });
+        container.addEventListener('mouseleave', () => {
+            isHovered = false;
+            start();
+        });
+
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                const latest = entries[entries.length - 1];
+                isVisible = latest.isIntersecting;
+                if (isVisible) start();
+                else stop();
+            }, { threshold: 0.1 });
+            obs.observe(container);
+        }
+
+        // Expose live controls for Beta Lab speed tester
+        container._setSlideshowInterval = (ms) => {
+            intervalMs = ms;
+            restart();
+        };
+        container._showSlide = showSlide;
+
+        showSlide(index);
+        start();
+    });
+}
+
 // ==========================================
 // 8. CONTACT FORM (ACCESSIBLE INLINE ERRORS, FORMAL ITALIAN LEI)
 // ==========================================
@@ -1067,9 +1220,13 @@ window.openPost = async function (filename, pushHistory = true) {
     }
 
     try {
-        const response = await fetch(`posts/${encodeURIComponent(filename)}`);
-        if (!response.ok) throw new Error('Not found');
-        const markdownText = await response.text();
+        let markdownText = prefetchedMarkdown.get(filename);
+        if (typeof markdownText !== 'string') {
+            const response = await fetch(`posts/${encodeURIComponent(filename)}`);
+            if (!response.ok) throw new Error('Not found');
+            markdownText = await response.text();
+            prefetchedMarkdown.set(filename, markdownText);
+        }
         if (currentOpenPost !== filename || !modal.classList.contains('active')) return;
 
         if (typeof window.marked !== 'undefined' && typeof window.DOMPurify !== 'undefined') {
@@ -1091,6 +1248,34 @@ window.openPost = async function (filename, pushHistory = true) {
         if (currentOpenPost === filename) reader.innerHTML = errorHTML;
     }
 };
+
+const prefetchedMarkdown = new Map();
+
+function prefetchBlogPosts(posts, lang, skipFile = '') {
+    if (navigator.connection && navigator.connection.saveData) return;
+    const files = posts
+        .map(post => (post.files && post.files[lang]) || post.id)
+        .filter(f => f && f !== skipFile && !prefetchedMarkdown.has(f));
+    if (!files.length) return;
+
+    const run = () => {
+        files.forEach(file => {
+            if (prefetchedMarkdown.has(file)) return;
+            fetch(`posts/${encodeURIComponent(file)}`, { priority: 'low' })
+                .then(res => (res.ok ? res.text() : null))
+                .then(text => {
+                    if (typeof text === 'string') prefetchedMarkdown.set(file, text);
+                })
+                .catch(() => {});
+        });
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 2500 });
+    } else {
+        setTimeout(run, 1800);
+    }
+}
 
 window.closePost = function (pushHistory = true) {
     const modal = document.getElementById('blog-modal');
@@ -1195,12 +1380,15 @@ async function initDynamicBlogFeed() {
         initBlogSorting();
 
         const postParam = new URLSearchParams(window.location.search).get('post');
+        let resolvedOpenFile = '';
         if (postParam) {
             // Map legacy EN IDs cleanly to localized variant when opening on DE/IT blog
             const matchedPost = posts.find(p => p.id === postParam || (p.files && Object.values(p.files).includes(postParam)));
-            const resolvedFile = (matchedPost && matchedPost.files && matchedPost.files[lang]) || postParam;
-            window.openPost(resolvedFile, false);
+            resolvedOpenFile = (matchedPost && matchedPost.files && matchedPost.files[lang]) || postParam;
+            window.openPost(resolvedOpenFile, false);
         }
+
+        prefetchBlogPosts(filtered, lang, resolvedOpenFile);
     } catch {
         const errText = {
             en: 'Could not load blog posts. Please refresh or try again later.',
@@ -1450,10 +1638,392 @@ function initPrintHelpers() {
 }
 
 // ==========================================
-// 13. BOOTSTRAP & SERVICE WORKER
+// 13. BETA LAB INTERACTIVE PLAYGROUND (beta.html)
+// ==========================================
+function initBetaLab() {
+    const root = document.getElementById('beta-lab-root');
+    if (!root) return;
+
+    const copy = {
+        en: {
+            tagline: 'Industrial & Mechanical Engineering Student (Automation) @ unibz',
+            h1Line1: 'Engineering systems.',
+            h1Static: 'Optimizing reality.',
+            pillars: ['Process Optimization', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
+            quote: '“Progress begins in the mind and reveals itself in performance.”',
+            intro: 'I thrive at the crossroads of electronics, digitalization, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
+            ctaExp: 'View Experience',
+            ctaContact: 'Get in Touch',
+            cvLocal: 'Download CV (PDF)',
+            cvCloud: 'Cloud Mirror',
+            cvCloudClassic: 'View in Cloud',
+            cvUpdated: 'Updated November 2026',
+            cvUpdatedClassic: 'Last updated: November 2026',
+            basePhrases: [
+                'Optimizing reality.',
+                'Automating processes.',
+                'Driving efficiency.',
+                'Transforming data.',
+                'Bridging tech & business.'
+            ],
+            extra11: ['Curious Learner.', 'Problem Solver.'],
+            sublinePhrases: [
+                'Automating industrial systems',
+                'Driving process optimization',
+                'Enabling digital transformation',
+                'Turning plant data into action',
+                'Bridging technology & business'
+            ]
+        },
+        de: {
+            tagline: 'Student des Industrie- & Maschineningenieurwesens (Automation) @ unibz',
+            h1Line1: 'Systeme entwickeln.',
+            h1Static: 'Realität optimieren.',
+            pillars: ['Prozessoptimierung', 'Digitale Transformation', 'Datenanalyse', 'Technik & Wirtschaft verbinden'],
+            quote: '„Fortschritt beginnt im Kopf und zeigt sich in der Leistung.“',
+            intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code – und verliere dabei nie die unternehmerische Realität aus den Augen.',
+            ctaExp: 'Erfahrung ansehen',
+            ctaContact: 'Kontakt aufnehmen',
+            cvLocal: 'Lebenslauf (PDF)',
+            cvCloud: 'Cloud-Ansicht',
+            cvCloudClassic: 'In Cloud ansehen',
+            cvUpdated: 'Stand: Nov. 2026',
+            cvUpdatedClassic: 'Zuletzt aktualisiert: November 2026',
+            basePhrases: [
+                'Realität optimieren.',
+                'Prozesse automatisieren.',
+                'Effizienz steigern.',
+                'Daten transformieren.',
+                'Technik & Wirtschaft verbinden.'
+            ],
+            extra11: ['Wissbegieriger Lerner.', 'Problemlöser.'],
+            sublinePhrases: [
+                'Industrielle Systeme automatisieren',
+                'Prozesse nachhaltig optimieren',
+                'Digitale Transformation gestalten',
+                'Anlagendaten in Mehrwert verwandeln',
+                'Technik & Wirtschaft verbinden'
+            ]
+        },
+        it: {
+            tagline: 'Studente di Ingegneria Industriale e Meccanica (Automazione) @ unibz',
+            h1Line1: 'Ingegnerizzare sistemi.',
+            h1Static: 'Ottimizzare la realtà.',
+            pillars: ['Ottimizzazione dei Processi', 'Trasformazione Digitale', 'Analisi dei Dati', 'Ponte tra Tecnologia e Business'],
+            quote: '«Il progresso inizia nella mente e si rivela nelle prestazioni.»',
+            intro: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Amo la sfida tecnica di circuiti, automazione e codice, senza mai perdere di vista la realtà aziendale.',
+            ctaExp: 'Vedi Esperienza',
+            ctaContact: 'Mi contatti',
+            cvLocal: 'Scarica CV (PDF)',
+            cvCloud: 'Apri in Cloud',
+            cvCloudClassic: 'Visualizza in Cloud',
+            cvUpdated: 'Aggiornato: Nov. 2026',
+            cvUpdatedClassic: 'Ultimo aggiornamento: Novembre 2026',
+            basePhrases: [
+                'Ottimizzare la realtà.',
+                'Automatizzare i processi.',
+                'Guidare l’efficienza.',
+                'Trasformare i dati.',
+                'Unire tecnologia e business.'
+            ],
+            extra11: ['Apprendista Curioso.', 'Risolutore di Problemi.'],
+            sublinePhrases: [
+                'Automatizzare i sistemi industriali',
+                'Ottimizzare i processi produttivi',
+                'Guidare la trasformazione digitale',
+                'Trasformare i dati in decisioni',
+                'Unire tecnologia e business'
+            ]
+        }
+    };
+
+    const speeds = {
+        fast: { type: 52, del: 28, pause: 1350 },
+        balanced: { type: 76, del: 42, pause: 2000 },
+        calm: { type: 102, del: 56, pause: 2600 }
+    };
+
+    const state = {
+        lang: 'en',
+        twMode: 'expanded-11',
+        speed: 'balanced',
+        ctaMode: 'classic-13'
+    };
+
+    const elTagline = document.getElementById('beta-hero-tagline');
+    const elH1Line1 = document.getElementById('beta-h1-line1');
+    const elH1Text = document.getElementById('beta-h1-tw');
+    const elH1Caret = document.getElementById('beta-h1-caret');
+    const elSubWrap = document.getElementById('beta-sub-tw-wrap');
+    const elSubText = document.getElementById('beta-sub-tw');
+    const elPillars = document.getElementById('beta-hero-pillars');
+    const elQuote = document.getElementById('beta-hero-quote');
+    const elIntro = document.getElementById('beta-hero-intro');
+    const elCtaSlot = document.getElementById('beta-hero-cta-slot');
+    const elPhraseStrip = document.getElementById('beta-phrase-strip');
+
+    let h1Timer = null;
+    let subTimer = null;
+
+    function stopAnimators() {
+        if (h1Timer) { clearTimeout(h1Timer); h1Timer = null; }
+        if (subTimer) { clearTimeout(subTimer); subTimer = null; }
+    }
+
+    function runLoop(targetEl, words, speedCfg, initialDelay, setTimerRef) {
+        let wordIdx = 0;
+        let charIdx = words[0].length;
+        let deleting = true;
+        targetEl.textContent = words[0];
+
+        function tick() {
+            const cur = words[wordIdx];
+            charIdx += deleting ? -1 : 1;
+            targetEl.textContent = cur.substring(0, charIdx) || '\u200B';
+            let delay = deleting ? speedCfg.del : speedCfg.type;
+            if (!deleting && charIdx === cur.length) {
+                delay = speedCfg.pause;
+                deleting = true;
+            } else if (deleting && charIdx === 0) {
+                deleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                delay = 340;
+            }
+            setTimerRef(setTimeout(tick, delay));
+        }
+
+        setTimerRef(setTimeout(tick, initialDelay));
+    }
+
+    function renderCta(c) {
+        if (!elCtaSlot) return;
+        const dlIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
+        const extIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
+
+        if (state.ctaMode === 'current') {
+            elCtaSlot.innerHTML = `
+                <div class="hero-buttons-container">
+                    <a href="index.html#experience" class="btn">${c.ctaExp}</a>
+                    <a href="index.html#contact" class="btn btn-outline">${c.ctaContact}</a>
+                </div>
+                <div class="hero-cv-meta">
+                    <a href="${APP_CONFIG.localCvPath}" target="_blank" rel="noopener noreferrer" class="hero-cv-link">${dlIcon} ${c.cvLocal}</a>
+                    <a href="${APP_CONFIG.cloudCvLink}" target="_blank" rel="noopener noreferrer" class="hero-cv-link">${extIcon} ${c.cvCloud}</a>
+                    <span class="hero-cv-updated">${c.cvUpdated}</span>
+                </div>`;
+        } else if (state.ctaMode === 'classic-13') {
+            elCtaSlot.innerHTML = `
+                <div class="hero-buttons-classic">
+                    <a href="index.html#contact" class="btn">${c.ctaContact}</a>
+                    <a href="${APP_CONFIG.localCvPath}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${dlIcon} ${c.cvLocal}</a>
+                    <a href="${APP_CONFIG.cloudCvLink}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${extIcon} ${c.cvCloudClassic}</a>
+                </div>
+                <span class="hero-cv-updated-sub">${c.cvUpdatedClassic}</span>`;
+        } else {
+            elCtaSlot.innerHTML = `
+                <div class="hero-buttons-container">
+                    <a href="index.html#experience" class="btn">${c.ctaExp}</a>
+                    <a href="${APP_CONFIG.localCvPath}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${dlIcon} ${c.cvLocal}</a>
+                </div>
+                <div class="hero-cv-meta">
+                    <a href="index.html#contact" class="hero-cv-link">${c.ctaContact}</a>
+                    <a href="${APP_CONFIG.cloudCvLink}" target="_blank" rel="noopener noreferrer" class="hero-cv-link">${extIcon} ${c.cvCloud}</a>
+                    <span class="hero-cv-updated">${c.cvUpdated}</span>
+                </div>`;
+        }
+    }
+
+    function renderHeroStage() {
+        stopAnimators();
+        const c = copy[state.lang] || copy.en;
+        const speedCfg = speeds[state.speed] || speeds.balanced;
+
+        if (elTagline) elTagline.textContent = c.tagline;
+        if (elH1Line1) elH1Line1.textContent = c.h1Line1;
+        if (elPillars) {
+            elPillars.innerHTML = c.pillars.map(p => `<span class="hero-pillar-chip">${p}</span>`).join('');
+        }
+        if (elQuote) elQuote.textContent = c.quote;
+        if (elIntro) elIntro.textContent = c.intro;
+        renderCta(c);
+
+        const h1Words = state.twMode === 'expanded-11'
+            ? [...c.basePhrases, ...c.extra11]
+            : [...c.basePhrases];
+        const subWords = state.twMode === 'dual'
+            ? [...c.sublinePhrases, ...c.extra11]
+            : [...c.sublinePhrases];
+
+        const animateH1 = state.twMode === 'production' || state.twMode === 'expanded-11' || state.twMode === 'dual';
+        const showSub = state.twMode === 'subline' || state.twMode === 'dual';
+
+        if (elH1Caret) elH1Caret.style.display = animateH1 ? 'inline-block' : 'none';
+        if (elSubWrap) elSubWrap.hidden = !showSub;
+
+        if (animateH1 && elH1Text) {
+            runLoop(elH1Text, h1Words, speedCfg, 500, (t) => { h1Timer = t; });
+        } else if (elH1Text) {
+            elH1Text.textContent = c.h1Static;
+        }
+
+        if (showSub && elSubText) {
+            const subDelay = state.twMode === 'dual' ? 1400 : 500;
+            runLoop(elSubText, subWords, speedCfg, subDelay, (t) => { subTimer = t; });
+        }
+
+        if (elPhraseStrip) {
+            const pills = [];
+            if (animateH1) {
+                h1Words.forEach(w => {
+                    const isNew = c.extra11.includes(w);
+                    pills.push(`<span class="beta-phrase-pill${isNew ? ' is-new' : ''}">H1: ${w}${isNew ? ' (#11)' : ''}</span>`);
+                });
+            }
+            if (showSub) {
+                subWords.forEach(w => {
+                    const isNew = c.extra11.includes(w);
+                    pills.push(`<span class="beta-phrase-pill${isNew ? ' is-new' : ''}">// ${w}</span>`);
+                });
+            }
+            elPhraseStrip.innerHTML = pills.join('');
+        }
+    }
+
+    function bindGroup(selector, key) {
+        const btns = Array.from(root.querySelectorAll(selector));
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                state[key] = btn.getAttribute('data-val');
+                renderHeroStage();
+            });
+        });
+    }
+
+    bindGroup('[data-beta-lang]', 'lang');
+    bindGroup('[data-beta-tw]', 'twMode');
+    bindGroup('[data-beta-speed]', 'speed');
+    bindGroup('[data-beta-cta]', 'ctaMode');
+
+    // Lab 3: Real PDF Slideshow speed & framing tester
+    const demoSlideshow = document.getElementById('beta-air-slideshow');
+    if (demoSlideshow) {
+        const speedBtns = Array.from(root.querySelectorAll('[data-beta-slide-ms]'));
+        speedBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                speedBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                const ms = parseInt(btn.getAttribute('data-beta-slide-ms') || '3600', 10);
+                if (typeof demoSlideshow._setSlideshowInterval === 'function') {
+                    demoSlideshow._setSlideshowInterval(ms);
+                }
+            });
+        });
+
+        const fitBtns = Array.from(root.querySelectorAll('[data-beta-slide-fit]'));
+        fitBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                fitBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                const mode = btn.getAttribute('data-beta-slide-fit');
+                demoSlideshow.classList.toggle('force-cover', mode === 'cover');
+            });
+        });
+    }
+
+    // Lab 4: Environment, Storage (#2), Analytics (#5) & Preloader Replay
+    const telViewport = document.getElementById('tel-viewport');
+    const telMotion = document.getElementById('tel-motion');
+    const telLang = document.getElementById('tel-lang');
+    const telSw = document.getElementById('tel-sw');
+    const telGc = document.getElementById('tel-gc');
+    const statusLog = document.getElementById('beta-status-log');
+
+    function logStatus(msg) {
+        if (statusLog) statusLog.textContent = msg;
+    }
+
+    function refreshTelemetry() {
+        if (telViewport) {
+            const fine = window.matchMedia('(pointer: fine)').matches ? 'fine mouse' : 'touch';
+            telViewport.textContent = `${window.innerWidth} × ${window.innerHeight}px (${fine})`;
+        }
+        if (telMotion) {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            telMotion.textContent = reduced ? 'reduce (animations preserved)' : 'no-preference';
+        }
+        if (telLang) {
+            const savedLang = safeStorageGet('local', 'lang');
+            telLang.textContent = savedLang ? `"${savedLang}" (auto-redirect active)` : 'not set (defaults to EN)';
+        }
+        if (telGc) {
+            const loaded = !!(window.goatcounter && typeof window.goatcounter.count === 'function');
+            telGc.textContent = loaded ? 'Loaded (cookieless)' : 'Blocked / offline (safe no-op)';
+        }
+        if (telSw && 'caches' in window) {
+            window.caches.keys()
+                .then(keys => {
+                    const active = keys.filter(k => k.startsWith('daniel-portfolio-cache-'));
+                    telSw.textContent = active.length ? active.join(', ') : 'No SW cache yet';
+                })
+                .catch(() => { telSw.textContent = 'Unavailable'; });
+        }
+    }
+
+    root.querySelectorAll('[data-set-saved-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const v = btn.getAttribute('data-set-saved-lang');
+            if (v === 'clear') {
+                try { window.localStorage.removeItem('lang'); } catch {}
+                logStatus('Cleared localStorage.lang — visiting index.html will now stay on EN.');
+            } else {
+                safeStorageSet('local', 'lang', v);
+                logStatus(`Saved localStorage.lang = "${v}" — visiting index.html will auto-redirect to ${v === 'en' ? 'index.html' : 'index-' + v + '.html'}.`);
+            }
+            refreshTelemetry();
+        });
+    });
+
+    const replayBtn = document.getElementById('beta-replay-preloader');
+    if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+            const pre = document.getElementById('preloader');
+            if (!pre) return;
+            document.documentElement.classList.remove('preloader-skipped');
+            document.body.classList.remove('loaded');
+            const fill = pre.querySelector('.loader-fill');
+            if (fill) {
+                fill.style.animation = 'none';
+                void fill.offsetWidth;
+                fill.style.animation = '';
+            }
+            logStatus('Replaying first-visit preloader sequence (~550ms)...');
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+                logStatus('Preloader completed.');
+            }, 620);
+        });
+    }
+
+    window.addEventListener('resize', debounce(refreshTelemetry, 120), { passive: true });
+    renderHeroStage();
+    refreshTelemetry();
+    setTimeout(refreshTelemetry, 1500);
+}
+
+// ==========================================
+// 14. BOOTSTRAP & SERVICE WORKER
 // ==========================================
 function bootApp() {
     initThemeToggle();
+    initLanguagePreference();
     initDynamicLinksAndDurations();
     initDynamicTabTitle();
     initScrollProgressBar();
@@ -1465,11 +2035,13 @@ function bootApp() {
     initCursorHalo();
     initTypewriter();
     initTiltCards();
+    initProjectSlideshows();
     initContactForm();
     initBlogModalListeners();
     initGalleryLightbox();
     initPrivacyModal();
     initPrintHelpers();
+    initBetaLab();
 
     if (document.querySelector('.blog-grid')) {
         initDynamicBlogFeed();

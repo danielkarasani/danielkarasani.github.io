@@ -7,7 +7,8 @@ const HTML_FILES = [
     'index.html', 'index-de.html', 'index-it.html',
     'about.html', 'about-de.html', 'about-it.html',
     'air-analyzer.html', 'air-analyzer-de.html', 'air-analyzer-it.html',
-    'blog.html', 'blog-de.html', 'blog-it.html'
+    'blog.html', 'blog-de.html', 'blog-it.html',
+    'beta.html'
 ];
 
 function checkIntegrity() {

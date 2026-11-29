@@ -900,6 +900,7 @@ body.dark-theme .text-gradient {
     text-align: center;
     padding: 8px 12px;
     border-right: 1px solid var(--card-border);
+    min-width: 0;
 }
 
 .highlight-metric:last-child {
@@ -920,6 +921,9 @@ body.dark-theme .text-gradient {
     font-size: 0.86rem;
     color: var(--text-muted);
     font-weight: 500;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
 }
 
 /* --- WHO I AM & PROFESSIONAL FOCUS PILLARS --- */
@@ -1031,8 +1035,8 @@ body.dark-theme .text-gradient {
     overflow: hidden;
 }
 
-/* Hover veil lift on non-slideshow project cards (keeps AR 3-image slideshow unobstructed) */
-.project-image:not(.project-image-ar)::after {
+/* Hover veil lift on static (non-slideshow) project cards */
+.project-image:not(.project-slideshow)::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -1042,7 +1046,7 @@ body.dark-theme .text-gradient {
     pointer-events: none;
 }
 
-.project-card:hover .project-image:not(.project-image-ar)::after {
+.project-card:hover .project-image:not(.project-slideshow)::after {
     opacity: 0.15;
 }
 
@@ -1117,42 +1121,73 @@ body.dark-theme .text-gradient {
     transform: translateX(5px);
 }
 
-/* AR Maintenance Automated 3-Image Slideshow */
-.project-image-ar {
-    background-image: url('images/ar-maintenance-concept.webp');
+/* Unified Automated Multi-Slide Project Showcase (Air Analyzer & AR Maintenance) */
+.project-slideshow {
+    background-color: #1f1a17;
 }
 
-.project-image-ar::before,
-.project-image-ar::after {
-    content: '';
+.project-slide {
     position: absolute;
     inset: 0;
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
     opacity: 0;
+    transition: opacity 0.85s ease-in-out;
     z-index: 1;
     pointer-events: none;
 }
 
-.project-image-ar::before {
-    background-image: url('images/ar-maintenance-concept-2.webp');
-    animation: arFade1 12s infinite;
+.project-slide.project-slide-contain {
+    background-size: contain;
+    background-color: #ffffff;
+    box-shadow: inset 0 0 0 6px #ffffff;
 }
 
-.project-image-ar::after {
-    background-image: url('images/ar-maintenance-concept-4.webp');
-    animation: arFade2 12s infinite;
+.project-slideshow.force-cover .project-slide.project-slide-contain {
+    background-size: cover;
+    box-shadow: none;
 }
 
-@keyframes arFade1 {
-    0%, 25%, 100% { opacity: 0; }
-    33%, 58% { opacity: 1; }
-    66% { opacity: 0; }
+.project-slide.active {
+    opacity: 1;
+    z-index: 2;
 }
 
-@keyframes arFade2 {
-    0%, 58%, 100% { opacity: 0; }
-    66%, 91% { opacity: 1; }
+.slideshow-dots {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(22, 18, 16, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.slideshow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.45);
+    cursor: pointer;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.slideshow-dot.active {
+    width: 18px;
+    background: var(--accent);
+}
+
+.slideshow-dot:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
 
 /* --- ENTITY LOGOS & ANIMATED METALLIC TITLES --- */
@@ -2114,13 +2149,19 @@ body.dark-theme .keyword-tag:hover::before {
     display: block;
 }
 
+.gallery-img.gallery-img-cad {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 8px 8px 34px;
+}
+
 .gallery-caption-bar {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 8px 12px;
-    background: linear-gradient(transparent, rgba(22, 18, 16, 0.82));
+    padding: 10px 12px 8px;
+    background: linear-gradient(transparent, rgba(22, 18, 16, 0.9));
     color: #ffffff;
     font-size: 0.78rem;
     font-weight: 600;
@@ -2830,7 +2871,8 @@ footer {
     gap: 16px;
 }
 
-.footer-legal-btn {
+.footer-legal-btn,
+.footer-legal-link {
     background: none;
     border: none;
     color: #e3be9c;
@@ -2842,10 +2884,345 @@ footer {
     cursor: pointer;
     min-height: 44px;
     padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.footer-legal-btn:hover {
+.footer-legal-btn:hover,
+.footer-legal-link:hover {
     color: #ffffff;
+}
+
+.footer-legal-sep {
+    color: rgba(227, 190, 156, 0.45);
+    user-select: none;
+}
+
+/* --- BETA LAB PLAYGROUND (beta.html) & EXPERIMENTAL HERO VARIANTS --- */
+.beta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+    vertical-align: middle;
+}
+
+.beta-toolbar {
+    position: relative;
+    z-index: 2;
+    background: var(--surface-card);
+    border-bottom: 1px solid var(--card-border);
+    padding: 14px 24px;
+}
+
+.beta-toolbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.beta-jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.beta-jump-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: var(--surface-card);
+    color: var(--text-dark);
+    transition: var(--transition-fast);
+}
+
+.beta-jump-link:hover {
+    border-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.beta-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--bg-section-alt);
+    border: 1px solid var(--card-border);
+}
+
+.beta-seg-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    min-height: 38px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.beta-seg-btn:hover {
+    color: var(--text-dark);
+}
+
+.beta-seg-btn.active {
+    background: var(--surface-card);
+    color: var(--accent-text);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.beta-panel {
+    background: var(--surface-card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+}
+
+.beta-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.beta-panel-head h2 {
+    margin-top: 10px;
+    margin-bottom: 8px;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    text-align: left;
+}
+
+.beta-panel-head h2::after {
+    display: none;
+}
+
+.beta-panel-desc {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin: 0;
+    max-width: 720px;
+}
+
+.beta-controls-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: flex-end;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: var(--bg-main);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+}
+
+.beta-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.beta-control-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-text);
+}
+
+.beta-stage {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-md);
+}
+
+.beta-stage .hero {
+    min-height: 0;
+    padding: 48px 34px;
+}
+
+.beta-stage .hero-content {
+    gap: 36px;
+}
+
+/* Experimental prominent // ... | sub-line typewriter (tested in Beta Lab) */
+.hero-sub-typewriter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+    font-weight: 600;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin: 2px 0 18px;
+    min-height: 42px;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.hero-sub-typewriter[hidden] {
+    display: none;
+}
+
+.hero-sub-prefix {
+    opacity: 0.7;
+    user-select: none;
+}
+
+.hero-sub-caret {
+    display: inline-block;
+    width: 2.5px;
+    height: 1.05em;
+    background-color: var(--accent-text);
+    animation: blink 0.8s steps(2, start) infinite;
+    flex-shrink: 0;
+}
+
+/* #13 Classic 3-button CTA layout + last-updated subtitle */
+.hero-buttons-classic {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.hero-cv-updated-sub {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.beta-phrase-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--card-border);
+}
+
+.beta-phrase-pill {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--bg-section-alt);
+    color: var(--text-dark);
+    border: 1px solid var(--card-border);
+}
+
+.beta-phrase-pill.is-new {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border-color: var(--accent-border);
+}
+
+.beta-slideshow-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.beta-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.beta-telemetry-card {
+    background: var(--bg-main);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.beta-telemetry-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-text);
+    margin-bottom: 6px;
+}
+
+.beta-telemetry-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    word-break: break-word;
+}
+
+.beta-telemetry-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.beta-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.beta-status-log {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-section-alt);
+    border: 1px solid var(--card-border);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    color: var(--text-dark);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .beta-slideshow-layout {
+        grid-template-columns: 1fr;
+    }
+    .beta-stage .hero {
+        padding: 32px 20px;
+    }
+    .beta-panel {
+        padding: 20px 16px;
+    }
 }
 
 /* --- BACK TO TOP BUTTON --- */
@@ -3050,8 +3427,18 @@ footer {
 
     .hero-pillars,
     .hero-buttons-container,
+    .hero-buttons-classic,
     .hero-cv-meta {
         justify-content: center;
+    }
+
+    .hero-sub-typewriter {
+        margin-inline: auto;
+    }
+
+    .beta-toolbar {
+        position: static;
+        padding: 12px 16px;
     }
 
     .hero-image {

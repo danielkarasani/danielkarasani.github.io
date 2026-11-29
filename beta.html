@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beta Lab — Experimental Feature Sandbox | Daniel Karasani</title>
+    <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behavior before promoting changes to production.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style id="critical-path-css">:root{--bg-main:#fcfaf8;--bg-hero:#efe9e0;--text-dark:#261f1b;--text-muted:#584d46;--accent:#c89b72;--accent-text:#84542b;--nav-bg:rgba(252,250,248,0.88)}
+html.dark-theme{color-scheme:dark}
+html.dark-theme,body.dark-theme,html.dark-theme body{--bg-main:#161210;--bg-hero:#1d1815;--text-dark:#f8f4ef;--text-muted:#c2b6ac;--accent:#d8b08d;--accent-text:#e3be9c;--nav-bg:rgba(22,18,16,0.9)}
+body{background-color:var(--bg-main);color:var(--text-dark)}
+#preloader{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#231d19;z-index:10010;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .3s ease,visibility .3s ease}
+html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
+.loader-text{color:#f8f4ef;font-family:'Courier New',Courier,monospace;font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:2px;margin-bottom:18px;text-align:center;padding:0 20px}
+.loader-bar{width:min(240px,72vw);height:2px;background:rgba(248,244,239,.2);position:relative;overflow:hidden}
+.loader-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);animation:loadBar .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+html.preloader-skipped #preloader{display:none!important}
+.loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
+    <link rel="stylesheet" href="styles.css?v=12">
+    <script src="script.js?v=12" defer></script>
+    <script>
+        (function(){
+            var t=null,skip=false;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
+            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
+            window.addEventListener('load',function(){setTimeout(hide,650);});
+            setTimeout(hide,1400);
+        })();
+    </script>
+    <noscript>
+        <style>
+            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+        </style>
+    </noscript>
+</head>
+<body>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-text">INITIALIZING BETA LAB...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Beta Lab navigation">
+        <div class="nav-container">
+            <a href="index.html?lang=en" class="logo">Daniel<span class="logo-last-name">&nbsp;Karasani</span><span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html?lang=en">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="air-analyzer.html">Air Analyzer</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="beta.html" aria-current="page" class="nav-active">Beta Lab</a></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="lang-switcher">
+                    <a href="index.html?lang=en" data-lang="en" aria-label="Switch language to English">EN</a>
+                    <span class="divider" aria-hidden="true">|</span>
+                    <a href="index-de.html" data-lang="de" aria-label="Switch language to German">DE</a>
+                    <span class="divider" aria-hidden="true">|</span>
+                    <a href="index-it.html" data-lang="it" aria-label="Switch language to Italian">IT</a>
+                </div>
+                <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Search site (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Toggle light and dark theme" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+                <button type="button" class="hamburger-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+    </nav>
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Unlisted Sandbox · Noindex</span>
+            <h1>Beta Testing Lab</h1>
+            <p class="quote">Preview experimental UI, typewriter modes, CTA layouts, and interactive features live before promoting them to production.</p>
+        </div>
+    </section>
+
+    <div id="beta-lab-root">
+        <div class="beta-toolbar">
+            <div class="beta-toolbar-inner">
+                <div class="beta-jump-links">
+                    <a href="#lab-hero" class="beta-jump-link">1. Hero Typewriter &amp; CTA (#11, #13, //)</a>
+                    <a href="#lab-slideshow" class="beta-jump-link">2. Real PDF Slideshow (#1)</a>
+                    <a href="#lab-telemetry" class="beta-jump-link">3. Diagnostics &amp; Effects (#2, #5)</a>
+                </div>
+                <div class="beta-segmented" role="group" aria-label="Preview language">
+                    <button type="button" class="beta-seg-btn active" data-beta-lang data-val="en" aria-pressed="true">Preview: EN</button>
+                    <button type="button" class="beta-seg-btn" data-beta-lang data-val="de" aria-pressed="false">Preview: DE</button>
+                    <button type="button" class="beta-seg-btn" data-beta-lang data-val="it" aria-pressed="false">Preview: IT</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="lab-hero" class="container reveal active" style="padding-top: 42px; padding-bottom: 24px;">
+            <div class="beta-panel">
+                <div class="beta-panel-head">
+                    <div>
+                        <span class="beta-badge">Experiment #11 · #13 · // Sub-Line</span>
+                        <h2>Hero Typewriter &amp; CTA Layout Playground</h2>
+                        <p class="beta-panel-desc">Compare the current production Hero against <strong>#11</strong> (adding “Curious Learner.” &amp; “Problem Solver.”), the prominent <strong><code>// ... |</code></strong> typewriter line underneath, Dual Mode (both simultaneously), and <strong>#13</strong> (Classic 3-button CTA layout with CV “Last updated” subtitle).</p>
+                    </div>
+                </div>
+
+                <div class="beta-controls-grid">
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Typewriter Mode</span>
+                        <div class="beta-segmented" role="group" aria-label="Typewriter mode">
+                            <button type="button" class="beta-seg-btn" data-beta-tw data-val="production" aria-pressed="false">Production (H1 · 5)</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-tw data-val="expanded-11" aria-pressed="true">#11 Expanded (H1 · 7)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-tw data-val="subline" aria-pressed="false">Static H1 + // ... |</button>
+                            <button type="button" class="beta-seg-btn" data-beta-tw data-val="dual" aria-pressed="false">Dual (H1 + // ... |)</button>
+                        </div>
+                    </div>
+
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Typing Cadence</span>
+                        <div class="beta-segmented" role="group" aria-label="Typing speed">
+                            <button type="button" class="beta-seg-btn" data-beta-speed data-val="fast" aria-pressed="false">Fast</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-speed data-val="balanced" aria-pressed="true">Balanced</button>
+                            <button type="button" class="beta-seg-btn" data-beta-speed data-val="calm" aria-pressed="false">Calm</button>
+                        </div>
+                    </div>
+
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Hero CTA &amp; CV Layout (#13)</span>
+                        <div class="beta-segmented" role="group" aria-label="Hero CTA layout">
+                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="current" aria-pressed="false">Current (2 Btns + Strip)</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-cta data-val="classic-13" aria-pressed="true">#13 Classic (3 Btns + Sub)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="hybrid" aria-pressed="false">Hybrid (Exp + CV PDF)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beta-stage">
+                    <div class="hero">
+                        <div class="hero-content">
+                            <div class="hero-text reveal active">
+                                <span id="beta-hero-tagline" class="tagline">Industrial & Mechanical Engineering Student (Automation) @ unibz</span>
+                                <h1><span id="beta-h1-line1">Engineering systems.</span><br><span class="typing-container"><span id="beta-h1-tw" class="text-gradient typing-text">Optimizing reality.</span><span id="beta-h1-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
+                                <div id="beta-sub-tw-wrap" class="hero-sub-typewriter" hidden>
+                                    <span class="hero-sub-prefix" aria-hidden="true">//</span>
+                                    <span id="beta-sub-tw">Automating industrial systems</span>
+                                    <span class="hero-sub-caret" aria-hidden="true"></span>
+                                </div>
+                                <div id="beta-hero-pillars" class="hero-pillars"></div>
+                                <p id="beta-hero-quote" class="quote">“Progress begins in the mind and reveals itself in performance.”</p>
+                                <p id="beta-hero-intro">I thrive at the crossroads of electronics, digitalization, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.</p>
+                                <div id="beta-hero-cta-slot"></div>
+                            </div>
+                            <div class="hero-image reveal active">
+                                <img src="images/daniel-karasani-industrial-engineer.webp" alt="Daniel Karasani" width="912" height="895" decoding="async">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="beta-phrase-strip" class="beta-phrase-strip" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="lab-slideshow" class="container reveal active" style="padding-top: 12px; padding-bottom: 24px;">
+            <div class="beta-panel">
+                <div class="beta-panel-head">
+                    <div>
+                        <span class="beta-badge">Live Feature #1 · Authentic PDF Media</span>
+                        <h2>Air Analyzer Real PDF Slideshow &amp; Framing Tester</h2>
+                        <p class="beta-panel-desc">All AI-generated Air Analyzer renders have been archived and replaced with real hardware photos, EAGLE PCB layouts, and schematics extracted directly from your 2021 Matura PDF. Test slideshow cadence and CAD framing below (hover pauses playback; dots let visitors jump directly).</p>
+                    </div>
+                </div>
+
+                <div class="beta-controls-grid">
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">Slide Interval</span>
+                        <div class="beta-segmented" role="group" aria-label="Slideshow interval">
+                            <button type="button" class="beta-seg-btn" data-beta-slide-ms="2500" aria-pressed="false">2.5s Fast</button>
+                            <button type="button" class="beta-seg-btn active" data-beta-slide-ms="3600" aria-pressed="true">3.6s Default</button>
+                            <button type="button" class="beta-seg-btn" data-beta-slide-ms="5500" aria-pressed="false">5.5s Calm</button>
+                            <button type="button" class="beta-seg-btn" data-beta-slide-ms="0" aria-pressed="false">Paused</button>
+                        </div>
+                    </div>
+                    <div class="beta-control-group">
+                        <span class="beta-control-label">EAGLE PCB / Schematic Framing</span>
+                        <div class="beta-segmented" role="group" aria-label="CAD framing mode">
+                            <button type="button" class="beta-seg-btn active" data-beta-slide-fit="contain" aria-pressed="true">Contain (Full PCB &amp; Traces)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-slide-fit="cover" aria-pressed="false">Cover (Edge-to-Edge Zoom)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="beta-slideshow-layout">
+                    <article class="project-card">
+                <div id="beta-air-slideshow" class="project-image project-slideshow" data-interval="3600">
+                    <div class="project-slide active" style="background-image: url('images/air-analyzer-real-front.webp');"></div>
+                    <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-pcb-main.webp');"></div>
+                    <div class="project-slide" style="background-image: url('images/air-analyzer-real-angle.webp');"></div>
+                    <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-schematic.webp');"></div>
+                </div>
+                        <div class="project-content">
+                            <span class="project-tagline">Hardware & Embedded · Oct 2020 – May 2021</span>
+                            <h3>Air Analyzer: Precision IAQ</h3>
+                            <p>End-to-end indoor air quality monitoring station featuring custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and 100% Assembler firmware on an NXP MC9S08AW32 microcontroller.</p>
+                            <div class="project-footer">
+                                <span class="project-chip">Assembler · EAGLE · I2C/SPI</span>
+                                <a href="air-analyzer.html" class="project-link">View Case Study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div>
+                        <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
+                        <div class="project-gallery" style="margin: 0;">
+                    <button type="button" class="gallery-trigger" aria-label="Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
+                        <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Finished Unit · Live TFT & Status LEDs</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls">
+                        <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Enclosure Perspective & Power Input</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers">
+                        <img src="images/air-analyzer-real-pcb-main.webp" alt="Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers" class="gallery-img gallery-img-cad" width="1280" height="1296" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Main Board V2.0 PCB (Autodesk EAGLE)</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Custom HMI Board V2.0 PCB layout in Autodesk EAGLE with 2.8-inch TFT interface, 7 buttons, LEDs, and custom silkscreen">
+                        <img src="images/air-analyzer-real-pcb-hmi.webp" alt="Custom HMI Board V2.0 PCB layout in Autodesk EAGLE with 2.8-inch TFT interface, 7 buttons, LEDs, and custom silkscreen" class="gallery-img gallery-img-cad" width="1280" height="1289" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">HMI Board V2.0 PCB & Silkscreen</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Autodesk EAGLE circuit schematic (Sheet 3/3) detailing SHT85, MPL3115A2, KY-037, SGP30, SPS30, and AD8615 Op-Amp conditioning">
+                        <img src="images/air-analyzer-real-schematic.webp" alt="Autodesk EAGLE circuit schematic (Sheet 3/3) detailing SHT85, MPL3115A2, KY-037, SGP30, SPS30, and AD8615 Op-Amp conditioning" class="gallery-img gallery-img-cad" width="1440" height="995" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Sensor Array & AD8615 Schematic (3/3)</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals">
+                        <img src="images/air-analyzer-real-block-diagram.webp" alt="System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals" class="gallery-img gallery-img-cad" width="1135" height="893" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">System Power & Signal Block Diagram</span>
+                    </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lab-telemetry" class="container reveal active" style="padding-top: 12px; padding-bottom: 64px;">
+            <div class="beta-panel">
+                <div class="beta-panel-head">
+                    <div>
+                        <span class="beta-badge">Diagnostics · #2 Redirect · #5 Analytics · Effects</span>
+                        <h2>Browser Telemetry, Storage &amp; Effects Sandbox</h2>
+                        <p class="beta-panel-desc">Verify Firefox privacy-mode animation preservation, test saved language redirect (<code>localStorage.lang</code>), inspect active Service Worker caches, or replay the first-visit preloader on demand.</p>
+                    </div>
+                </div>
+
+                <div class="beta-telemetry-grid">
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Viewport &amp; Pointer</div>
+                        <div id="tel-viewport" class="beta-telemetry-val">Detecting...</div>
+                        <div class="beta-telemetry-note">Cursor halo activates above 990px with a fine pointer.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">prefers-reduced-motion</div>
+                        <div id="tel-motion" class="beta-telemetry-val">Detecting...</div>
+                        <div class="beta-telemetry-note">Animations remain active in Firefox RFP / corporate OS modes.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Saved Language (#2)</div>
+                        <div id="tel-lang" class="beta-telemetry-val">Detecting...</div>
+                        <div class="beta-telemetry-note">Auto-redirects <code>index.html</code> to DE or IT when set.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Service Worker Cache</div>
+                        <div id="tel-sw" class="beta-telemetry-val">Checking...</div>
+                        <div class="beta-telemetry-note">Network-First for HTML/JS/CSS/JSON ensures instant updates.</div>
+                    </div>
+                    <div class="beta-telemetry-card">
+                        <div class="beta-telemetry-label">Cookieless Analytics (#5)</div>
+                        <div id="tel-gc" class="beta-telemetry-val">Checking...</div>
+                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyzer PDF clicks with zero cookies.</div>
+                    </div>
+                </div>
+
+                <div class="beta-action-row">
+                    <button type="button" class="btn btn-sm" data-set-saved-lang="de">Save Lang: DE</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-set-saved-lang="it">Save Lang: IT</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-set-saved-lang="en">Save Lang: EN</button>
+                    <button type="button" class="btn btn-sm btn-outline" data-set-saved-lang="clear">Clear Saved Lang</button>
+                    <a href="index.html" class="btn btn-sm btn-outline">Test index.html Redirect <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                    <button type="button" id="beta-replay-preloader" class="btn btn-sm btn-outline">Replay Preloader</button>
+                </div>
+                <div id="beta-status-log" class="beta-status-log" role="status">Ready — adjust any toggle above to preview live changes.</div>
+
+                <div class="edu-grid" style="margin-top: 26px;">
+                    <article class="edu-card tilt-card hover-target">
+                        <div class="tilt-inner">
+                            <span class="header-with-logo hover-target" style="cursor: default;">
+                                <div class="logo-group">
+                                    <img src="images/logo-unibz.webp" alt="unibz Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                    <img src="images/logo-unibz-engineering.webp" alt="Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                                </div>
+                                <div>
+                                    <h3 class="entity-title premium-title">3D Tilt + Metallic Shine Test</h3>
+                                    <div class="edu-faculty">Hover across this card to test ±10° perspective &amp; dual-logo slide</div>
+                                </div>
+                            </span>
+                            <p style="margin-top: 10px;">This card mirrors the Education section’s 3D tilt, <code>translateZ(30px)</code> depth, sweeping left accent bar, metallic gradient title, and dual-logo slide-apart micro-interaction.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+            <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
+            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email</a>
+            <a href="https://wa.me/393245808570" class="whatsapp-link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.04-.967-.281-.099-.488-.15-.693.148-.205.297-.771.967-.945 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.693-1.67-.948-2.285-.25-.598-.505-.517-.694-.527-.174-.009-.373-.009-.571-.009s-.521.074-.794.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.703.248-1.302.173-1.422-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
+        </div>
+        <div class="footer-details">
+            <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Available for projects and collaborations in Merano, South Tyrol and beyond.</p>
+            <p>Merano (BZ), South Tyrol, Italy · +39 324 580 8570 · daniel.karasani@gmail.com</p>
+            <p>Designed & Engineered for Performance.</p>
+            <p>Built by Daniel Karasani &copy; 2026. All rights reserved.</p>
+            <div class="footer-legal-row">
+                <button type="button" id="open-privacy-modal" class="footer-legal-btn">Privacy & Legal Notice</button>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta Lab</a>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+
+    <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Privacy & Legal Notice">
+        <div class="modal-content">
+            <div class="modal-toolbar">
+                <button type="button" class="close-modal" aria-label="Close article">&times;</button>
+            </div>
+            <h2>Privacy & Legal Notice</h2>
+            
+                <p><strong>Site Owner:</strong> Daniel Karasani, Merano (BZ), South Tyrol, Italy — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
+                <p><strong>Hosting:</strong> This static portfolio is hosted on GitHub Pages (GitHub, Inc.). Standard server access logs may be processed by the hosting provider for security and reliability.</p>
+                <p><strong>Cookieless Analytics:</strong> This website uses privacy-friendly, cookieless <strong>GoatCounter</strong> analytics. No personal tracking cookies, ad profiles, or cross-site identifiers are stored on your device.</p>
+                <p><strong>Contact Form:</strong> Messages submitted via the contact form are transmitted securely via Web3Forms solely to respond to your inquiry and are never shared with third parties for marketing.</p>
+                <p><strong>Local Preferences:</strong> Your light/dark theme and language preferences are stored strictly in your browser’s <code>localStorage</code> and never leave your device.</p>
+            
+        </div>
+    </div>
+
+</body>
+</html>
