@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'daniel-portfolio-cache-';
-const CACHE_NAME = 'daniel-portfolio-cache-v9';
+const CACHE_NAME = 'daniel-portfolio-cache-v10';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -67,9 +67,11 @@ self.addEventListener('fetch', (event) => {
   const isHtmlRequest =
     event.request.mode === 'navigate' ||
     (event.request.headers.get('accept') || '').includes('text/html');
+  const isCoreCodeAsset =
+    isSelfOrigin && /\.(js|css|json)$/i.test(url.pathname);
 
-  // Network-First for HTML navigation so visitors always see fresh deployments immediately
-  if (isHtmlRequest) {
+  // Network-First for HTML navigation and core JS/CSS/JSON so deployments take effect immediately
+  if (isHtmlRequest || isCoreCodeAsset) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         fetch(event.request)
@@ -82,6 +84,7 @@ self.addEventListener('fetch', (event) => {
           .catch(() =>
             cache.match(event.request, { ignoreSearch: true }).then((cached) => {
               if (cached) return cached;
+              if (!isHtmlRequest) return cached;
               let fallback = './index.html';
               if (url.pathname.includes('-de.')) fallback = './index-de.html';
               else if (url.pathname.includes('-it.')) fallback = './index-it.html';
@@ -93,7 +96,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-While-Revalidate for static assets (CSS, JS, images, JSON, fonts)
+  // Stale-While-Revalidate for images, icons, and fonts
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(event.request).then((cachedResponse) => {
