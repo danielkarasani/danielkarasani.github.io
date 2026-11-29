@@ -1,13 +1,16 @@
 // ==========================================
-// 0. CENTRALIZED CONFIGURATION ("JS Brain")
+// 0. CENTRALIZED CONFIGURATION
 // ==========================================
 const APP_CONFIG = {
     cloudCvLink: "https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV",
     cloudDocLink: "https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk",
-    localCvPath: "Daniel_Karasani_CV.pdf"
+    localCvPath: "Daniel_Karasani_CV.pdf",
+    email: "daniel.karasani@gmail.com"
 };
 
-// Safe Web Storage helpers (prevents SecurityError crashes in restricted environments)
+const ICON_MOON = '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+const ICON_SUN = '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+
 function safeStorageGet(storageType, key) {
     try {
         const storage = storageType === 'session' ? window.sessionStorage : window.localStorage;
@@ -26,7 +29,6 @@ function safeStorageSet(storageType, key, value) {
     }
 }
 
-// Reusable high-performance event debouncing utility
 function debounce(func, wait) {
     let timeout;
     return function (...args) {
@@ -36,339 +38,450 @@ function debounce(func, wait) {
     };
 }
 
+function getFocusableElements(container) {
+    if (!container) return [];
+    return Array.from(
+        container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(el => el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+}
+
+function trapFocus(container, e) {
+    if (e.key !== 'Tab') return;
+    const focusables = getFocusableElements(container);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey) {
+        if (document.activeElement === first || !container.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+        }
+    } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+    }
+}
+
 // ==========================================
-// 0.5 SCROLL READING PROGRESS BAR
+// 1. SNAPPY PRELOADER (~500ms fill + 300ms fade)
 // ==========================================
-// The bar is primarily driven by CSS `animation-timeline: scroll(root)` —
-// a native browser feature that requires zero JavaScript.
-// This function provides a passive JS fallback for browsers that do not
-// yet support Scroll-Driven Animations (Safari < 15.4, older Firefox).
+(function initPreloader() {
+    const startTime = performance.now();
+    const minVisibleMs = 480;
+
+    const hidePreloader = () => {
+        if (document.body.classList.contains('loaded')) return;
+        const alreadySkipped = document.documentElement.classList.contains('preloader-skipped') ||
+            (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const elapsed = performance.now() - startTime;
+        const wait = alreadySkipped ? 0 : Math.max(0, minVisibleMs - elapsed);
+
+        setTimeout(() => {
+            document.body.classList.add('loaded');
+            safeStorageSet('session', 'preloader-completed', 'true');
+        }, wait);
+    };
+
+    if (document.readyState === 'complete') {
+        hidePreloader();
+    } else {
+        window.addEventListener('load', hidePreloader);
+        setTimeout(hidePreloader, 1100);
+    }
+})();
+
+// ==========================================
+// 2. THEME TOGGLE (SVG MOON / SUN)
+// ==========================================
+function updateThemeMetaTag(isDark) {
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', isDark ? '#161210' : '#c89b72');
+    }
+}
+
+function applyTheme(isDark, persist = false) {
+    document.documentElement.classList.toggle('dark-theme', isDark);
+    document.body.classList.toggle('dark-theme', isDark);
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+        btn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    }
+    updateThemeMetaTag(isDark);
+    if (persist) {
+        safeStorageSet('local', 'theme', isDark ? 'dark' : 'light');
+    }
+}
+
+function initThemeToggle() {
+    const saved = safeStorageGet('local', 'theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved === 'dark' || (!saved && prefersDark), false);
+
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            const nextIsDark = !document.documentElement.classList.contains('dark-theme');
+            applyTheme(nextIsDark, true);
+        });
+    }
+}
+
+// ==========================================
+// 3. SCROLL PROGRESS BAR, AUTO-HIDE NAV, SCROLLSPY & BACK-TO-TOP
+// ==========================================
 function initScrollProgressBar() {
     const bar = document.querySelector('.scroll-progress-bar');
     const fill = document.querySelector('.scroll-progress-fill');
     if (!bar || !fill) return;
 
-    // If the browser natively supports CSS Scroll-Driven Animations,
-    // let the stylesheet handle everything — no JS overhead needed.
     if (
         typeof CSS !== 'undefined' &&
         CSS.supports &&
-        (CSS.supports('animation-timeline', 'scroll()') ||
-            CSS.supports('animation-timeline', 'scroll(root)'))
+        (CSS.supports('animation-timeline', 'scroll()') || CSS.supports('animation-timeline', 'scroll(root)'))
     ) {
         return;
     }
 
-    // Fallback: JS-driven progress for older browsers.
-    // Mark the nav so CSS suppresses the non-functional CSS animation.
     const nav = bar.closest('nav');
     if (nav) nav.classList.add('js-progress-active');
 
     function updateProgress() {
         const scrolled = window.scrollY || document.documentElement.scrollTop;
         const total = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = total > 0 ? scrolled / total : 0;
+        const progress = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : 0;
         fill.style.transform = `scaleX(${progress})`;
     }
 
     window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress(); // Set initial state
+    updateProgress();
 }
 
-// Run once DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initScrollProgressBar);
-} else {
-    initScrollProgressBar();
-}
-
-// ==========================================
-// 0.6 AUTO-HIDE NAV ON MOBILE SCROLL
-// ==========================================
-// On mobile (≤990px), hides the nav when scrolling down and reveals it
-// when scrolling up. The 3px progress bar remains visible at all times.
-function initAutoHideNav() {
+function initAutoHideNavAndBackToTop() {
     const nav = document.querySelector('nav');
-    if (!nav) return;
-
+    const backTop = document.getElementById('back-to-top');
     let lastScrollY = 0;
-    const scrollThreshold = 10; // px of scroll required before toggling
+    const scrollThreshold = 12;
 
     function handleScroll() {
-        // Only auto-hide on mobile widths
-        if (window.innerWidth > 990) {
-            nav.classList.remove('nav-hidden');
-            return;
+        const currentScrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (backTop) {
+            backTop.classList.toggle('visible', currentScrollY > 450);
         }
 
-        const currentScrollY = window.scrollY || document.documentElement.scrollTop;
-        const delta = currentScrollY - lastScrollY;
+        if (!nav) return;
 
-        // Don't hide at the very top of the page
-        if (currentScrollY <= 60) {
+        if (window.innerWidth > 1140) {
             nav.classList.remove('nav-hidden');
             lastScrollY = currentScrollY;
             return;
         }
 
-        // Don't toggle if the mobile drawer is open
+        if (currentScrollY <= 70) {
+            nav.classList.remove('nav-hidden');
+            lastScrollY = currentScrollY;
+            return;
+        }
+
         const navLinks = document.querySelector('.nav-links');
         if (navLinks && navLinks.classList.contains('active')) {
             lastScrollY = currentScrollY;
             return;
         }
 
+        const delta = currentScrollY - lastScrollY;
         if (delta > scrollThreshold) {
-            // Scrolling DOWN → hide nav
             nav.classList.add('nav-hidden');
             lastScrollY = currentScrollY;
         } else if (delta < -scrollThreshold) {
-            // Scrolling UP → show nav
             nav.classList.remove('nav-hidden');
             lastScrollY = currentScrollY;
         }
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+
+    if (backTop) {
+        backTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAutoHideNav);
-} else {
-    initAutoHideNav();
-}
+function initScrollSpy() {
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+    if (!navLinks.length) return;
 
-function initDynamicLinks() {
-    // Inject hrefs
-    document.querySelectorAll(".js-cloud-cv-link").forEach(el => {
-        el.href = APP_CONFIG.cloudCvLink;
-    });
-    document.querySelectorAll(".js-cloud-doc-link").forEach(el => {
-        el.href = APP_CONFIG.cloudDocLink;
-    });
-    document.querySelectorAll(".js-local-cv-link").forEach(el => {
-        el.href = APP_CONFIG.localCvPath;
-    });
+    const sections = navLinks
+        .map(link => {
+            const id = link.getAttribute('href').slice(1);
+            const el = document.getElementById(id);
+            return el ? { id, el, link } : null;
+        })
+        .filter(Boolean);
 
-    // Centralized Google Analytics Event Tracking
-    const pageLang = document.documentElement.lang || "en";
+    if (!sections.length) return;
 
-    document.querySelectorAll(".js-cloud-cv-link").forEach(el => {
-        el.addEventListener("click", () => {
-            if (typeof window.gtag === "function") {
-                window.gtag("event", "click", {
-                    "event_category": "Outbound Link",
-                    "event_label": `Cloud CV View ${pageLang.toUpperCase()}`
-                });
-            }
-        });
-    });
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const activeId = entry.target.id;
+                    sections.forEach(s => {
+                        s.link.classList.toggle('nav-active', s.id === activeId);
+                    });
+                }
+            });
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
 
-    document.querySelectorAll(".js-local-cv-link").forEach(el => {
-        el.addEventListener("click", () => {
-            if (typeof window.gtag === "function") {
-                window.gtag("event", "click", {
-                    "event_category": "Download",
-                    "event_label": `Local CV Download ${pageLang.toUpperCase()}`
-                });
-            }
-        });
-    });
-
-    document.querySelectorAll(".js-cloud-doc-link").forEach(el => {
-        el.addEventListener("click", () => {
-            if (typeof window.gtag === "function") {
-                window.gtag("event", "click", {
-                    "event_category": "Outbound Link",
-                    "event_label": `Air Analyzer Doc Download ${pageLang.toUpperCase()}`
-                });
-            }
-        });
-    });
-
-    // Global Language Switcher Listener for local storage sync
-    document.querySelectorAll(".lang-switcher a").forEach(link => {
-        link.addEventListener("click", () => {
-            const text = link.textContent.trim().toLowerCase();
-            if (text === 'en' || text === 'de' || text === 'it') {
-                safeStorageSet('local', 'lang', text);
-            }
-        });
-    });
-}
-
-// Run link initialization once DOM is parsed
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initDynamicLinks);
-} else {
-    initDynamicLinks();
+    sections.forEach(s => observer.observe(s.el));
 }
 
 // ==========================================
-// 1. DYNAMIC TAB TITLE (UX Retention)
+// 4. DYNAMIC LINKS, DURATIONS & TAB TITLE
 // ==========================================
+function initDynamicLinksAndDurations() {
+    document.querySelectorAll('.js-cloud-cv-link').forEach(el => { el.href = APP_CONFIG.cloudCvLink; });
+    document.querySelectorAll('.js-cloud-doc-link').forEach(el => { el.href = APP_CONFIG.cloudDocLink; });
+    document.querySelectorAll('.js-local-cv-link').forEach(el => { el.href = APP_CONFIG.localCvPath; });
+
+    // Dynamically keep "Present" experience durations accurate
+    const pageLang = document.documentElement.lang || 'en';
+    const now = new Date();
+    document.querySelectorAll('[data-duration-start]').forEach(el => {
+        const startStr = el.getAttribute('data-duration-start');
+        const match = startStr && startStr.match(/^(\d{4})-(\d{2})$/);
+        if (!match) return;
+        const startYear = parseInt(match[1], 10);
+        const startMonth = parseInt(match[2], 10);
+        let totalMonths = (now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth) + 1;
+        if (totalMonths < 1) totalMonths = 1;
+        const yrs = Math.floor(totalMonths / 12);
+        const mos = totalMonths % 12;
+
+        let formatted = '';
+        if (pageLang === 'de') {
+            const yStr = yrs ? `${yrs} ${yrs === 1 ? 'Jahr' : 'Jahre'}` : '';
+            const mStr = mos ? `${mos} ${mos === 1 ? 'Monat' : 'Monate'}` : '';
+            formatted = [yStr, mStr].filter(Boolean).join(' ');
+        } else if (pageLang === 'it') {
+            const yStr = yrs ? `${yrs} ${yrs === 1 ? 'anno' : 'anni'}` : '';
+            const mStr = mos ? `${mos} ${mos === 1 ? 'mese' : 'mesi'}` : '';
+            formatted = [yStr, mStr].filter(Boolean).join(' ');
+        } else {
+            const yStr = yrs ? `${yrs} ${yrs === 1 ? 'yr' : 'yrs'}` : '';
+            const mStr = mos ? `${mos} ${mos === 1 ? 'mo' : 'mos'}` : '';
+            formatted = [yStr, mStr].filter(Boolean).join(' ');
+        }
+        if (formatted) {
+            el.textContent = formatted;
+        }
+    });
+}
+
 const originalTitle = document.title;
 let activePageTitle = document.title;
-const awayTitles = {
-    en: "Come back! 👀",
-    de: "Komm zurück! 👀",
-    it: "Torna presto! 👀"
-};
-
-document.addEventListener("visibilitychange", () => {
-    const pageLang = document.documentElement.lang || "en";
-    const awayTitle = awayTitles[pageLang] || awayTitles.en;
-    if (document.hidden) {
-        if (!Object.values(awayTitles).includes(document.title)) {
-            activePageTitle = document.title;
-        }
-        document.title = awayTitle;
-    } else {
-        document.title = activePageTitle;
-    }
-});
-
 
 // ==========================================
-// 2. CMD+K COMMAND PALETTE & SEARCH TOGGLE
+// 5. MOBILE NAVIGATION DRAWER (WITH FOCUS TRAP)
+// ==========================================
+function initMobileNav() {
+    const navLinks = document.querySelector('.nav-links');
+    const nav = document.querySelector('nav');
+    const hamburger = document.querySelector('.hamburger-menu');
+    if (!navLinks || !nav || !hamburger) return;
+
+    function openMenu() {
+        navLinks.classList.add('active');
+        hamburger.classList.add('active');
+        nav.classList.add('menu-open');
+        nav.classList.remove('nav-hidden');
+        document.body.classList.add('no-scroll');
+        hamburger.setAttribute('aria-expanded', 'true');
+        const firstLink = navLinks.querySelector('a');
+        if (firstLink) setTimeout(() => firstLink.focus(), 60);
+    }
+
+    function closeMenu(restoreFocus = false) {
+        if (!navLinks.classList.contains('active')) return;
+        navLinks.classList.remove('active');
+        hamburger.classList.remove('active');
+        nav.classList.remove('menu-open');
+        document.body.classList.remove('no-scroll');
+        hamburger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) hamburger.focus();
+    }
+
+    hamburger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (navLinks.classList.contains('active')) {
+            closeMenu(false);
+        } else {
+            openMenu();
+        }
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => closeMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!navLinks.classList.contains('active')) return;
+        if (e.key === 'Escape') {
+            closeMenu(true);
+        } else if (e.key === 'Tab') {
+            trapFocus(nav, e);
+        }
+    });
+
+    window.addEventListener('resize', debounce(() => {
+        if (window.innerWidth > 1140 && navLinks.classList.contains('active')) {
+            closeMenu(false);
+        }
+    }, 100), { passive: true });
+}
+
+// ==========================================
+// 6. CMD+K COMMAND PALETTE (EXPANDED + FOCUS TRAP)
 // ==========================================
 function initCommandPalette() {
-    let palette = document.getElementById('command-palette');
+    const existing = document.getElementById('command-palette');
+    if (existing) existing.remove();
 
-    // Clear any static/pre-existing command palette to ensure unified dynamic links
-    if (palette) {
-        palette.remove();
-    }
+    const pageLang = document.documentElement.lang || 'en';
+    const suffix = pageLang === 'de' ? '-de' : (pageLang === 'it' ? '-it' : '');
+    const indexFile = `index${suffix}.html`;
+    const aboutFile = `about${suffix}.html`;
+    const blogFile = `blog${suffix}.html`;
+    const airFile = `air-analyzer${suffix}.html`;
 
-    const pageLang = document.documentElement.lang || "en";
     const i18n = {
         en: {
-            placeholder: "Search... (e.g. 'Contact', 'CV', 'About')",
+            placeholder: "Search pages, sections, or actions...",
             searchLabel: "Search site",
             closeLabel: "Close search",
-            dialogLabel: "Site search"
+            dialogLabel: "Site search",
+            copiedEmail: "Email copied!",
+            items: [
+                { type: 'link', href: indexFile, label: 'Home Page' },
+                { type: 'link', href: aboutFile, label: 'About Me — Full Story' },
+                { type: 'link', href: `${indexFile}#projects`, label: 'Featured Projects' },
+                { type: 'link', href: airFile, label: 'Case Study: Air Analyzer' },
+                { type: 'link', href: 'browser-markdown-editor/index.html', label: 'Live App: Portable Markdown Editor', blank: true },
+                { type: 'link', href: `${indexFile}#experience`, label: 'Professional Experience' },
+                { type: 'link', href: `${indexFile}#education`, label: 'Education & Certifications' },
+                { type: 'link', href: `${indexFile}#skills`, label: 'Technical Knowledge & Skills' },
+                { type: 'link', href: blogFile, label: 'Engineering Blog (The Logic Log)' },
+                { type: 'link', href: `${indexFile}#contact`, label: 'Contact Form' },
+                { type: 'link', href: APP_CONFIG.localCvPath, label: 'Download CV (PDF)', blank: true },
+                { type: 'action', action: 'theme', label: 'Toggle Light / Dark Theme' },
+                { type: 'action', action: 'copy-email', label: `Copy Email (${APP_CONFIG.email})` },
+                { type: 'link', href: 'index-de.html', label: 'Switch Language: Deutsch (DE)' },
+                { type: 'link', href: 'index-it.html', label: 'Switch Language: Italiano (IT)' }
+            ]
         },
         de: {
-            placeholder: "Suche... (z.B. 'Kontakt', 'Lebenslauf', 'Über mich')",
+            placeholder: "Seiten, Bereiche oder Aktionen suchen...",
             searchLabel: "Website durchsuchen",
             closeLabel: "Suche schließen",
-            dialogLabel: "Website-Suche"
+            dialogLabel: "Website-Suche",
+            copiedEmail: "E-Mail kopiert!",
+            items: [
+                { type: 'link', href: indexFile, label: 'Startseite' },
+                { type: 'link', href: aboutFile, label: 'Über mich — Vollständige Story' },
+                { type: 'link', href: `${indexFile}#projects`, label: 'Ausgewählte Projekte' },
+                { type: 'link', href: airFile, label: 'Fallstudie: Air Analyzer' },
+                { type: 'link', href: 'browser-markdown-editor/index.html', label: 'Live-App: Portabler Markdown-Editor', blank: true },
+                { type: 'link', href: `${indexFile}#experience`, label: 'Berufserfahrung' },
+                { type: 'link', href: `${indexFile}#education`, label: 'Ausbildung & Zertifikate' },
+                { type: 'link', href: `${indexFile}#skills`, label: 'Technische Kompetenzen' },
+                { type: 'link', href: blogFile, label: 'Blog (Das Logik-Logbuch)' },
+                { type: 'link', href: `${indexFile}#contact`, label: 'Kontaktformular' },
+                { type: 'link', href: APP_CONFIG.localCvPath, label: 'Lebenslauf (PDF) herunterladen', blank: true },
+                { type: 'action', action: 'theme', label: 'Hell- / Dunkelmodus umschalten' },
+                { type: 'action', action: 'copy-email', label: `E-Mail kopieren (${APP_CONFIG.email})` },
+                { type: 'link', href: 'index.html', label: 'Sprache wechseln: English (EN)' },
+                { type: 'link', href: 'index-it.html', label: 'Sprache wechseln: Italiano (IT)' }
+            ]
         },
         it: {
-            placeholder: "Cerca... (es. 'Contatti', 'CV', 'Chi Sono')",
+            placeholder: "Cerca pagine, sezioni o azioni...",
             searchLabel: "Cerca nel sito",
             closeLabel: "Chiudi ricerca",
-            dialogLabel: "Ricerca nel sito"
+            dialogLabel: "Ricerca nel sito",
+            copiedEmail: "E-mail copiata!",
+            items: [
+                { type: 'link', href: indexFile, label: 'Home Page' },
+                { type: 'link', href: aboutFile, label: 'Chi Sono — Storia Completa' },
+                { type: 'link', href: `${indexFile}#projects`, label: 'Progetti in Evidenza' },
+                { type: 'link', href: airFile, label: 'Caso di Studio: Air Analyzer' },
+                { type: 'link', href: 'browser-markdown-editor/index.html', label: 'App Live: Editor Markdown Portatile', blank: true },
+                { type: 'link', href: `${indexFile}#experience`, label: 'Esperienza Professionale' },
+                { type: 'link', href: `${indexFile}#education`, label: 'Formazione e Certificazioni' },
+                { type: 'link', href: `${indexFile}#skills`, label: 'Competenze Tecniche' },
+                { type: 'link', href: blogFile, label: 'Blog (Il Diario della Logica)' },
+                { type: 'link', href: `${indexFile}#contact`, label: 'Modulo di Contatto' },
+                { type: 'link', href: APP_CONFIG.localCvPath, label: 'Scarica CV (PDF)', blank: true },
+                { type: 'action', action: 'theme', label: 'Cambia Tema Chiaro / Scuro' },
+                { type: 'action', action: 'copy-email', label: `Copia E-mail (${APP_CONFIG.email})` },
+                { type: 'link', href: 'index.html', label: 'Cambia Lingua: English (EN)' },
+                { type: 'link', href: 'index-de.html', label: 'Cambia Lingua: Deutsch (DE)' }
+            ]
         }
     };
-    const labels = i18n[pageLang] || i18n.en;
 
-    // 1. Dynamically Create & Inject Command Palette
-    palette = document.createElement('div');
+    const labels = i18n[pageLang] || i18n.en;
+    const palette = document.createElement('div');
     palette.id = 'command-palette';
-    palette.className = 'palette-hidden';
     palette.setAttribute('role', 'dialog');
     palette.setAttribute('aria-modal', 'true');
     palette.setAttribute('aria-label', labels.dialogLabel);
-    palette.style.display = 'none';
 
-    let itemsHTML = '';
-
-    if (pageLang === 'de') {
-        itemsHTML = `
-            <li><a href="index-de.html">Startseite / Home</a></li>
-            <li><a href="about-de.html">Über mich</a></li>
-            <li><a href="blog-de.html">Blog</a></li>
-            <li><a href="air-analyzer-de.html">Projekt: Air Analyzer</a></li>
-            <li><a href="index-de.html#contact">Zum Kontaktformular springen</a></li>
-            <li><a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="js-local-cv-link">Lebenslauf (CV) PDF herunterladen</a></li>
-            <li><a href="index.html" data-switch-lang="en">Sprache wechseln: Englisch (English)</a></li>
-            <li><a href="index-it.html" data-switch-lang="it">Sprache wechseln: Italienisch (Italiano)</a></li>
-        `;
-    } else if (pageLang === 'it') {
-        itemsHTML = `
-            <li><a href="index-it.html">Home Page</a></li>
-            <li><a href="about-it.html">Chi sono</a></li>
-            <li><a href="blog-it.html">Blog</a></li>
-            <li><a href="air-analyzer-it.html">Progetto: Air Analyzer</a></li>
-            <li><a href="index-it.html#contact">Vai al modulo di contatto</a></li>
-            <li><a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="js-local-cv-link">Scarica CV PDF</a></li>
-            <li><a href="index.html" data-switch-lang="en">Cambia lingua: Inglese (English)</a></li>
-            <li><a href="index-de.html" data-switch-lang="de">Cambia lingua: Tedesco (Deutsch)</a></li>
-        `;
-    } else {
-        itemsHTML = `
-            <li><a href="index.html">Home Page</a></li>
-            <li><a href="about.html">About Me</a></li>
-            <li><a href="blog.html">Blog</a></li>
-            <li><a href="air-analyzer.html">Project: Air Analyzer</a></li>
-            <li><a href="index.html#contact">Jump to Contact Form</a></li>
-            <li><a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="js-local-cv-link">Download CV PDF</a></li>
-            <li><a href="index-de.html" data-switch-lang="de">Switch Language: German (Deutsch)</a></li>
-            <li><a href="index-it.html" data-switch-lang="it">Switch Language: Italian (Italiano)</a></li>
-        `;
-    }
+    const itemsHTML = labels.items.map(item => {
+        if (item.type === 'action') {
+            return `<li><button type="button" data-palette-action="${item.action}">${item.label}</button></li>`;
+        }
+        const attrs = item.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<li><a href="${item.href}"${attrs}>${item.label}</a></li>`;
+    }).join('');
 
     palette.innerHTML = `
-        <div class="palette-content" style="position: relative;">
-            <button id="palette-close" class="hover-target" aria-label="${labels.closeLabel}" style="position: absolute; top: 18px; right: 20px; background: none; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; padding: 0; transition: background 0.2s, transform 0.2s; z-index: 10;">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; color: var(--text-dark);"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <input type="text" id="palette-input" aria-label="${labels.searchLabel}" placeholder="${labels.placeholder}" style="padding-right: 60px !important;">
-            <ul id="palette-results">
-                ${itemsHTML}
-            </ul>
+        <div class="palette-content">
+            <div class="palette-input-wrap">
+                <input type="text" id="palette-input" aria-label="${labels.searchLabel}" placeholder="${labels.placeholder}">
+                <button type="button" id="palette-close" aria-label="${labels.closeLabel}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <ul id="palette-results">${itemsHTML}</ul>
         </div>
     `;
     document.body.appendChild(palette);
 
-    // Ensure the newly added CV link has dynamic link listeners applied
-    const dynamicCv = palette.querySelector('.js-local-cv-link');
-    if (dynamicCv && typeof APP_CONFIG !== 'undefined') {
-        dynamicCv.href = APP_CONFIG.localCvPath;
-        dynamicCv.addEventListener("click", () => {
-            if (typeof window.gtag === "function") {
-                window.gtag("event", "click", {
-                    "event_category": "Download",
-                    "event_label": `Local CV Download ${pageLang.toUpperCase()}`
-                });
-            }
-        });
-    }
-
     const paletteInput = document.getElementById('palette-input');
-    if (!paletteInput) return;
-
-    // Cache list items once to prevent DOM queries on every keystroke
+    const closeBtn = document.getElementById('palette-close');
     const paletteItems = Array.from(palette.querySelectorAll('#palette-results li'));
-
-    let activeSearchIndex = -1;
+    let activeIndex = -1;
+    let triggerEl = null;
 
     function getVisibleItems() {
         return paletteItems.filter(item => item.style.display !== 'none');
     }
 
     function updateSelection() {
-        const visibleItems = getVisibleItems();
-        visibleItems.forEach((item, index) => {
-            if (index === activeSearchIndex) {
-                item.classList.add('selected');
-                item.scrollIntoView({ block: 'nearest' });
-            } else {
-                item.classList.remove('selected');
-            }
+        const visible = getVisibleItems();
+        visible.forEach((item, idx) => {
+            item.classList.toggle('selected', idx === activeIndex);
+            if (idx === activeIndex) item.scrollIntoView({ block: 'nearest' });
         });
     }
 
-    // Helper functions for unified open/close management
-    function openPalette() {
-        palette.style.display = 'flex';
-        void palette.offsetHeight; // Force reflow to register the display style change before opacity transition
-        palette.classList.remove('palette-hidden');
-        palette.classList.add('palette-visible');
-        document.body.classList.add('no-scroll');
-
-        // Auto-dismiss mobile drawer if active to prevent overlapping layouts
+    function openPalette(opener = null) {
+        triggerEl = opener || document.activeElement;
         const nav = document.querySelector('nav');
         const navLinks = document.querySelector('.nav-links');
         const hamburger = document.querySelector('.hamburger-menu');
@@ -381,383 +494,266 @@ function initCommandPalette() {
             }
         }
 
+        palette.style.display = 'flex';
+        void palette.offsetHeight;
+        palette.classList.add('palette-visible');
+        document.body.classList.add('no-scroll');
+
         paletteInput.value = '';
-        paletteItems.forEach(item => {
-            item.style.display = 'block';
-            item.classList.remove('selected');
-        });
-        activeSearchIndex = 0;
+        paletteItems.forEach(item => { item.style.display = 'block'; item.classList.remove('selected'); });
+        activeIndex = 0;
         updateSelection();
-        setTimeout(() => paletteInput.focus(), 50);
+        setTimeout(() => paletteInput.focus(), 40);
     }
 
     function closePalette() {
+        if (!palette.classList.contains('palette-visible')) return;
         palette.classList.remove('palette-visible');
-        palette.classList.add('palette-hidden');
         document.body.classList.remove('no-scroll');
-        paletteItems.forEach(item => item.classList.remove('selected'));
-        activeSearchIndex = -1;
-
-        // Wait for the opacity transition (0.2s) to finish before setting display: none
+        activeIndex = -1;
         setTimeout(() => {
             if (!palette.classList.contains('palette-visible')) {
                 palette.style.display = 'none';
             }
         }, 200);
+        if (triggerEl && typeof triggerEl.focus === 'function') {
+            triggerEl.focus();
+        }
     }
 
-    // 2. Dynamically Inject Search Button in Header next to theme toggle
-    const themeToggle = document.getElementById('theme-toggle');
-    if (themeToggle && !document.getElementById('search-toggle')) {
-        const searchBtn = document.createElement('button');
-        searchBtn.id = 'search-toggle';
-        searchBtn.className = 'hover-target';
-        searchBtn.setAttribute('aria-label', labels.searchLabel);
-
-        // Beautiful, responsive touch target centering & margin matching
-        searchBtn.style.cssText = 'background: none; border: none; margin-left: 20px; color: var(--text-dark); transition: var(--transition-fast); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; padding: 0;';
-
-        // Crisp, high-contrast, perfectly-centered vector SVG instead of emoji
-        searchBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block; color: var(--text-dark);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`;
-
-        // Toggle command palette on click
+    const searchBtn = document.getElementById('search-toggle');
+    if (searchBtn) {
         searchBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             if (palette.classList.contains('palette-visible')) {
                 closePalette();
             } else {
-                openPalette();
+                openPalette(searchBtn);
             }
         });
-
-        themeToggle.parentNode.insertBefore(searchBtn, themeToggle);
     }
 
-    // Helper function for handling language sync and smooth anchor scrolling
-    function handleLinkClick(link, e) {
-        if (!link) return false;
-        const switchLang = link.getAttribute('data-switch-lang');
-        if (switchLang === 'en' || switchLang === 'de' || switchLang === 'it') {
-            safeStorageSet('local', 'lang', switchLang);
+    if (closeBtn) closeBtn.addEventListener('click', closePalette);
+
+    palette.addEventListener('click', (e) => {
+        if (e.target === palette) {
+            closePalette();
+            return;
         }
-        const href = link.getAttribute('href');
-        if (href && href.includes('#contact')) {
-            const currentPath = window.location.pathname;
-            const targetPath = href.split('#')[0];
-            // Match current page or jump on index
-            if (currentPath.endsWith(targetPath) || targetPath === '' || (currentPath === '/' && targetPath === 'index.html')) {
-                if (e) e.preventDefault();
+        const actionBtn = e.target.closest('button[data-palette-action]');
+        if (actionBtn) {
+            const act = actionBtn.getAttribute('data-palette-action');
+            if (act === 'theme') {
+                applyTheme(!document.documentElement.classList.contains('dark-theme'), true);
                 closePalette();
-                const contactEl = document.getElementById('contact');
-                if (contactEl) {
-                    contactEl.scrollIntoView({ behavior: 'smooth' });
-                    window.history.pushState(null, '', href);
+            } else if (act === 'copy-email') {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(APP_CONFIG.email).catch(() => {});
                 }
-                return true; // Handled smoothly
+                const orig = actionBtn.textContent;
+                actionBtn.textContent = labels.copiedEmail;
+                setTimeout(() => {
+                    actionBtn.textContent = orig;
+                    closePalette();
+                }, 700);
             }
+            return;
         }
-        return false;
-    }
+        const link = e.target.closest('#palette-results a');
+        if (link) {
+            closePalette();
+        }
+    });
 
     document.addEventListener('keydown', (e) => {
         const isVisible = palette.classList.contains('palette-visible');
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
             e.preventDefault();
-            if (isVisible) {
-                closePalette();
-            } else {
-                openPalette();
-            }
+            if (isVisible) closePalette();
+            else openPalette(document.activeElement);
             return;
         }
-        if (e.key === 'Escape' && isVisible) {
+        if (!isVisible) return;
+        if (e.key === 'Escape') {
             closePalette();
             return;
         }
-
-        if (isVisible) {
-            const visibleItems = getVisibleItems();
-            if (visibleItems.length === 0) return;
-
-            if (e.key === 'ArrowDown') {
-                e.preventDefault();
-                activeSearchIndex = (activeSearchIndex + 1) % visibleItems.length;
-                updateSelection();
-            } else if (e.key === 'ArrowUp') {
-                e.preventDefault();
-                activeSearchIndex = (activeSearchIndex - 1 + visibleItems.length) % visibleItems.length;
-                updateSelection();
-            } else if (e.key === 'Enter') {
-                e.preventDefault();
-                if (activeSearchIndex >= 0 && activeSearchIndex < visibleItems.length) {
-                    const activeLink = visibleItems[activeSearchIndex].querySelector('a');
-                    if (activeLink) {
-                        if (!handleLinkClick(activeLink, null)) {
-                            activeLink.click();
-                            closePalette();
-                        }
-                    }
-                }
-            }
+        if (e.key === 'Tab') {
+            trapFocus(palette, e);
+            return;
+        }
+        const visible = getVisibleItems();
+        if (!visible.length) return;
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeIndex = (activeIndex + 1) % visible.length;
+            updateSelection();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeIndex = (activeIndex - 1 + visible.length) % visible.length;
+            updateSelection();
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const target = visible[activeIndex]?.querySelector('a, button');
+            if (target) target.click();
         }
     });
 
-    // 4. Close Palette Button click
-    const closeBtn = document.getElementById('palette-close');
-    if (closeBtn) {
-        closeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            closePalette();
-        });
-    }
-
-    // 5. Dismiss when clicking backdrop or selecting a search result link
-    palette.addEventListener('click', (e) => {
-        if (e.target === palette) {
-            closePalette();
-        } else {
-            const link = e.target.closest('#palette-results a');
-            if (link) {
-                if (!handleLinkClick(link, e)) {
-                    closePalette();
-                }
-            }
-        }
-    });
-
-    // 6. Instant Search Filtering (Debounced to prevent typing stutter)
     paletteInput.addEventListener('input', debounce((e) => {
         const query = e.target.value.toLowerCase().trim();
         paletteItems.forEach(item => {
-            const text = item.textContent.toLowerCase();
-            if (text.includes(query)) {
-                item.style.display = 'block';
-            } else {
-                item.style.display = 'none';
-            }
+            item.style.display = item.textContent.toLowerCase().includes(query) ? 'block' : 'none';
             item.classList.remove('selected');
         });
-        activeSearchIndex = 0;
+        activeIndex = 0;
         updateSelection();
-    }, 100));
-}
-
-// Run palette initialization
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCommandPalette);
-} else {
-    initCommandPalette();
+    }, 80));
 }
 
 // ==========================================
-// 3. HARDWARE ACCELERATED SCROLL REVEAL
+// 7. REVEAL OBSERVER, CURSOR HALO, TYPEWRITER & TILT
 // ==========================================
-const hidePreloader = () => {
-    if (!document.body.classList.contains('loaded')) {
-        document.body.classList.add('loaded');
-        safeStorageSet('session', 'preloader-completed', 'true');
-    }
-};
-
-if (document.readyState === 'complete') {
-    hidePreloader();
-} else {
-    window.addEventListener('load', hidePreloader);
-    // Failsafe timeout to prevent preloader lock if external assets hang
-    setTimeout(hidePreloader, 2000);
-}
-
 function initRevealObserver() {
-    const revealOptions = {
-        root: null,
-        rootMargin: '0px 0px -50px 0px',
-        threshold: 0
-    };
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        return;
+    }
+    const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                observer.unobserve(entry.target);
+                obs.unobserve(entry.target);
             }
         });
-    }, revealOptions);
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
 
-    document.querySelectorAll('.reveal').forEach(element => {
-        revealObserver.observe(element);
-    });
-}
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initRevealObserver);
-} else {
-    initRevealObserver();
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
-// ==========================================
-// 4. CUSTOM CURSOR LOGIC (Touch/Desktop Adaptive)
-// ==========================================
-const cursorDot = document.querySelector('.cursor-dot');
-const cursorOutline = document.querySelector('.cursor-outline');
+function initCursorHalo() {
+    const cursorOutline = document.querySelector('.cursor-outline');
+    if (!cursorOutline) return;
 
-if (cursorOutline) {
     let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
     let isCursorActive = false;
     let isLoopRunning = false;
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointerQuery = window.matchMedia('(pointer: fine)');
 
-    const shouldEnableCustomHalo = () =>
-        window.innerWidth > 990 && !reducedMotionQuery.matches && finePointerQuery.matches;
+    const shouldEnable = () => window.innerWidth > 1140 && !reducedMotionQuery.matches && finePointerQuery.matches;
 
-    const deactivateCursor = () => {
-        if (isCursorActive) {
-            isCursorActive = false;
-            isLoopRunning = false;
-            document.body.classList.remove('custom-cursor-active', 'cursor-hover');
-            if (cursorDot) cursorDot.style.opacity = '0';
-            cursorOutline.style.opacity = '0';
-        }
+    const deactivate = () => {
+        if (!isCursorActive) return;
+        isCursorActive = false;
+        isLoopRunning = false;
+        document.body.classList.remove('cursor-hover');
+        cursorOutline.style.opacity = '0';
     };
 
-    const animateCursor = function () {
-        if (!isCursorActive) {
-            isLoopRunning = false;
-            return;
-        }
-        let distX = mouseX - outlineX;
-        let distY = mouseY - outlineY;
-        outlineX += distX * 0.15;
-        outlineY += distY * 0.15;
-
+    const animate = () => {
+        if (!isCursorActive) { isLoopRunning = false; return; }
+        const dx = mouseX - outlineX;
+        const dy = mouseY - outlineY;
+        outlineX += dx * 0.16;
+        outlineY += dy * 0.16;
         cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
-
-        if (Math.abs(distX) < 0.1 && Math.abs(distY) < 0.1) {
+        if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
             outlineX = mouseX;
             outlineY = mouseY;
             cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
             isLoopRunning = false;
             return;
         }
-
-        requestAnimationFrame(animateCursor);
+        requestAnimationFrame(animate);
     };
 
-    // Only activate cursor halo on fine-pointer desktop devices without reduced motion
     window.addEventListener('mousemove', (e) => {
-        if (!shouldEnableCustomHalo()) {
-            deactivateCursor();
-            return;
-        }
-
+        if (!shouldEnable()) { deactivate(); return; }
         mouseX = e.clientX;
         mouseY = e.clientY;
-
-        if (cursorDot) {
-            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-        }
-
         if (!isCursorActive) {
             outlineX = mouseX;
             outlineY = mouseY;
             cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
             isCursorActive = true;
-            document.body.classList.add('custom-cursor-active');
             cursorOutline.style.opacity = '1';
         }
-
         if (!isLoopRunning) {
             isLoopRunning = true;
-            animateCursor();
+            animate();
         }
     }, { passive: true });
 
-    // Instantly hide custom halo if touch interaction, window leave, or blur occurs
-    window.addEventListener('touchstart', deactivateCursor, { passive: true });
-    document.addEventListener('mouseleave', deactivateCursor);
-    window.addEventListener('blur', deactivateCursor);
+    window.addEventListener('touchstart', deactivate, { passive: true });
+    document.addEventListener('mouseleave', deactivate);
+    window.addEventListener('blur', deactivate);
+    window.addEventListener('resize', debounce(() => { if (!shouldEnable()) deactivate(); }, 100), { passive: true });
 
-    // Deactivate cleanly when resizing down to mobile/tablet widths or toggling reduced motion
-    window.addEventListener('resize', debounce(() => {
-        if (!shouldEnableCustomHalo()) {
-            deactivateCursor();
-        }
-    }, 100), { passive: true });
-
-    if (typeof reducedMotionQuery.addEventListener === 'function') {
-        reducedMotionQuery.addEventListener('change', () => {
-            if (!shouldEnableCustomHalo()) deactivateCursor();
-        });
-    }
-
-    // High-performance event delegation for hover states
     document.addEventListener('mouseover', (e) => {
-        if (shouldEnableCustomHalo() && e.target instanceof Element && e.target.closest('.hover-target, a, button, input, textarea, select')) {
+        if (shouldEnable() && e.target instanceof Element && e.target.closest('a, button, summary, input, textarea, select, .hover-target')) {
             document.body.classList.add('cursor-hover');
         }
     });
-
     document.addEventListener('mouseout', (e) => {
         if (!(e.target instanceof Element)) return;
-        const target = e.target.closest('.hover-target, a, button, input, textarea, select');
-        if (shouldEnableCustomHalo() && target) {
-            // Prevent flicker when moving between a parent and its child
+        const target = e.target.closest('a, button, summary, input, textarea, select, .hover-target');
+        if (shouldEnable() && target) {
             if (e.relatedTarget instanceof Node && target.contains(e.relatedTarget)) return;
             document.body.classList.remove('cursor-hover');
         }
     });
 }
 
-// ==========================================
-// 5. TYPEWRITER EFFECT (Multi-Language)
-// ==========================================
 function initTypewriter() {
-    const pageLang = document.documentElement.lang || "en"; // Detects 'en', 'de', or 'it'
-    let words = ["Industrial and Mechanical Engineering Student", "Curious Learner", "Problem Solver", "Optimizing reality.", "Automating processes.", "Driving efficiency.", "Transforming data."];
-    if (pageLang === 'de') {
-        words = ["Student im Industrie- und Maschineningenieurwesen", "Neugieriger Lerner", "Problemlöser", "Realität optimieren.", "Prozesse automatisieren.", "Effizienz steigern.", "Daten transformieren."];
-    } else if (pageLang === 'it') {
-        words = ["Studente in Ingegneria industriale meccanica", "Spirito curioso", "Risolutore di Problemi", "Ottimizzare la realtà.", "Automatizzare i processi.", "Guidare l'efficienza.", "Trasformare i dati."];
-    }
+    const typeTarget = document.getElementById('typewriter');
+    if (!typeTarget) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const pageLang = document.documentElement.lang || 'en';
+    const phrases = {
+        en: ['Process Optimization', 'Digital Transformation', 'Industrial Automation', 'Data-Driven Maintenance', 'Bridging Tech & Business'],
+        de: ['Prozessoptimierung', 'Digitale Transformation', 'Industrielle Automatisierung', 'Datenbasierte Instandhaltung', 'Technik & Wirtschaft verbinden'],
+        it: ['Ottimizzazione dei Processi', 'Trasformazione Digitale', 'Automazione Industriale', 'Manutenzione Data-Driven', 'Tecnologia e Business']
+    };
+    const words = phrases[pageLang] || phrases.en;
 
     let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const typeTarget = document.getElementById("typewriter");
-    if (!typeTarget) return;
+    let charIndex = words[0].length;
+    let isDeleting = true;
+    let isVisible = true;
+    let timer = null;
 
-    let isTypewriterVisible = true;
-    let typewriterTimeout = null;
+    function tick() {
+        if (!isVisible) return;
+        const current = words[wordIndex];
+        charIndex += isDeleting ? -1 : 1;
+        typeTarget.textContent = current.substring(0, charIndex) || '\u200B';
 
-    function type() {
-        if (!isTypewriterVisible) return;
-        const currentWord = words[wordIndex];
-        if (isDeleting) { charIndex--; } else { charIndex++; }
-        typeTarget.textContent = currentWord.substring(0, charIndex) || "\u200B";
-
-        let typeSpeed = isDeleting ? 50 : 100;
-        if (!isDeleting && charIndex === currentWord.length) {
-            typeSpeed = 2000; isDeleting = true;
+        let delay = isDeleting ? 45 : 85;
+        if (!isDeleting && charIndex === current.length) {
+            delay = 2200;
+            isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
-            isDeleting = false; wordIndex = (wordIndex + 1) % words.length; typeSpeed = 500;
+            isDeleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            delay = 360;
         }
-        typewriterTimeout = setTimeout(type, typeSpeed);
+        timer = setTimeout(tick, delay);
     }
 
-    const observer = new IntersectionObserver((entries) => {
-        isTypewriterVisible = entries[0].isIntersecting;
-        if (isTypewriterVisible) {
-            clearTimeout(typewriterTimeout);
-            type();
-        }
-    }, { threshold: 0.1 });
-
-    const heroSection = typeTarget.closest('.hero');
-    if (heroSection) observer.observe(heroSection);
+    const hero = typeTarget.closest('.hero');
+    if (hero && 'IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            clearTimeout(timer);
+            if (isVisible) timer = setTimeout(tick, 1800);
+        }, { threshold: 0.1 });
+        obs.observe(hero);
+    } else {
+        timer = setTimeout(tick, 1800);
+    }
 }
 
-// ==========================================
-// 6. 3D TILT CARDS
-// ==========================================
 function initTiltCards() {
     if (window.matchMedia && (
         window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -765,363 +761,48 @@ function initTiltCards() {
     )) {
         return;
     }
-
-    const tiltCards = document.querySelectorAll('.tilt-card');
-    tiltCards.forEach(card => {
+    document.querySelectorAll('.tilt-card').forEach(card => {
         let rect = null;
-        card.addEventListener('mouseenter', () => {
-            rect = card.getBoundingClientRect();
-        });
-        card.addEventListener('mousemove', e => {
-            if (!rect) {
-                rect = card.getBoundingClientRect();
-            }
-            const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-            const centerX = rect.width / 2; const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -10;
-            const rotateY = ((x - centerX) / centerX) * 10;
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        card.addEventListener('mouseenter', () => { rect = card.getBoundingClientRect(); });
+        card.addEventListener('mousemove', (e) => {
+            if (!rect) rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
         });
         card.addEventListener('mouseleave', () => {
             rect = null;
-            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            card.style.transform = '';
         });
     });
 }
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTiltCards);
-} else {
-    initTiltCards();
-}
 
 // ==========================================
-// 7. DARK MODE TOGGLE LOGIC
-// ==========================================
-const themeToggleBtn = document.getElementById('theme-toggle');
-const currentTheme = safeStorageGet('local', 'theme');
-const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-function updateThemeMetaTag(isDark) {
-    let metaThemeColor = document.querySelector("meta[name=theme-color]");
-    if (metaThemeColor) {
-        metaThemeColor.setAttribute("content", isDark ? "#1a1512" : "#c89b72");
-    }
-}
-
-const isDarkTheme = currentTheme === 'dark' || (!currentTheme && systemPrefersDark);
-
-if (isDarkTheme) {
-    document.body.classList.add('dark-theme');
-    document.documentElement.classList.add('dark-theme');
-    if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
-    updateThemeMetaTag(true);
-} else {
-    document.body.classList.remove('dark-theme');
-    document.documentElement.classList.remove('dark-theme');
-    if (themeToggleBtn) themeToggleBtn.textContent = '🌙';
-    updateThemeMetaTag(false);
-}
-
-if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark-theme');
-        document.documentElement.classList.toggle('dark-theme'); // Backup toggle
-        let theme = 'light';
-        let isDark = false;
-
-        if (document.body.classList.contains('dark-theme')) {
-            theme = 'dark';
-            isDark = true;
-            themeToggleBtn.textContent = '☀️';
-        } else {
-            themeToggleBtn.textContent = '🌙';
-        }
-        safeStorageSet('local', 'theme', theme);
-        updateThemeMetaTag(isDark);
-    });
-}
-
-// ==========================================
-// 8. DYNAMIC BLOG MARKDOWN READER
-// ==========================================
-let currentOpenPost = null;
-let closePostTimer = null;
-
-function initBlogModalListeners() {
-    const modal = document.getElementById('blog-modal');
-    if (!modal || modal.dataset.listenersAttached === 'true') return;
-    modal.dataset.listenersAttached = 'true';
-
-    // Close when clicking the modal backdrop outside .modal-content
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            window.closePost();
-        }
-    });
-
-    // Close when pressing Escape
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            window.closePost();
-        }
-    });
-}
-
-// Handle browser back/forward buttons
-window.addEventListener('popstate', () => {
-    const url = new URL(window.location);
-    const postFile = url.searchParams.get('post');
-    const modal = document.getElementById('blog-modal');
-
-    if (postFile) {
-        if (!modal || !modal.classList.contains('active') || currentOpenPost !== postFile) {
-            window.openPost(postFile, false);
-        }
-    } else {
-        if (modal && modal.classList.contains('active')) {
-            window.closePost(false);
-        }
-    }
-});
-
-window.openPost = async function (filename, pushHistory = true) {
-    const modal = document.getElementById('blog-modal');
-    const reader = document.getElementById('md-reader');
-
-    if (!modal || !reader) return;
-
-    // Strict filename validation (prevents path traversal, query/hash injection, or invalid paths)
-    if (typeof filename !== 'string' || !/^[a-zA-Z0-9._-]+\.md$/.test(filename) || filename.includes('..')) {
-        console.error("Invalid post filename");
-        return;
-    }
-
-    // Cancel any pending clear timeout from closePost() to prevent race condition
-    if (closePostTimer) {
-        clearTimeout(closePostTimer);
-        closePostTimer = null;
-    }
-
-    currentOpenPost = filename;
-
-    const pageLang = document.documentElement.lang || "en";
-    const blogTitleSuffix = {
-        en: "The Logic Log",
-        de: "Das Logik-Logbuch",
-        it: "Il Diario della Logica"
-    };
-    let loadingText = '<i>Fetching data from repository...</i>';
-    let errorHTML = '<h2 style="color: #d9534f;">Error 404</h2><p>Could not load the requested document. Ensure the markdown file exists in the /posts directory.</p>';
-
-    if (pageLang === 'de') {
-        loadingText = '<i>Lade Daten aus Repository...</i>';
-        errorHTML = '<h2 style="color: #d9534f;">Fehler 404</h2><p>Das angeforderte Dokument konnte nicht geladen werden. Stellen Sie sicher, dass die Markdown-Datei im Verzeichnis /posts existiert.</p>';
-    } else if (pageLang === 'it') {
-        loadingText = '<i>Caricamento in corso dal repository...</i>';
-        errorHTML = '<h2 style="color: #d9534f;">Errore 404</h2><p>Impossibile caricare il documento richiesto. Assicurati che il file markdown esista nella cartella /posts.</p>';
-    }
-
-    modal.classList.add('active');
-    document.body.classList.add('no-scroll');
-    reader.innerHTML = loadingText;
-
-    // Update URL query parameter
-    if (pushHistory) {
-        try {
-            const url = new URL(window.location);
-            if (url.searchParams.get('post') !== filename) {
-                url.searchParams.set('post', filename);
-                window.history.pushState({}, '', url);
-            }
-        } catch (e) {
-            console.warn("Could not update state URL:", e);
-        }
-    }
-
-    try {
-        const response = await fetch(`posts/${encodeURIComponent(filename)}`);
-        if (!response.ok) throw new Error('Post not found on server.');
-
-        const markdownText = await response.text();
-        // Guard against stale async fetch if user already closed or switched posts
-        if (currentOpenPost !== filename || !modal.classList.contains('active')) return;
-
-        if (typeof window.marked !== 'undefined' && typeof window.DOMPurify !== 'undefined') {
-            const rawHtml = window.marked.parse(markdownText);
-            reader.innerHTML = window.DOMPurify.sanitize(rawHtml);
-        } else {
-            // Fail closed against XSS if DOMPurify or marked failed to load
-            const pre = document.createElement('pre');
-            pre.style.whiteSpace = 'pre-wrap';
-            pre.style.fontFamily = 'monospace';
-            pre.textContent = markdownText;
-            reader.innerHTML = '';
-            reader.appendChild(pre);
-        }
-
-        // Dynamically extract the article's top-level header and update the browser tab title
-        const matchTitle = markdownText.match(/^#\s+(.+)$/m);
-        if (matchTitle) {
-            const postTitle = matchTitle[1].trim();
-            const suffix = blogTitleSuffix[pageLang] || blogTitleSuffix.en;
-            activePageTitle = `${postTitle} | ${suffix}`;
-            document.title = activePageTitle;
-        }
-
-    } catch (error) {
-        console.error(error);
-        if (currentOpenPost === filename) {
-            reader.innerHTML = errorHTML;
-        }
-    }
-};
-
-
-window.closePost = function (pushHistory = true) {
-    const modal = document.getElementById('blog-modal');
-    const reader = document.getElementById('md-reader');
-    if (!modal) return;
-
-    currentOpenPost = null;
-    modal.classList.remove('active');
-    document.body.classList.remove('no-scroll');
-
-    if (closePostTimer) {
-        clearTimeout(closePostTimer);
-    }
-    if (reader) {
-        closePostTimer = setTimeout(() => {
-            if (!modal.classList.contains('active')) {
-                reader.innerHTML = '';
-            }
-            closePostTimer = null;
-        }, 500);
-    }
-
-    // Restore the browser tab title to the original page title
-    if (typeof originalTitle !== 'undefined') {
-        activePageTitle = originalTitle;
-        document.title = originalTitle;
-    }
-
-    // Remove URL query parameter
-    if (pushHistory) {
-        try {
-            const url = new URL(window.location);
-            if (url.searchParams.has('post')) {
-                url.searchParams.delete('post');
-                window.history.pushState({}, '', url);
-            }
-        } catch (e) {
-            console.warn("Could not update state URL:", e);
-        }
-    }
-};
-
-// ==========================================
-// 9. DYNAMIC MOBILE NAVIGATION
-// ==========================================
-function initMobileNav() {
-    const navContainer = document.querySelector('.nav-container');
-    const navLinks = document.querySelector('.nav-links');
-    const nav = document.querySelector('nav');
-
-    if (!navContainer || !navLinks || !nav) return;
-    if (document.querySelector('.hamburger-menu')) return;
-
-    const pageLang = document.documentElement.lang || "en";
-    const menuAriaLabels = {
-        en: 'Toggle navigation menu',
-        de: 'Navigationsmenü umschalten',
-        it: 'Attiva/disattiva menu di navigazione'
-    };
-
-    // 1. Create Hamburger Button
-    const hamburger = document.createElement('button');
-    hamburger.className = 'hamburger-menu hover-target';
-    hamburger.setAttribute('aria-label', menuAriaLabels[pageLang] || menuAriaLabels.en);
-    hamburger.setAttribute('aria-expanded', 'false');
-    hamburger.innerHTML = `
-        <span></span>
-        <span></span>
-        <span></span>
-    `;
-
-    // Append Hamburger to Navigation Container
-    navContainer.appendChild(hamburger);
-
-    // 3. Toggle Menu Function
-    function toggleMenu() {
-        const isActive = navLinks.classList.toggle('active');
-        hamburger.classList.toggle('active');
-        nav.classList.toggle('menu-open', isActive);
-        document.body.classList.toggle('no-scroll', isActive);
-        hamburger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-    }
-
-    // 4. Close Menu Function
-    function closeMenu() {
-        navLinks.classList.remove('active');
-        hamburger.classList.remove('active');
-        nav.classList.remove('menu-open');
-        document.body.classList.remove('no-scroll');
-        hamburger.setAttribute('aria-expanded', 'false');
-    }
-
-    // Toggle on Hamburger Click
-    hamburger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleMenu();
-    });
-
-    // Close menu when clicking navigation links
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            closeMenu();
-        });
-    });
-
-    // Close menu when clicking outside of the active menu drawer
-    document.addEventListener('click', (e) => {
-        if (navLinks.classList.contains('active') &&
-            !navLinks.contains(e.target) &&
-            !hamburger.contains(e.target)) {
-            closeMenu();
-        }
-    });
-
-    // Close menu on Escape key press
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
-            closeMenu();
-        }
-    });
-}
-
-// ==========================================
-// 6. CONTACT FORM AJAX SUBMISSION & SUCCESS CARD
+// 8. CONTACT FORM (ACCESSIBLE INLINE ERRORS, FORMAL ITALIAN LEI)
 // ==========================================
 const contactTranslations = {
     en: {
         sending: "Sending...",
         successTitle: "Message Sent!",
-        successText: "Thank you for reaching out! Your message has been received successfully. I will review your inquiry and respond to you as soon as possible.",
+        successText: "Thank you for reaching out! Your message has been received successfully. I will review your inquiry and get back to you as soon as possible.",
         resetBtn: "Send Another Message",
-        error: "Something went wrong. Please try again."
+        error: "Something went wrong while sending your message. Please try again or email daniel.karasani@gmail.com directly."
     },
     de: {
         sending: "Wird gesendet...",
-        successTitle: "Nachricht Gesendet!",
-        successText: "Vielen Dank für Ihre Kontaktaufnahme! Ihre Nachricht wurde erfolgreich empfangen. Ich werde Ihre Anfrage prüfen und mich so schnell wie möglich bei Ihnen melden.",
+        successTitle: "Nachricht gesendet!",
+        successText: "Vielen Dank für Ihre Kontaktaufnahme! Ihre Nachricht wurde erfolgreich übermittelt. Ich werde Ihre Anfrage prüfen und mich so schnell wie möglich bei Ihnen melden.",
         resetBtn: "Weitere Nachricht senden",
-        error: "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut."
+        error: "Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder schreiben Sie direkt an daniel.karasani@gmail.com."
     },
     it: {
         sending: "Invio in corso...",
-        successTitle: "Messaggio Inviato!",
-        successText: "Grazie per avermi contattato! Il tuo messaggio è stato ricevuto con successo. Analizzerò la tua richiesta e ti risponderò il prima possibile.",
+        successTitle: "Messaggio inviato!",
+        successText: "Grazie per avermi contattato! Il Suo messaggio è stato ricevuto con successo. Esaminerò la Sua richiesta e Le risponderò al più presto.",
         resetBtn: "Invia un altro messaggio",
-        error: "Qualcosa è andato storto. Riprova più tardi."
+        error: "Si è verificato un errore durante l'invio. La prego di riprovare o di scrivere direttamente a daniel.karasani@gmail.com."
     }
 };
 
@@ -1134,177 +815,311 @@ function initContactForm() {
     if (!submitBtn) return;
 
     const originalBtnHTML = submitBtn.innerHTML;
-    const pageLang = document.documentElement.lang || "en";
+    const pageLang = document.documentElement.lang || 'en';
     const t = contactTranslations[pageLang] || contactTranslations.en;
 
-    contactForm.addEventListener('submit', function (e) {
+    function showErrorBanner(msg) {
+        let alertEl = contactForm.querySelector('.form-alert');
+        if (!alertEl) {
+            alertEl = document.createElement('div');
+            alertEl.className = 'form-alert';
+            alertEl.setAttribute('role', 'alert');
+            contactForm.insertBefore(alertEl, submitBtn);
+        }
+        alertEl.textContent = msg;
+    }
+
+    function clearErrorBanner() {
+        const alertEl = contactForm.querySelector('.form-alert');
+        if (alertEl) alertEl.remove();
+    }
+
+    function resetSubmitButton() {
+        submitBtn.disabled = false;
+        contactForm.querySelectorAll('input, textarea').forEach(el => { el.disabled = false; });
+        submitBtn.innerHTML = originalBtnHTML;
+    }
+
+    contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        clearErrorBanner();
 
-        // 1. Prepare payload BEFORE disabling inputs so they are included in FormData
         const formData = new FormData(contactForm);
-        const object = Object.fromEntries(formData);
-        const json = JSON.stringify(object);
+        const payload = JSON.stringify(Object.fromEntries(formData));
 
-        // 2. Enter sending/loading state
         submitBtn.disabled = true;
-        contactForm.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
-        submitBtn.innerHTML = `<span class="btn-spinner"></span>${t.sending}`;
+        contactForm.querySelectorAll('input, textarea').forEach(el => { el.disabled = true; });
+        submitBtn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span>${t.sending}`;
 
-        // 3. Post to Web3Forms API
-        fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: json
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: payload
         })
             .then(async (response) => {
                 const result = await response.json();
                 if (response.status === 200 && result.success) {
-                    // 4. Success Animation Transition
                     contactForm.classList.add('contact-fade-out');
-
                     setTimeout(() => {
                         contactForm.style.display = 'none';
+                        const card = document.createElement('div');
+                        card.className = 'thank-you-card';
+                        card.setAttribute('role', 'status');
+                        card.innerHTML = `
+                            <div class="success-animation">
+                                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" aria-hidden="true">
+                                    <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                                    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                                </svg>
+                            </div>
+                            <h3>${t.successTitle}</h3>
+                            <p>${t.successText}</p>
+                            <button type="button" class="btn btn-sm" id="btn-reset-form">${t.resetBtn}</button>
+                        `;
+                        contactBox.appendChild(card);
 
-                        // Create beautiful success card
-                        const thankYouCard = document.createElement('div');
-                        thankYouCard.className = 'thank-you-card';
-                        thankYouCard.innerHTML = `
-                        <div class="success-animation">
-                            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-                                <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
-                                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-                            </svg>
-                        </div>
-                        <h3>${t.successTitle}</h3>
-                        <p>${t.successText}</p>
-                        <button class="btn hover-target" id="btn-reset-form" style="padding: 14px 28px; font-size: 1rem;">${t.resetBtn}</button>
-                    `;
-
-                        contactBox.appendChild(thankYouCard);
-
-                        // Add reset button listener
-                        const resetBtn = thankYouCard.querySelector('#btn-reset-form');
+                        const resetBtn = card.querySelector('#btn-reset-form');
                         if (resetBtn) {
-                            resetBtn.addEventListener('click', function () {
-                                // Fade out thank you card
-                                thankYouCard.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                                thankYouCard.style.opacity = '0';
-                                thankYouCard.style.transform = 'scale(0.95)';
-
-                                setTimeout(() => {
-                                    thankYouCard.remove();
-
-                                    // Reset form values and UI states
-                                    contactForm.reset();
-                                    contactForm.style.display = '';
-
-                                    // Clean up states
-                                    setTimeout(() => {
-                                        contactForm.classList.remove('contact-fade-out');
-                                        submitBtn.disabled = false;
-                                        contactForm.querySelectorAll('input, textarea').forEach(el => el.disabled = false);
-                                        submitBtn.innerHTML = originalBtnHTML;
-                                    }, 50);
-                                }, 400);
+                            resetBtn.focus();
+                            resetBtn.addEventListener('click', () => {
+                                card.remove();
+                                contactForm.reset();
+                                contactForm.style.display = '';
+                                contactForm.classList.remove('contact-fade-out');
+                                resetSubmitButton();
                             });
                         }
-                    }, 400);
-
+                    }, 350);
                 } else {
-                    // Handle API error state
-                    window.alert(t.error);
+                    showErrorBanner(t.error);
                     resetSubmitButton();
                 }
             })
-            .catch(error => {
-                console.error("Error submitting form:", error);
-                window.alert(t.error);
+            .catch(() => {
+                showErrorBanner(t.error);
                 resetSubmitButton();
             });
     });
-
-    function resetSubmitButton() {
-        submitBtn.disabled = false;
-        contactForm.querySelectorAll('input, textarea').forEach(el => el.disabled = false);
-        submitBtn.innerHTML = originalBtnHTML;
-    }
 }
 
 // ==========================================
-// 9.5 DYNAMIC JSON-BASED BLOG FEED
+// 9. LOCALIZED BLOG FEED & ARTICLE MODAL
 // ==========================================
+let currentOpenPost = null;
+let closePostTimer = null;
+let blogModalTrigger = null;
+
+function initBlogModalListeners() {
+    const modal = document.getElementById('blog-modal');
+    if (!modal || modal.dataset.listenersAttached === 'true') return;
+    modal.dataset.listenersAttached = 'true';
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) window.closePost();
+    });
+
+    const shareBtn = document.getElementById('copy-post-link');
+    if (shareBtn) {
+        const lang = document.documentElement.lang || 'en';
+        const copiedLabel = lang === 'de' ? 'Link kopiert!' : (lang === 'it' ? 'Link copiato!' : 'Link copied!');
+        shareBtn.addEventListener('click', () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(window.location.href).catch(() => {});
+            }
+            const orig = shareBtn.textContent;
+            shareBtn.textContent = copiedLabel;
+            setTimeout(() => { shareBtn.textContent = orig; }, 1600);
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') window.closePost();
+        else if (e.key === 'Tab') trapFocus(modal, e);
+    });
+}
+
+window.addEventListener('popstate', () => {
+    const url = new URL(window.location);
+    const postFile = url.searchParams.get('post');
+    const modal = document.getElementById('blog-modal');
+    if (postFile) {
+        if (!modal || !modal.classList.contains('active') || currentOpenPost !== postFile) {
+            window.openPost(postFile, false);
+        }
+    } else if (modal && modal.classList.contains('active')) {
+        window.closePost(false);
+    }
+});
+
+window.openPost = async function (filename, pushHistory = true) {
+    const modal = document.getElementById('blog-modal');
+    const reader = document.getElementById('md-reader');
+    if (!modal || !reader) return;
+
+    if (typeof filename !== 'string' || !/^[a-zA-Z0-9._-]+\.md$/.test(filename) || filename.includes('..')) {
+        return;
+    }
+
+    if (closePostTimer) {
+        clearTimeout(closePostTimer);
+        closePostTimer = null;
+    }
+
+    blogModalTrigger = document.activeElement;
+    currentOpenPost = filename;
+
+    const pageLang = document.documentElement.lang || 'en';
+    const blogTitleSuffix = {
+        en: 'The Logic Log',
+        de: 'Das Logik-Logbuch',
+        it: 'Il Diario della Logica'
+    };
+
+    const loadingText = pageLang === 'de'
+        ? '<em>Lade Artikel...</em>'
+        : (pageLang === 'it' ? '<em>Caricamento articolo...</em>' : '<em>Loading article...</em>');
+
+    const errorHTML = pageLang === 'de'
+        ? '<h2>Artikel nicht gefunden</h2><p>Das angeforderte Dokument konnte nicht geladen werden.</p>'
+        : (pageLang === 'it'
+            ? '<h2>Articolo non trovato</h2><p>Impossibile caricare il documento richiesto.</p>'
+            : '<h2>Article Not Found</h2><p>Could not load the requested document.</p>');
+
+    modal.classList.add('active');
+    document.body.classList.add('no-scroll');
+    reader.innerHTML = loadingText;
+
+    const closeBtn = modal.querySelector('.close-modal');
+    if (closeBtn) setTimeout(() => closeBtn.focus(), 50);
+
+    if (pushHistory) {
+        try {
+            const url = new URL(window.location);
+            if (url.searchParams.get('post') !== filename) {
+                url.searchParams.set('post', filename);
+                window.history.pushState({}, '', url);
+            }
+        } catch {
+            // Ignore restricted history API
+        }
+    }
+
+    try {
+        const response = await fetch(`posts/${encodeURIComponent(filename)}`);
+        if (!response.ok) throw new Error('Not found');
+        const markdownText = await response.text();
+        if (currentOpenPost !== filename || !modal.classList.contains('active')) return;
+
+        if (typeof window.marked !== 'undefined' && typeof window.DOMPurify !== 'undefined') {
+            reader.innerHTML = window.DOMPurify.sanitize(window.marked.parse(markdownText));
+        } else {
+            const pre = document.createElement('pre');
+            pre.style.whiteSpace = 'pre-wrap';
+            pre.textContent = markdownText;
+            reader.innerHTML = '';
+            reader.appendChild(pre);
+        }
+
+        const matchTitle = markdownText.match(/^#\s+(.+)$/m);
+        if (matchTitle) {
+            activePageTitle = `${matchTitle[1].trim()} | ${blogTitleSuffix[pageLang] || blogTitleSuffix.en}`;
+            document.title = activePageTitle;
+        }
+    } catch {
+        if (currentOpenPost === filename) reader.innerHTML = errorHTML;
+    }
+};
+
+window.closePost = function (pushHistory = true) {
+    const modal = document.getElementById('blog-modal');
+    const reader = document.getElementById('md-reader');
+    if (!modal) return;
+
+    currentOpenPost = null;
+    modal.classList.remove('active');
+    document.body.classList.remove('no-scroll');
+
+    if (closePostTimer) clearTimeout(closePostTimer);
+    if (reader) {
+        closePostTimer = setTimeout(() => {
+            if (!modal.classList.contains('active')) reader.innerHTML = '';
+            closePostTimer = null;
+        }, 350);
+    }
+
+    activePageTitle = originalTitle;
+    document.title = originalTitle;
+
+    if (pushHistory) {
+        try {
+            const url = new URL(window.location);
+            if (url.searchParams.has('post')) {
+                url.searchParams.delete('post');
+                window.history.pushState({}, '', url);
+            }
+        } catch {
+            // Ignore
+        }
+    }
+
+    if (blogModalTrigger && typeof blogModalTrigger.focus === 'function') {
+        blogModalTrigger.focus();
+    }
+};
+
 async function initDynamicBlogFeed() {
     const grid = document.querySelector('.blog-grid');
     if (!grid) return;
 
-    const lang = document.documentElement.lang || "en";
+    const lang = document.documentElement.lang || 'en';
+    const readText = { en: 'Read Article', de: 'Artikel lesen', it: "Leggi l'articolo" }[lang] || 'Read Article';
+    const loadingText = { en: 'Loading articles...', de: 'Lade Beiträge...', it: 'Caricamento articoli...' }[lang];
+    const noscriptEl = grid.querySelector('noscript');
 
-    const readBtnTranslations = {
-        en: "Read Article",
-        de: "Artikel lesen",
-        it: "Leggi l'articolo"
-    };
-    const readText = readBtnTranslations[lang] || readBtnTranslations.en;
+    grid.innerHTML = `<div class="blog-empty-message">${loadingText}</div>`;
+    if (noscriptEl) grid.appendChild(noscriptEl);
 
-    const loadingTranslations = {
-        en: "Loading engineering insights...",
-        de: "Lade Blog-Beiträge...",
-        it: "Caricamento articoli..."
-    };
-
-    const noscriptElement = grid.querySelector('noscript');
-    grid.innerHTML = `<div class="blog-loading-message" style="grid-column: 1/-1; text-align: center; padding: 40px; font-family: monospace; font-size: 1.1rem; color: var(--text-muted);">${loadingTranslations[lang] || loadingTranslations.en}</div>`;
-    if (noscriptElement) {
-        grid.appendChild(noscriptElement);
+    function escapeHTML(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     try {
-        const response = await fetch('blog-posts.json');
-        if (!response.ok) throw new Error('Failed to load blog posts metadata.');
-        const posts = await response.json();
+        const res = await fetch('blog-posts.json');
+        if (!res.ok) throw new Error('Feed error');
+        const posts = await res.json();
+        const filtered = posts.filter(post => post.languages && post.languages.includes(lang));
 
-        const filteredPosts = posts.filter(post => post.languages && post.languages.includes(lang));
-
-        function escapeHTML(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        let cardsHTML = '';
-        filteredPosts.forEach(post => {
-            const safeId = escapeHTML(post.id);
+        grid.innerHTML = filtered.map(post => {
+            const fileId = (post.files && post.files[lang]) || post.id;
             const dateStr = (post.date && (post.date[lang] || post.date.en)) || '';
+            const readTime = (post.readTime && (post.readTime[lang] || post.readTime.en)) || '';
             const titleStr = (post.title && (post.title[lang] || post.title.en)) || '';
             const descStr = (post.description && (post.description[lang] || post.description.en)) || '';
-
             const catStr = post.category || 'General Topics';
-            cardsHTML += `
-                <a href="posts/${encodeURIComponent(post.id)}" data-post-id="${safeId}" data-category="${escapeHTML(catStr)}" class="blog-card hover-target">
-                    <span class="blog-date">${escapeHTML(dateStr)}</span>
+
+            return `
+                <a href="posts/${encodeURIComponent(fileId)}" data-post-id="${escapeHTML(fileId)}" data-category="${escapeHTML(catStr)}" class="blog-card hover-target">
+                    <div class="blog-card-meta">
+                        <span class="blog-date">${escapeHTML(dateStr)}</span>
+                        ${readTime ? `<span class="blog-read-time">${escapeHTML(readTime)}</span>` : ''}
+                    </div>
                     <h3>${escapeHTML(titleStr)}</h3>
                     <p>${escapeHTML(descStr)}</p>
-                    <span class="project-link">${readText} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                            <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg></span>
+                    <span class="project-link">${readText}
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </span>
                 </a>
             `;
-        });
+        }).join('');
 
-        grid.innerHTML = cardsHTML;
-        if (noscriptElement) {
-            grid.appendChild(noscriptElement);
-        }
+        if (noscriptEl) grid.appendChild(noscriptEl);
 
-        // Delegated click handler (avoids inline onclick string interpolation)
         if (grid.dataset.clickBound !== 'true') {
             grid.dataset.clickBound = 'true';
             grid.addEventListener('click', (e) => {
@@ -1318,271 +1133,295 @@ async function initDynamicBlogFeed() {
 
         initBlogSorting();
 
-        const urlParams = new URLSearchParams(window.location.search);
-        const postParam = urlParams.get('post');
+        const postParam = new URLSearchParams(window.location.search).get('post');
         if (postParam) {
-            window.openPost(postParam, false);
+            // Map legacy EN IDs cleanly to localized variant when opening on DE/IT blog
+            const matchedPost = posts.find(p => p.id === postParam || (p.files && Object.values(p.files).includes(postParam)));
+            const resolvedFile = (matchedPost && matchedPost.files && matchedPost.files[lang]) || postParam;
+            window.openPost(resolvedFile, false);
         }
-        prefetchBlogPosts(postParam);
-
-    } catch (error) {
-        console.error("Error loading dynamic blog feed:", error);
-        const errorTranslations = {
+    } catch {
+        const errText = {
             en: 'Could not load blog posts. Please refresh or try again later.',
-            de: 'Blog-Beiträge konnten nicht geladen werden. Bitte aktualisieren oder versuchen Sie es später erneut.',
-            it: 'Impossibile caricare gli articoli del blog. Aggiorna la pagina o riprova più tardi.'
-        };
-        grid.innerHTML = `<div class="blog-error-message" style="grid-column: 1/-1; text-align: center; padding: 40px; font-family: monospace; font-size: 1.1rem; color: #ff5555;">${errorTranslations[lang] || errorTranslations.en}</div>`;
-        if (noscriptElement) {
-            grid.appendChild(noscriptElement);
-        }
+            de: 'Blog-Beiträge konnten nicht geladen werden. Bitte aktualisieren Sie die Seite.',
+            it: 'Impossibile caricare gli articoli del blog. La prego di aggiornare la pagina.'
+        }[lang];
+        grid.innerHTML = `<div class="blog-empty-message">${errText}</div>`;
+        if (noscriptEl) grid.appendChild(noscriptEl);
     }
 }
 
-// ==========================================
-// 10. CLIENT-SIDE BLOG SORTING
-// ==========================================
 function initBlogSorting() {
     const sortSelect = document.getElementById('blogSortSelect');
     const searchInput = document.getElementById('blogSearchInput');
     const grid = document.querySelector('.blog-grid');
     if (!grid) return;
 
-    const lang = document.documentElement.lang || "en";
-    const emptyTranslations = {
-        en: "No articles match your current filter or search.",
-        de: "Keine Artikel entsprechen dem aktuellen Filter oder Suchbegriff.",
-        it: "Nessun articolo corrisponde al filtro o alla ricerca corrente."
-    };
+    const lang = document.documentElement.lang || 'en';
+    const emptyText = {
+        en: 'No articles match your current filter or search.',
+        de: 'Keine Artikel entsprechen dem aktuellen Filter oder Suchbegriff.',
+        it: 'Nessun articolo corrisponde al filtro o alla ricerca corrente.'
+    }[lang];
 
-    // Keep a copy of original card nodes in their initial manual order
     const originalCards = Array.from(grid.querySelectorAll('.blog-card'));
     const filterBtns = document.querySelectorAll('.filter-btn');
     let activeCategory = 'all';
 
-    let emptyMsgEl = grid.querySelector('.blog-empty-message');
-    if (!emptyMsgEl) {
-        emptyMsgEl = document.createElement('div');
-        emptyMsgEl.className = 'blog-empty-message';
-        emptyMsgEl.setAttribute('role', 'status');
-        emptyMsgEl.style.display = 'none';
-        emptyMsgEl.textContent = emptyTranslations[lang] || emptyTranslations.en;
-        const noscriptEl = grid.querySelector('noscript');
-        if (noscriptEl) {
-            grid.insertBefore(emptyMsgEl, noscriptEl);
-        } else {
-            grid.appendChild(emptyMsgEl);
-        }
+    let emptyEl = grid.querySelector('.blog-empty-message');
+    if (!emptyEl) {
+        emptyEl = document.createElement('div');
+        emptyEl.className = 'blog-empty-message';
+        emptyEl.setAttribute('role', 'status');
+        emptyEl.style.display = 'none';
+        emptyEl.textContent = emptyText;
+        grid.appendChild(emptyEl);
     }
 
     function applyFilters() {
         const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-        const cards = grid.querySelectorAll('.blog-card');
         let visibleCount = 0;
-
-        cards.forEach(card => {
-            const dateText = (card.querySelector('.blog-date')?.textContent || '').toLowerCase();
-            const titleText = (card.querySelector('h3')?.textContent || '').toLowerCase();
-            const descText = (card.querySelector('p')?.textContent || '').toLowerCase();
-            const categoryAttr = card.dataset.category || 'General Topics';
-
-            const matchesSearch = !query || dateText.includes(query) || titleText.includes(query) || descText.includes(query);
-
-            const matchesCategory = activeCategory === 'all' || categoryAttr === activeCategory;
-
-            if (matchesSearch && matchesCategory) {
-                card.style.display = '';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
+        grid.querySelectorAll('.blog-card').forEach(card => {
+            const text = `${card.querySelector('.blog-date')?.textContent || ''} ${card.querySelector('h3')?.textContent || ''} ${card.querySelector('p')?.textContent || ''}`.toLowerCase();
+            const matchesSearch = !query || text.includes(query);
+            const matchesCat = activeCategory === 'all' || (card.dataset.category || '') === activeCategory;
+            const show = matchesSearch && matchesCat;
+            card.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
         });
-
-        if (emptyMsgEl) {
-            emptyMsgEl.style.display = visibleCount === 0 ? '' : 'none';
-        }
+        emptyEl.style.display = visibleCount === 0 ? '' : 'none';
     }
 
-    if (filterBtns.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
-            btn.addEventListener('click', (e) => {
-                const targetBtn = e.currentTarget;
-                filterBtns.forEach(b => {
-                    b.classList.remove('active');
-                    b.setAttribute('aria-pressed', 'false');
-                });
-                targetBtn.classList.add('active');
-                targetBtn.setAttribute('aria-pressed', 'true');
-                activeCategory = targetBtn.dataset.filter || 'all';
-                applyFilters();
-            });
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const target = e.currentTarget;
+            filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+            target.classList.add('active');
+            target.setAttribute('aria-pressed', 'true');
+            activeCategory = target.dataset.filter || 'all';
+            applyFilters();
         });
-    }
+    });
 
-    // Helper to parse date strings (e.g. "May 19, 2026", "19. Mai 2026", "19. März 2026", "19 Maggio 2026") into Date objects
     function parseDate(card) {
-        const dateSpan = card.querySelector('.blog-date');
-        if (!dateSpan) return new Date(0);
-        const dateStr = dateSpan.textContent.trim();
-
+        const str = (card.querySelector('.blog-date')?.textContent || '').toLowerCase()
+            .replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/[^a-z0-9\s]/g, ' ');
         const months = {
-            // English
-            jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
-            january: 0, february: 1, march: 2, april: 3, june: 5, july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
-            // German (normalized: ä->a, ö->o, ü->u)
-            januar: 0, februar: 1, marz: 2, maerz: 2, mai: 4, juni: 5, juli: 6, oktober: 9, dezember: 11,
-            // Italian
-            gennaio: 0, febbraio: 1, marzo: 2, aprile: 3, maggio: 4, giugno: 5, luglio: 6, agosto: 7, settembre: 8, ottobre: 9, novembre: 10, dicembre: 11
+            jan: 0, january: 0, januar: 0, gennaio: 0,
+            feb: 1, february: 1, februar: 1, febbraio: 1,
+            mar: 2, march: 2, marz: 2, maerz: 2, marzo: 2,
+            apr: 3, april: 3, aprile: 3,
+            may: 4, mai: 4, maggio: 4,
+            jun: 5, june: 5, juni: 5, giugno: 5,
+            jul: 6, july: 6, juli: 6, luglio: 6,
+            aug: 7, august: 7, agosto: 7,
+            sep: 8, september: 8, settembre: 8,
+            oct: 9, october: 9, oktober: 9, ottobre: 9,
+            nov: 10, november: 10, novembre: 10,
+            dec: 11, december: 11, dezember: 11, dicembre: 11
         };
-
-        const clean = dateStr.toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/[^a-z0-9\s]/g, ' ');
-        const parts = clean.split(/\s+/).filter(Boolean);
-
-        let day = 1;
-        let month = 0;
-        let year = 1970;
-
-        // Try to identify year (usually a 4-digit number at the end or middle)
-        const yearIndex = parts.findIndex(p => /^\d{4}$/.test(p));
-        if (yearIndex !== -1) {
-            year = parseInt(parts[yearIndex], 10);
-            parts.splice(yearIndex, 1);
-        }
-
-        // Try to identify month (a word matching one of the keys)
-        const monthWord = parts.find(p => months[p] !== undefined);
-        if (monthWord) {
-            month = months[monthWord];
-            parts.splice(parts.indexOf(monthWord), 1);
-        }
-
-        // Any remaining number is probably the day
-        const dayWord = parts.find(p => /^\d{1,2}$/.test(p));
-        if (dayWord) {
-            day = parseInt(dayWord, 10);
-        }
-
+        const parts = str.split(/\s+/).filter(Boolean);
+        let year = 1970, month = 0, day = 1;
+        const yi = parts.findIndex(p => /^\d{4}$/.test(p));
+        if (yi !== -1) { year = parseInt(parts.splice(yi, 1)[0], 10); }
+        const mw = parts.find(p => months[p] !== undefined);
+        if (mw) { month = months[mw]; parts.splice(parts.indexOf(mw), 1); }
+        const dw = parts.find(p => /^\d{1,2}$/.test(p));
+        if (dw) { day = parseInt(dw, 10); }
         return new Date(year, month, day);
     }
 
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
             const val = sortSelect.value;
-            const cards = Array.from(grid.querySelectorAll('.blog-card'));
-            const anchorEl = grid.querySelector('.blog-empty-message') || grid.querySelector('noscript');
-
-            if (val === 'default') {
-                originalCards.forEach(card => {
-                    if (anchorEl) {
-                        grid.insertBefore(card, anchorEl);
-                    } else {
-                        grid.appendChild(card);
-                    }
-                });
-                applyFilters();
-                return;
-            }
-
-            cards.sort((a, b) => {
+            const ordered = val === 'default' ? [...originalCards] : Array.from(grid.querySelectorAll('.blog-card')).sort((a, b) => {
                 if (val === 'newest' || val === 'oldest') {
-                    const dateA = parseDate(a);
-                    const dateB = parseDate(b);
-                    return val === 'newest' ? dateB - dateA : dateA - dateB;
-                } else if (val === 'az' || val === 'za') {
-                    const titleA = (a.querySelector('h3')?.textContent || '').trim().toLowerCase();
-                    const titleB = (b.querySelector('h3')?.textContent || '').trim().toLowerCase();
-                    if (titleA < titleB) return val === 'az' ? -1 : 1;
-                    if (titleA > titleB) return val === 'az' ? 1 : -1;
-                    return 0;
+                    return val === 'newest' ? parseDate(b) - parseDate(a) : parseDate(a) - parseDate(b);
                 }
-                return 0;
+                const ta = (a.querySelector('h3')?.textContent || '').trim().toLowerCase();
+                const tb = (b.querySelector('h3')?.textContent || '').trim().toLowerCase();
+                return val === 'az' ? ta.localeCompare(tb) : tb.localeCompare(ta);
             });
-
-            cards.forEach(card => {
-                if (anchorEl) {
-                    grid.insertBefore(card, anchorEl);
-                } else {
-                    grid.appendChild(card);
-                }
-            });
+            ordered.forEach(card => grid.insertBefore(card, emptyEl));
             applyFilters();
         });
     }
 
     if (searchInput) {
-        searchInput.addEventListener('input', debounce(applyFilters, 150));
+        searchInput.addEventListener('input', debounce(applyFilters, 140));
     }
 }
 
 // ==========================================
-// 11. ZERO-LATENCY BLOG POST PREFETCHING
+// 10. GALLERY LIGHTBOX (AIR ANALYZER)
 // ==========================================
-function prefetchBlogPosts(skipPostId = null) {
-    // Scan all blog cards in the grid
-    const cards = document.querySelectorAll('.blog-card');
-    if (!cards.length) return;
+function initGalleryLightbox() {
+    const triggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+    if (!triggers.length) return;
 
-    const skipHref = skipPostId ? `posts/${encodeURIComponent(skipPostId)}` : null;
+    const lang = document.documentElement.lang || 'en';
+    const labels = {
+        en: { dialog: 'Image viewer', close: 'Close image', prev: 'Previous image', next: 'Next image' },
+        de: { dialog: 'Bildansicht', close: 'Bild schließen', prev: 'Vorheriges Bild', next: 'Nächstes Bild' },
+        it: { dialog: 'Visualizzatore immagini', close: 'Chiudi immagine', prev: 'Immagine precedente', next: 'Immagine successiva' }
+    }[lang] || { dialog: 'Image viewer', close: 'Close image', prev: 'Previous', next: 'Next' };
 
-    const runPrefetch = () => {
-        const existingHrefs = new Set(
-            Array.from(document.querySelectorAll('link[rel="prefetch"]')).map(l => l.getAttribute('href'))
-        );
-        cards.forEach(card => {
-            const href = card.getAttribute('href');
-            if (href && href.startsWith('posts/') && href !== skipHref && !existingHrefs.has(href)) {
-                const link = document.createElement('link');
-                link.rel = 'prefetch';
-                link.href = href;
-                link.as = 'fetch';
-                document.head.appendChild(link);
-                existingHrefs.add(href);
-            }
+    const modal = document.createElement('div');
+    modal.id = 'lightbox-modal';
+    modal.className = 'lightbox-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', labels.dialog);
+    modal.innerHTML = `
+        <button type="button" class="lightbox-btn lightbox-close" aria-label="${labels.close}">&times;</button>
+        <button type="button" class="lightbox-btn lightbox-prev" aria-label="${labels.prev}">&#8249;</button>
+        <figure class="lightbox-figure">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+            <figcaption class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-btn lightbox-next" aria-label="${labels.next}">&#8250;</button>
+    `;
+    document.body.appendChild(modal);
+
+    const imgEl = modal.querySelector('img');
+    const capEl = modal.querySelector('.lightbox-caption');
+    const closeBtn = modal.querySelector('.lightbox-close');
+    const prevBtn = modal.querySelector('.lightbox-prev');
+    const nextBtn = modal.querySelector('.lightbox-next');
+
+    let index = 0;
+    let opener = null;
+    let touchStartX = 0;
+
+    function render(i) {
+        index = (i + triggers.length) % triggers.length;
+        const img = triggers[index].querySelector('img');
+        if (!img) return;
+        imgEl.src = img.src;
+        imgEl.alt = img.alt;
+        capEl.textContent = `${img.alt} (${index + 1} / ${triggers.length})`;
+    }
+
+    function open(i, trigger) {
+        opener = trigger;
+        render(i);
+        modal.classList.add('active');
+        document.body.classList.add('no-scroll');
+        setTimeout(() => closeBtn.focus(), 40);
+    }
+
+    function close() {
+        if (!modal.classList.contains('active')) return;
+        modal.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+        if (opener && typeof opener.focus === 'function') opener.focus();
+    }
+
+    triggers.forEach((btn, i) => btn.addEventListener('click', () => open(i, btn)));
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => render(index - 1));
+    nextBtn.addEventListener('click', () => render(index + 1));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+    modal.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    modal.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 45) render(diff > 0 ? index - 1 : index + 1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowLeft') render(index - 1);
+        else if (e.key === 'ArrowRight') render(index + 1);
+        else if (e.key === 'Tab') trapFocus(modal, e);
+    });
+}
+
+// ==========================================
+// 11. PRIVACY & LEGAL NOTICE MODAL (GDPR / ITALY)
+// ==========================================
+function initPrivacyModal() {
+    const openBtn = document.getElementById('open-privacy-modal');
+    const modal = document.getElementById('privacy-modal');
+    if (!openBtn || !modal) return;
+    const closeBtn = modal.querySelector('.close-modal');
+
+    function open() {
+        modal.classList.add('active');
+        document.body.classList.add('no-scroll');
+        if (closeBtn) setTimeout(() => closeBtn.focus(), 40);
+    }
+
+    function close() {
+        if (!modal.classList.contains('active')) return;
+        modal.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+        openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', open);
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'Tab') trapFocus(modal, e);
+    });
+}
+
+// ==========================================
+// 12. PRINT RESUME DETAILS EXPANSION
+// ==========================================
+function initPrintHelpers() {
+    const openedForPrint = [];
+    window.addEventListener('beforeprint', () => {
+        openedForPrint.length = 0;
+        document.querySelectorAll('details.role-details:not([open])').forEach(d => {
+            d.setAttribute('open', '');
+            openedForPrint.push(d);
         });
-    };
-
-    // Use browser idle scheduling for zero thread obstruction
-    if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(runPrefetch);
-    } else {
-        setTimeout(runPrefetch, 2000);
-    }
+    });
+    window.addEventListener('afterprint', () => {
+        openedForPrint.forEach(d => d.removeAttribute('open'));
+        openedForPrint.length = 0;
+    });
 }
 
-// Run initializations
-const runInitializations = () => {
+// ==========================================
+// 13. BOOTSTRAP & SERVICE WORKER
+// ==========================================
+function bootApp() {
+    initThemeToggle();
+    initDynamicLinksAndDurations();
+    initScrollProgressBar();
+    initAutoHideNavAndBackToTop();
+    initScrollSpy();
+    initRevealObserver();
     initMobileNav();
-    initContactForm();
+    initCommandPalette();
+    initCursorHalo();
     initTypewriter();
+    initTiltCards();
+    initContactForm();
     initBlogModalListeners();
+    initGalleryLightbox();
+    initPrivacyModal();
+    initPrintHelpers();
 
-    // Check if we are on a blog page
-    const isBlogPage = document.querySelector('.blog-grid') !== null;
-    if (isBlogPage) {
+    if (document.querySelector('.blog-grid')) {
         initDynamicBlogFeed();
     }
-};
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', runInitializations);
-} else {
-    runInitializations();
 }
 
-// ==========================================
-// 12. SERVICE WORKER PWA REGISTRATION
-// ==========================================
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootApp);
+} else {
+    bootApp();
+}
+
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-            .then(reg => {
-                if (reg && reg.scope) {
-                    console.log('[PWA] ServiceWorker registered successfully with scope:', reg.scope);
-                }
-            })
-            .catch(err => {
-                console.warn('[PWA] ServiceWorker registration failed:', err);
-            });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
 }
