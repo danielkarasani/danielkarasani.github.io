@@ -1,20 +1,30 @@
 [
   {
-    "id": "welcome-to-browser-markdown-editor.md",
+    "id": "browser-markdown-editor-en.md",
+    "files": {
+      "en": "browser-markdown-editor-en.md",
+      "de": "browser-markdown-editor-de.md",
+      "it": "browser-markdown-editor-it.md"
+    },
+    "readTime": {
+      "en": "2 min read",
+      "de": "2 Min. Lesezeit",
+      "it": "2 min di lettura"
+    },
     "date": {
       "en": "May 19, 2026",
       "de": "19. Mai 2026",
       "it": "19 Maggio 2026"
     },
     "title": {
-      "en": "Welcome to Browser Markdown Editor!",
-      "de": "Willkommen im Browser-Markdown-Editor!",
-      "it": "Benvenuto nel Browser Markdown Editor!"
+      "en": "Why I Built a Single-File Portable Markdown Editor",
+      "de": "Warum ich einen portablen Single-File Markdown-Editor entwickelt habe",
+      "it": "Perché ho sviluppato un Editor Markdown Portatile in un Singolo File"
     },
     "description": {
-      "en": "A fast, intuitive browser-based Markdown editor for writing and previewing blog content directly in the browser.",
-      "de": "Ein neuer und intuitiver Markdown-Editor für den Browser.",
-      "it": "Un editor markdown per browser intuitivo e veloce."
+      "en": "How a zero-install, 100% client-side Markdown workspace solves note-taking friction in locked-down industrial and corporate IT environments.",
+      "de": "Wie ein installationsfreier, 100 % lokaler Markdown-Editor das Problem fehlender Admin-Rechte in Unternehmens- und Industrieumgebungen löst.",
+      "it": "Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti."
     },
     "languages": [
       "en",
@@ -25,6 +35,16 @@
   },
   {
     "id": "my-first-post.md",
+    "files": {
+      "en": "my-first-post.md",
+      "de": "ar-maintenance-de.md",
+      "it": "ar-maintenance-it.md"
+    },
+    "readTime": {
+      "en": "3 min read",
+      "de": "3 Min. Lesezeit",
+      "it": "3 min di lettura"
+    },
     "date": {
       "en": "May 15, 2026",
       "de": "15. Mai 2026",
@@ -33,12 +53,12 @@
     "title": {
       "en": "The Business Case for AR in Maintenance",
       "de": "Der wirtschaftliche Nutzen von AR in der Instandhaltung",
-      "it": "L'Utilità Economica dell'AR nella Manutenzione"
+      "it": "Il Valore Economico dell'AR nella Manutenzione"
     },
     "description": {
       "en": "Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.",
       "de": "Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten in der Lebensmittelindustrie reduziert.",
-      "it": "Esplorare come l'integrazione della Realtà Aumentata con l'IA e il Monitoraggio dello Stato riduca i tempi di inattività operativa nella produzione alimentare."
+      "it": "Esplorazione di come l'integrazione della Realtà Aumentata con l'IA e il Condition Monitoring riduca i fermi macchina nella produzione alimentare."
     },
     "languages": [
       "en",

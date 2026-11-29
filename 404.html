@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page Not Found | Daniel Karasani</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        (function(){
+            var t=null;try{t=localStorage.getItem('theme');}catch(e){}
+            if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <main class="container" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <span class="tagline">Error 404</span>
+        <h1>Page Not Found</h1>
+        <p style="max-width:520px;margin-bottom:28px;">The page you requested could not be found. / Die angeforderte Seite wurde nicht gefunden. / La pagina richiesta non è stata trovata.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+            <a href="index.html" class="btn">English Home</a>
+            <a href="index-de.html" class="btn btn-outline">Deutsch Startseite</a>
+            <a href="index-it.html" class="btn btn-outline">Italiano Home</a>
+        </div>
+    </main>
+</body>
+</html>
