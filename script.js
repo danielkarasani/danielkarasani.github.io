@@ -71,8 +71,7 @@ function trapFocus(container, e) {
 
     const hidePreloader = () => {
         if (document.body.classList.contains('loaded')) return;
-        const alreadySkipped = document.documentElement.classList.contains('preloader-skipped') ||
-            (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const alreadySkipped = document.documentElement.classList.contains('preloader-skipped');
         const elapsed = performance.now() - startTime;
         const wait = alreadySkipped ? 0 : Math.max(0, minVisibleMs - elapsed);
 
@@ -285,6 +284,28 @@ function initDynamicLinksAndDurations() {
 
 const originalTitle = document.title;
 let activePageTitle = document.title;
+
+function initDynamicTabTitle() {
+    const awayTitles = {
+        en: 'Come back! 👀',
+        de: 'Komm zurück! 👀',
+        it: 'Torna presto! 👀'
+    };
+    const awayValues = Object.values(awayTitles);
+
+    document.addEventListener('visibilitychange', () => {
+        const pageLang = document.documentElement.lang || 'en';
+        const awayTitle = awayTitles[pageLang] || awayTitles.en;
+        if (document.hidden) {
+            if (!awayValues.includes(document.title)) {
+                activePageTitle = document.title;
+            }
+            document.title = awayTitle;
+        } else {
+            document.title = activePageTitle || originalTitle;
+        }
+    });
+}
 
 // ==========================================
 // 5. MOBILE NAVIGATION DRAWER (WITH FOCUS TRAP)
@@ -637,10 +658,16 @@ function initCursorHalo() {
     let mouseX = 0, mouseY = 0, outlineX = 0, outlineY = 0;
     let isCursorActive = false;
     let isLoopRunning = false;
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointerQuery = window.matchMedia('(pointer: fine)');
 
-    const shouldEnable = () => window.innerWidth > 1140 && !reducedMotionQuery.matches && finePointerQuery.matches;
+    const shouldEnable = () => window.innerWidth > 990 && finePointerQuery.matches;
+
+    const hoverSelector = [
+        'a', 'button', 'summary', 'input', 'textarea', 'select',
+        '.hover-target', '.project-card', '.timeline-content',
+        '.edu-card', '.cert-card', '.skill-tag', '.keyword-tag',
+        '.focus-pillar-card', '.narrative-block', '.contact-box', '.hero-image'
+    ].join(', ');
 
     const deactivate = () => {
         if (!isCursorActive) return;
@@ -654,10 +681,10 @@ function initCursorHalo() {
         if (!isCursorActive) { isLoopRunning = false; return; }
         const dx = mouseX - outlineX;
         const dy = mouseY - outlineY;
-        outlineX += dx * 0.16;
-        outlineY += dy * 0.16;
+        outlineX += dx * 0.15;
+        outlineY += dy * 0.15;
         cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
-        if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        if (Math.abs(dx) < 0.12 && Math.abs(dy) < 0.12) {
             outlineX = mouseX;
             outlineY = mouseY;
             cursorOutline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0) translate(-50%, -50%)`;
@@ -690,13 +717,13 @@ function initCursorHalo() {
     window.addEventListener('resize', debounce(() => { if (!shouldEnable()) deactivate(); }, 100), { passive: true });
 
     document.addEventListener('mouseover', (e) => {
-        if (shouldEnable() && e.target instanceof Element && e.target.closest('a, button, summary, input, textarea, select, .hover-target')) {
+        if (shouldEnable() && e.target instanceof Element && e.target.closest(hoverSelector)) {
             document.body.classList.add('cursor-hover');
         }
     });
     document.addEventListener('mouseout', (e) => {
         if (!(e.target instanceof Element)) return;
-        const target = e.target.closest('a, button, summary, input, textarea, select, .hover-target');
+        const target = e.target.closest(hoverSelector);
         if (shouldEnable() && target) {
             if (e.relatedTarget instanceof Node && target.contains(e.relatedTarget)) return;
             document.body.classList.remove('cursor-hover');
@@ -711,24 +738,24 @@ function initTypewriter() {
     const pageLang = document.documentElement.lang || 'en';
     const phrases = {
         en: [
-            'Automating industrial systems.',
-            'Driving process optimization.',
-            'Enabling digital transformation.',
-            'Turning plant data into action.',
-            'Bridging technology & business.'
+            'Optimizing reality.',
+            'Automating processes.',
+            'Driving efficiency.',
+            'Transforming data.',
+            'Bridging tech & business.'
         ],
         de: [
-            'Industrielle Systeme automatisieren.',
-            'Prozesse nachhaltig optimieren.',
-            'Digitale Transformation gestalten.',
-            'Anlagendaten in Mehrwert verwandeln.',
+            'Realität optimieren.',
+            'Prozesse automatisieren.',
+            'Effizienz steigern.',
+            'Daten transformieren.',
             'Technik & Wirtschaft verbinden.'
         ],
         it: [
-            'Automatizzare i sistemi industriali.',
-            'Ottimizzare i processi produttivi.',
-            'Guidare la trasformazione digitale.',
-            'Trasformare i dati in decisioni.',
+            'Ottimizzare la realtà.',
+            'Automatizzare i processi.',
+            'Guidare l’efficienza.',
+            'Trasformare i dati.',
             'Unire tecnologia e business.'
         ]
     };
@@ -748,14 +775,14 @@ function initTypewriter() {
         charIndex += isDeleting ? -1 : 1;
         typeTarget.textContent = current.substring(0, charIndex) || '\u200B';
 
-        let delay = isDeleting ? 38 : 68;
+        let delay = isDeleting ? 42 : 76;
         if (!isDeleting && charIndex === current.length) {
-            delay = 2100;
+            delay = 2000;
             isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
             wordIndex = (wordIndex + 1) % words.length;
-            delay = 320;
+            delay = 360;
         }
         timer = setTimeout(tick, delay);
     }
@@ -792,10 +819,7 @@ function initTypewriter() {
 }
 
 function initTiltCards() {
-    if (window.matchMedia && (
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        window.matchMedia('(hover: none)').matches
-    )) {
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
         return;
     }
     document.querySelectorAll('.tilt-card').forEach(card => {
@@ -805,13 +829,13 @@ function initTiltCards() {
             if (!rect) rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -5;
-            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 5;
-            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -10;
+            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 10;
+            card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02, 1.02, 1.02)`;
         });
         card.addEventListener('mouseleave', () => {
             rect = null;
-            card.style.transform = '';
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
         });
     });
 }
@@ -1431,6 +1455,7 @@ function initPrintHelpers() {
 function bootApp() {
     initThemeToggle();
     initDynamicLinksAndDurations();
+    initDynamicTabTitle();
     initScrollProgressBar();
     initAutoHideNavAndBackToTop();
     initScrollSpy();
