@@ -56,8 +56,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=11">
+    <script src="script.js?v=11" defer></script>
 
     <script>
         (function(){
@@ -65,7 +65,7 @@ html.preloader-skipped #preloader{display:none!important}
             try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('preloader-skipped');}
+            if(skip){document.documentElement.classList.add('preloader-skipped');}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
             window.addEventListener('load',function(){setTimeout(hide,650);});
             setTimeout(hide,1400);
@@ -127,11 +127,7 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="hero-content">
             <div class="hero-text reveal active">
                 <span class="tagline">Student des Industrie- & Maschineningenieurwesens (Automation) @ unibz</span>
-                <h1>Systeme entwickeln.<br><span class="hero-headline-accent">Realität optimieren.</span></h1>
-                <div class="hero-rotator-row" aria-hidden="true">
-                    <span class="hero-rotator-prefix">//</span>
-                    <span id="typewriter" class="typing-text">Industrielle Systeme automatisieren.</span>
-                </div>
+                <h1>Systeme entwickeln.<br><span class="typing-container"><span id="typewriter" class="text-gradient typing-text">Realität optimieren.</span><span class="typing-caret" aria-hidden="true"></span></span></h1>
                 <p class="sr-only">Schwerpunkte: Industrielle Systeme automatisieren, Prozesse nachhaltig optimieren, Digitale Transformation gestalten, Anlagendaten in Mehrwert verwandeln, Technik und Wirtschaft verbinden.</p>
                 <div class="hero-pillars">
                     <span class="hero-pillar-chip">Prozessoptimierung</span>
@@ -263,11 +259,11 @@ html.preloader-skipped #preloader{display:none!important}
             <article class="timeline-item reveal">
                 <div class="timeline-date">Juli 2021 – Juli 2025 · 4 Jahre 1 Monat</div>
                 <div class="timeline-content">
-                    <a href="https://www.drschaer.com" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                    <a href="https://www.drschaer.com" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                         <div class="logo-group">
                             <img src="images/logo-schaer.webp" alt="Dr. Schär Logo" class="entity-logo" loading="lazy" width="200" height="200">
                         </div>
-                        <h3 class="entity-title">Dr. Schär</h3>
+                        <h3 class="entity-title premium-title">Dr. Schär</h3>
                     </a>
                         <div class="role-block">
                             <div class="role-header">
@@ -337,11 +333,11 @@ html.preloader-skipped #preloader{display:none!important}
             <article class="timeline-item reveal">
                 <div class="timeline-date">Feb. 2022 – Heute (<span data-duration-start="2022-02">4 Jahre 10 Monate</span>)</div>
                 <div class="timeline-content">
-                    <a href="https://idalbau.github.io/" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                    <a href="https://idalbau.github.io/" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                         <div class="logo-group">
                             <img src="images/logo-idal.webp" alt="IDAL BAU Logo" class="entity-logo logo-v-rect" loading="lazy" width="368" height="458">
                         </div>
-                        <h3 class="entity-title">IDAL BAU des Karasani Fatos</h3>
+                        <h3 class="entity-title premium-title">IDAL BAU des Karasani Fatos</h3>
                     </a>
                     <div class="role-block">
                         <div class="role-header">
@@ -369,11 +365,11 @@ html.preloader-skipped #preloader{display:none!important}
                     <h3>Technische Praktika</h3>
 
                     <div class="sub-role sub-role-first">
-                        <a href="https://www.zoeschg.it" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                        <a href="https://www.zoeschg.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
                                 <img src="images/logo-zoeschg.webp" alt="Zoeschg GmbH Logo" class="entity-logo logo-rect" loading="lazy" width="865" height="248">
                             </div>
-                            <h4 class="entity-title">Elektrotechniker (Praktikum) | Zoeschg GmbH (Electric Innovation)</h4>
+                            <h4 class="entity-title premium-title">Elektrotechniker (Praktikum) | Zoeschg GmbH (Electric Innovation)</h4>
                         </a>
                         <div class="role-header">
                             <span class="date-muted">Juli 2020 – Aug. 2020 (2 Monate) · Meran, Südtirol, Italien</span>
@@ -389,11 +385,11 @@ html.preloader-skipped #preloader{display:none!important}
                     </div>
 
                     <div class="sub-role">
-                        <a href="https://www.frigothermferrari.com" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                        <a href="https://www.frigothermferrari.com" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
                                 <img src="images/logo-frigotherm.webp" alt="Frigotherm Ferrari Logo" class="entity-logo logo-rect" loading="lazy" width="600" height="69">
                             </div>
-                            <h4 class="entity-title">Kältetechniker (Praktikum) | Frigotherm Ferrari GmbH/Srl</h4>
+                            <h4 class="entity-title premium-title">Kältetechniker (Praktikum) | Frigotherm Ferrari GmbH/Srl</h4>
                         </a>
                         <div class="role-header">
                             <span class="date-muted">Juli 2019 – Aug. 2019 (2 Monate) · Lana, Südtirol, Italien</span>
@@ -416,49 +412,53 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="container reveal">
             <h2>Ausbildung & Qualifikationen</h2>
             <div class="edu-grid">
-                <article class="edu-card tilt-card">
-                    <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo">
-                        <div class="logo-group">
-                            <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
-                            <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                <article class="edu-card tilt-card hover-target">
+                    <div class="tilt-inner">
+                        <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
+                            <div class="logo-group">
+                                <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                            </div>
+                            <div>
+                                <h3 class="entity-title premium-title">Freie Universität Bozen (unibz)</h3>
+                                <div class="edu-faculty">Fakultät für Ingenieurwesen</div>
+                            </div>
+                        </a>
+                        <span class="date">Sept. 2021 – Heute</span>
+                        <p><strong>Bachelor of Science (B.Sc., Klasse L-09)</strong> in Industrie- und Maschineningenieurwesen.</p>
+                        <p>Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0, in Kooperation mit <strong>Dr. Schär</strong>.</p>
+                        <div class="edu-coursework-title">Studieninhalte & Methoden</div>
+                        <div class="edu-coursework-chips">
+                            <span class="role-skill-pill">Automatisierungskomponenten</span><span class="role-skill-pill">Verfahrenstechnik</span><span class="role-skill-pill">Qualitätsmanagement & FMEA</span><span class="role-skill-pill">Produktionsplanung & -steuerung</span><span class="role-skill-pill">Lean Manufacturing</span><span class="role-skill-pill">Produktions- & Anlagenmanagement</span><span class="role-skill-pill">Produktionslogistik</span><span class="role-skill-pill">Konstruktion & Werkstoffe</span><span class="role-skill-pill">BWL & Marketing</span>
                         </div>
-                        <div>
-                            <h3 class="entity-title">Freie Universität Bozen (unibz)</h3>
-                            <div class="edu-faculty">Fakultät für Ingenieurwesen</div>
+                        <div class="edu-links">
+                            <a href="https://www.unibz.it/de/faculties/engineering/" target="_blank" rel="noopener noreferrer">Fakultät für Ingenieurwesen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                            <a href="https://www.youtube.com/watch?v=4fD_5m0ijCQ" target="_blank" rel="noopener noreferrer">Studiengangs-Video <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                         </div>
-                    </a>
-                    <span class="date">Sept. 2021 – Heute</span>
-                    <p><strong>Bachelor of Science (B.Sc., Klasse L-09)</strong> in Industrie- und Maschineningenieurwesen.</p>
-                    <p>Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0, in Kooperation mit <strong>Dr. Schär</strong>.</p>
-                    <div class="edu-coursework-title">Studieninhalte & Methoden</div>
-                    <div class="edu-coursework-chips">
-                        <span class="role-skill-pill">Automatisierungskomponenten</span><span class="role-skill-pill">Verfahrenstechnik</span><span class="role-skill-pill">Qualitätsmanagement & FMEA</span><span class="role-skill-pill">Produktionsplanung & -steuerung</span><span class="role-skill-pill">Lean Manufacturing</span><span class="role-skill-pill">Produktions- & Anlagenmanagement</span><span class="role-skill-pill">Produktionslogistik</span><span class="role-skill-pill">Konstruktion & Werkstoffe</span><span class="role-skill-pill">BWL & Marketing</span>
-                    </div>
-                    <div class="edu-links">
-                        <a href="https://www.unibz.it/de/faculties/engineering/" target="_blank" rel="noopener noreferrer">Fakultät für Ingenieurwesen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
-                        <a href="https://www.youtube.com/watch?v=4fD_5m0ijCQ" target="_blank" rel="noopener noreferrer">Studiengangs-Video <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
                 </article>
 
-                <article class="edu-card tilt-card">
-                    <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo">
-                        <div class="logo-group">
-                            <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                <article class="edu-card tilt-card hover-target">
+                    <div class="tilt-inner">
+                        <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
+                            <div class="logo-group">
+                                <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                            </div>
+                            <div>
+                                <h3 class="entity-title premium-title">TFO „Oskar von Miller“ Meran</h3>
+                                <div class="edu-faculty">Technologische Fachoberschule · Meran</div>
+                            </div>
+                        </a>
+                        <span class="date">2016 – 2021</span>
+                        <p><strong>Abitur / Staatliche Abschlussprüfung (Matura)</strong></p>
+                        <p>Fachrichtung Elektrotechnik und Elektronik mit Schwerpunkt <strong>Elektronik</strong> und Vertiefung <strong>Robotik / Industrieinformatik</strong>.</p>
+                        <div class="edu-coursework-title">Technische Hauptfächer</div>
+                        <div class="edu-coursework-chips">
+                            <span class="role-skill-pill">Elektronik</span><span class="role-skill-pill">Automation</span><span class="role-skill-pill">Projektierung elektr. Systeme</span><span class="role-skill-pill">PCB-Design (EAGLE)</span><span class="role-skill-pill">Informatik</span><span class="role-skill-pill">Technisches Zeichnen</span><span class="role-skill-pill">Angewandte Technologien</span><span class="role-skill-pill">Physik, Recht & Wirtschaft</span>
                         </div>
-                        <div>
-                            <h3 class="entity-title">TFO „Oskar von Miller“ Meran</h3>
-                            <div class="edu-faculty">Technologische Fachoberschule · Meran</div>
+                        <div class="edu-links">
+                            <a href="air-analyzer-de.html">Air Analyzer Matura-Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                         </div>
-                    </a>
-                    <span class="date">2016 – 2021</span>
-                    <p><strong>Abitur / Staatliche Abschlussprüfung (Matura)</strong></p>
-                    <p>Fachrichtung Elektrotechnik und Elektronik mit Schwerpunkt <strong>Elektronik</strong> und Vertiefung <strong>Robotik / Industrieinformatik</strong>.</p>
-                    <div class="edu-coursework-title">Technische Hauptfächer</div>
-                    <div class="edu-coursework-chips">
-                        <span class="role-skill-pill">Elektronik</span><span class="role-skill-pill">Automation</span><span class="role-skill-pill">Projektierung elektr. Systeme</span><span class="role-skill-pill">PCB-Design (EAGLE)</span><span class="role-skill-pill">Informatik</span><span class="role-skill-pill">Technisches Zeichnen</span><span class="role-skill-pill">Angewandte Technologien</span><span class="role-skill-pill">Physik, Recht & Wirtschaft</span>
-                    </div>
-                    <div class="edu-links">
-                        <a href="air-analyzer-de.html">Air Analyzer Matura-Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </article>
             </div>

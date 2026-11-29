@@ -1445,8 +1445,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=11">
+    <script src="script.js?v=11" defer></script>
 
     <script>
         (function(){
@@ -1454,7 +1454,7 @@ ${extraHead}
             try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('preloader-skipped');}
+            if(skip){document.documentElement.classList.add('preloader-skipped');}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
             window.addEventListener('load',function(){setTimeout(hide,650);});
             setTimeout(hide,1400);
@@ -1699,11 +1699,7 @@ ${renderNav(d, 'index')}
         <div class="hero-content">
             <div class="hero-text reveal active">
                 <span class="tagline">${d.hero.tagline}</span>
-                <h1>${d.hero.h1Line1}<br><span class="hero-headline-accent">${d.hero.h1Line2}</span></h1>
-                <div class="hero-rotator-row" aria-hidden="true">
-                    <span class="hero-rotator-prefix">//</span>
-                    <span id="typewriter" class="typing-text">${d.hero.rotatorInitial}</span>
-                </div>
+                <h1>${d.hero.h1Line1}<br><span class="typing-container"><span id="typewriter" class="text-gradient typing-text">${d.hero.h1Line2}</span><span class="typing-caret" aria-hidden="true"></span></span></h1>
                 <p class="sr-only">${d.hero.rotatorSr}</p>
                 <div class="hero-pillars">
                     ${pillarsHtml}
@@ -1767,11 +1763,11 @@ ${projectsHtml}
             <article class="timeline-item reveal">
                 <div class="timeline-date">${d.experience.schaer.totalDates}</div>
                 <div class="timeline-content">
-                    <a href="https://www.drschaer.com" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                    <a href="https://www.drschaer.com" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                         <div class="logo-group">
                             <img src="images/logo-schaer.webp" alt="Dr. Schär Logo" class="entity-logo" loading="lazy" width="200" height="200">
                         </div>
-                        <h3 class="entity-title">Dr. Schär</h3>
+                        <h3 class="entity-title premium-title">Dr. Schär</h3>
                     </a>
 ${schaerRolesHtml}
                 </div>
@@ -1780,11 +1776,11 @@ ${schaerRolesHtml}
             <article class="timeline-item reveal">
                 <div class="timeline-date">${idal.datePrefix} (<span data-duration-start="2022-02">${idal.durationFallback}</span>)</div>
                 <div class="timeline-content">
-                    <a href="https://idalbau.github.io/" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                    <a href="https://idalbau.github.io/" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                         <div class="logo-group">
                             <img src="images/logo-idal.webp" alt="IDAL BAU Logo" class="entity-logo logo-v-rect" loading="lazy" width="368" height="458">
                         </div>
-                        <h3 class="entity-title">${idal.company}</h3>
+                        <h3 class="entity-title premium-title">${idal.company}</h3>
                     </a>
                     <div class="role-block">
                         <div class="role-header">
@@ -1807,11 +1803,11 @@ ${idal.bullets.map(b => `                            <li>${b}</li>`).join('\n')}
                     <h3>${d.experience.traineeships.heading}</h3>
 
                     <div class="sub-role sub-role-first">
-                        <a href="https://www.zoeschg.it" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                        <a href="https://www.zoeschg.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
                                 <img src="images/logo-zoeschg.webp" alt="Zoeschg GmbH Logo" class="entity-logo logo-rect" loading="lazy" width="865" height="248">
                             </div>
-                            <h4 class="entity-title">${zoeschg.title}</h4>
+                            <h4 class="entity-title premium-title">${zoeschg.title}</h4>
                         </a>
                         <div class="role-header">
                             <span class="date-muted">${zoeschg.meta}</span>
@@ -1824,11 +1820,11 @@ ${zoeschg.bullets.map(b => `                            <li>${b}</li>`).join('\n
                     </div>
 
                     <div class="sub-role">
-                        <a href="https://www.frigothermferrari.com" target="_blank" rel="noopener noreferrer" class="header-with-logo">
+                        <a href="https://www.frigothermferrari.com" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
                                 <img src="images/logo-frigotherm.webp" alt="Frigotherm Ferrari Logo" class="entity-logo logo-rect" loading="lazy" width="600" height="69">
                             </div>
-                            <h4 class="entity-title">${frigo.title}</h4>
+                            <h4 class="entity-title premium-title">${frigo.title}</h4>
                         </a>
                         <div class="role-header">
                             <span class="date-muted">${frigo.meta}</span>
@@ -1848,49 +1844,53 @@ ${frigo.bullets.map(b => `                            <li>${b}</li>`).join('\n')
         <div class="container reveal">
             <h2>${d.education.heading}</h2>
             <div class="edu-grid">
-                <article class="edu-card tilt-card">
-                    <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo">
-                        <div class="logo-group">
-                            <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
-                            <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                <article class="edu-card tilt-card hover-target">
+                    <div class="tilt-inner">
+                        <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
+                            <div class="logo-group">
+                                <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                            </div>
+                            <div>
+                                <h3 class="entity-title premium-title">${d.education.unibz.name}</h3>
+                                <div class="edu-faculty">${d.education.unibz.faculty}</div>
+                            </div>
+                        </a>
+                        <span class="date">${d.education.unibz.dates}</span>
+                        <p>${d.education.unibz.degree}</p>
+                        <p>${d.education.unibz.detail}</p>
+                        <div class="edu-coursework-title">${d.education.unibz.courseworkTitle}</div>
+                        <div class="edu-coursework-chips">
+                            ${d.education.unibz.coursework.map(c => `<span class="role-skill-pill">${c}</span>`).join('')}
                         </div>
-                        <div>
-                            <h3 class="entity-title">${d.education.unibz.name}</h3>
-                            <div class="edu-faculty">${d.education.unibz.faculty}</div>
+                        <div class="edu-links">
+                            <a href="${d.education.unibz.facultyUrl}" target="_blank" rel="noopener noreferrer">${d.education.unibz.linkFaculty} ${ICONS.ext}</a>
+                            <a href="https://www.youtube.com/watch?v=4fD_5m0ijCQ" target="_blank" rel="noopener noreferrer">${d.education.unibz.linkVideo} ${ICONS.ext}</a>
                         </div>
-                    </a>
-                    <span class="date">${d.education.unibz.dates}</span>
-                    <p>${d.education.unibz.degree}</p>
-                    <p>${d.education.unibz.detail}</p>
-                    <div class="edu-coursework-title">${d.education.unibz.courseworkTitle}</div>
-                    <div class="edu-coursework-chips">
-                        ${d.education.unibz.coursework.map(c => `<span class="role-skill-pill">${c}</span>`).join('')}
-                    </div>
-                    <div class="edu-links">
-                        <a href="${d.education.unibz.facultyUrl}" target="_blank" rel="noopener noreferrer">${d.education.unibz.linkFaculty} ${ICONS.ext}</a>
-                        <a href="https://www.youtube.com/watch?v=4fD_5m0ijCQ" target="_blank" rel="noopener noreferrer">${d.education.unibz.linkVideo} ${ICONS.ext}</a>
                     </div>
                 </article>
 
-                <article class="edu-card tilt-card">
-                    <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo">
-                        <div class="logo-group">
-                            <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                <article class="edu-card tilt-card hover-target">
+                    <div class="tilt-inner">
+                        <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
+                            <div class="logo-group">
+                                <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                            </div>
+                            <div>
+                                <h3 class="entity-title premium-title">${d.education.tfo.name}</h3>
+                                <div class="edu-faculty">${d.education.tfo.faculty}</div>
+                            </div>
+                        </a>
+                        <span class="date">${d.education.tfo.dates}</span>
+                        <p>${d.education.tfo.degree}</p>
+                        <p>${d.education.tfo.detail}</p>
+                        <div class="edu-coursework-title">${d.education.tfo.courseworkTitle}</div>
+                        <div class="edu-coursework-chips">
+                            ${d.education.tfo.coursework.map(c => `<span class="role-skill-pill">${c}</span>`).join('')}
                         </div>
-                        <div>
-                            <h3 class="entity-title">${d.education.tfo.name}</h3>
-                            <div class="edu-faculty">${d.education.tfo.faculty}</div>
+                        <div class="edu-links">
+                            <a href="${d.pages.air.file}">${d.education.tfo.linkProject} ${ICONS.arrowRight}</a>
                         </div>
-                    </a>
-                    <span class="date">${d.education.tfo.dates}</span>
-                    <p>${d.education.tfo.degree}</p>
-                    <p>${d.education.tfo.detail}</p>
-                    <div class="edu-coursework-title">${d.education.tfo.courseworkTitle}</div>
-                    <div class="edu-coursework-chips">
-                        ${d.education.tfo.coursework.map(c => `<span class="role-skill-pill">${c}</span>`).join('')}
-                    </div>
-                    <div class="edu-links">
-                        <a href="${d.pages.air.file}">${d.education.tfo.linkProject} ${ICONS.arrowRight}</a>
                     </div>
                 </article>
             </div>
@@ -2162,7 +2162,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=11">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
