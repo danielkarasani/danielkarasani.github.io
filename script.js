@@ -707,13 +707,30 @@ function initCursorHalo() {
 function initTypewriter() {
     const typeTarget = document.getElementById('typewriter');
     if (!typeTarget) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const pageLang = document.documentElement.lang || 'en';
     const phrases = {
-        en: ['Process Optimization', 'Digital Transformation', 'Industrial Automation', 'Data-Driven Maintenance', 'Bridging Tech & Business'],
-        de: ['Prozessoptimierung', 'Digitale Transformation', 'Industrielle Automatisierung', 'Datenbasierte Instandhaltung', 'Technik & Wirtschaft verbinden'],
-        it: ['Ottimizzazione dei Processi', 'Trasformazione Digitale', 'Automazione Industriale', 'Manutenzione Data-Driven', 'Tecnologia e Business']
+        en: [
+            'Automating industrial systems.',
+            'Driving process optimization.',
+            'Enabling digital transformation.',
+            'Turning plant data into action.',
+            'Bridging technology & business.'
+        ],
+        de: [
+            'Industrielle Systeme automatisieren.',
+            'Prozesse nachhaltig optimieren.',
+            'Digitale Transformation gestalten.',
+            'Anlagendaten in Mehrwert verwandeln.',
+            'Technik & Wirtschaft verbinden.'
+        ],
+        it: [
+            'Automatizzare i sistemi industriali.',
+            'Ottimizzare i processi produttivi.',
+            'Guidare la trasformazione digitale.',
+            'Trasformare i dati in decisioni.',
+            'Unire tecnologia e business.'
+        ]
     };
     const words = phrases[pageLang] || phrases.en;
 
@@ -723,34 +740,54 @@ function initTypewriter() {
     let isVisible = true;
     let timer = null;
 
+    typeTarget.textContent = words[0];
+
     function tick() {
         if (!isVisible) return;
         const current = words[wordIndex];
         charIndex += isDeleting ? -1 : 1;
         typeTarget.textContent = current.substring(0, charIndex) || '\u200B';
 
-        let delay = isDeleting ? 45 : 85;
+        let delay = isDeleting ? 38 : 68;
         if (!isDeleting && charIndex === current.length) {
-            delay = 2200;
+            delay = 2100;
             isDeleting = true;
         } else if (isDeleting && charIndex === 0) {
             isDeleting = false;
             wordIndex = (wordIndex + 1) % words.length;
-            delay = 360;
+            delay = 320;
         }
         timer = setTimeout(tick, delay);
     }
 
+    function schedule(delayMs) {
+        clearTimeout(timer);
+        timer = setTimeout(tick, delayMs);
+    }
+
+    schedule(650);
+
     const hero = typeTarget.closest('.hero');
     if (hero && 'IntersectionObserver' in window) {
+        let initialObserved = true;
         const obs = new IntersectionObserver((entries) => {
-            isVisible = entries[0].isIntersecting;
-            clearTimeout(timer);
-            if (isVisible) timer = setTimeout(tick, 1800);
-        }, { threshold: 0.1 });
+            const latest = entries[entries.length - 1];
+            const nowVisible = latest.isIntersecting;
+            if (initialObserved) {
+                initialObserved = false;
+                isVisible = nowVisible;
+                if (!nowVisible) clearTimeout(timer);
+                return;
+            }
+            if (nowVisible === isVisible) return;
+            isVisible = nowVisible;
+            if (isVisible) {
+                schedule(500);
+            } else {
+                clearTimeout(timer);
+            }
+        }, { threshold: 0 });
         obs.observe(hero);
-    } else {
-        timer = setTimeout(tick, 1800);
     }
 }
 

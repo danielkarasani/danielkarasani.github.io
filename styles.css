@@ -695,8 +695,10 @@ body.dark-theme .btn:hover {
 }
 
 .typing-text {
-    border-right: 2px solid var(--accent-text);
-    padding-right: 4px;
+    display: inline-block;
+    min-height: 1.3em;
+    border-right: 2.5px solid var(--accent-text);
+    padding-right: 5px;
     animation: blink 0.8s step-end infinite;
 }
 
@@ -3035,6 +3037,19 @@ footer {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+    .typing-text {
+        animation-duration: 0.8s !important;
+        animation-iteration-count: infinite !important;
+    }
+    .btn-spinner {
+        animation-duration: 0.8s !important;
+        animation-iteration-count: infinite !important;
+    }
+    .project-image-ar::before,
+    .project-image-ar::after {
+        animation-duration: 12s !important;
+        animation-iteration-count: infinite !important;
     }
     #preloader,
     .cursor-outline {
