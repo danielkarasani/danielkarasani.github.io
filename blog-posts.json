@@ -24,30 +24,6 @@
     "category": "General Topics"
   },
   {
-    "id": "direct-publishing-integration-test.md",
-    "date": {
-      "en": "May 19, 2026",
-      "de": "19. Mai 2026",
-      "it": "19 Maggio 2026"
-    },
-    "title": {
-      "en": "Direct Publishing Integration Test",
-      "de": "Direkter Veröffentlichungs-Integrationstest",
-      "it": "Test di Pubblicazione Diretta"
-    },
-    "description": {
-      "en": "This is a live test post verifying the newly integrated GitHub client-side direct publishing pipeline.",
-      "de": "Dies ist ein Live-Test-Post, der die neu integrierte GitHub-Client-seitige direkte Veröffentlichungspipeline überprüft.",
-      "it": "Questo è un post di prova dal vivo che verifica la nuova pipeline di pubblicazione diretta lato client di GitHub."
-    },
-    "languages": [
-      "en",
-      "de",
-      "it"
-    ],
-    "category": "Off-Topic"
-  },
-  {
     "id": "my-first-post.md",
     "date": {
       "en": "May 15, 2026",

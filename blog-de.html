@@ -2,14 +2,15 @@
 <html lang="de">
 
 <head>
+    <meta charset="UTF-8">
     <!-- Performance Preconnects for Core Web Vitals -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Karasani | Industrie- und Maschineningenieurwesen Portfolio (Student)</title>
-    <meta property="og:title" content="Daniel Karasani | Industrie- und Maschineningenieurwesen Portfolio (Student)">
+    <title>Das Logik-Logbuch | Daniel Karasani</title>
+    <meta property="og:title" content="Das Logik-Logbuch | Daniel Karasani">
     <meta property="og:description" content="Technische Einblicke und Ingenieurperspektiven von Daniel Karasani.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp">
     <meta property="og:url" content="https://danielkarasani.github.io/blog-de.html">
@@ -22,6 +23,9 @@
     <link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/blog-de.html" />
     <link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/blog-it.html" /> 
     <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/blog.html" />
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
     
@@ -40,29 +44,31 @@
         gtag('js', new Date());
         gtag('config', 'G-MSX3GD41Z0');
     </script>
-    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-    
     <style id="critical-path-css">
 :root {
-    --bg-main: #fcfaf8;       
-    --bg-hero: #ece6dd;       
-    --text-dark: #2c2420;     
-    --text-muted: #5a4f48;    
-    --accent: #c89b72;        
-    --accent-hover: #b3855c;  
+    --bg-main: #fcfaf8;
+    --bg-hero: #ece6dd;
+    --text-dark: #2c2420;
+    --text-muted: #5a4f48;
+    --accent: #c89b72;
+    --accent-hover: #b3855c;
     --white: #ffffff;
-    --nav-bg: rgba(252, 250, 248, 0.7); 
+    --nav-bg: rgba(252, 250, 248, 0.7);
     --gradient-text: linear-gradient(135deg, var(--text-dark), var(--accent));
 }
-body.dark-theme, html.dark-theme body {
-    --bg-main: #1a1512;       
-    --bg-hero: #241e1a;       
-    --text-dark: #fcfaf8;     
-    --text-muted: #b5a89f;    
-    --accent: #d8b08d;        
-    --white: #241e1a;         
-    --nav-bg: rgba(26, 21, 18, 0.85); 
+html.dark-theme {
+    color-scheme: dark;
+}
+html.dark-theme, body.dark-theme, html.dark-theme body {
+    --bg-main: #1a1512;
+    --bg-hero: #241e1a;
+    --text-dark: #fcfaf8;
+    --text-muted: #b5a89f;
+    --accent: #d8b08d;
+    --white: #241e1a;
+    --nav-bg: rgba(26, 21, 18, 0.85);
 }
 body {
     background-color: var(--bg-main);
@@ -74,16 +80,19 @@ body {
     left: 0;
     width: 100%;
     height: 100vh;
-    background: var(--text-dark);
-    z-index: 9999;
+    background: #2c2420;
+    z-index: 10010;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     transition: opacity 0.8s ease, visibility 0.8s;
 }
+html.dark-theme #preloader, body.dark-theme #preloader {
+    background: #1a1512;
+}
 .loader-text {
-    color: var(--white);
+    color: #fcfaf8;
     font-family: 'Courier New', Courier, monospace;
     font-size: 1.2rem;
     letter-spacing: 2px;
@@ -96,7 +105,7 @@ body {
 .loader-bar {
     width: 250px;
     height: 2px;
-    background: rgba(255,255,255,0.2);
+    background: rgba(252, 250, 248, 0.2);
     position: relative;
     overflow: hidden;
 }
@@ -113,6 +122,9 @@ body {
     0% { width: 0%; }
     100% { width: 100%; }
 }
+html.preloader-skipped #preloader {
+    display: none !important;
+}
 .loaded #preloader {
     opacity: 0;
     visibility: hidden;
@@ -121,36 +133,48 @@ body {
 </style>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
-    <style>
-        html.preloader-skipped #preloader { display: none !important; }
-    </style>
+
+    <!-- Theme & Preloader Initializer -->
     <script>
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark-theme');
-        if (sessionStorage.getItem('preloader-completed') === 'true') {
-            document.documentElement.classList.add('preloader-skipped');
-        }
-        
-        // Failsafe: Ensure preloader always hides even if JS fails
-        function fallbackHidePreloader() {
-            var p = document.getElementById('preloader');
-            if (p && (!document.body || !document.body.classList.contains('loaded'))) {
-                p.style.opacity = '0';
-                p.style.visibility = 'hidden';
-                p.style.pointerEvents = 'none';
-                if (document.body) document.body.classList.add('loaded');
-                try { sessionStorage.setItem('preloader-completed', 'true'); } catch(e) {}
+        (function() {
+            var currentTheme = null;
+            var preloaderCompleted = false;
+            try {
+                currentTheme = localStorage.getItem('theme');
+                preloaderCompleted = sessionStorage.getItem('preloader-completed') === 'true';
+            } catch (e) {}
+            var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (currentTheme === 'dark' || (!currentTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark-theme');
             }
-        }
-        window.addEventListener('load', function() { setTimeout(fallbackHidePreloader, 2000); });
-        setTimeout(fallbackHidePreloader, 3500);
+            if (preloaderCompleted) {
+                document.documentElement.classList.add('preloader-skipped');
+            }
+
+            // Failsafe: Ensure preloader always hides even if JS fails
+            function fallbackHidePreloader() {
+                var p = document.getElementById('preloader');
+                if (p && (!document.body || !document.body.classList.contains('loaded'))) {
+                    p.style.opacity = '0';
+                    p.style.visibility = 'hidden';
+                    p.style.pointerEvents = 'none';
+                    if (document.body) document.body.classList.add('loaded');
+                    try { sessionStorage.setItem('preloader-completed', 'true'); } catch (e) {}
+                }
+            }
+            window.addEventListener('load', function() { setTimeout(fallbackHidePreloader, 2000); });
+            setTimeout(fallbackHidePreloader, 3500);
+        })();
     </script>
     <noscript>
         <style>
             #preloader { display: none !important; }
-            .reveal { opacity: 1 !important; transform: translateY(0) !important; }
+            .reveal { opacity: 1 !important; transform: translateY(0) !important; transition: none !important; }
             .cursor-dot, .cursor-outline { display: none !important; }
+            body { overflow: auto !important; }
             * { cursor: auto !important; }
-            a, button, input, textarea { cursor: pointer !important; }
+            a, button { cursor: pointer !important; }
+            input, textarea { cursor: text !important; }
 
             /* Mobile Navigation Fallback when JS is disabled */
             @media (max-width: 990px) {
@@ -196,25 +220,12 @@ body {
             }
         </style>
     </noscript>
-    
-    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
-
-    <!-- Dark Mode Theme Preference Initializer -->
-    <script>
-        (function() {
-            const currentTheme = localStorage.getItem('theme');
-            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (currentTheme === 'dark' || (!currentTheme && systemPrefersDark)) {
-                document.documentElement.classList.add('dark-theme');
-            }
-        })();
-    </script>
 </head>
 
 <body class="">
-    <script>
-        if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
-    </script>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
 
     <div id="preloader">
         <div class="loader-text">ENGINEERING-SYSTEM WIRD INITIALISIERT...</div>
@@ -236,11 +247,11 @@ body {
             </ul>
 
             <div class="lang-switcher">
-                <a href="blog.html" onclick="localStorage.setItem('lang', 'en')" class="hover-target" aria-label="Sprache auf Englisch umstellen">EN</a>
+                <a href="blog.html" class="hover-target" aria-label="Sprache auf Englisch umstellen">EN</a>
                 <span class="divider">|</span>
-                <a href="blog-de.html" onclick="localStorage.setItem('lang', 'de')" class="active hover-target" aria-label="Sprache auf Deutsch umstellen">DE</a>
+                <a href="blog-de.html" class="active hover-target" aria-label="Sprache auf Deutsch umstellen">DE</a>
                 <span class="divider">|</span>
-                <a href="blog-it.html" onclick="localStorage.setItem('lang', 'it')" class="hover-target" aria-label="Sprache auf Italienisch umstellen">IT</a>
+                <a href="blog-it.html" class="hover-target" aria-label="Sprache auf Italienisch umstellen">IT</a>
             </div>
 
             <button id="theme-toggle" class="hover-target" aria-label="Licht- und Dunkelmodus umschalten"
@@ -251,6 +262,7 @@ body {
         <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
     </nav>
 
+    <main id="main-content">
     <section class="hero case-study-hero">
         <div class="container reveal">
             <span class="tagline">Technische Einblicke &amp; Forschung</span>
@@ -260,11 +272,11 @@ body {
     </section>
 
     <section class="container reveal" style="margin-top: -60px; position: relative; z-index: 10;">
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;" class="category-filters">
-            <button class="filter-btn active hover-target" data-filter="all" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #ccc; background: transparent; color: var(--text-dark); cursor: pointer; font-weight: 500;">Alle Beiträge</button>
-            <button class="filter-btn hover-target" data-filter="Engineering & Research" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #ccc; background: transparent; color: var(--text-dark); cursor: pointer; font-weight: 500;">Engineering & Research</button>
-            <button class="filter-btn hover-target" data-filter="General Topics" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #ccc; background: transparent; color: var(--text-dark); cursor: pointer; font-weight: 500;">Allgemeine Themen</button>
-            <button class="filter-btn hover-target" data-filter="Off-Topic" style="padding: 6px 14px; border-radius: 20px; border: 1px solid #ccc; background: transparent; color: var(--text-dark); cursor: pointer; font-weight: 500;">Off-Topic</button>
+        <div class="category-filters" role="group" aria-label="Beiträge nach Kategorie filtern">
+            <button type="button" class="filter-btn active hover-target" data-filter="all" aria-pressed="true">Alle Beiträge</button>
+            <button type="button" class="filter-btn hover-target" data-filter="Engineering & Research" aria-pressed="false">Engineering &amp; Forschung</button>
+            <button type="button" class="filter-btn hover-target" data-filter="General Topics" aria-pressed="false">Allgemeine Themen</button>
+            <button type="button" class="filter-btn hover-target" data-filter="Off-Topic" aria-pressed="false">Off-Topic</button>
         </div>
         <div class="blog-controls-wrapper">
             <div class="blog-search-box hover-target">
@@ -284,6 +296,16 @@ body {
         </div>
         <div class="blog-grid">
             <noscript>
+                <a href="posts/welcome-to-browser-markdown-editor.md" class="blog-card hover-target" target="_blank" rel="noopener noreferrer">
+                    <span class="blog-date">19. Mai 2026</span>
+                    <h3>Willkommen im Browser-Markdown-Editor!</h3>
+                    <p>Ein neuer und intuitiver Markdown-Editor für den Browser.</p>
+                    <span class="project-link">Artikel lesen <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg></span>
+                </a>
                 <a href="posts/my-first-post.md" class="blog-card hover-target" target="_blank" rel="noopener noreferrer">
                     <span class="blog-date">15. Mai 2026</span>
                     <h3>Der wirtschaftliche Nutzen von AR in der Instandhaltung</h3>
@@ -298,10 +320,11 @@ body {
             </noscript>
         </div>
     </section>
+    </main>
 
-    <div id="blog-modal" class="blog-modal">
+    <div id="blog-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Blog-Artikel-Leser">
         <div class="modal-content hover-target">
-            <button class="close-modal hover-target" onclick="closePost()">&times;</button>
+            <button type="button" class="close-modal hover-target" onclick="closePost()" aria-label="Artikel schließen">&times;</button>
             <div id="md-reader">Laden...</div>
         </div>
     </div>
@@ -348,13 +371,15 @@ body {
                 <span style="display: inline-block; width: 10px; height: 10px; background-color: #4ade80; border-radius: 50%; box-shadow: 0 0 12px #4ade80;"></span>
                 Verfügbar für Projekte in Meran, Südtirol und darüber hinaus.
             </p>
-            <p style="margin-bottom: 5px; color: #ccc;">Laubengasse 254, 39012 Merano (BZ) | +39 3245808570 | daniel.karasani@gmail.com</p>
-            <p>Designed &amp; Engineered for Performance.</p>
-            <p>Erstellt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
+            <p style="margin-bottom: 5px; color: #ccc;">Laubengasse 254, 39012 Meran (BZ) | +39 3245808570 | daniel.karasani@gmail.com</p>
+            <p>Entworfen und konstruiert für höchste Leistung.</p>
+            <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Pinned Markdown Parser & HTML Sanitizer with SRI -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>
 </body>
 
 </html>
