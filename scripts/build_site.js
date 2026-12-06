@@ -6,13 +6,14 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://danielkarasani.github.io';
-const TODAY = '2026-11-29';
+const TODAY = '2026-12-06';
 
 // ============================================================================
 // CRISP MONOCHROME SVG ICONS (ZERO OS EMOJI DRIFT)
 // ============================================================================
 const ICONS = {
     search: '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+    sparkles: '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg>',
     moon: '<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
     arrowRight: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>',
     arrowUp: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>',
@@ -43,10 +44,9 @@ const AIR_SLIDES = [
 ];
 
 const AR_SLIDES = [
-    { src: 'images/ar-maintenance-concept.webp', contain: false },
-    { src: 'images/ar-maintenance-concept-2.webp', contain: false },
-    { src: 'images/ar-maintenance-concept-4.webp', contain: false },
-    { src: 'images/ar-maintenance-concept-5.webp', contain: false }
+    { src: 'images/ar-maintenance-framework.svg', contain: false },
+    { src: 'images/ar-hololens-public-domain.webp', contain: false },
+    { src: 'images/ar-automation-public-domain.webp', contain: false }
 ];
 
 // ============================================================================
@@ -62,9 +62,11 @@ const DATA = {
         preloaderText: 'INITIALIZING ENGINEERING SYSTEM...',
         navAria: 'Main navigation',
         searchAria: 'Search site (Ctrl+K)',
+        fxAria: 'Toggle visual effects (Full / Minimal)',
         themeAria: 'Toggle light and dark theme',
         menuAria: 'Toggle navigation menu',
         backToTopAria: 'Back to top',
+        highlightsAria: 'Key Highlights',
         langAria: {
             en: 'Switch language to English',
             de: 'Switch language to German',
@@ -119,7 +121,7 @@ const DATA = {
             cvLocal: 'Download CV (PDF)',
             cvCloud: 'Cloud Mirror',
             cvNote: '',
-            cvUpdated: 'Updated November 2026'
+            cvUpdated: 'CV: May 2026 · Site: Dec 2026'
         },
         highlights: [
             { value: '4+ yrs', label: 'Dual-Study Industry Experience (Dr. Schär)' },
@@ -213,7 +215,7 @@ const DATA = {
                             'Drove data-driven decision-making processes in production and maintained internal PowerBI dashboards.',
                             'Identified performance optimizations and proposed capital investments for further automation and rationalization.'
                         ],
-                        moreLabel: 'Show all 14 responsibilities',
+                        moreLabel: 'Show 6 more responsibilities (10 total)',
                         moreBullets: [
                             'Drafted cross-plant technology guidelines and standardized engineering solutions across international sites.',
                             'Optimized and stabilized production processes directly on behalf of respective plant managers.',
@@ -242,7 +244,7 @@ const DATA = {
                 durationFallback: '4 yrs 10 mos',
                 company: 'IDAL BAU of Karasani Fatos',
                 role: 'Office Assistant in Administration',
-                badges: ['Freelance', 'On-site'],
+                badges: ['Part-time', 'Family Business'],
                 meta: 'Merano, South Tyrol, Italy',
                 intro: 'Administrative office assistant in my father’s self-employed construction business, streamlining day-to-day digital operations.',
                 bullets: [
@@ -290,9 +292,9 @@ const DATA = {
                 name: 'Free University of Bolzano (unibz)',
                 faculty: 'Faculty of Engineering',
                 facultyUrl: 'https://www.unibz.it/en/faculties/engineering/',
-                dates: 'Sep 2021 – Present',
+                dates: 'Sep 2021 – Expected Mar 2027 · Dual-Study Track (4 yrs @ Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Class L-09)</strong> in Industrial and Mechanical Engineering.',
-                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus, completed in cooperation with <strong>Dr. Schär</strong>.',
+                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus — including 4 years of integrated industry engineering at <strong>Dr. Schär</strong> (2021–2025). Expected graduation: <strong>March 2027 (Spring 2027)</strong>, followed by planned Master’s studies in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien</strong>.',
                 courseworkTitle: 'Core Study Plan & Methods',
                 coursework: ['Automation Components', 'Process Engineering', 'Quality Management & FMEA', 'Production Planning & Control', 'Lean Manufacturing', 'Plant & Production Management', 'Production Logistics', 'Mechanical Design & Materials', 'Business Admin & Marketing'],
                 linkFaculty: 'Faculty of Engineering',
@@ -314,8 +316,8 @@ const DATA = {
             issuedPrefix: 'Issued',
             certs: [
                 { icon: 'globe', title: 'English C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Aug 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '25IT000321KARD010A', url: '' },
-                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k' },
+                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'View Certificate (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Jun 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italiano C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Driving License (Class B)', issuer: 'Ministry of Infrastructure and Transport (IT)', date: 'Oct 2020', id: '', url: '' },
@@ -376,10 +378,12 @@ const DATA = {
         },
         footer: {
             availability: 'Available for projects and collaborations in Merano, South Tyrol and beyond.',
-            location: 'Merano (BZ), South Tyrol, Italy · +39 324 580 8570 · daniel.karasani@gmail.com',
+            location: 'Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV',
             tagline: 'Designed & Engineered for Performance.',
             copyright: 'Built by Daniel Karasani &copy; 2026. All rights reserved.',
             privacyBtn: 'Privacy & Legal Notice',
+            privacyCloseAria: 'Close privacy notice',
+            emailLabel: 'Email',
             betaLabel: 'Beta Lab',
             privacyTitle: 'Privacy & Legal Notice',
             privacyHtml: `
@@ -403,7 +407,7 @@ const DATA = {
                 },
                 {
                     title: 'Current Focus & Next Chapter',
-                    body: 'I am currently dedicated full-time to completing my Bachelor of Science (B.Sc., Class L-09) in Industrial & Mechanical Engineering with a major in Automation at the Free University of Bolzano. My thesis investigates how Augmented Reality, AI, and Condition Monitoring can work together to reduce unplanned downtime in industrial maintenance. Looking ahead, I plan to pursue a Master’s degree to further sharpen my technological and strategic capabilities.'
+                    body: 'I am currently dedicated full-time to completing my Bachelor of Science (B.Sc., Class L-09) in Industrial & Mechanical Engineering with a major in Automation at the Free University of Bolzano, with expected graduation in <strong>March 2027 (Spring 2027)</strong>. My thesis investigates how Augmented Reality, AI, and Condition Monitoring can work together to reduce unplanned downtime in industrial maintenance. Looking ahead, I plan to pursue a Master’s degree in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien (Vienna)</strong> starting in 2027 (by Autumn 2027 at the latest).'
                 }
             ],
             ctaContact: 'Get in Touch',
@@ -441,8 +445,10 @@ const DATA = {
             s3List: [
                 '<strong>Sensirion SPS30:</strong> MCERTS-certified optical particulate matter sensor using laser scattering for highly accurate PM2.5 fine dust measurement.',
                 '<strong>Sensirion SGP30:</strong> Multi-pixel CMOSens&reg; gas sensor tracking Total Volatile Organic Compounds (TVOC) and equivalent CO<sub>2</sub> (eCO<sub>2</sub>).',
+                '<strong>Sensirion SHT85:</strong> High-precision digital temperature and relative humidity sensor communicating over I2C with ±1.5% RH and ±0.1 °C accuracy.',
                 '<strong>Freescale/NXP MPL3115A2:</strong> Piezoresistive absolute barometric pressure sensor with integrated altitude calculation over I2C.',
-                '<strong>Grove Luminance Sensor:</strong> Measures ambient light intensity, paired with a custom-calculated Rail-to-Rail operational amplifier (AD8615) scaling the 2.3V output cleanly to 5V logic.'
+                '<strong>Grove Luminance Sensor:</strong> Measures ambient light intensity, paired with a custom-calculated Rail-to-Rail operational amplifier (AD8615) scaling the 2.3V output cleanly to 5V logic.',
+                '<strong>KY-037 Acoustic Sound Sensor:</strong> Ambient noise monitoring module providing both analog signal output and threshold-triggered digital detection.'
             ],
             s4Title: 'Embedded Software & Protocol Integration',
             s4Text: 'Rather than relying on high-level C abstractions, the entire firmware for the Freescale/NXP MC9S08AW32 was engineered in pure Assembler for deterministic timing and tight hardware control:',
@@ -469,8 +475,7 @@ const DATA = {
             filters: [
                 { val: 'all', label: 'All Posts' },
                 { val: 'Engineering & Research', label: 'Engineering & Research' },
-                { val: 'General Topics', label: 'General Topics' },
-                { val: 'Off-Topic', label: 'Off-Topic' }
+                { val: 'General Topics', label: 'General Topics' }
             ],
             searchAria: 'Search blog articles',
             searchPh: 'Search articles...',
@@ -488,7 +493,7 @@ const DATA = {
             loading: 'Loading...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-en.md', date: 'May 19, 2026', title: 'Why I Built a Single-File Portable Markdown Editor', desc: 'How a zero-install, 100% client-side Markdown workspace solves note-taking friction in locked-down industrial and corporate IT environments.', cta: 'Read Article' },
-                { file: 'posts/my-first-post.md', date: 'May 15, 2026', title: 'The Business Case for AR in Maintenance', desc: 'Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.', cta: 'Read Article' }
+                { file: 'posts/my-first-post.md', date: 'May 15, 2026', title: 'The Business Case for AR in Industrial Maintenance', desc: 'Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.', cta: 'Read Article' }
             ]
         }
     },
@@ -505,9 +510,11 @@ const DATA = {
         preloaderText: 'ENGINEERING-SYSTEM WIRD INITIALISIERT...',
         navAria: 'Hauptnavigation',
         searchAria: 'Website durchsuchen (Strg+K)',
+        fxAria: 'Visuelle Effekte umschalten (Voll / Minimal)',
         themeAria: 'Licht- und Dunkelmodus umschalten',
         menuAria: 'Navigationsmenü umschalten',
         backToTopAria: 'Nach oben scrollen',
+        highlightsAria: 'Kernfakten',
         langAria: {
             en: 'Sprache auf Englisch umstellen',
             de: 'Sprache auf Deutsch umstellen',
@@ -559,10 +566,10 @@ const DATA = {
             intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code – und verliere dabei nie die unternehmerische Realität aus den Augen.',
             ctaExp: 'Erfahrung ansehen',
             ctaContact: 'Kontakt aufnehmen',
-            cvLocal: 'Lebenslauf (PDF)',
-            cvCloud: 'Cloud-Ansicht',
-            cvNote: ' (EN)',
-            cvUpdated: 'Stand: Nov. 2026'
+            cvLocal: 'Lebenslauf (PDF, EN)',
+            cvCloud: 'Cloud-Ansicht (EN)',
+            cvNote: '',
+            cvUpdated: 'CV: Mai 2026 · Website: Dez. 2026'
         },
         highlights: [
             { value: '4+ Jahre', label: 'Duale Industrieerfahrung (Dr. Schär)' },
@@ -656,7 +663,7 @@ const DATA = {
                             'Betreuung datengesteuerter Entscheidungsprozesse in der Produktion sowie Pflege interner PowerBI-Dashboards.',
                             'Aufzeigen von Leistungsoptimierungen und Erarbeiten von Investitionsvorschlägen für Automatisierung und Rationalisierung.'
                         ],
-                        moreLabel: 'Alle 14 Aufgabenbereiche anzeigen',
+                        moreLabel: '6 weitere Aufgabenbereiche anzeigen (10 gesamt)',
                         moreBullets: [
                             'Erstellen werksübergreifender Technik-Richtlinien sowie Standardisierung und Weiterentwicklung von Technologien zwischen Werken.',
                             'Optimieren und Stabilisieren von Prozessen im Auftrag des jeweiligen Werksleiters.',
@@ -685,7 +692,7 @@ const DATA = {
                 durationFallback: '4 Jahre 10 Monate',
                 company: 'IDAL BAU des Karasani Fatos',
                 role: 'Administrative Büroassistenz in der Verwaltung',
-                badges: ['Freiberuflich', 'Vor Ort'],
+                badges: ['Teilzeit', 'Familienbetrieb'],
                 meta: 'Meran, Südtirol, Italien',
                 intro: 'Administrative Büroassistenz im Familienunternehmen (Einzelunternehmen im Baugewerbe) zur effizienten digitalen Abwicklung aller Büroprozesse.',
                 bullets: [
@@ -733,9 +740,9 @@ const DATA = {
                 name: 'Freie Universität Bozen (unibz)',
                 faculty: 'Fakultät für Ingenieurwesen',
                 facultyUrl: 'https://www.unibz.it/de/faculties/engineering/',
-                dates: 'Sept. 2021 – Heute',
+                dates: 'Sept. 2021 – vorauss. März 2027 · Duales Studium (4 Jahre bei Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Klasse L-09)</strong> in Industrie- und Maschineningenieurwesen.',
-                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0, in Kooperation mit <strong>Dr. Schär</strong>.',
+                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0 — inklusive 4 Jahren integrierter Industriepraxis bei <strong>Dr. Schär</strong> (2021–2025). Voraussichtlicher Abschluss: <strong>März 2027 (Frühjahr 2027)</strong>, gefolgt vom geplanten Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong>.',
                 courseworkTitle: 'Studieninhalte & Methoden',
                 coursework: ['Automatisierungskomponenten', 'Verfahrenstechnik', 'Qualitätsmanagement & FMEA', 'Produktionsplanung & -steuerung', 'Lean Manufacturing', 'Produktions- & Anlagenmanagement', 'Produktionslogistik', 'Konstruktion & Werkstoffe', 'BWL & Marketing'],
                 linkFaculty: 'Fakultät für Ingenieurwesen',
@@ -757,8 +764,8 @@ const DATA = {
             issuedPrefix: 'Ausgestellt',
             certs: [
                 { icon: 'globe', title: 'Englisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'Aug. 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '25IT000321KARD010A', url: '' },
-                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k' },
+                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Zertifikat ansehen (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Juni 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italienisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'März 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Führerschein (Klasse B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Okt. 2020', id: '', url: '' },
@@ -819,10 +826,12 @@ const DATA = {
         },
         footer: {
             availability: 'Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.',
-            location: 'Meran (BZ), Südtirol, Italien · +39 324 580 8570 · daniel.karasani@gmail.com',
+            location: 'Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf',
             tagline: 'Entworfen und konstruiert für höchste Leistung.',
             copyright: 'Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.',
-            privacyBtn: 'Datenschutz & Impressum',
+            privacyBtn: 'Datenschutz & Rechtliche Hinweise',
+            privacyCloseAria: 'Datenschutzhinweis schließen',
+            emailLabel: 'E-Mail',
             betaLabel: 'Beta-Labor',
             privacyTitle: 'Datenschutz & Rechtliche Hinweise',
             privacyHtml: `
@@ -846,7 +855,7 @@ const DATA = {
                 },
                 {
                     title: 'Aktueller Fokus & Nächste Schritte',
-                    body: 'Derzeit widme ich mich in Vollzeit dem Abschluss meines Bachelor of Science (B.Sc., Klasse L-09) in Industrie- und Maschineningenieurwesen mit Schwerpunkt Automation an der Freien Universität Bozen. Meine Abschlussarbeit untersucht, wie Augmented Reality, KI und Condition Monitoring ungeplante Ausfallzeiten in der industriellen Instandhaltung senken können. Im Anschluss plane ich ein Masterstudium, um meine technologische und strategische Expertise weiter auszubauen.'
+                    body: 'Derzeit widme ich mich in Vollzeit dem Abschluss meines Bachelor of Science (B.Sc., Klasse L-09) in Industrie- und Maschineningenieurwesen mit Schwerpunkt Automation an der Freien Universität Bozen (voraussichtlicher Abschluss: <strong>März 2027 / Frühjahr 2027</strong>). Meine Abschlussarbeit untersucht, wie Augmented Reality, KI und Condition Monitoring ungeplante Ausfallzeiten in der industriellen Instandhaltung senken können. Im Anschluss plane ich ein Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong> mit Start im Jahr 2027 (spätestens Herbst 2027).'
                 }
             ],
             ctaContact: 'Kontakt aufnehmen',
@@ -884,8 +893,10 @@ const DATA = {
             s3List: [
                 '<strong>Sensirion SPS30:</strong> MCERTS-zertifizierter optischer Feinstaubsensor mit Laserstreuung für hochpräzise PM2.5-Messungen.',
                 '<strong>Sensirion SGP30:</strong> Multipixel-CMOSens&reg;-Gassensor zur Messung flüchtiger organischer Verbindungen (TVOC) und eCO<sub>2</sub>.',
+                '<strong>Sensirion SHT85:</strong> Hochpräziser digitaler Temperatur- und Luftfeuchtigkeitssensor über I2C mit ±1,5 % rF und ±0,1 °C Genauigkeit.',
                 '<strong>Freescale/NXP MPL3115A2:</strong> Piezoresistiver Absolutdrucksensor mit integrierter Höhenberechnung über I2C.',
-                '<strong>Grove Luminanzsensor:</strong> Misst die Umgebungshelligkeit, gekoppelt mit einem berechneten Rail-to-Rail-Operationsverstärker (AD8615) zur sauberen Skalierung von 2,3 V auf 5 V Logikpegel.'
+                '<strong>Grove Luminanzsensor:</strong> Misst die Umgebungshelligkeit, gekoppelt mit einem berechneten Rail-to-Rail-Operationsverstärker (AD8615) zur sauberen Skalierung von 2,3 V auf 5 V Logikpegel.',
+                '<strong>KY-037 Akustiksensor:</strong> Modul zur Überwachung der Umgebungsgeräusche mit analogem Signalausgang und schwellwertgesteuertem Digitalausgang.'
             ],
             s4Title: 'Embedded Software & Protokoll-Integration',
             s4Text: 'Anstelle von Hochsprachen wie C wurde die gesamte Firmware für den Freescale/NXP MC9S08AW32 vollständig in Assembler entwickelt, um deterministisches Timing und maximale Hardware-Kontrolle zu erreichen:',
@@ -912,8 +923,7 @@ const DATA = {
             filters: [
                 { val: 'all', label: 'Alle Beiträge' },
                 { val: 'Engineering & Research', label: 'Engineering & Forschung' },
-                { val: 'General Topics', label: 'Allgemeine Themen' },
-                { val: 'Off-Topic', label: 'Off-Topic' }
+                { val: 'General Topics', label: 'Allgemeine Themen' }
             ],
             searchAria: 'Blogbeiträge durchsuchen',
             searchPh: 'Artikel suchen...',
@@ -931,7 +941,7 @@ const DATA = {
             loading: 'Laden...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-de.md', date: '19. Mai 2026', title: 'Warum ich einen portablen Single-File Markdown-Editor entwickelt habe', desc: 'Wie ein installationsfreier, 100 % lokaler Markdown-Editor das Problem fehlender Admin-Rechte in Unternehmens- und Industrieumgebungen löst.', cta: 'Artikel lesen' },
-                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der Instandhaltung', desc: 'Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten reduziert.', cta: 'Artikel lesen' }
+                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung', desc: 'Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten reduziert.', cta: 'Artikel lesen' }
             ]
         }
     },
@@ -948,9 +958,11 @@ const DATA = {
         preloaderText: 'INIZIALIZZAZIONE DEL SISTEMA...',
         navAria: 'Navigazione principale',
         searchAria: 'Cerca nel sito (Ctrl+K)',
+        fxAria: 'Attiva/disattiva effetti visivi (Completo / Minimale)',
         themeAria: 'Attiva/disattiva tema chiaro e scuro',
         menuAria: 'Attiva/disattiva menu di navigazione',
-        backToTopAria: 'Torna in cima',
+        backToTopAria: 'Inizio pagina',
+        highlightsAria: 'Punti chiave',
         langAria: {
             en: 'Passa alla lingua inglese',
             de: 'Passa alla lingua tedesca',
@@ -1000,12 +1012,12 @@ const DATA = {
             pillars: ['Ottimizzazione dei Processi', 'Trasformazione Digitale', 'Analisi dei Dati', 'Ponte tra Tecnologia e Business'],
             quote: '«Il progresso inizia nella mente e si rivela nelle prestazioni.»',
             intro: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Amo la sfida tecnica di circuiti, automazione e codice, senza mai perdere di vista la realtà aziendale.',
-            ctaExp: 'Vedi Esperienza',
-            ctaContact: 'Mi contatti',
-            cvLocal: 'Scarica CV (PDF)',
-            cvCloud: 'Apri in Cloud',
-            cvNote: ' (EN)',
-            cvUpdated: 'Aggiornato: Nov. 2026'
+            ctaExp: 'Esperienza',
+            ctaContact: 'Contatti',
+            cvLocal: 'CV (PDF, EN)',
+            cvCloud: 'Versione Cloud (EN)',
+            cvNote: '',
+            cvUpdated: 'CV: Mag 2026 · Sito: Dic 2026'
         },
         highlights: [
             { value: '4+ anni', label: 'Esperienza Duale Industriale (Dr. Schär)' },
@@ -1025,7 +1037,7 @@ const DATA = {
                 { icon: 'sliders', title: 'Ottimizzazione Processi e Trasformazione Digitale' },
                 { icon: 'book', title: 'Gestione della Conoscenza' }
             ],
-            cta: 'Leggi la mia Storia'
+            cta: 'Storia Completa'
         },
         projects: {
             heading: 'Progetti in Evidenza',
@@ -1048,7 +1060,7 @@ const DATA = {
                     desc: 'Analisi della trasformazione digitale nel settore alimentare: definizione di un framework per integrare Realtà Aumentata, IA e Condition Monitoring al fine di ridurre i fermi macchina non pianificati.',
                     chip: 'AR · IA · Smart Maintenance',
                     linkHref: 'blog-it.html?post=ar-maintenance-it.md',
-                    linkLabel: 'Leggi l’Approfondimento',
+                    linkLabel: 'Approfondimento',
                     external: false
                 },
                 {
@@ -1058,7 +1070,7 @@ const DATA = {
                     desc: 'Ambiente Markdown senza installazione e 100% client-side, ideato per postazioni aziendali e industriali con policy restrittive. Anteprima live affiancata, schede, tag ed esportazione ZIP.',
                     chip: 'Vanilla JS · PWA Offline',
                     linkHref: 'browser-markdown-editor/index.html',
-                    linkLabel: 'Apri l’App Live',
+                    linkLabel: 'App Live',
                     external: true
                 }
             ]
@@ -1099,7 +1111,7 @@ const DATA = {
                             'Introduzione di processi decisionali basati sui dati in produzione e gestione delle dashboard interne PowerBI.',
                             'Individuazione di ottimizzazioni prestazionali e proposta di investimenti per automazione e razionalizzazione.'
                         ],
-                        moreLabel: 'Mostra tutte le 14 responsabilità',
+                        moreLabel: 'Mostra altre 6 responsabilità (10 totali)',
                         moreBullets: [
                             'Elaborazione di linee guida tecnologiche trasversali e standardizzazione delle tecnologie tra gli stabilimenti.',
                             'Ottimizzazione e stabilizzazione dei processi produttivi per conto dei rispettivi responsabili di stabilimento.',
@@ -1128,7 +1140,7 @@ const DATA = {
                 durationFallback: '4 anni 10 mesi',
                 company: 'IDAL BAU di Karasani Fatos',
                 role: 'Assistente Amministrativo d’Ufficio',
-                badges: ['Libero Professionista', 'In sede'],
+                badges: ['Part-time', 'Impresa Familiare'],
                 meta: 'Merano, Alto Adige, Italia',
                 intro: 'Supporto amministrativo e digitale nell’impresa edile familiare individuale, per garantire continuità operativa e precisione documentale.',
                 bullets: [
@@ -1176,9 +1188,9 @@ const DATA = {
                 name: 'Libera Università di Bolzano (unibz)',
                 faculty: 'Facoltà di Ingegneria',
                 facultyUrl: 'https://www.unibz.it/it/faculties/engineering/',
-                dates: 'Sett 2021 – Presente',
+                dates: 'Sett 2021 – Previsto Mar 2027 · Percorso Duale (4 anni in Dr. Schär)',
                 degree: '<strong>Laurea Triennale (B.Sc., Classe L-09)</strong> in Ingegneria Industriale e Meccanica.',
-                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0, in collaborazione con <strong>Dr. Schär</strong>.',
+                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0 — comprensivo di 4 anni di esperienza industriale integrata presso <strong>Dr. Schär</strong> (2021–2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.',
                 courseworkTitle: 'Piano di Studi e Metodologie',
                 coursework: ['Componenti di Automazione', 'Ingegneria di Processo', 'Qualità e FMEA', 'Programmazione e Controllo Produzione', 'Lean Manufacturing', 'Gestione Impianti e Produzione', 'Logistica Produttiva', 'Progettazione Meccanica e Materiali', 'Gestione Aziendale e Marketing'],
                 linkFaculty: 'Facoltà di Ingegneria',
@@ -1192,16 +1204,16 @@ const DATA = {
                 detail: 'Indirizzo Elettronica ed Elettrotecnica con articolazione <strong>Elettronica, Robotica e Informatica Industriale</strong>.',
                 courseworkTitle: 'Materie Tecniche Principali',
                 coursework: ['Elettronica', 'Automazione', 'Progettazione Sistemi Elettrici/Elettronici', 'PCB Design (EAGLE)', 'Informatica', 'Disegno Tecnico', 'Tecnologie Applicate', 'Fisica, Diritto ed Economia'],
-                linkProject: 'Vedi Caso di Studio Air Analyzer'
+                linkProject: 'Caso di Studio Air Analyzer'
             },
             certsHeading: 'Licenze e Certificazioni Verificate',
-            verifyLabel: 'Verifica Certificato',
+            verifyLabel: 'Certificato',
             idPrefix: 'ID Credenziale:',
             issuedPrefix: 'Rilasciato',
             certs: [
                 { icon: 'globe', title: 'Certificazione Inglese C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Ago 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '25IT000321KARD010A', url: '' },
-                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k' },
+                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Visualizza Certificato (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Giu 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Certificazione Italiano C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Patente di Guida (Categoria B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Ott 2020', id: '', url: '' },
@@ -1262,10 +1274,12 @@ const DATA = {
         },
         footer: {
             availability: 'Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.',
-            location: 'Merano (BZ), Alto Adige, Italia · +39 324 580 8570 · daniel.karasani@gmail.com',
+            location: 'Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV',
             tagline: 'Progettato e ingegnerizzato per massime prestazioni.',
             copyright: 'Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.',
             privacyBtn: 'Informativa Privacy e Note Legali',
+            privacyCloseAria: 'Chiudi informativa privacy',
+            emailLabel: 'Email',
             betaLabel: 'Laboratorio Beta',
             privacyTitle: 'Informativa Privacy e Note Legali',
             privacyHtml: `
@@ -1289,11 +1303,11 @@ const DATA = {
                 },
                 {
                     title: 'Focus Attuale e Prossimo Capitolo',
-                    body: 'Attualmente mi dedico a tempo pieno al completamento della Laurea Triennale (B.Sc., Classe L-09) in Ingegneria Industriale e Meccanica con specializzazione in Automazione presso la Libera Università di Bolzano. La mia tesi esplora l’integrazione tra Realtà Aumentata, Intelligenza Artificiale e Condition Monitoring per ridurre i fermi macchina nella manutenzione industriale. Guardando avanti, intendo proseguire con una Laurea Magistrale per affinare ulteriormente le mie competenze strategiche e tecnologiche.'
+                    body: 'Attualmente mi dedico a tempo pieno al completamento della Laurea Triennale (B.Sc., Classe L-09) in Ingegneria Industriale e Meccanica con specializzazione in Automazione presso la Libera Università di Bolzano, con laurea prevista a <strong>marzo 2027 (primavera 2027)</strong>. La mia tesi esplora l’integrazione tra Realtà Aumentata, Intelligenza Artificiale e Condition Monitoring per ridurre i fermi macchina nella manutenzione industriale. Guardando avanti, prevedo di proseguire nel 2027 (al più tardi nell’autunno 2027) con un Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien (Vienna)</strong>.'
                 }
             ],
-            ctaContact: 'Mi contatti',
-            ctaTimeline: 'Vedi Esperienza Completa'
+            ctaContact: 'Contatti',
+            ctaTimeline: 'Esperienza Completa'
         },
         airPage: {
             tagline: 'Progetto di Maturità TFO Merano · Ott 2020 – Mag 2021',
@@ -1327,8 +1341,10 @@ const DATA = {
             s3List: [
                 '<strong>Sensirion SPS30:</strong> sensore ottico certificato MCERTS a scattering laser per misurazioni altamente precise di polveri sottili PM2.5.',
                 '<strong>Sensirion SGP30:</strong> sensore di gas multi-pixel CMOSens&reg; per il monitoraggio di composti organici volatili (TVOC) ed eCO<sub>2</sub>.',
+                '<strong>Sensirion SHT85:</strong> sensore digitale ad alta precisione per temperatura e umidità relativa su bus I2C (±1,5% RH e ±0,1 °C).',
                 '<strong>Freescale/NXP MPL3115A2:</strong> sensore piezoresistivo di pressione barometrica assoluta con calcolo altitudine integrato su bus I2C.',
-                '<strong>Grove Luminance Sensor:</strong> misura l’intensità luminosa ambientale, accoppiato a un amplificatore operazionale Rail-to-Rail (AD8615) calcolato su misura per adattare l’uscita da 2,3V al livello logico 5V.'
+                '<strong>Grove Luminance Sensor:</strong> misura l’intensità luminosa ambientale, accoppiato a un amplificatore operazionale Rail-to-Rail (AD8615) calcolato su misura per adattare l’uscita da 2,3V al livello logico 5V.',
+                '<strong>Modulo Sensore Acustico KY-037:</strong> sensore per il monitoraggio del rumore ambientale con uscita analogica e rilevamento digitale a soglia.'
             ],
             s4Title: 'Software Embedded e Integrazione dei Protocolli',
             s4Text: 'Invece di affidarsi ad astrazioni di alto livello come il C, l’intero firmware per il Freescale/NXP MC9S08AW32 è stato sviluppato interamente in Assembler per ottenere controllo deterministico e massima efficienza:',
@@ -1344,8 +1360,8 @@ const DATA = {
                 '<strong>Ore di Sviluppo Documentate:</strong> progettazione, assemblaggio, firmware e documentazione hanno richiesto esattamente <strong>192 ore</strong>.',
                 '<strong>Proiezioni di Scala:</strong> il costo totale di R&amp;S per l’unità #1 è stato stimato in <strong>€3.854,77</strong>, con simulazioni di scala che mostrano una netta riduzione del costo unitario su lotti da 1.000 unità.'
             ],
-            btnLocalPdf: 'Scarica Documentazione Completa (PDF · Tedesco)',
-            btnCloudPdf: 'Apri in Cloud (pCloud)'
+            btnLocalPdf: 'Documentazione Completa (PDF · Tedesco)',
+            btnCloudPdf: 'Versione Cloud (pCloud)'
         },
         blogPage: {
             tagline: 'Approfondimenti di Ingegneria e Ricerca',
@@ -1355,8 +1371,7 @@ const DATA = {
             filters: [
                 { val: 'all', label: 'Tutti gli Articoli' },
                 { val: 'Engineering & Research', label: 'Ingegneria e Ricerca' },
-                { val: 'General Topics', label: 'Argomenti Generali' },
-                { val: 'Off-Topic', label: 'Off-Topic' }
+                { val: 'General Topics', label: 'Argomenti Generali' }
             ],
             searchAria: 'Cerca articoli del blog',
             searchPh: 'Cerca articoli...',
@@ -1373,8 +1388,8 @@ const DATA = {
             closeAria: 'Chiudi articolo',
             loading: 'Caricamento...',
             noscriptPosts: [
-                { file: 'posts/browser-markdown-editor-it.md', date: '19 Maggio 2026', title: 'Perché ho sviluppato un Editor Markdown Portatile in un Singolo File', desc: 'Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.', cta: "Leggi l'articolo" },
-                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico dell’AR nella Manutenzione', desc: 'Esplorazione di come l’integrazione della Realtà Aumentata con l’IA e il Condition Monitoring riduca i fermi macchina.', cta: "Leggi l'articolo" }
+                { file: 'posts/browser-markdown-editor-it.md', date: '19 Maggio 2026', title: 'Perché ho sviluppato un Editor Markdown Portatile in un Singolo File', desc: 'Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.', cta: 'Articolo' },
+                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale', desc: 'Esplorazione di come l’integrazione della Realtà Aumentata con l’IA e il Condition Monitoring riduca i fermi macchina.', cta: 'Articolo' }
             ]
         }
     }
@@ -1413,7 +1428,7 @@ function renderHead(d, pageKey, extraHead = '') {
         .join('\n');
 
     const langRedirect = (pageKey === 'index' && d.lang === 'en')
-        ? `            try{var sl=localStorage.getItem('lang');var q=new URLSearchParams(location.search);if(!q.has('lang')&&(sl==='de'||sl==='it')){location.replace('index-'+sl+'.html'+location.hash);return;}}catch(e){}\n`
+        ? `            try{var sl=localStorage.getItem('lang');var q=new URLSearchParams(location.search);var ref=document.referrer||'';var fromSameOrigin=ref.indexOf(location.origin+'/')===0;if(!q.has('lang')&&!fromSameOrigin&&(sl==='de'||sl==='it')){location.replace('index-'+sl+'.html'+location.hash);return;}}catch(e){}\n`
         : '';
 
     return `<!DOCTYPE html>
@@ -1461,24 +1476,25 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=12">
-    <script src="script.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="script.js?v=13" defer></script>
 
     <script>
         (function(){
-${langRedirect}            var t=null,skip=false;
-            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+${langRedirect}            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
-            window.addEventListener('load',function(){setTimeout(hide,650);});
-            setTimeout(hide,1400);
+            setTimeout(hide,1500);
         })();
     </script>
     <noscript>
         <style>
-            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
             .project-slideshow .project-slide:first-child{opacity:1!important}
             @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
@@ -1506,7 +1522,7 @@ function renderNav(d, pageKey) {
     }).join('\n');
 
     const langLinks = ['en', 'de', 'it'].map((code, i) => {
-        const target = DATA[code].pages[pageKey].file;
+        const target = (code === 'en' && pageKey === 'index') ? 'index.html?lang=en' : DATA[code].pages[pageKey].file;
         const isCur = code === d.lang;
         const cls = isCur ? ' class="active" aria-current="true"' : '';
         const sep = i < 2 ? '\n                <span class="divider" aria-hidden="true">|</span>' : '';
@@ -1523,7 +1539,6 @@ function renderNav(d, pageKey) {
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
-    <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-outline" aria-hidden="true"></div>
 
     <nav aria-label="${d.navAria}">
@@ -1537,6 +1552,7 @@ ${navItems}
 ${langLinks}
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="${d.searchAria}">${ICONS.search}</button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="${d.fxAria}" title="${d.fxAria}" aria-pressed="true">${ICONS.sparkles}</button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="${d.themeAria}" aria-pressed="false">${ICONS.moon}</button>
                 <button type="button" class="hamburger-menu" aria-label="${d.menuAria}" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -1552,8 +1568,7 @@ function renderFooter(d, extraBeforeBodyClose = '') {
         <div class="social-links">
             <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer">${ICONS.linkedin} LinkedIn</a>
             <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer">${ICONS.github} GitHub</a>
-            <a href="mailto:daniel.karasani@gmail.com">${ICONS.mail} Email</a>
-            <a href="https://wa.me/393245808570" class="whatsapp-link" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp} WhatsApp</a>
+            <a href="mailto:daniel.karasani@gmail.com">${ICONS.mail} ${d.footer.emailLabel}</a>
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>${d.footer.availability}</p>
@@ -1573,7 +1588,7 @@ function renderFooter(d, extraBeforeBodyClose = '') {
     <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="${d.footer.privacyTitle}">
         <div class="modal-content">
             <div class="modal-toolbar">
-                <button type="button" class="close-modal" aria-label="${d.blogPage.closeAria}">&times;</button>
+                <button type="button" class="close-modal" aria-label="${d.footer.privacyCloseAria}">&times;</button>
             </div>
             <h2>${d.footer.privacyTitle}</h2>
             ${d.footer.privacyHtml}
@@ -1594,9 +1609,9 @@ function renderProjectVisual(pr, extraId = '') {
             return `                    <div class="${cls}" style="background-image: url('${s.src}');"></div>`;
         }).join('\n');
         const idAttr = extraId ? ` id="${extraId}"` : '';
-        return `                <div${idAttr} class="project-image project-slideshow" data-interval="3600">\n${slidesHtml}\n                </div>`;
+        return `                <div${idAttr} class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="${pr.title}">\n${slidesHtml}\n                </div>`;
     }
-    return `                <div class="project-image" style="background-image: url('${pr.bgImg}');"></div>`;
+    return `                <div class="project-image" style="background-image: url('${pr.bgImg}');" role="img" aria-label="${pr.title}"></div>`;
 }
 
 function buildIndexPage(d) {
@@ -1611,7 +1626,6 @@ function buildIndexPage(d) {
         email: 'mailto:daniel.karasani@gmail.com',
         affiliation: { '@type': 'CollegeOrUniversity', name: d.education.unibz.name },
         alumniOf: [
-            { '@type': 'CollegeOrUniversity', name: d.education.unibz.name },
             { '@type': 'EducationalOrganization', name: d.education.tfo.name }
         ],
         knowsLanguage: ['de', 'it', 'en'],
@@ -1691,7 +1705,7 @@ ${bullets}
     const certsHtml = d.education.certs.map(c => {
         const idLine = c.id ? `<span class="cert-id">${d.education.idPrefix} ${c.id}</span>` : '';
         const verify = c.url
-            ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">${d.education.verifyLabel} ${ICONS.ext}</a>`
+            ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">${c.linkLabel || d.education.verifyLabel} ${ICONS.ext}</a>`
             : '';
         return `                <article class="cert-card">
                     <div class="cert-card-head">
@@ -1753,7 +1767,7 @@ ${renderNav(d, 'index')}
         </div>
     </section>
 
-    <section class="highlights-strip" aria-label="Key Highlights">
+    <section class="highlights-strip" aria-label="${d.highlightsAria}">
         <div class="highlights-grid">
 ${highlightsHtml}
         </div>
@@ -1879,8 +1893,8 @@ ${frigo.bullets.map(b => `                            <li>${b}</li>`).join('\n')
                     <div class="tilt-inner">
                         <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
-                                <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
-                                <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                                <img src="images/logo-unibz.webp" alt="${d.education.unibz.name} Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                <img src="images/logo-unibz-engineering.webp" alt="unibz ${d.education.unibz.faculty} Logo" class="entity-logo" loading="lazy" width="521" height="521">
                             </div>
                             <div>
                                 <h3 class="entity-title premium-title">${d.education.unibz.name}</h3>
@@ -1905,7 +1919,7 @@ ${frigo.bullets.map(b => `                            <li>${b}</li>`).join('\n')
                     <div class="tilt-inner">
                         <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
-                                <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                                <img src="images/logo-tfo.webp" alt="${d.education.tfo.name} Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
                             </div>
                             <div>
                                 <h3 class="entity-title premium-title">${d.education.tfo.name}</h3>
@@ -2207,23 +2221,24 @@ function buildBetaPage() {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=12">
-    <script src="script.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="script.js?v=13" defer></script>
     <script>
         (function(){
-            var t=null,skip=false;
-            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
-            window.addEventListener('load',function(){setTimeout(hide,650);});
-            setTimeout(hide,1400);
+            setTimeout(hide,1500);
         })();
     </script>
     <noscript>
         <style>
-            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
             .project-slideshow .project-slide:first-child{opacity:1!important}
         </style>
@@ -2239,7 +2254,6 @@ function buildBetaPage() {
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
-    <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-outline" aria-hidden="true"></div>
 
     <nav aria-label="Beta Lab navigation">
@@ -2261,6 +2275,7 @@ function buildBetaPage() {
                     <a href="index-it.html" data-lang="it" aria-label="Switch language to Italian">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Search site (Ctrl+K)">${ICONS.search}</button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="${d.fxAria}" title="${d.fxAria}" aria-pressed="true">${ICONS.sparkles}</button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Toggle light and dark theme" aria-pressed="false">${ICONS.moon}</button>
                 <button type="button" class="hamburger-menu" aria-label="Toggle navigation menu" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -2434,12 +2449,12 @@ ${galleryHtml}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">prefers-reduced-motion</div>
                         <div id="tel-motion" class="beta-telemetry-val">Detecting...</div>
-                        <div class="beta-telemetry-note">Animations remain active in Firefox RFP / corporate OS modes.</div>
+                        <div class="beta-telemetry-note">Honors OS reduced-motion by default, overrideable anytime via the header Effects button.</div>
                     </div>
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Saved Language (#2)</div>
                         <div id="tel-lang" class="beta-telemetry-val">Detecting...</div>
-                        <div class="beta-telemetry-note">Auto-redirects <code>index.html</code> to DE or IT when set.</div>
+                        <div class="beta-telemetry-note">Auto-redirects external visits on <code>index.html</code> to DE or IT when set.</div>
                     </div>
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Service Worker Cache</div>
@@ -2496,10 +2511,10 @@ function build404Page() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 — Page Not Found | Daniel Karasani</title>
     <meta name="robots" content="noindex">
-    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
-    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="/styles.css?v=13">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
@@ -2515,9 +2530,9 @@ function build404Page() {
         <h1>Page Not Found</h1>
         <p style="max-width:520px;margin-bottom:28px;">The page you requested could not be found. / Die angeforderte Seite wurde nicht gefunden. / La pagina richiesta non è stata trovata.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-            <a href="index.html?lang=en" class="btn">English Home</a>
-            <a href="index-de.html" class="btn btn-outline">Deutsch Startseite</a>
-            <a href="index-it.html" class="btn btn-outline">Italiano Home</a>
+            <a href="/index.html?lang=en" class="btn">English Home</a>
+            <a href="/index-de.html" class="btn btn-outline">Deutsch Startseite</a>
+            <a href="/index-it.html" class="btn btn-outline">Italiano Home</a>
         </div>
     </main>
 </body>

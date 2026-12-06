@@ -8,7 +8,8 @@ const HTML_FILES = [
     'about.html', 'about-de.html', 'about-it.html',
     'air-analyzer.html', 'air-analyzer-de.html', 'air-analyzer-it.html',
     'blog.html', 'blog-de.html', 'blog-it.html',
-    'beta.html'
+    'beta.html',
+    '404.html'
 ];
 
 function checkIntegrity() {
@@ -78,7 +79,8 @@ function checkIntegrity() {
             // Handle fragments & query strings
             const [urlWithQuery, hashPart] = href.split('#');
             const [urlPart, queryPart] = urlWithQuery.split('?');
-            const targetFile = urlPart === '' ? file : urlPart;
+            const normalizedUrl = urlPart.replace(/^\/+/, '');
+            const targetFile = normalizedUrl === '' ? (urlPart.startsWith('/') ? 'index.html' : file) : normalizedUrl;
 
             // Resolve target file path
             const targetPath = path.join(WORKSPACE_DIR, targetFile);
@@ -126,8 +128,8 @@ function checkIntegrity() {
                 continue;
             }
 
-            // Resolve image path (strip query/hash if any)
-            const cleanSrc = src.split(/[?#]/)[0];
+            // Resolve image path (strip query/hash and leading slash if any)
+            const cleanSrc = src.split(/[?#]/)[0].replace(/^\/+/, '');
             const imagePath = path.join(WORKSPACE_DIR, cleanSrc);
             if (!fs.existsSync(imagePath)) {
                 console.error(`  ❌ Broken Asset: src="${src}" -> File does not exist!`);
@@ -144,7 +146,7 @@ function checkIntegrity() {
             if (imgUrl.startsWith('http://') || imgUrl.startsWith('https://') || imgUrl.startsWith('//') || imgUrl.startsWith('data:')) {
                 continue;
             }
-            const cleanUrl = imgUrl.split(/[?#]/)[0];
+            const cleanUrl = imgUrl.split(/[?#]/)[0].replace(/^\/+/, '');
             const imgPath = path.join(WORKSPACE_DIR, cleanUrl);
             if (!fs.existsSync(imgPath)) {
                 console.error(`  ❌ Broken Background Image in CSS/Style: url("${imgUrl}") -> File does not exist!`);
@@ -249,6 +251,19 @@ function checkIntegrity() {
                         console.error(`  ❌ Broken blog-posts.json post: "posts/${post.id}" -> File does not exist!`);
                         blogErrors++;
                         totalErrors++;
+                    }
+                    if (post.files && typeof post.files === 'object') {
+                        for (const langKey of ['en', 'de', 'it']) {
+                            const variant = post.files[langKey];
+                            if (variant) {
+                                const variantPath = path.join(WORKSPACE_DIR, 'posts', String(variant));
+                                if (!fs.existsSync(variantPath)) {
+                                    console.error(`  ❌ Broken blog-posts.json variant (${langKey}): "posts/${variant}" -> File does not exist!`);
+                                    blogErrors++;
+                                    totalErrors++;
+                                }
+                            }
+                        }
                     }
                 }
             }

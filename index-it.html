@@ -40,7 +40,7 @@
     <link rel="prefetch" href="index.html">
     <link rel="prefetch" href="index-de.html">
     <link rel="preload" href="images/daniel-karasani-industrial-engineer.webp" as="image" type="image/webp">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Karasani","jobTitle":"Studente di Ingegneria Industriale e Meccanica (Automazione) @ unibz","description":"Portfolio di Daniel Karasani — Studente di Ingegneria Industriale e Meccanica (Automazione) presso la unibz, specializzato in Ottimizzazione dei Processi, Trasformazione Digitale, sistemi EAM e Analisi dei Dati.","url":"https://danielkarasani.github.io/index-it.html","image":"https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp","email":"mailto:daniel.karasani@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Libera Università di Bolzano (unibz)"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Libera Università di Bolzano (unibz)"},{"@type":"EducationalOrganization","name":"Istituto Tecnologico “Oskar von Miller” Merano"}],"knowsLanguage":["de","it","en"],"knowsAbout":["Industrial Engineering","Automation","Process Optimization","Digital Transformation","Data Analysis","EAM Software","PowerBI","FMEA","Lean Six Sigma"],"address":{"@type":"PostalAddress","addressLocality":"Merano","addressRegion":"Alto Adige","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/daniel-karasani","https://github.com/danielkarasani"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Karasani","jobTitle":"Studente di Ingegneria Industriale e Meccanica (Automazione) @ unibz","description":"Portfolio di Daniel Karasani — Studente di Ingegneria Industriale e Meccanica (Automazione) presso la unibz, specializzato in Ottimizzazione dei Processi, Trasformazione Digitale, sistemi EAM e Analisi dei Dati.","url":"https://danielkarasani.github.io/index-it.html","image":"https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp","email":"mailto:daniel.karasani@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Libera Università di Bolzano (unibz)"},"alumniOf":[{"@type":"EducationalOrganization","name":"Istituto Tecnologico “Oskar von Miller” Merano"}],"knowsLanguage":["de","it","en"],"knowsAbout":["Industrial Engineering","Automation","Process Optimization","Digital Transformation","Data Analysis","EAM Software","PowerBI","FMEA","Lean Six Sigma"],"address":{"@type":"PostalAddress","addressLocality":"Merano","addressRegion":"Alto Adige","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/daniel-karasani","https://github.com/danielkarasani"]}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -56,24 +56,25 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=12">
-    <script src="script.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="script.js?v=13" defer></script>
 
     <script>
         (function(){
-            var t=null,skip=false;
-            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
-            window.addEventListener('load',function(){setTimeout(hide,650);});
-            setTimeout(hide,1400);
+            setTimeout(hide,1500);
         })();
     </script>
     <noscript>
         <style>
-            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
             .project-slideshow .project-slide:first-child{opacity:1!important}
             @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
@@ -90,7 +91,6 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
-    <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-outline" aria-hidden="true"></div>
 
     <nav aria-label="Navigazione principale">
@@ -107,13 +107,14 @@ html.preloader-skipped #preloader{display:none!important}
             </ul>
             <div class="nav-utilities">
                 <div class="lang-switcher">
-                <a href="index.html" data-lang="en" aria-label="Passa alla lingua inglese">EN</a>
+                <a href="index.html?lang=en" data-lang="en" aria-label="Passa alla lingua inglese">EN</a>
                 <span class="divider" aria-hidden="true">|</span>
                 <a href="index-de.html" data-lang="de" aria-label="Passa alla lingua tedesca">DE</a>
                 <span class="divider" aria-hidden="true">|</span>
                 <a href="index-it.html" data-lang="it" class="active" aria-current="true" aria-label="Passa alla lingua italiana">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Cerca nel sito (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva effetti visivi (Completo / Minimale)" title="Attiva/disattiva effetti visivi (Completo / Minimale)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva tema chiaro e scuro" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
                 <button type="button" class="hamburger-menu" aria-label="Attiva/disattiva menu di navigazione" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -139,13 +140,13 @@ html.preloader-skipped #preloader{display:none!important}
                 <p class="quote">«Il progresso inizia nella mente e si rivela nelle prestazioni.»</p>
                 <p>Opero all’incrocio tra elettronica, digitalizzazione ed economia. Amo la sfida tecnica di circuiti, automazione e codice, senza mai perdere di vista la realtà aziendale.</p>
                 <div class="hero-buttons-container">
-                    <a href="#experience" class="btn">Vedi Esperienza</a>
-                    <a href="#contact" class="btn btn-outline">Mi contatti</a>
+                    <a href="#experience" class="btn">Esperienza</a>
+                    <a href="#contact" class="btn btn-outline">Contatti</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Scarica CV (PDF) (EN)</a>
-                    <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Apri in Cloud (EN)</a>
-                    <span class="hero-cv-updated">Aggiornato: Nov. 2026</span>
+                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> CV (PDF, EN)</a>
+                    <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Versione Cloud (EN)</a>
+                    <span class="hero-cv-updated">CV: Mag 2026 · Sito: Dic 2026</span>
                 </div>
             </div>
             <div class="hero-image reveal active">
@@ -154,7 +155,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
     </section>
 
-    <section class="highlights-strip" aria-label="Key Highlights">
+    <section class="highlights-strip" aria-label="Punti chiave">
         <div class="highlights-grid">
             <div class="highlight-metric">
                 <span class="highlight-value">4+ anni</span>
@@ -203,7 +204,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </div>
             <div style="margin-top: 34px;">
-                <a href="about-it.html" class="btn">Leggi la mia Storia</a>
+                <a href="about-it.html" class="btn">Storia Completa</a>
             </div>
         </div>
     </section>
@@ -214,7 +215,7 @@ html.preloader-skipped #preloader{display:none!important}
             <p class="section-lead">Dalla progettazione elettronica e PCB su misura alla ricerca sulla Realtà Aumentata industriale, fino ad applicazioni web orientate alla privacy.</p>
             <div class="projects-grid">
             <article class="project-card">
-                <div class="project-image project-slideshow" data-interval="3600">
+                <div class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="Air Analyzer: Qualità dell’Aria">
                     <div class="project-slide active" style="background-image: url('images/air-analyzer-real-front.webp');"></div>
                     <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-pcb-main.webp');"></div>
                     <div class="project-slide" style="background-image: url('images/air-analyzer-real-angle.webp');"></div>
@@ -231,11 +232,10 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image project-slideshow" data-interval="3600">
-                    <div class="project-slide active" style="background-image: url('images/ar-maintenance-concept.webp');"></div>
-                    <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-2.webp');"></div>
-                    <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-4.webp');"></div>
-                    <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-5.webp');"></div>
+                <div class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="AR nella Manutenzione Industriale">
+                    <div class="project-slide active" style="background-image: url('images/ar-maintenance-framework.svg');"></div>
+                    <div class="project-slide" style="background-image: url('images/ar-hololens-public-domain.webp');"></div>
+                    <div class="project-slide" style="background-image: url('images/ar-automation-public-domain.webp');"></div>
                 </div>
                 <div class="project-content">
                     <span class="project-tagline">Ricerca di Tesi · In corso</span>
@@ -243,19 +243,19 @@ html.preloader-skipped #preloader{display:none!important}
                     <p>Analisi della trasformazione digitale nel settore alimentare: definizione di un framework per integrare Realtà Aumentata, IA e Condition Monitoring al fine di ridurre i fermi macchina non pianificati.</p>
                     <div class="project-footer">
                         <span class="project-chip">AR · IA · Smart Maintenance</span>
-                        <a href="blog-it.html?post=ar-maintenance-it.md" class="project-link">Leggi l’Approfondimento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <a href="blog-it.html?post=ar-maintenance-it.md" class="project-link">Approfondimento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image" style="background-image: url('images/markdown-editor-preview.webp');"></div>
+                <div class="project-image" style="background-image: url('images/markdown-editor-preview.webp');" role="img" aria-label="Editor Markdown Portatile"></div>
                 <div class="project-content">
                     <span class="project-tagline">Web App Open-Source · PWA Single-File</span>
                     <h3>Editor Markdown Portatile</h3>
                     <p>Ambiente Markdown senza installazione e 100% client-side, ideato per postazioni aziendali e industriali con policy restrittive. Anteprima live affiancata, schede, tag ed esportazione ZIP.</p>
                     <div class="project-footer">
                         <span class="project-chip">Vanilla JS · PWA Offline</span>
-                        <a href="browser-markdown-editor/index.html" class="project-link" target="_blank" rel="noopener noreferrer">Apri l’App Live <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="browser-markdown-editor/index.html" class="project-link" target="_blank" rel="noopener noreferrer">App Live <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
                 </div>
             </article>
@@ -313,7 +313,7 @@ html.preloader-skipped #preloader{display:none!important}
                                 <li>Individuazione di ottimizzazioni prestazionali e proposta di investimenti per automazione e razionalizzazione.</li>
                             </ul>
                             <details class="role-details">
-                                <summary>Mostra tutte le 14 responsabilità</summary>
+                                <summary>Mostra altre 6 responsabilità (10 totali)</summary>
                                 <ul>
                                     <li>Elaborazione di linee guida tecnologiche trasversali e standardizzazione delle tecnologie tra gli stabilimenti.</li>
                                     <li>Ottimizzazione e stabilizzazione dei processi produttivi per conto dei rispettivi responsabili di stabilimento.</li>
@@ -353,7 +353,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="role-block">
                         <div class="role-header">
                             <h4>Assistente Amministrativo d’Ufficio</h4>
-                            <div class="role-badges"><span class="role-badge">Libero Professionista</span><span class="role-badge">In sede</span></div>
+                            <div class="role-badges"><span class="role-badge">Part-time</span><span class="role-badge">Impresa Familiare</span></div>
                         </div>
                         <span class="date-muted">Merano, Alto Adige, Italia</span>
                         <p>Supporto amministrativo e digitale nell’impresa edile familiare individuale, per garantire continuità operativa e precisione documentale.</p>
@@ -427,17 +427,17 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="tilt-inner">
                         <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
-                                <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
-                                <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                                <img src="images/logo-unibz.webp" alt="Libera Università di Bolzano (unibz) Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                <img src="images/logo-unibz-engineering.webp" alt="unibz Facoltà di Ingegneria Logo" class="entity-logo" loading="lazy" width="521" height="521">
                             </div>
                             <div>
                                 <h3 class="entity-title premium-title">Libera Università di Bolzano (unibz)</h3>
                                 <div class="edu-faculty">Facoltà di Ingegneria</div>
                             </div>
                         </a>
-                        <span class="date">Sett 2021 – Presente</span>
+                        <span class="date">Sett 2021 – Previsto Mar 2027 · Percorso Duale (4 anni in Dr. Schär)</span>
                         <p><strong>Laurea Triennale (B.Sc., Classe L-09)</strong> in Ingegneria Industriale e Meccanica.</p>
-                        <p>Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0, in collaborazione con <strong>Dr. Schär</strong>.</p>
+                        <p>Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0 — comprensivo di 4 anni di esperienza industriale integrata presso <strong>Dr. Schär</strong> (2021–2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.</p>
                         <div class="edu-coursework-title">Piano di Studi e Metodologie</div>
                         <div class="edu-coursework-chips">
                             <span class="role-skill-pill">Componenti di Automazione</span><span class="role-skill-pill">Ingegneria di Processo</span><span class="role-skill-pill">Qualità e FMEA</span><span class="role-skill-pill">Programmazione e Controllo Produzione</span><span class="role-skill-pill">Lean Manufacturing</span><span class="role-skill-pill">Gestione Impianti e Produzione</span><span class="role-skill-pill">Logistica Produttiva</span><span class="role-skill-pill">Progettazione Meccanica e Materiali</span><span class="role-skill-pill">Gestione Aziendale e Marketing</span>
@@ -453,7 +453,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="tilt-inner">
                         <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
-                                <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                                <img src="images/logo-tfo.webp" alt="Istituto Tecnologico “Oskar von Miller” Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
                             </div>
                             <div>
                                 <h3 class="entity-title premium-title">Istituto Tecnologico “Oskar von Miller” Merano</h3>
@@ -468,7 +468,7 @@ html.preloader-skipped #preloader{display:none!important}
                             <span class="role-skill-pill">Elettronica</span><span class="role-skill-pill">Automazione</span><span class="role-skill-pill">Progettazione Sistemi Elettrici/Elettronici</span><span class="role-skill-pill">PCB Design (EAGLE)</span><span class="role-skill-pill">Informatica</span><span class="role-skill-pill">Disegno Tecnico</span><span class="role-skill-pill">Tecnologie Applicate</span><span class="role-skill-pill">Fisica, Diritto ed Economia</span>
                         </div>
                         <div class="edu-links">
-                            <a href="air-analyzer-it.html">Vedi Caso di Studio Air Analyzer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                            <a href="air-analyzer-it.html">Caso di Studio Air Analyzer <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                         </div>
                     </div>
                 </article>
@@ -488,7 +488,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <span class="cert-id">ID Credenziale: QvtSslDJQVm-1PUg1i5puQ</span>
                     <div class="cert-meta-row">
                         <span>Rilasciato: Ago 2025</span>
-                        <a href="https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Verifica Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
                 </article>
                 <article class="cert-card">
@@ -499,7 +499,7 @@ html.preloader-skipped #preloader{display:none!important}
                             <div class="cert-issuer">IELTS Official</div>
                         </div>
                     </div>
-                    <span class="cert-id">ID Credenziale: 25IT000321KARD010A</span>
+                    
                     <div class="cert-meta-row">
                         <span>Rilasciato: Mag 2025</span>
                         
@@ -516,7 +516,7 @@ html.preloader-skipped #preloader{display:none!important}
                     
                     <div class="cert-meta-row">
                         <span>Rilasciato: Sett 2023</span>
-                        <a href="https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Verifica Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Visualizza Certificato (PDF) <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
                 </article>
                 <article class="cert-card">
@@ -530,7 +530,7 @@ html.preloader-skipped #preloader{display:none!important}
                     
                     <div class="cert-meta-row">
                         <span>Rilasciato: Giu 2023</span>
-                        <a href="https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Verifica Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
                 </article>
                 <article class="cert-card">
@@ -544,7 +544,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <span class="cert-id">ID Credenziale: yWsoFiZRSviszT-v4Dv1kA</span>
                     <div class="cert-meta-row">
                         <span>Rilasciato: Mar 2023</span>
-                        <a href="https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Verifica Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Certificato <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
                 </article>
                 <article class="cert-card">
@@ -771,11 +771,10 @@ html.preloader-skipped #preloader{display:none!important}
             <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
             <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
             <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email</a>
-            <a href="https://wa.me/393245808570" class="whatsapp-link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.04-.967-.281-.099-.488-.15-.693.148-.205.297-.771.967-.945 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.693-1.67-.948-2.285-.25-.598-.505-.517-.694-.527-.174-.009-.373-.009-.571-.009s-.521.074-.794.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.703.248-1.302.173-1.422-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.</p>
-            <p>Merano (BZ), Alto Adige, Italia · +39 324 580 8570 · daniel.karasani@gmail.com</p>
+            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV</p>
             <p>Progettato e ingegnerizzato per massime prestazioni.</p>
             <p>Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.</p>
             <div class="footer-legal-row">
@@ -786,12 +785,12 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
     </footer>
 
-    <button type="button" id="back-to-top" aria-label="Torna in cima"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+    <button type="button" id="back-to-top" aria-label="Inizio pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
 
     <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Informativa Privacy e Note Legali">
         <div class="modal-content">
             <div class="modal-toolbar">
-                <button type="button" class="close-modal" aria-label="Chiudi articolo">&times;</button>
+                <button type="button" class="close-modal" aria-label="Chiudi informativa privacy">&times;</button>
             </div>
             <h2>Informativa Privacy e Note Legali</h2>
             

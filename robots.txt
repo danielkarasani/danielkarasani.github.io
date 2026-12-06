@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /archive/
 Disallow: /scripts/
 
 Sitemap: https://danielkarasani.github.io/sitemap.xml
