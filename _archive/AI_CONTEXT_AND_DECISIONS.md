@@ -1,0 +1,81 @@
+# AI Context, Repository Guardrails & Decision Log
+
+> [!NOTE]
+> This file lives inside `_archive/` so GitHub Pages (`build_type: legacy`, Jekyll, no `.nojekyll`) automatically **excludes it from the live static site**, while keeping full engineering context available on `main` for future AI sessions and maintainers.
+
+---
+
+## 1. Repository Build & Verification Pipeline
+
+- **Generator:** [`scripts/build_site.js`](../scripts/build_site.js) generates all **14 HTML files** (`index`, `about`, `air-analyzer`, `blog` across `EN` / `DE` / `IT`, plus `beta.html` and `404.html`) and [`sitemap.xml`](../sitemap.xml).
+  - Always edit templates/copy in `scripts/build_site.js` and re-run `node scripts/build_site.js` instead of editing generated HTML files manually.
+- **PWA / Cache Versioning:** Static assets and [`sw.js`](../sw.js) use cache version query parameters (currently `?v=13` as of `3b89a24`).
+- **Automated Checks (CI + pre-commit):**
+  ```bash
+  node scripts/verify_js_syntax.js
+  node scripts/verify_css_syntax.js
+  node scripts/verify_structural_sync.js
+  node scripts/verify_integrity.js
+  ```
+  - `verify_structural_sync.js` verifies structural parity across 12 localized HTML pages + `sw.js` and ignores `_archive/`.
+
+---
+
+## 2. Owner Preferences (Keep Unless Explicitly Instructed)
+
+- **Interactive FX & Motion (`#fx-toggle`):** Keep visual effects (preloader, typewriter, cursor halo, tilt/animations) **ON by default** so the portfolio feels distinctive; the navbar `#fx-toggle` button lets visitors disable them (and visitors with `prefers-reduced-motion` start with minimal FX). Do not strip effects outright without asking Daniel first.
+- **Language Register:** Maintain formal **German (`Sie`)** and formal **Italian (`Lei`)** across body copy, UI controls, and tab-leave titles.
+- **Availability Line:** Keep `"Available for projects and collaborations..."` across hero/profile sections.
+- **Education & Career Trajectory:**
+  - **B.Sc. (`unibz`):** `Sep 2021 – Expected Mar 2027 · Dual-Study Track (4 yrs @ Dr. Schär)`.
+  - **Planned M.Sc.:** `Wirtschaftsingenieurwesen` at `TU Wien` starting `2027` (Autumn 2027 at the latest).
+  - **JSON-LD Schema:** Keep `unibz` under `affiliation` (current enrollment) and `TFO` under `alumniOf` until B.Sc. graduation.
+- **Beta Lab (`beta.html`):** Keep `beta.html` in place unless Daniel explicitly chooses to unpublish/remove it.
+- **Credentials & CV PDF:**
+  - External pCloud `"View Certificate (PDF)"` links (including Bilingualism C1) are intentional and verified.
+  - **Never modify, overwrite, or regenerate `Daniel_Karasani_CV.pdf`**—Daniel manages CV PDF edits and GitHub/pCloud uploads manually.
+
+---
+
+## 3. Strict Privacy, NDA & Trademark Boundaries
+
+**Never re-introduce any of the following into `main`, `scripts/`, HTML, JSON-LD, or `_archive/`:**
+
+1. **Home street address** — publish city-level location only (`Meran (BZ)` in DE; `Merano (BZ)` in EN/IT).
+2. **Phone number or `wa.me` WhatsApp links** — keep contact via `daniel.karasani@gmail.com`, LinkedIn, and GitHub.
+3. **Plaintext IELTS TRF ID** — never print credential test reference numbers publicly.
+4. **Dr. Schär trademarks, plant imagery, or confidential documentation** — internal AR maintenance diagrams/docs are confidential; only cleared open-source/public-domain/abstract visuals belong on the repo:
+   - `images/ar-maintenance-framework.svg` (`960×600` diagram)
+   - `images/ar-hololens-public-domain.webp` (U.S. Air Force / DVIDS Public Domain `#8079273`, `960×640`)
+   - `images/ar-automation-public-domain.webp` (Wikimedia Commons CC0 1.0 `Robot_arm_operates_machine_in_factory_setting.jpg`, `960×640`)
+
+> [!WARNING]
+> Legacy pre-audit snapshot refs (`archive/pre-audit-2026-12` branch and `v-archive-2026-12-06` tag at `62ebf3d`) and git commit history prior to `4e329d3` contain unredacted legacy copy/assets. Never copy old files from those refs back onto `main` without stripping PII and confidential visuals first.
+
+---
+
+## 4. Key Git Milestones
+
+| Ref / Commit | Meaning |
+| :--- | :--- |
+| `62ebf3d` (`archive/pre-audit-2026-12`, `v-archive-2026-12-06`) | Pre-audit repository state prior to December 2026 overhaul |
+| `4e329d3` | Removed legacy `archive/` folder, fixed street address leak, compressed portrait WebP (`1.84 MB` → `29.1 KB`), fixed DE/IT register & language auto-redirect, fixed `404.html` & scroll-spy, added `#fx-toggle` |
+| `0f05525` | Replaced branded AR renders with open-source/public-domain/SVG visuals, added Expected Mar 2027 + TU Wien M.Sc. plan, removed IELTS TRF ID & phone/WhatsApp |
+| `3b89a24` (`PR #3`) | Merged `fix/bugs-i18n-privacy-fx-toggle` into `main` (`2026-12-06T23:39:11Z`) and deployed to GitHub Pages |
+
+Companion textual diff history across legacy backups and `PR #3` lives in [`CONTENT_HISTORY_COMPARISON.md`](./CONTENT_HISTORY_COMPARISON.md).
+
+---
+
+## 5. Planned Next Phases (Deferred Backlog)
+
+1. **Proof & Technical Case Studies (High Impact):**
+   - Rewrite Dr. Schär EAM / IFS Ultimo & Power BI experience as an NDA-safe, metric-backed summary/case study (after company clearance).
+   - Add 1–2 real `unibz` engineering projects (e.g., ANSYS, visTABLE, Lean, FMEA) so claimed tools have visible evidence.
+   - Re-link or pair once Daniel uploads his revised `Daniel_Karasani_CV.pdf`.
+2. **Homepage Scannability & Markdown Editor Polish:**
+   - Trim repeated focus-area/tag-cloud sections where agreed to shorten mobile scroll length while preserving showcase quality.
+   - Polish `browser-markdown-editor/index.html` and replace placeholder artwork with an authentic UI screenshot.
+3. **GDPR, SEO & Infrastructure:**
+   - Self-host WOFF2 font files locally instead of loading from Google servers.
+   - Add a dedicated multilingual `/privacy` notice, generate a `1200×630` JPG/PNG OpenGraph social preview card, and configure a custom domain if desired.
