@@ -55,24 +55,25 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=12">
-    <script src="script.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="script.js?v=13" defer></script>
 
     <script>
         (function(){
-            var t=null,skip=false;
-            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
-            window.addEventListener('load',function(){setTimeout(hide,650);});
-            setTimeout(hide,1400);
+            setTimeout(hide,1500);
         })();
     </script>
     <noscript>
         <style>
-            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
             .project-slideshow .project-slide:first-child{opacity:1!important}
             @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
@@ -89,7 +90,6 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
-    <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-outline" aria-hidden="true"></div>
 
     <nav aria-label="Main navigation">
@@ -113,6 +113,7 @@ html.preloader-skipped #preloader{display:none!important}
                 <a href="about-it.html" data-lang="it" aria-label="Switch language to Italian">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Search site (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Toggle visual effects (Full / Minimal)" title="Toggle visual effects (Full / Minimal)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Toggle light and dark theme" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
                 <button type="button" class="hamburger-menu" aria-label="Toggle navigation menu" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -195,7 +196,7 @@ html.preloader-skipped #preloader{display:none!important}
     <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Privacy & Legal Notice">
         <div class="modal-content">
             <div class="modal-toolbar">
-                <button type="button" class="close-modal" aria-label="Close article">&times;</button>
+                <button type="button" class="close-modal" aria-label="Close privacy notice">&times;</button>
             </div>
             <h2>Privacy & Legal Notice</h2>
             
