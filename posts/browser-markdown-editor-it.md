@@ -12,8 +12,8 @@ Per eliminare questo attrito nella gestione quotidiana dei miei appunti tecnici 
 - **100% Client-Side e Privato:** nessun server esterno, nessun account e nessun vendor lock-in. Le note restano salvate nel `localStorage` del browser e possono essere esportate come file `.md` standard o in un archivio `.zip`.
 - **Pensato per la Produttività Quotidiana:** anteprima live affiancata ridimensionabile, gestione multi-nota a schede e barra laterale, filtri per `#tag`, note in evidenza, Trova e Sostituisci, scorciatoie da tastiera (`Ctrl+S`, `Ctrl+B`, `Ctrl+I`, `Ctrl+F`) e tema Chiaro/Scuro.
 
-## Provalo Online
+## Demo Online
 
-Può avviare l'applicazione direttamente dal browser senza alcuna registrazione:
+È possibile avviare l'applicazione direttamente dal browser senza alcuna registrazione:
 
-- [Apri il Portable Markdown Editor →](browser-markdown-editor/index.html)
+- [Avviare il Portable Markdown Editor →](browser-markdown-editor/index.html)

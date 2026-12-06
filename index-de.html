@@ -56,24 +56,25 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=12">
-    <script src="script.js?v=12" defer></script>
+    <link rel="stylesheet" href="styles.css?v=13">
+    <script src="script.js?v=13" defer></script>
 
     <script>
         (function(){
-            var t=null,skip=false;
-            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';}catch(e){}
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
             var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
-            if(skip){document.documentElement.classList.add('preloader-skipped');}
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
             function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
-            window.addEventListener('load',function(){setTimeout(hide,650);});
-            setTimeout(hide,1400);
+            setTimeout(hide,1500);
         })();
     </script>
     <noscript>
         <style>
-            #preloader,.cursor-outline,#search-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
             .reveal{opacity:1!important;transform:none!important}
             .project-slideshow .project-slide:first-child{opacity:1!important}
             @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
@@ -90,7 +91,6 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
-    <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-outline" aria-hidden="true"></div>
 
     <nav aria-label="Hauptnavigation">
@@ -107,13 +107,14 @@ html.preloader-skipped #preloader{display:none!important}
             </ul>
             <div class="nav-utilities">
                 <div class="lang-switcher">
-                <a href="index.html" data-lang="en" aria-label="Sprache auf Englisch umstellen">EN</a>
+                <a href="index.html?lang=en" data-lang="en" aria-label="Sprache auf Englisch umstellen">EN</a>
                 <span class="divider" aria-hidden="true">|</span>
                 <a href="index-de.html" data-lang="de" class="active" aria-current="true" aria-label="Sprache auf Deutsch umstellen">DE</a>
                 <span class="divider" aria-hidden="true">|</span>
                 <a href="index-it.html" data-lang="it" aria-label="Sprache auf Italienisch umstellen">IT</a>
                 </div>
                 <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Website durchsuchen (Strg+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Visuelle Effekte umschalten (Voll / Minimal)" title="Visuelle Effekte umschalten (Voll / Minimal)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
                 <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Licht- und Dunkelmodus umschalten" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
                 <button type="button" class="hamburger-menu" aria-label="Navigationsmenü umschalten" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -143,9 +144,9 @@ html.preloader-skipped #preloader{display:none!important}
                     <a href="#contact" class="btn btn-outline">Kontakt aufnehmen</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Lebenslauf (PDF) (EN)</a>
+                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Lebenslauf (PDF, EN)</a>
                     <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Cloud-Ansicht (EN)</a>
-                    <span class="hero-cv-updated">Stand: Nov. 2026</span>
+                    <span class="hero-cv-updated">CV: Mai 2026 · Website: Dez. 2026</span>
                 </div>
             </div>
             <div class="hero-image reveal active">
@@ -154,7 +155,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
     </section>
 
-    <section class="highlights-strip" aria-label="Key Highlights">
+    <section class="highlights-strip" aria-label="Kernfakten">
         <div class="highlights-grid">
             <div class="highlight-metric">
                 <span class="highlight-value">4+ Jahre</span>
@@ -214,7 +215,7 @@ html.preloader-skipped #preloader{display:none!important}
             <p class="section-lead">Von hardwarenaher Elektronik und Leiterplatten-Entwicklung über industrielle AR-Forschung bis hin zu datenschutzfreundlicher Browser-Software.</p>
             <div class="projects-grid">
             <article class="project-card">
-                <div class="project-image project-slideshow" data-interval="3600">
+                <div class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="Air Analyzer: Präzise Raumluft">
                     <div class="project-slide active" style="background-image: url('images/air-analyzer-real-front.webp');"></div>
                     <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-pcb-main.webp');"></div>
                     <div class="project-slide" style="background-image: url('images/air-analyzer-real-angle.webp');"></div>
@@ -231,7 +232,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image project-slideshow" data-interval="3600">
+                <div class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="AR in der Instandhaltung">
                     <div class="project-slide active" style="background-image: url('images/ar-maintenance-concept.webp');"></div>
                     <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-2.webp');"></div>
                     <div class="project-slide" style="background-image: url('images/ar-maintenance-concept-4.webp');"></div>
@@ -248,7 +249,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
             <article class="project-card">
-                <div class="project-image" style="background-image: url('images/markdown-editor-preview.webp');"></div>
+                <div class="project-image" style="background-image: url('images/markdown-editor-preview.webp');" role="img" aria-label="Portabler Markdown-Editor"></div>
                 <div class="project-content">
                     <span class="project-tagline">Open-Source Web-App · Single-File PWA</span>
                     <h3>Portabler Markdown-Editor</h3>
@@ -313,7 +314,7 @@ html.preloader-skipped #preloader{display:none!important}
                                 <li>Aufzeigen von Leistungsoptimierungen und Erarbeiten von Investitionsvorschlägen für Automatisierung und Rationalisierung.</li>
                             </ul>
                             <details class="role-details">
-                                <summary>Alle 14 Aufgabenbereiche anzeigen</summary>
+                                <summary>6 weitere Aufgabenbereiche anzeigen (10 gesamt)</summary>
                                 <ul>
                                     <li>Erstellen werksübergreifender Technik-Richtlinien sowie Standardisierung und Weiterentwicklung von Technologien zwischen Werken.</li>
                                     <li>Optimieren und Stabilisieren von Prozessen im Auftrag des jeweiligen Werksleiters.</li>
@@ -353,7 +354,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="role-block">
                         <div class="role-header">
                             <h4>Administrative Büroassistenz in der Verwaltung</h4>
-                            <div class="role-badges"><span class="role-badge">Freiberuflich</span><span class="role-badge">Vor Ort</span></div>
+                            <div class="role-badges"><span class="role-badge">Teilzeit</span><span class="role-badge">Familienbetrieb</span></div>
                         </div>
                         <span class="date-muted">Meran, Südtirol, Italien</span>
                         <p>Administrative Büroassistenz im Familienunternehmen (Einzelunternehmen im Baugewerbe) zur effizienten digitalen Abwicklung aller Büroprozesse.</p>
@@ -427,8 +428,8 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="tilt-inner">
                         <a href="https://www.unibz.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
-                                <img src="images/logo-unibz.webp" alt="Free University of Bolzano Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
-                                <img src="images/logo-unibz-engineering.webp" alt="unibz Faculty of Engineering Logo" class="entity-logo" loading="lazy" width="521" height="521">
+                                <img src="images/logo-unibz.webp" alt="Freie Universität Bozen (unibz) Logo" class="entity-logo logo-square" loading="lazy" width="500" height="500">
+                                <img src="images/logo-unibz-engineering.webp" alt="unibz Fakultät für Ingenieurwesen Logo" class="entity-logo" loading="lazy" width="521" height="521">
                             </div>
                             <div>
                                 <h3 class="entity-title premium-title">Freie Universität Bozen (unibz)</h3>
@@ -453,7 +454,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="tilt-inner">
                         <a href="https://www.tfo-meran.it" target="_blank" rel="noopener noreferrer" class="header-with-logo hover-target">
                             <div class="logo-group">
-                                <img src="images/logo-tfo.webp" alt="TFO Merano Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
+                                <img src="images/logo-tfo.webp" alt="TFO „Oskar von Miller“ Meran Logo" class="entity-logo logo-square" loading="lazy" width="731" height="554">
                             </div>
                             <div>
                                 <h3 class="entity-title premium-title">TFO „Oskar von Miller“ Meran</h3>
@@ -770,7 +771,7 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="social-links">
             <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
             <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
-            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email</a>
+            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> E-Mail</a>
             <a href="https://wa.me/393245808570" class="whatsapp-link" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.04-.967-.281-.099-.488-.15-.693.148-.205.297-.771.967-.945 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.693-1.67-.948-2.285-.25-.598-.505-.517-.694-.527-.174-.009-.373-.009-.571-.009s-.521.074-.794.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.703.248-1.302.173-1.422-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.029 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> WhatsApp</a>
         </div>
         <div class="footer-details">
@@ -779,7 +780,7 @@ html.preloader-skipped #preloader{display:none!important}
             <p>Entworfen und konstruiert für höchste Leistung.</p>
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">
-                <button type="button" id="open-privacy-modal" class="footer-legal-btn">Datenschutz & Impressum</button>
+                <button type="button" id="open-privacy-modal" class="footer-legal-btn">Datenschutz & Rechtliche Hinweise</button>
                 <span class="footer-legal-sep" aria-hidden="true">·</span>
                 <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta-Labor</a>
             </div>
@@ -791,7 +792,7 @@ html.preloader-skipped #preloader{display:none!important}
     <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Datenschutz & Rechtliche Hinweise">
         <div class="modal-content">
             <div class="modal-toolbar">
-                <button type="button" class="close-modal" aria-label="Artikel schließen">&times;</button>
+                <button type="button" class="close-modal" aria-label="Datenschutzhinweis schließen">&times;</button>
             </div>
             <h2>Datenschutz & Rechtliche Hinweise</h2>
             

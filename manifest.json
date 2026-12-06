@@ -4,7 +4,6 @@
     "description": "Personal engineering portfolio of Daniel Karasani. Industrial & Mechanical Engineering Student (Automation) @ unibz specializing in Process Optimization, Digital Transformation, and Data Analysis.",
     "start_url": "./",
     "scope": "./",
-    "orientation": "portrait-primary",
     "display": "standalone",
     "background_color": "#fcfaf8",
     "theme_color": "#c89b72",

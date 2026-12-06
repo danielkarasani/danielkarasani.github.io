@@ -71,7 +71,8 @@ function trapFocus(container, e) {
 
     const hidePreloader = () => {
         if (document.body.classList.contains('loaded')) return;
-        const alreadySkipped = document.documentElement.classList.contains('preloader-skipped');
+        const alreadySkipped = document.documentElement.classList.contains('preloader-skipped')
+            || isMinimalMode();
         const elapsed = performance.now() - startTime;
         const wait = alreadySkipped ? 0 : Math.max(0, minVisibleMs - elapsed);
 
@@ -81,7 +82,9 @@ function trapFocus(container, e) {
         }, wait);
     };
 
-    if (document.readyState === 'complete') {
+    if (isMinimalMode() || document.documentElement.classList.contains('preloader-skipped')) {
+        document.body.classList.add('loaded');
+    } else if (document.readyState === 'complete') {
         hidePreloader();
     } else {
         window.addEventListener('load', hidePreloader);
@@ -124,6 +127,88 @@ function initThemeToggle() {
             const nextIsDark = !document.documentElement.classList.contains('dark-theme');
             applyTheme(nextIsDark, true);
         });
+    }
+}
+
+// ==========================================
+// 2B. EFFECTS / MINIMAL MODE TOGGLE (#fx-toggle)
+// ==========================================
+function isMinimalMode() {
+    return document.documentElement.classList.contains('minimal-mode');
+}
+
+function applyEffectsMode(minimal, persist = false) {
+    const html = document.documentElement;
+    const lang = html.lang || 'en';
+    const labels = {
+        en: {
+            on: 'Effects On (Click for Minimal Mode)',
+            off: 'Minimal Mode Active (Click for Full Effects)'
+        },
+        de: {
+            on: 'Effekte Aktiv (Für Minimal-Modus klicken)',
+            off: 'Minimal-Modus Aktiv (Für volle Effekte klicken)'
+        },
+        it: {
+            on: 'Effetti Attivi (Clicca per Modalità Minimale)',
+            off: 'Modalità Minimale Attiva (Clicca per Effetti Completi)'
+        }
+    }[lang] || {
+        on: 'Effects On (Click for Minimal Mode)',
+        off: 'Minimal Mode Active (Click for Full Effects)'
+    };
+
+    html.classList.toggle('minimal-mode', minimal);
+    if (minimal) {
+        html.classList.add('preloader-skipped');
+        html.classList.remove('fx-force-full');
+        if (document.body) document.body.classList.add('loaded');
+    } else {
+        const storedFx = safeStorageGet('local', 'fx-mode');
+        html.classList.toggle('fx-force-full', persist || storedFx === 'full');
+    }
+
+    const btn = document.getElementById('fx-toggle');
+    if (btn) {
+        btn.setAttribute('aria-pressed', minimal ? 'false' : 'true');
+        const msg = minimal ? labels.off : labels.on;
+        btn.setAttribute('title', msg);
+        btn.setAttribute('aria-label', msg);
+    }
+
+    if (persist) {
+        safeStorageSet('local', 'fx-mode', minimal ? 'minimal' : 'full');
+    }
+
+    window.dispatchEvent(new CustomEvent('fxmodechange', { detail: { minimal } }));
+}
+
+function initEffectsToggle() {
+    const saved = safeStorageGet('local', 'fx-mode');
+    const rmQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    const prefersReduced = !!(rmQuery && rmQuery.matches);
+    const startMinimal = saved === 'minimal' || (!saved && prefersReduced);
+
+    applyEffectsMode(startMinimal, false);
+
+    const btn = document.getElementById('fx-toggle');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            applyEffectsMode(!isMinimalMode(), true);
+        });
+    }
+
+    if (rmQuery) {
+        const onMotionChange = (e) => {
+            if (!safeStorageGet('local', 'fx-mode')) {
+                applyEffectsMode(e.matches, false);
+            }
+        };
+        if (typeof rmQuery.addEventListener === 'function') {
+            rmQuery.addEventListener('change', onMotionChange);
+        } else if (typeof rmQuery.addListener === 'function') {
+            rmQuery.addListener(onMotionChange);
+        }
     }
 }
 
@@ -223,21 +308,47 @@ function initScrollSpy() {
 
     if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const activeId = entry.target.id;
-                    sections.forEach(s => {
-                        s.link.classList.toggle('nav-active', s.id === activeId);
-                    });
-                }
-            });
-        },
-        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
-    );
+    const setActive = (activeId) => {
+        sections.forEach(s => {
+            s.link.classList.toggle('nav-active', s.id === activeId);
+        });
+    };
 
-    sections.forEach(s => observer.observe(s.el));
+    const updateActiveSection = () => {
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const firstRect = sections[0].el.getBoundingClientRect();
+        if (scrollY < 160 || firstRect.top > 220) {
+            setActive(null);
+            return;
+        }
+
+        if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+            setActive(sections[sections.length - 1].id);
+            return;
+        }
+
+        let activeId = null;
+        for (const s of sections) {
+            if (s.el.getBoundingClientRect().top <= 150) {
+                activeId = s.id;
+            }
+        }
+        setActive(activeId);
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+            ticking = false;
+            updateActiveSection();
+        });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateActiveSection();
 }
 
 // ==========================================
@@ -336,16 +447,17 @@ let activePageTitle = document.title;
 
 function initDynamicTabTitle() {
     const awayTitles = {
-        en: 'Come back! 👀',
-        de: 'Komm zurück! 👀',
-        it: 'Torna presto! 👀'
+        en: 'Come back! 👀 — Daniel Karasani',
+        de: 'Kommen Sie gerne zurück! 👀',
+        it: 'Torni presto! 👀'
     };
     const awayValues = Object.values(awayTitles);
 
     document.addEventListener('visibilitychange', () => {
-        const pageLang = document.documentElement.lang || 'en';
-        const awayTitle = awayTitles[pageLang] || awayTitles.en;
         if (document.hidden) {
+            if (isMinimalMode()) return;
+            const pageLang = document.documentElement.lang || 'en';
+            const awayTitle = awayTitles[pageLang] || awayTitles.en;
             if (!awayValues.includes(document.title)) {
                 activePageTitle = document.title;
             }
@@ -429,6 +541,16 @@ function initCommandPalette() {
     const blogFile = `blog${suffix}.html`;
     const airFile = `air-analyzer${suffix}.html`;
 
+    const pathName = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const baseKey = pathName.startsWith('about')
+        ? 'about'
+        : (pathName.startsWith('blog') ? 'blog' : (pathName.startsWith('air-analyzer') ? 'air-analyzer' : 'index'));
+    const langTargetHref = (langCode) => {
+        if (baseKey === 'index' && langCode === 'en') return 'index.html?lang=en';
+        const targetSuffix = langCode === 'de' ? '-de' : (langCode === 'it' ? '-it' : '');
+        return `${baseKey}${targetSuffix}.html`;
+    };
+
     const i18n = {
         en: {
             placeholder: "Search pages, sections, or actions...",
@@ -449,10 +571,11 @@ function initCommandPalette() {
                 { type: 'link', href: `${indexFile}#contact`, label: 'Contact Form' },
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Download CV (PDF)', blank: true },
                 { type: 'action', action: 'theme', label: 'Toggle Light / Dark Theme' },
+                { type: 'action', action: 'fx', label: 'Toggle Visual Effects (Full / Minimal)' },
                 { type: 'action', action: 'copy-email', label: `Copy Email (${APP_CONFIG.email})` },
                 { type: 'link', href: 'beta.html', label: 'Beta Lab (Feature Experiments)' },
-                { type: 'link', href: 'index-de.html', label: 'Switch Language: Deutsch (DE)', switchLang: 'de' },
-                { type: 'link', href: 'index-it.html', label: 'Switch Language: Italiano (IT)', switchLang: 'it' }
+                { type: 'link', href: langTargetHref('de'), label: 'Switch Language: Deutsch (DE)', switchLang: 'de' },
+                { type: 'link', href: langTargetHref('it'), label: 'Switch Language: Italiano (IT)', switchLang: 'it' }
             ]
         },
         de: {
@@ -474,10 +597,11 @@ function initCommandPalette() {
                 { type: 'link', href: `${indexFile}#contact`, label: 'Kontaktformular' },
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Lebenslauf (PDF) herunterladen', blank: true },
                 { type: 'action', action: 'theme', label: 'Hell- / Dunkelmodus umschalten' },
+                { type: 'action', action: 'fx', label: 'Visuelle Effekte umschalten (Voll / Minimal)' },
                 { type: 'action', action: 'copy-email', label: `E-Mail kopieren (${APP_CONFIG.email})` },
                 { type: 'link', href: 'beta.html', label: 'Beta-Labor (Feature-Tests)' },
-                { type: 'link', href: 'index.html', label: 'Sprache wechseln: English (EN)', switchLang: 'en' },
-                { type: 'link', href: 'index-it.html', label: 'Sprache wechseln: Italiano (IT)', switchLang: 'it' }
+                { type: 'link', href: langTargetHref('en'), label: 'Sprache wechseln: English (EN)', switchLang: 'en' },
+                { type: 'link', href: langTargetHref('it'), label: 'Sprache wechseln: Italiano (IT)', switchLang: 'it' }
             ]
         },
         it: {
@@ -499,10 +623,11 @@ function initCommandPalette() {
                 { type: 'link', href: `${indexFile}#contact`, label: 'Modulo di Contatto' },
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Scarica CV (PDF)', blank: true },
                 { type: 'action', action: 'theme', label: 'Cambia Tema Chiaro / Scuro' },
+                { type: 'action', action: 'fx', label: 'Attiva/disattiva Effetti Visivi (Completo / Minimale)' },
                 { type: 'action', action: 'copy-email', label: `Copia E-mail (${APP_CONFIG.email})` },
                 { type: 'link', href: 'beta.html', label: 'Laboratorio Beta (Sperimentazioni)' },
-                { type: 'link', href: 'index.html', label: 'Cambia Lingua: English (EN)', switchLang: 'en' },
-                { type: 'link', href: 'index-de.html', label: 'Cambia Lingua: Deutsch (DE)', switchLang: 'de' }
+                { type: 'link', href: langTargetHref('en'), label: 'Cambia Lingua: English (EN)', switchLang: 'en' },
+                { type: 'link', href: langTargetHref('de'), label: 'Cambia Lingua: Deutsch (DE)', switchLang: 'de' }
             ]
         }
     };
@@ -620,6 +745,9 @@ function initCommandPalette() {
             if (act === 'theme') {
                 applyTheme(!document.documentElement.classList.contains('dark-theme'), true);
                 closePalette();
+            } else if (act === 'fx') {
+                applyEffectsMode(!isMinimalMode(), true);
+                closePalette();
             } else if (act === 'copy-email') {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(APP_CONFIG.email).catch(() => {});
@@ -717,7 +845,7 @@ function initCursorHalo() {
     let isLoopRunning = false;
     const finePointerQuery = window.matchMedia('(pointer: fine)');
 
-    const shouldEnable = () => window.innerWidth > 990 && finePointerQuery.matches;
+    const shouldEnable = () => !isMinimalMode() && window.innerWidth > 990 && finePointerQuery.matches;
 
     const hoverSelector = [
         'a', 'button', 'summary', 'input', 'textarea', 'select',
@@ -772,6 +900,7 @@ function initCursorHalo() {
     document.addEventListener('mouseleave', deactivate);
     window.addEventListener('blur', deactivate);
     window.addEventListener('resize', debounce(() => { if (!shouldEnable()) deactivate(); }, 100), { passive: true });
+    window.addEventListener('fxmodechange', () => { if (!shouldEnable()) deactivate(); });
 
     document.addEventListener('mouseover', (e) => {
         if (shouldEnable() && e.target instanceof Element && e.target.closest(hoverSelector)) {
@@ -827,7 +956,7 @@ function initTypewriter() {
     typeTarget.textContent = words[0];
 
     function tick() {
-        if (!isVisible) return;
+        if (!isVisible || isMinimalMode()) return;
         const current = words[wordIndex];
         charIndex += isDeleting ? -1 : 1;
         typeTarget.textContent = current.substring(0, charIndex) || '\u200B';
@@ -849,7 +978,22 @@ function initTypewriter() {
         timer = setTimeout(tick, delayMs);
     }
 
-    schedule(650);
+    if (!isMinimalMode()) {
+        schedule(650);
+    }
+
+    window.addEventListener('fxmodechange', () => {
+        if (isMinimalMode()) {
+            clearTimeout(timer);
+            typeTarget.textContent = words[0];
+        } else {
+            wordIndex = 0;
+            charIndex = words[0].length;
+            isDeleting = true;
+            typeTarget.textContent = words[0];
+            if (isVisible) schedule(500);
+        }
+    });
 
     const hero = typeTarget.closest('.hero');
     if (hero && 'IntersectionObserver' in window) {
@@ -865,7 +1009,7 @@ function initTypewriter() {
             }
             if (nowVisible === isVisible) return;
             isVisible = nowVisible;
-            if (isVisible) {
+            if (isVisible && !isMinimalMode()) {
                 schedule(500);
             } else {
                 clearTimeout(timer);
@@ -879,10 +1023,15 @@ function initTiltCards() {
     if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
         return;
     }
-    document.querySelectorAll('.tilt-card').forEach(card => {
+    const cards = Array.from(document.querySelectorAll('.tilt-card'));
+    cards.forEach(card => {
         let rect = null;
-        card.addEventListener('mouseenter', () => { rect = card.getBoundingClientRect(); });
+        card.addEventListener('mouseenter', () => {
+            if (isMinimalMode()) return;
+            rect = card.getBoundingClientRect();
+        });
         card.addEventListener('mousemove', (e) => {
+            if (isMinimalMode()) return;
             if (!rect) rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
@@ -892,12 +1041,47 @@ function initTiltCards() {
         });
         card.addEventListener('mouseleave', () => {
             rect = null;
-            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            card.style.transform = isMinimalMode() ? '' : 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
         });
+    });
+    window.addEventListener('fxmodechange', () => {
+        if (isMinimalMode()) {
+            cards.forEach(c => { c.style.transform = ''; });
+        }
     });
 }
 
 function initProjectSlideshows() {
+    const pageLang = document.documentElement.lang || 'en';
+    const slideI18n = {
+        en: {
+            nav: 'Slide navigation',
+            show: (i, n) => `Show slide ${i} of ${n}`,
+            pause: 'Pause slideshow',
+            play: 'Play slideshow'
+        },
+        de: {
+            nav: 'Foliennavigation',
+            show: (i, n) => `Folie ${i} von ${n} anzeigen`,
+            pause: 'Diashow pausieren',
+            play: 'Diashow fortsetzen'
+        },
+        it: {
+            nav: 'Navigazione diapositive',
+            show: (i, n) => `Mostra diapositiva ${i} di ${n}`,
+            pause: 'Metti in pausa presentazione',
+            play: 'Avvia presentazione'
+        }
+    }[pageLang] || {
+        nav: 'Slide navigation',
+        show: (i, n) => `Show slide ${i} of ${n}`,
+        pause: 'Pause slideshow',
+        play: 'Play slideshow'
+    };
+
+    const pauseIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+    const playIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+
     document.querySelectorAll('.project-slideshow').forEach(container => {
         const slides = Array.from(container.querySelectorAll('.project-slide'));
         if (slides.length < 2) return;
@@ -908,18 +1092,30 @@ function initProjectSlideshows() {
         let timer = null;
         let isVisible = true;
         let isHovered = false;
+        let isUserPaused = false;
 
-        // Build subtle interactive progress dots if not already present
+        // Build subtle interactive progress dots & pause control if not already present
         let dots = Array.from(container.querySelectorAll('.slideshow-dot'));
+        let pauseBtn = container.querySelector('.slideshow-pause-btn');
+
+        function updatePauseButton() {
+            if (!pauseBtn) return;
+            pauseBtn.innerHTML = isUserPaused ? playIcon : pauseIcon;
+            pauseBtn.setAttribute('aria-pressed', isUserPaused ? 'true' : 'false');
+            const label = isUserPaused ? slideI18n.play : slideI18n.pause;
+            pauseBtn.setAttribute('aria-label', label);
+            pauseBtn.setAttribute('title', label);
+        }
+
         if (!dots.length) {
             const dotsWrap = document.createElement('div');
             dotsWrap.className = 'slideshow-dots';
-            dotsWrap.setAttribute('aria-label', 'Slide navigation');
+            dotsWrap.setAttribute('aria-label', slideI18n.nav);
             slides.forEach((_, idx) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = `slideshow-dot${idx === index ? ' active' : ''}`;
-                dot.setAttribute('aria-label', `Show slide ${idx + 1} of ${slides.length}`);
+                dot.setAttribute('aria-label', slideI18n.show(idx + 1, slides.length));
                 dot.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
                 dot.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -930,6 +1126,21 @@ function initProjectSlideshows() {
                 dotsWrap.appendChild(dot);
                 dots.push(dot);
             });
+
+            pauseBtn = document.createElement('button');
+            pauseBtn.type = 'button';
+            pauseBtn.className = 'slideshow-pause-btn';
+            updatePauseButton();
+            pauseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                isUserPaused = !isUserPaused;
+                updatePauseButton();
+                if (isUserPaused) stop();
+                else start();
+            });
+            dotsWrap.appendChild(pauseBtn);
+
             container.appendChild(dotsWrap);
         }
 
@@ -951,7 +1162,7 @@ function initProjectSlideshows() {
 
         function start() {
             stop();
-            if (!isVisible || isHovered || intervalMs <= 0) return;
+            if (!isVisible || isHovered || isUserPaused || isMinimalMode() || intervalMs <= 0) return;
             timer = setInterval(() => {
                 showSlide(index + 1);
             }, intervalMs);
@@ -969,6 +1180,11 @@ function initProjectSlideshows() {
         container.addEventListener('mouseleave', () => {
             isHovered = false;
             start();
+        });
+
+        window.addEventListener('fxmodechange', () => {
+            if (isMinimalMode()) stop();
+            else start();
         });
 
         if ('IntersectionObserver' in window) {
@@ -1166,6 +1382,33 @@ window.addEventListener('popstate', () => {
     }
 });
 
+let blogFeedPosts = [];
+
+function syncBlogLangLinks(activeFile) {
+    if (!document.querySelector('.blog-grid')) return;
+    const links = document.querySelectorAll('.lang-switcher a[data-lang]');
+    if (!links.length) return;
+
+    const suffixByLang = { en: '', de: '-de', it: '-it' };
+    const matched = activeFile
+        ? blogFeedPosts.find(p => p.id === activeFile || (p.files && Object.values(p.files).includes(activeFile)))
+        : null;
+
+    links.forEach(link => {
+        const targetLang = link.getAttribute('data-lang');
+        if (!Object.prototype.hasOwnProperty.call(suffixByLang, targetLang)) return;
+        const baseHref = `blog${suffixByLang[targetLang]}.html`;
+        if (matched && targetLang) {
+            const targetFile = (matched.files && matched.files[targetLang]) || matched.id;
+            link.setAttribute('href', `${baseHref}?post=${encodeURIComponent(targetFile)}`);
+        } else if (activeFile) {
+            link.setAttribute('href', `${baseHref}?post=${encodeURIComponent(activeFile)}`);
+        } else {
+            link.setAttribute('href', baseHref);
+        }
+    });
+}
+
 window.openPost = async function (filename, pushHistory = true) {
     const modal = document.getElementById('blog-modal');
     const reader = document.getElementById('md-reader');
@@ -1182,6 +1425,7 @@ window.openPost = async function (filename, pushHistory = true) {
 
     blogModalTrigger = document.activeElement;
     currentOpenPost = filename;
+    syncBlogLangLinks(filename);
 
     const pageLang = document.documentElement.lang || 'en';
     const blogTitleSuffix = {
@@ -1283,6 +1527,7 @@ window.closePost = function (pushHistory = true) {
     if (!modal) return;
 
     currentOpenPost = null;
+    syncBlogLangLinks(null);
     modal.classList.remove('active');
     document.body.classList.remove('no-scroll');
 
@@ -1319,7 +1564,7 @@ async function initDynamicBlogFeed() {
     if (!grid) return;
 
     const lang = document.documentElement.lang || 'en';
-    const readText = { en: 'Read Article', de: 'Artikel lesen', it: "Leggi l'articolo" }[lang] || 'Read Article';
+    const readText = { en: 'Read Article', de: 'Artikel lesen', it: 'Articolo' }[lang] || 'Read Article';
     const loadingText = { en: 'Loading articles...', de: 'Lade Beiträge...', it: 'Caricamento articoli...' }[lang];
     const noscriptEl = grid.querySelector('noscript');
 
@@ -1339,7 +1584,9 @@ async function initDynamicBlogFeed() {
         const res = await fetch('blog-posts.json');
         if (!res.ok) throw new Error('Feed error');
         const posts = await res.json();
-        const filtered = posts.filter(post => post.languages && post.languages.includes(lang));
+        blogFeedPosts = Array.isArray(posts) ? posts : [];
+        if (currentOpenPost) syncBlogLangLinks(currentOpenPost);
+        const filtered = blogFeedPosts.filter(post => post.languages && post.languages.includes(lang));
 
         grid.innerHTML = filtered.map(post => {
             const fileId = (post.files && post.files[lang]) || post.id;
@@ -1657,8 +1904,8 @@ function initBetaLab() {
             cvLocal: 'Download CV (PDF)',
             cvCloud: 'Cloud Mirror',
             cvCloudClassic: 'View in Cloud',
-            cvUpdated: 'Updated November 2026',
-            cvUpdatedClassic: 'Last updated: November 2026',
+            cvUpdated: 'CV: May 2026 · Site: Dec 2026',
+            cvUpdatedClassic: 'CV: May 2026 · Site: December 2026',
             basePhrases: [
                 'Optimizing reality.',
                 'Automating processes.',
@@ -1687,8 +1934,8 @@ function initBetaLab() {
             cvLocal: 'Lebenslauf (PDF)',
             cvCloud: 'Cloud-Ansicht',
             cvCloudClassic: 'In Cloud ansehen',
-            cvUpdated: 'Stand: Nov. 2026',
-            cvUpdatedClassic: 'Zuletzt aktualisiert: November 2026',
+            cvUpdated: 'CV: Mai 2026 · Website: Dez. 2026',
+            cvUpdatedClassic: 'CV: Mai 2026 · Website: Dezember 2026',
             basePhrases: [
                 'Realität optimieren.',
                 'Prozesse automatisieren.',
@@ -1717,8 +1964,8 @@ function initBetaLab() {
             cvLocal: 'Scarica CV (PDF)',
             cvCloud: 'Apri in Cloud',
             cvCloudClassic: 'Visualizza in Cloud',
-            cvUpdated: 'Aggiornato: Nov. 2026',
-            cvUpdatedClassic: 'Ultimo aggiornamento: Novembre 2026',
+            cvUpdated: 'CV: Mag 2026 · Sito: Dic 2026',
+            cvUpdatedClassic: 'CV: Maggio 2026 · Sito: Dicembre 2026',
             basePhrases: [
                 'Ottimizzare la realtà.',
                 'Automatizzare i processi.',
@@ -1957,7 +2204,10 @@ function initBetaLab() {
         }
         if (telMotion) {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            telMotion.textContent = reduced ? 'reduce (animations preserved)' : 'no-preference';
+            const minimal = isMinimalMode();
+            telMotion.textContent = reduced
+                ? (minimal ? 'reduce (Minimal Mode active)' : 'reduce (Full FX override)')
+                : (minimal ? 'no-preference (Minimal Mode)' : 'no-preference (Full FX)');
         }
         if (telLang) {
             const savedLang = safeStorageGet('local', 'lang');
@@ -2013,6 +2263,7 @@ function initBetaLab() {
     }
 
     window.addEventListener('resize', debounce(refreshTelemetry, 120), { passive: true });
+    window.addEventListener('fxmodechange', refreshTelemetry);
     renderHeroStage();
     refreshTelemetry();
     setTimeout(refreshTelemetry, 1500);
@@ -2023,6 +2274,7 @@ function initBetaLab() {
 // ==========================================
 function bootApp() {
     initThemeToggle();
+    initEffectsToggle();
     initLanguagePreference();
     initDynamicLinksAndDurations();
     initDynamicTabTitle();
