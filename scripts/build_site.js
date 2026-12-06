@@ -44,10 +44,9 @@ const AIR_SLIDES = [
 ];
 
 const AR_SLIDES = [
-    { src: 'images/ar-maintenance-concept.webp', contain: false },
-    { src: 'images/ar-maintenance-concept-2.webp', contain: false },
-    { src: 'images/ar-maintenance-concept-4.webp', contain: false },
-    { src: 'images/ar-maintenance-concept-5.webp', contain: false }
+    { src: 'images/ar-maintenance-framework.svg', contain: false },
+    { src: 'images/ar-hololens-public-domain.webp', contain: false },
+    { src: 'images/ar-automation-public-domain.webp', contain: false }
 ];
 
 // ============================================================================
@@ -293,9 +292,9 @@ const DATA = {
                 name: 'Free University of Bolzano (unibz)',
                 faculty: 'Faculty of Engineering',
                 facultyUrl: 'https://www.unibz.it/en/faculties/engineering/',
-                dates: 'Sep 2021 – Present',
+                dates: 'Sep 2021 – Expected Mar 2027 · Dual-Study Track (4 yrs @ Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Class L-09)</strong> in Industrial and Mechanical Engineering.',
-                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus, completed in cooperation with <strong>Dr. Schär</strong>.',
+                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus — including 4 years of integrated industry engineering at <strong>Dr. Schär</strong> (2021–2025). Expected graduation: <strong>March 2027 (Spring 2027)</strong>, followed by planned Master’s studies in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien</strong>.',
                 courseworkTitle: 'Core Study Plan & Methods',
                 coursework: ['Automation Components', 'Process Engineering', 'Quality Management & FMEA', 'Production Planning & Control', 'Lean Manufacturing', 'Plant & Production Management', 'Production Logistics', 'Mechanical Design & Materials', 'Business Admin & Marketing'],
                 linkFaculty: 'Faculty of Engineering',
@@ -317,8 +316,8 @@ const DATA = {
             issuedPrefix: 'Issued',
             certs: [
                 { icon: 'globe', title: 'English C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Aug 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '25IT000321KARD010A', url: '' },
-                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k' },
+                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'View Certificate (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Jun 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italiano C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Driving License (Class B)', issuer: 'Ministry of Infrastructure and Transport (IT)', date: 'Oct 2020', id: '', url: '' },
@@ -379,7 +378,7 @@ const DATA = {
         },
         footer: {
             availability: 'Available for projects and collaborations in Merano, South Tyrol and beyond.',
-            location: 'Merano (BZ), South Tyrol, Italy · +39 324 580 8570 · daniel.karasani@gmail.com',
+            location: 'Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV',
             tagline: 'Designed & Engineered for Performance.',
             copyright: 'Built by Daniel Karasani &copy; 2026. All rights reserved.',
             privacyBtn: 'Privacy & Legal Notice',
@@ -408,7 +407,7 @@ const DATA = {
                 },
                 {
                     title: 'Current Focus & Next Chapter',
-                    body: 'I am currently dedicated full-time to completing my Bachelor of Science (B.Sc., Class L-09) in Industrial & Mechanical Engineering with a major in Automation at the Free University of Bolzano. My thesis investigates how Augmented Reality, AI, and Condition Monitoring can work together to reduce unplanned downtime in industrial maintenance. Looking ahead, I plan to pursue a Master’s degree to further sharpen my technological and strategic capabilities.'
+                    body: 'I am currently dedicated full-time to completing my Bachelor of Science (B.Sc., Class L-09) in Industrial & Mechanical Engineering with a major in Automation at the Free University of Bolzano, with expected graduation in <strong>March 2027 (Spring 2027)</strong>. My thesis investigates how Augmented Reality, AI, and Condition Monitoring can work together to reduce unplanned downtime in industrial maintenance. Looking ahead, I plan to pursue a Master’s degree in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien (Vienna)</strong> starting in 2027 (by Autumn 2027 at the latest).'
                 }
             ],
             ctaContact: 'Get in Touch',
@@ -741,9 +740,9 @@ const DATA = {
                 name: 'Freie Universität Bozen (unibz)',
                 faculty: 'Fakultät für Ingenieurwesen',
                 facultyUrl: 'https://www.unibz.it/de/faculties/engineering/',
-                dates: 'Sept. 2021 – Heute',
+                dates: 'Sept. 2021 – vorauss. März 2027 · Duales Studium (4 Jahre bei Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Klasse L-09)</strong> in Industrie- und Maschineningenieurwesen.',
-                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0, in Kooperation mit <strong>Dr. Schär</strong>.',
+                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0 — inklusive 4 Jahren integrierter Industriepraxis bei <strong>Dr. Schär</strong> (2021–2025). Voraussichtlicher Abschluss: <strong>März 2027 (Frühjahr 2027)</strong>, gefolgt vom geplanten Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong>.',
                 courseworkTitle: 'Studieninhalte & Methoden',
                 coursework: ['Automatisierungskomponenten', 'Verfahrenstechnik', 'Qualitätsmanagement & FMEA', 'Produktionsplanung & -steuerung', 'Lean Manufacturing', 'Produktions- & Anlagenmanagement', 'Produktionslogistik', 'Konstruktion & Werkstoffe', 'BWL & Marketing'],
                 linkFaculty: 'Fakultät für Ingenieurwesen',
@@ -765,8 +764,8 @@ const DATA = {
             issuedPrefix: 'Ausgestellt',
             certs: [
                 { icon: 'globe', title: 'Englisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'Aug. 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '25IT000321KARD010A', url: '' },
-                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k' },
+                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Zertifikat ansehen (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Juni 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italienisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'März 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Führerschein (Klasse B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Okt. 2020', id: '', url: '' },
@@ -827,7 +826,7 @@ const DATA = {
         },
         footer: {
             availability: 'Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.',
-            location: 'Meran (BZ), Südtirol, Italien · +39 324 580 8570 · daniel.karasani@gmail.com',
+            location: 'Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf',
             tagline: 'Entworfen und konstruiert für höchste Leistung.',
             copyright: 'Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.',
             privacyBtn: 'Datenschutz & Rechtliche Hinweise',
@@ -856,7 +855,7 @@ const DATA = {
                 },
                 {
                     title: 'Aktueller Fokus & Nächste Schritte',
-                    body: 'Derzeit widme ich mich in Vollzeit dem Abschluss meines Bachelor of Science (B.Sc., Klasse L-09) in Industrie- und Maschineningenieurwesen mit Schwerpunkt Automation an der Freien Universität Bozen. Meine Abschlussarbeit untersucht, wie Augmented Reality, KI und Condition Monitoring ungeplante Ausfallzeiten in der industriellen Instandhaltung senken können. Im Anschluss plane ich ein Masterstudium, um meine technologische und strategische Expertise weiter auszubauen.'
+                    body: 'Derzeit widme ich mich in Vollzeit dem Abschluss meines Bachelor of Science (B.Sc., Klasse L-09) in Industrie- und Maschineningenieurwesen mit Schwerpunkt Automation an der Freien Universität Bozen (voraussichtlicher Abschluss: <strong>März 2027 / Frühjahr 2027</strong>). Meine Abschlussarbeit untersucht, wie Augmented Reality, KI und Condition Monitoring ungeplante Ausfallzeiten in der industriellen Instandhaltung senken können. Im Anschluss plane ich ein Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong> mit Start im Jahr 2027 (spätestens Herbst 2027).'
                 }
             ],
             ctaContact: 'Kontakt aufnehmen',
@@ -1189,9 +1188,9 @@ const DATA = {
                 name: 'Libera Università di Bolzano (unibz)',
                 faculty: 'Facoltà di Ingegneria',
                 facultyUrl: 'https://www.unibz.it/it/faculties/engineering/',
-                dates: 'Sett 2021 – Presente',
+                dates: 'Sett 2021 – Previsto Mar 2027 · Percorso Duale (4 anni in Dr. Schär)',
                 degree: '<strong>Laurea Triennale (B.Sc., Classe L-09)</strong> in Ingegneria Industriale e Meccanica.',
-                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0, in collaborazione con <strong>Dr. Schär</strong>.',
+                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0 — comprensivo di 4 anni di esperienza industriale integrata presso <strong>Dr. Schär</strong> (2021–2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.',
                 courseworkTitle: 'Piano di Studi e Metodologie',
                 coursework: ['Componenti di Automazione', 'Ingegneria di Processo', 'Qualità e FMEA', 'Programmazione e Controllo Produzione', 'Lean Manufacturing', 'Gestione Impianti e Produzione', 'Logistica Produttiva', 'Progettazione Meccanica e Materiali', 'Gestione Aziendale e Marketing'],
                 linkFaculty: 'Facoltà di Ingegneria',
@@ -1213,8 +1212,8 @@ const DATA = {
             issuedPrefix: 'Rilasciato',
             certs: [
                 { icon: 'globe', title: 'Certificazione Inglese C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Ago 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '25IT000321KARD010A', url: '' },
-                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k' },
+                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Visualizza Certificato (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Giu 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Certificazione Italiano C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Patente di Guida (Categoria B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Ott 2020', id: '', url: '' },
@@ -1275,7 +1274,7 @@ const DATA = {
         },
         footer: {
             availability: 'Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.',
-            location: 'Merano (BZ), Alto Adige, Italia · +39 324 580 8570 · daniel.karasani@gmail.com',
+            location: 'Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV',
             tagline: 'Progettato e ingegnerizzato per massime prestazioni.',
             copyright: 'Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.',
             privacyBtn: 'Informativa Privacy e Note Legali',
@@ -1304,7 +1303,7 @@ const DATA = {
                 },
                 {
                     title: 'Focus Attuale e Prossimo Capitolo',
-                    body: 'Attualmente mi dedico a tempo pieno al completamento della Laurea Triennale (B.Sc., Classe L-09) in Ingegneria Industriale e Meccanica con specializzazione in Automazione presso la Libera Università di Bolzano. La mia tesi esplora l’integrazione tra Realtà Aumentata, Intelligenza Artificiale e Condition Monitoring per ridurre i fermi macchina nella manutenzione industriale. Guardando avanti, intendo proseguire con una Laurea Magistrale per affinare ulteriormente le mie competenze strategiche e tecnologiche.'
+                    body: 'Attualmente mi dedico a tempo pieno al completamento della Laurea Triennale (B.Sc., Classe L-09) in Ingegneria Industriale e Meccanica con specializzazione in Automazione presso la Libera Università di Bolzano, con laurea prevista a <strong>marzo 2027 (primavera 2027)</strong>. La mia tesi esplora l’integrazione tra Realtà Aumentata, Intelligenza Artificiale e Condition Monitoring per ridurre i fermi macchina nella manutenzione industriale. Guardando avanti, prevedo di proseguire nel 2027 (al più tardi nell’autunno 2027) con un Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien (Vienna)</strong>.'
                 }
             ],
             ctaContact: 'Contatti',
@@ -1570,7 +1569,6 @@ function renderFooter(d, extraBeforeBodyClose = '') {
             <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer">${ICONS.linkedin} LinkedIn</a>
             <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer">${ICONS.github} GitHub</a>
             <a href="mailto:daniel.karasani@gmail.com">${ICONS.mail} ${d.footer.emailLabel}</a>
-            <a href="https://wa.me/393245808570" class="whatsapp-link" target="_blank" rel="noopener noreferrer">${ICONS.whatsapp} WhatsApp</a>
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>${d.footer.availability}</p>
@@ -1628,7 +1626,6 @@ function buildIndexPage(d) {
         email: 'mailto:daniel.karasani@gmail.com',
         affiliation: { '@type': 'CollegeOrUniversity', name: d.education.unibz.name },
         alumniOf: [
-            { '@type': 'CollegeOrUniversity', name: d.education.unibz.name },
             { '@type': 'EducationalOrganization', name: d.education.tfo.name }
         ],
         knowsLanguage: ['de', 'it', 'en'],
@@ -1708,7 +1705,7 @@ ${bullets}
     const certsHtml = d.education.certs.map(c => {
         const idLine = c.id ? `<span class="cert-id">${d.education.idPrefix} ${c.id}</span>` : '';
         const verify = c.url
-            ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">${d.education.verifyLabel} ${ICONS.ext}</a>`
+            ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">${c.linkLabel || d.education.verifyLabel} ${ICONS.ext}</a>`
             : '';
         return `                <article class="cert-card">
                     <div class="cert-card-head">
