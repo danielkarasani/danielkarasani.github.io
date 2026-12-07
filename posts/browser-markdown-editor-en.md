@@ -1,6 +1,6 @@
 # Why I Built a Single-File Portable Markdown Editor
 
-*Published on May 19, 2026*
+*Published on 19 May 2026*
 
 If you have ever worked in corporate IT environments, shared university workstations, or locked-down industrial computers, you know the frustration: installing dedicated note-taking software like Obsidian, Joplin, or VS Code is often blocked by missing administrator rights.
 

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="3-Axis Vacuum Gripper Robot IEC 61131-3 PLC Architecture">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d1815"/>
+      <stop offset="100%" stop-color="#2a221d"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(216,176,141,0.08)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e3be9c"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bg-grad)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+
+  <!-- Header Badge -->
+  <text x="88" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#c89b72">PCIA LAB · 3-AXIS VACUUM GRIPPER ROBOT · IEC 61131-3 FBD PLC</text>
+
+  <!-- Flow Arrows between 2x2 Function Blocks -->
+  <line x1="422" y1="158" x2="528" y2="158" stroke="#e3be9c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="705" y1="238" x2="705" y2="288" stroke="#e3be9c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="538" y1="368" x2="432" y2="368" stroke="#e3be9c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 255 292 L 255 248" fill="none" stroke="#c89b72" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 01: Position2Coordinates -->
+  <g transform="translate(88, 78)">
+    <rect width="334" height="160" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="22" y="18" width="44" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="44" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">01</text>
+    <circle cx="292" cy="31" r="14" fill="none" stroke="#c89b72" stroke-width="2"/>
+    <path d="M 292 17 L 292 45 M 278 31 L 306 31" stroke="#c89b72" stroke-width="1.8"/>
+    <text x="22" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f8f4ef">Position2Coordinates</text>
+    <text x="22" y="104" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#c2b6ac">7 Stations → (Angle, Radius, Height)</text>
+    <text x="22" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9d9086">270° X-rotation · 140 mm Y · 120 mm Z</text>
+  </g>
+
+  <!-- Stage 02: Homing FB -->
+  <g transform="translate(538, 78)">
+    <rect width="334" height="160" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="22" y="18" width="44" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="44" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">02</text>
+    <rect x="274" y="20" width="36" height="22" rx="5" fill="none" stroke="#c89b72" stroke-width="2"/>
+    <path d="M 282 31 L 290 38 L 303 24" fill="none" stroke="#e3be9c" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="22" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f8f4ef">Homing Calibration</text>
+    <text x="22" y="104" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#c2b6ac">Init 20,000 → End-Stop 1,000</text>
+    <text x="22" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9d9086">3 limit switches · sets homed := TRUE</text>
+  </g>
+
+  <!-- Stage 03: Position_Control -->
+  <g transform="translate(538, 294)">
+    <rect width="334" height="160" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="22" y="18" width="44" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="44" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">03</text>
+    <polyline points="268,38 278,24 288,38 298,24 308,38" fill="none" stroke="#e3be9c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="22" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f8f4ef">Position_Control</text>
+    <text x="22" y="104" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#c2b6ac">Closed-Loop Encoders · 3× PWM</text>
+    <text x="22" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9d9086">Z-axis lifted first for collision avoidance</text>
+  </g>
+
+  <!-- Stage 04: Pneumatic Gripper & MAIN -->
+  <g transform="translate(88, 294)">
+    <rect width="334" height="160" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="22" y="18" width="44" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="44" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">04</text>
+    <rect x="272" y="20" width="38" height="22" rx="4" fill="none" stroke="#c89b72" stroke-width="2"/>
+    <circle cx="291" cy="31" r="4" fill="#e3be9c"/>
+    <text x="22" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f8f4ef">Pneumatic Vacuum</text>
+    <text x="22" y="104" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#c2b6ac">Compressor + 3/2-Way Solenoid</text>
+    <text x="22" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9d9086">MAIN POU orchestrates TargetReached</text>
+  </g>
+
+  <!-- Bottom Hardware Summary Strip -->
+  <rect x="88" y="486" width="784" height="62" rx="14" fill="rgba(38,32,28,0.88)" stroke="rgba(216,176,141,0.28)" stroke-width="1.5"/>
+  <text x="480" y="512" text-anchor="middle" font-family="Outfit, Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#f8f4ef">Fischertechnik I4.0 Training Factory (24V) · Autonomous VGR Solo Module</text>
+  <text x="480" y="534" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#c2b6ac">3 Encoders · 3 Limit Switches · 3 PWM Motor Outputs · CoDeSys-Style Modular FBs</text>
+</svg>

@@ -80,3 +80,14 @@ Companion textual diff history across legacy backups and `PR #3` lives in [`CONT
 3. **GDPR, SEO & Infrastructure:**
    - Self-host WOFF2 font files locally instead of loading from Google servers.
    - Add a dedicated multilingual `/privacy` notice, generate a `1200×630` JPG/PNG OpenGraph social preview card, and configure a custom domain if desired.
+
+## PR #6 Decision Log (19 May – Dec 2026 Update: 4 unibz Case Studies + UK English)
+- **Active Branch / Cache Version:** `feat/unibz-projects-uk-english` · `?v=15` (`styles.css`, `script.js`, `sw.js` `daniel-portfolio-cache-v15`).
+- **British (UK) English Standard:** All visible English prose, ARIA labels, OpenGraph (`en_GB`), UK dates (`DD Month YYYY`), and blog metadata standardised to UK spelling (`-ise`/`-isation`, `Analyser`, `Licence`). Existing URLs, filenames (`air-analyzer*.html`, `images/air-analyzer-*`, `posts/my-first-post.md`, PDF link), CSS classes, JS identifiers, and Schema `@type: "EducationalOrganization"` remain unchanged to preserve links & SEO.
+- **Featured Projects (6-Card `3×2` Symmetry):** Added 4 verified `unibz` engineering projects from private `danielkarasani/portfolio-staging` alongside Air Analyser and AR Thesis:
+  1. `PCIA VGR PLC` (Jul 2024, Solo lab module, Fischertechnik I4.0 24V, IEC 61131-3 FBD)
+  2. `IKEA-ALVE visTABLE Factory Planning` (Jun 2024, 2-person project, CRAFT `112` / ALDEP / LCR vs. LNFT / Lean Pull)
+  3. `duka AG Shipping Intralogistics AGVs` (Jan 2024, 7-student Industry Challenge, `81.1 s` AutoCAD cycle vs. `2.4 min` takt, `€176,974` CAPEX, `~36%` 3-yr ROI)
+  4. `Konditorei MAX Excel/VBA PPS Tool` (May 2023, 3-student team, 19 sheets, 65 charts, 95% service `z=1.645`, Andler EOQ)
+- **Blog Feed:** Expanded `blog-posts.json` & all 3 `noscriptPosts` lists to 6 trilingual posts (`Portable Markdown Editor` stays #1 featured in Blog & live at `browser-markdown-editor/index.html`).
+- **Privacy / GDPR Guardrail (Extended):** Zero university teammates' names, zero matriculation IDs, zero professor/company contact details or emails, and zero vendor/stock/internal DUKA drawings included.

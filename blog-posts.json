@@ -12,7 +12,7 @@
       "it": "2 min di lettura"
     },
     "date": {
-      "en": "May 19, 2026",
+      "en": "19 May 2026",
       "de": "19. Mai 2026",
       "it": "19 Maggio 2026"
     },
@@ -46,7 +46,7 @@
       "it": "3 min di lettura"
     },
     "date": {
-      "en": "May 15, 2026",
+      "en": "15 May 2026",
       "de": "15. Mai 2026",
       "it": "15 Maggio 2026"
     },
@@ -59,6 +59,142 @@
       "en": "Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.",
       "de": "Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten in der Lebensmittelindustrie reduziert.",
       "it": "Esplorazione di come l'integrazione della Realtà Aumentata con l'IA e il Condition Monitoring riduca i fermi macchina nella produzione alimentare."
+    },
+    "languages": [
+      "en",
+      "de",
+      "it"
+    ],
+    "category": "Engineering & Research"
+  },
+  {
+    "id": "vgr-plc-automation-en.md",
+    "files": {
+      "en": "vgr-plc-automation-en.md",
+      "de": "vgr-plc-automation-de.md",
+      "it": "vgr-plc-automation-it.md"
+    },
+    "readTime": {
+      "en": "4 min read",
+      "de": "4 Min. Lesezeit",
+      "it": "4 min di lettura"
+    },
+    "date": {
+      "en": "10 July 2024",
+      "de": "10. Juli 2024",
+      "it": "10 Luglio 2024"
+    },
+    "title": {
+      "en": "PLC Control Architecture for a 3-Axis Vacuum Gripper Robot (VGR)",
+      "de": "SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)",
+      "it": "Architettura PLC per Robot a Ventosa a 3 Assi (VGR)"
+    },
+    "description": {
+      "en": "Modular IEC 61131-3 Function Blocks (Homing calibration, closed-loop Position_Control with Z-first collision avoidance, PWM & encoder feedback) for a 24V Fischertechnik VGR station.",
+      "de": "Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM & Encoder) für eine 24V-Fischertechnik-VGR-Station.",
+      "it": "Function Block modulari IEC 61131-3 (calibrazione Homing, Position_Control in anello chiuso con anti-collisione sull’asse Z, PWM ed encoder) per una stazione VGR Fischertechnik a 24V."
+    },
+    "languages": [
+      "en",
+      "de",
+      "it"
+    ],
+    "category": "Engineering & Research"
+  },
+  {
+    "id": "ikea-vistable-factory-en.md",
+    "files": {
+      "en": "ikea-vistable-factory-en.md",
+      "de": "ikea-vistable-factory-de.md",
+      "it": "ikea-vistable-factory-it.md"
+    },
+    "readTime": {
+      "en": "5 min read",
+      "de": "5 Min. Lesezeit",
+      "it": "5 min di lettura"
+    },
+    "date": {
+      "en": "4 June 2024",
+      "de": "4. Juni 2024",
+      "it": "4 Giugno 2024"
+    },
+    "title": {
+      "en": "Factory Planning, Line Balancing & visTABLE Layout: IKEA-ALVE Production Facility",
+      "de": "Fabrikplanung, Austaktung & visTABLE-Layout: Werk IKEA-ALVE",
+      "it": "Progettazione di Stabilimento, Bilanciamento & Layout visTABLE: Caso IKEA-ALVE"
+    },
+    "description": {
+      "en": "End-to-end European site break-even analysis, 5-station LCR/LNFT line balancing, Kanban/CONWIP pull sizing, quantitative Cobot rejection, and CRAFT/ALDEP 3D visTABLE factory layout.",
+      "de": "Europäische 30-Jahres-Standortwahl, 5-Stationen-Austaktung (LCR/LNFT), Kanban/CONWIP-Dimensionierung, datenbasierte Cobot-Absage und 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.",
+      "it": "Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP."
+    },
+    "languages": [
+      "en",
+      "de",
+      "it"
+    ],
+    "category": "Engineering & Research"
+  },
+  {
+    "id": "duka-intralogistics-en.md",
+    "files": {
+      "en": "duka-intralogistics-en.md",
+      "de": "duka-intralogistics-de.md",
+      "it": "duka-intralogistics-it.md"
+    },
+    "readTime": {
+      "en": "5 min read",
+      "de": "5 Min. Lesezeit",
+      "it": "5 min di lettura"
+    },
+    "date": {
+      "en": "20 January 2024",
+      "de": "20. Januar 2024",
+      "it": "20 Gennaio 2024"
+    },
+    "title": {
+      "en": "Shipping Warehouse Intralogistics Automation: Industry Challenge at duka AG",
+      "de": "Intralogistik-Automatisierung im Warenausgang: Industry Challenge bei duka AG",
+      "it": "Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG"
+    },
+    "description": {
+      "en": "Hybrid counterweight AGV & roller-conveyor architecture for a 25 pallets/h shipping facility — validated via AutoCAD time-motion modelling (81.1 s avg cycle) and a ~36% 3-year ROI case.",
+      "de": "Hybrides Gegengewichts-FTS- und Rollenbahnkonzept für einen 25-Paletten/h-Warenausgang – validiert per AutoCAD-Wegzeitmodell (81,1 s Zyklus) und ~36 % 3-Jahres-ROI.",
+      "it": "Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%."
+    },
+    "languages": [
+      "en",
+      "de",
+      "it"
+    ],
+    "category": "Engineering & Research"
+  },
+  {
+    "id": "pps-konditorei-max-en.md",
+    "files": {
+      "en": "pps-konditorei-max-en.md",
+      "de": "pps-konditorei-max-de.md",
+      "it": "pps-konditorei-max-it.md"
+    },
+    "readTime": {
+      "en": "4 min read",
+      "de": "4 Min. Lesezeit",
+      "it": "4 min di lettura"
+    },
+    "date": {
+      "en": "5 May 2023",
+      "de": "5. Mai 2023",
+      "it": "5 Maggio 2023"
+    },
+    "title": {
+      "en": "Excel/VBA Production Planning & Control (PPS) System: Konditorei MAX",
+      "de": "Produktionsplanung & -steuerung (PPS) in Excel/VBA: Konditorei MAX",
+      "it": "Sistema di Pianificazione Produzione (PPS) in Excel/VBA: Caso Konditorei MAX"
+    },
+    "description": {
+      "en": "19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.",
+      "de": "19-Blätter-Excel/VBA-PPS-Werkzeug mit 65 Diagrammen, 6-Saison-Prognose, 95-%-Servicegrad-Sicherheitsbestand (z = 1,645) und Andler-EOQ-Optimierung über 12 Artikel.",
+      "it": "Applicativo PPS in Excel/VBA da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645) e ottimizzazione lotti EOQ su 12 referenze."
     },
     "languages": [
       "en",
