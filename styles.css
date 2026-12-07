@@ -1621,6 +1621,81 @@ body.dark-theme .header-with-logo:hover .premium-title {
     margin-top: 10px;
 }
 
+/* Verified employer reference excerpt inside experience timeline */
+.employer-reference {
+    margin-top: 24px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--bg-section-alt);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--accent);
+}
+
+.employer-reference-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    margin-bottom: 12px;
+}
+
+.employer-reference-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-text);
+}
+
+.employer-reference-badge svg {
+    flex-shrink: 0;
+}
+
+.employer-reference-period {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.employer-reference-quote {
+    margin: 0 0 10px;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    font-style: italic;
+    color: var(--text-dark);
+}
+
+.employer-reference-note {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.employer-reference-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider-color);
+    font-size: 0.82rem;
+}
+
+.employer-reference-source {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.employer-reference-avail {
+    color: var(--text-muted);
+}
+
 /* --- EDUCATION & CREDENTIALS (3D TILT + DEPTH POP-OUT + SWEEPING ACCENT BAR) --- */
 .edu-grid {
     display: grid;
@@ -3823,7 +3898,7 @@ html.minimal-mode .premium-title {
     .blog-modal, .lightbox-modal, .footer-legal-row, .social-links {
         display: none !important;
     }
-    body, .section-alt, .hero, .timeline-content, .edu-card, .skill-category, .cert-card {
+    body, .section-alt, .hero, .timeline-content, .employer-reference, .edu-card, .skill-category, .cert-card {
         background: #ffffff !important;
         color: #111111 !important;
         box-shadow: none !important;
@@ -3832,7 +3907,7 @@ html.minimal-mode .premium-title {
     .container { padding: 18px 0 !important; }
     .hero { padding: 12px 0 20px !important; border-bottom: 1px solid #ccc; }
     .hero-image img { max-width: 140px !important; }
-    .timeline-item, .edu-card, .skill-category, .cert-card { break-inside: avoid; }
+    .timeline-item, .employer-reference, .edu-card, .skill-category, .cert-card { break-inside: avoid; }
     .role-details { display: block; }
     a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #444; }
 }
