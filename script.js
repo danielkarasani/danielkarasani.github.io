@@ -540,11 +540,16 @@ function initCommandPalette() {
     const aboutFile = `about${suffix}.html`;
     const blogFile = `blog${suffix}.html`;
     const airFile = `air-analyzer${suffix}.html`;
+    const privacyFile = `privacy${suffix}.html`;
 
     const pathName = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const baseKey = pathName.startsWith('about')
         ? 'about'
-        : (pathName.startsWith('blog') ? 'blog' : (pathName.startsWith('air-analyzer') ? 'air-analyzer' : 'index'));
+        : (pathName.startsWith('blog')
+            ? 'blog'
+            : (pathName.startsWith('air-analyzer')
+                ? 'air-analyzer'
+                : (pathName.startsWith('privacy') ? 'privacy' : 'index')));
     const langTargetHref = (langCode) => {
         if (baseKey === 'index' && langCode === 'en') return 'index.html?lang=en';
         const targetSuffix = langCode === 'de' ? '-de' : (langCode === 'it' ? '-it' : '');
@@ -569,6 +574,7 @@ function initCommandPalette() {
                 { type: 'link', href: `${indexFile}#skills`, label: 'Technical Knowledge & Skills' },
                 { type: 'link', href: blogFile, label: 'Engineering Blog (The Logic Log)' },
                 { type: 'link', href: `${indexFile}#contact`, label: 'Contact Form' },
+                { type: 'link', href: privacyFile, label: 'Privacy & Legal Notice' },
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Download CV (PDF)', blank: true },
                 { type: 'action', action: 'theme', label: 'Toggle Light / Dark Theme' },
                 { type: 'action', action: 'fx', label: 'Toggle Visual Effects (Full / Minimal)' },
@@ -595,6 +601,7 @@ function initCommandPalette() {
                 { type: 'link', href: `${indexFile}#skills`, label: 'Technische Kompetenzen' },
                 { type: 'link', href: blogFile, label: 'Blog (Das Logik-Logbuch)' },
                 { type: 'link', href: `${indexFile}#contact`, label: 'Kontaktformular' },
+                { type: 'link', href: privacyFile, label: 'Datenschutz & Rechtliche Hinweise' },
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Lebenslauf (PDF) herunterladen', blank: true },
                 { type: 'action', action: 'theme', label: 'Hell- / Dunkelmodus umschalten' },
                 { type: 'action', action: 'fx', label: 'Visuelle Effekte umschalten (Voll / Minimal)' },
@@ -621,6 +628,7 @@ function initCommandPalette() {
                 { type: 'link', href: `${indexFile}#skills`, label: 'Competenze Tecniche' },
                 { type: 'link', href: blogFile, label: 'Blog (Il Diario della Logica)' },
                 { type: 'link', href: `${indexFile}#contact`, label: 'Modulo di Contatto' },
+                { type: 'link', href: privacyFile, label: 'Informativa Privacy e Note Legali' },
                 { type: 'link', href: APP_CONFIG.localCvPath, label: 'Scarica CV (PDF)', blank: true },
                 { type: 'action', action: 'theme', label: 'Cambia Tema Chiaro / Scuro' },
                 { type: 'action', action: 'fx', label: 'Attiva/disattiva Effetti Visivi (Completo / Minimale)' },

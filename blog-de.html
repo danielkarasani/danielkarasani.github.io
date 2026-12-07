@@ -15,7 +15,11 @@
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Das Logik-Logbuch | Engineering-Blog von Daniel Karasani">
     <meta property="og:description" content="Technische Einblicke, Forschung zur industriellen Instandhaltung und praxisnahe digitale Werkzeuge von Daniel Karasani.">
-    <meta property="og:image" content="https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp">
+    <meta property="og:image" content="https://danielkarasani.github.io/images/og-card-daniel-karasani.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Daniel Karasani — Industrial &amp; Mechanical Engineering Portfolio">
     <meta property="og:url" content="https://danielkarasani.github.io/blog-de.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
@@ -24,7 +28,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Das Logik-Logbuch | Engineering-Blog von Daniel Karasani">
     <meta name="twitter:description" content="Technische Einblicke, Forschung zur industriellen Instandhaltung und praxisnahe digitale Werkzeuge von Daniel Karasani.">
-    <meta name="twitter:image" content="https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp">
+    <meta name="twitter:image" content="https://danielkarasani.github.io/images/og-card-daniel-karasani.png">
 
     <!-- Icons & PWA -->
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
@@ -56,8 +60,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=15">
-    <script src="script.js?v=15" defer></script>
+    <link rel="stylesheet" href="styles.css?v=16">
+    <script src="script.js?v=16" defer></script>
 
     <script>
         (function(){
@@ -166,7 +170,7 @@ html.preloader-skipped #preloader{display:none!important}
                 <a href="posts/ar-maintenance-de.md" class="blog-card" target="_blank" rel="noopener noreferrer">
                     <span class="blog-date">15. Mai 2026</span>
                     <h3>Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung</h3>
-                    <p>Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten reduziert.</p>
+                    <p>Anonymisierte Bachelorarbeits-Methodik zu CMMS–SCADA-Lücken, 10-Stufen-AR–CMMS-Workflow, dynamischer Investitionsrechnung (NPV/IRR vs. Simple ROI), SWOT und Stufen-Rollout.</p>
                     <span class="project-link">Artikel lesen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
                 </a>
                 <a href="posts/vgr-plc-automation-de.md" class="blog-card" target="_blank" rel="noopener noreferrer">
@@ -220,7 +224,7 @@ html.preloader-skipped #preloader{display:none!important}
             <p>Entworfen und konstruiert für höchste Leistung.</p>
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">
-                <button type="button" id="open-privacy-modal" class="footer-legal-btn">Datenschutz & Rechtliche Hinweise</button>
+                <a href="privacy-de.html" class="footer-legal-link">Datenschutz & Rechtliche Hinweise</a>
                 <span class="footer-legal-sep" aria-hidden="true">·</span>
                 <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta-Labor</a>
             </div>
@@ -228,22 +232,6 @@ html.preloader-skipped #preloader{display:none!important}
     </footer>
 
     <button type="button" id="back-to-top" aria-label="Nach oben scrollen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
-
-    <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Datenschutz & Rechtliche Hinweise">
-        <div class="modal-content">
-            <div class="modal-toolbar">
-                <button type="button" class="close-modal" aria-label="Datenschutzhinweis schließen">&times;</button>
-            </div>
-            <h2>Datenschutz & Rechtliche Hinweise</h2>
-            
-                <p><strong>Verantwortlicher:</strong> Daniel Karasani, Meran (BZ), Südtirol, Italien — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
-                <p><strong>Hosting:</strong> Dieses statische Portfolio wird über GitHub Pages (GitHub, Inc.) bereitgestellt. Technische Zugriffsdaten werden vom Hosting-Anbieter zur Betriebssicherheit verarbeitet.</p>
-                <p><strong>Cookie-freie Analyse:</strong> Diese Website nutzt <strong>GoatCounter</strong> zur datenschutzfreundlichen, vollständig cookie-freien Reichweitenmessung ohne personenbezogenes Tracking.</p>
-                <p><strong>Kontaktformular:</strong> Über das Formular gesendete Angaben werden verschlüsselt über Web3Forms ausschließlich zur Bearbeitung Ihrer Anfrage übermittelt und nicht an Dritte zu Werbezwecken weitergegeben.</p>
-                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus und der Sprache wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
-            
-        </div>
-    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>
