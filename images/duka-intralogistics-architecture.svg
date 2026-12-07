@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-label="duka AG Shipping Warehouse Hybrid AGV Intralogistics Architecture">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d1815"/>
+      <stop offset="100%" stop-color="#2a221d"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(216,176,141,0.08)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e3be9c"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#bg-grad)"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+
+  <text x="64" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#c89b72">DUKA AG · SHIPPING WAREHOUSE HYBRID INTRALOGISTICS ARCHITECTURE</text>
+
+  <!-- Horizontal Pipeline Arrows -->
+  <line x1="322" y1="184" x2="346" y2="184" stroke="#e3be9c" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="606" y1="184" x2="630" y2="184" stroke="#e3be9c" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Node 01: Buffer & Palletisation -->
+  <g transform="translate(64, 88)">
+    <rect width="258" height="224" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="20" y="18" width="42" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="41" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">01</text>
+    <text x="20" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="20" font-weight="700" fill="#f8f4ef">Buffer &amp; Staging</text>
+    <text x="20" y="106" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#c2b6ac">2,800 package buffer slots</text>
+    <text x="20" y="132" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">~1,400 packages/day in &amp; out</text>
+    <text x="20" y="158" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">25 pallets/h · 2.4 min takt</text>
+    <text x="20" y="184" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">224 truck-sorted dispatch bays</text>
+  </g>
+
+  <!-- Node 02: Conveyor & Magazine -->
+  <g transform="translate(350, 88)">
+    <rect width="258" height="224" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="20" y="18" width="42" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="41" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">02</text>
+    <text x="20" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="20" font-weight="700" fill="#f8f4ef">Hybrid Conveyance</text>
+    <text x="20" y="106" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#c2b6ac">Extended roller + 3-pallet buffer</text>
+    <text x="20" y="132" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">Retires manual Stapler-Weico</text>
+    <text x="20" y="158" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">Auto empty-pallet magazine</text>
+    <text x="20" y="184" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">~200 empty pallets/day fed in</text>
+  </g>
+
+  <!-- Node 03: Counterweight AGVs -->
+  <g transform="translate(636, 88)">
+    <rect width="260" height="224" rx="16" fill="#26201c" stroke="rgba(216,176,141,0.34)" stroke-width="1.5"/>
+    <rect x="20" y="18" width="42" height="26" rx="8" fill="rgba(200,155,114,0.18)"/>
+    <text x="41" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="800" fill="#e3be9c">03</text>
+    <text x="20" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="20" font-weight="700" fill="#f8f4ef">2× Counterweight AGVs</text>
+    <text x="20" y="106" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#c2b6ac">No straddle legs (transverse pick)</text>
+    <text x="20" y="132" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">Phoenix AH 1.0 @ 2.0 m/s</text>
+    <text x="20" y="158" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">Express-exit &amp; RFID exceptions</text>
+    <text x="20" y="184" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#9d9086">4-phase holiday switchover</text>
+  </g>
+
+  <!-- Return AGV Loop Indicator -->
+  <path d="M 766 314 L 766 350 L 193 350 L 193 318" fill="none" stroke="#c89b72" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <rect x="330" y="334" width="300" height="30" rx="15" fill="#1d1815" stroke="rgba(216,176,141,0.34)" stroke-width="1.2"/>
+  <text x="480" y="354" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#e3be9c">Closed-Loop Empty &amp; Exception Pallet Flow</text>
+
+  <!-- Bottom KPI Blocks -->
+  <g transform="translate(64, 392)">
+    <rect width="258" height="150" rx="16" fill="rgba(38,32,28,0.88)" stroke="rgba(216,176,141,0.28)" stroke-width="1.5"/>
+    <text x="22" y="42" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#c89b72">TIME-MOTION STUDY</text>
+    <text x="22" y="88" font-family="Outfit, Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f8f4ef">81.1 s</text>
+    <text x="22" y="116" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#c2b6ac">1.4 min avg cycle vs 2.4 min takt</text>
+    <text x="22" y="136" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#9d9086">Worst-case 109.5 s (AutoCAD verified)</text>
+  </g>
+
+  <g transform="translate(350, 392)">
+    <rect width="258" height="150" rx="16" fill="rgba(38,32,28,0.88)" stroke="rgba(216,176,141,0.28)" stroke-width="1.5"/>
+    <text x="22" y="42" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#c89b72">INVESTMENT &amp; SAVINGS</text>
+    <text x="22" y="88" font-family="Outfit, Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f8f4ef">€176,974</text>
+    <text x="22" y="116" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#c2b6ac">Core CAPEX vs €80,000/yr savings</text>
+    <text x="22" y="136" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#9d9086">Reallocates 2 FTE/shift (Dual-shift)</text>
+  </g>
+
+  <g transform="translate(636, 392)">
+    <rect width="260" height="150" rx="16" fill="rgba(38,32,28,0.88)" stroke="rgba(216,176,141,0.28)" stroke-width="1.5"/>
+    <text x="22" y="42" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#c89b72">BUSINESS CASE OUTCOME</text>
+    <text x="22" y="88" font-family="Outfit, Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f8f4ef">~36% ROI</text>
+    <text x="22" y="116" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#c2b6ac">3-year ROI · 1.5–3 yr payback</text>
+    <text x="22" y="136" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#9d9086">Low disruption · Minimal vs Maximal tier</text>
+  </g>
+</svg>

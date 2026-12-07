@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beta Lab — Experimental Feature Sandbox | Daniel Karasani</title>
-    <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behavior before promoting changes to production.">
+    <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behaviour before promoting changes to production.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#c89b72">
+    <meta name="theme-colour" content="#c89b72">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -26,13 +26,13 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=14">
-    <script src="script.js?v=14" defer></script>
+    <link rel="stylesheet" href="styles.css?v=15">
+    <script src="script.js?v=15" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
             try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
-            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var dark=window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches;
             var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
             if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
@@ -50,12 +50,12 @@ html.preloader-skipped #preloader{display:none!important}
     </noscript>
 </head>
 <body>
-    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
 
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div id="preloader" aria-hidden="true">
-        <div class="loader-text">INITIALIZING BETA LAB...</div>
+        <div class="loader-text">INITIALISING BETA LAB...</div>
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
@@ -67,7 +67,7 @@ html.preloader-skipped #preloader{display:none!important}
             <ul class="nav-links">
                 <li><a href="index.html?lang=en">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="air-analyzer.html">Air Analyzer</a></li>
+                <li><a href="air-analyzer.html">Air Analyser</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="beta.html" aria-current="page" class="nav-active">Beta Lab</a></li>
             </ul>
@@ -160,7 +160,7 @@ html.preloader-skipped #preloader{display:none!important}
                         <div class="hero-content">
                             <div class="hero-text reveal active">
                                 <span id="beta-hero-tagline" class="tagline">Industrial & Mechanical Engineering Student (Automation) @ unibz</span>
-                                <h1><span id="beta-h1-line1">Engineering systems.</span><br><span class="typing-container"><span id="beta-h1-tw" class="text-gradient typing-text">Optimizing reality.</span><span id="beta-h1-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
+                                <h1><span id="beta-h1-line1">Engineering systems.</span><br><span class="typing-container"><span id="beta-h1-tw" class="text-gradient typing-text">Optimising reality.</span><span id="beta-h1-caret" class="typing-caret" aria-hidden="true"></span></span></h1>
                                 <div id="beta-sub-tw-wrap" class="hero-sub-typewriter" hidden>
                                     <span class="hero-sub-prefix" aria-hidden="true">//</span>
                                     <span id="beta-sub-tw">Automating industrial systems</span>
@@ -168,7 +168,7 @@ html.preloader-skipped #preloader{display:none!important}
                                 </div>
                                 <div id="beta-hero-pillars" class="hero-pillars"></div>
                                 <p id="beta-hero-quote" class="quote">“Progress begins in the mind and reveals itself in performance.”</p>
-                                <p id="beta-hero-intro">I thrive at the crossroads of electronics, digitalization, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.</p>
+                                <p id="beta-hero-intro">I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.</p>
                                 <div id="beta-hero-cta-slot"></div>
                             </div>
                             <div class="hero-image reveal active">
@@ -187,8 +187,8 @@ html.preloader-skipped #preloader{display:none!important}
                 <div class="beta-panel-head">
                     <div>
                         <span class="beta-badge">Live Feature #1 · Authentic PDF Media</span>
-                        <h2>Air Analyzer Real PDF Slideshow &amp; Framing Tester</h2>
-                        <p class="beta-panel-desc">All AI-generated Air Analyzer renders have been archived and replaced with real hardware photos, EAGLE PCB layouts, and schematics extracted directly from your 2021 Matura PDF. Test slideshow cadence and CAD framing below (hover pauses playback; dots let visitors jump directly).</p>
+                        <h2>Air Analyser Real PDF Slideshow &amp; Framing Tester</h2>
+                        <p class="beta-panel-desc">All AI-generated Air Analyser renders have been archived and replaced with real hardware photos, EAGLE PCB layouts, and schematics extracted directly from your 2021 Matura PDF. Test slideshow cadence and CAD framing below (hover pauses playback; dots let visitors jump directly).</p>
                     </div>
                 </div>
 
@@ -213,7 +213,7 @@ html.preloader-skipped #preloader{display:none!important}
 
                 <div class="beta-slideshow-layout">
                     <article class="project-card">
-                <div id="beta-air-slideshow" class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="Air Analyzer: Precision IAQ">
+                <div id="beta-air-slideshow" class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="Air Analyser: Precision IAQ">
                     <div class="project-slide active" style="background-image: url('images/air-analyzer-real-front.webp');"></div>
                     <div class="project-slide project-slide-contain" style="background-image: url('images/air-analyzer-real-pcb-main.webp');"></div>
                     <div class="project-slide" style="background-image: url('images/air-analyzer-real-angle.webp');"></div>
@@ -221,7 +221,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
                         <div class="project-content">
                             <span class="project-tagline">Hardware & Embedded · Oct 2020 – May 2021</span>
-                            <h3>Air Analyzer: Precision IAQ</h3>
+                            <h3>Air Analyser: Precision IAQ</h3>
                             <p>End-to-end indoor air quality monitoring station featuring custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and 100% Assembler firmware on an NXP MC9S08AW32 microcontroller.</p>
                             <div class="project-footer">
                                 <span class="project-chip">Assembler · EAGLE · I2C/SPI</span>
@@ -231,14 +231,14 @@ html.preloader-skipped #preloader{display:none!important}
                     </article>
 
                     <div>
-                        <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 12px; colour: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
                         <div class="project-gallery" style="margin: 0;">
-                    <button type="button" class="gallery-trigger" aria-label="Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
-                        <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
+                    <button type="button" class="gallery-trigger" aria-label="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
+                        <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
                         <span class="gallery-caption-bar">Finished Unit · Live TFT & Status LEDs</span>
                     </button>
-                    <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls">
-                        <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
+                    <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls">
+                        <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
                         <span class="gallery-caption-bar">Enclosure Perspective & Power Input</span>
                     </button>
                     <button type="button" class="gallery-trigger" aria-label="Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers">
@@ -282,7 +282,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">prefers-reduced-motion</div>
                         <div id="tel-motion" class="beta-telemetry-val">Detecting...</div>
-                        <div class="beta-telemetry-note">Honors OS reduced-motion by default, overrideable anytime via the header Effects button.</div>
+                        <div class="beta-telemetry-note">Honours OS reduced-motion by default, overrideable anytime via the header Effects button.</div>
                     </div>
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Saved Language (#2)</div>
@@ -297,7 +297,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Cookieless Analytics (#5)</div>
                         <div id="tel-gc" class="beta-telemetry-val">Checking...</div>
-                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyzer PDF clicks with zero cookies.</div>
+                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyser PDF clicks with zero cookies.</div>
                     </div>
                 </div>
 

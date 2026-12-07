@@ -562,7 +562,7 @@ function initCommandPalette() {
                 { type: 'link', href: indexFile, label: 'Home Page' },
                 { type: 'link', href: aboutFile, label: 'About Me — Full Story' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Featured Projects' },
-                { type: 'link', href: airFile, label: 'Case Study: Air Analyzer' },
+                { type: 'link', href: airFile, label: 'Case Study: Air Analyser' },
                 { type: 'link', href: 'browser-markdown-editor/index.html', label: 'Live App: Portable Markdown Editor', blank: true },
                 { type: 'link', href: `${indexFile}#experience`, label: 'Professional Experience' },
                 { type: 'link', href: `${indexFile}#education`, label: 'Education & Certifications' },
@@ -924,7 +924,7 @@ function initTypewriter() {
     const pageLang = document.documentElement.lang || 'en';
     const phrases = {
         en: [
-            'Optimizing reality.',
+            'Optimising reality.',
             'Automating processes.',
             'Driving efficiency.',
             'Transforming data.',
@@ -1895,10 +1895,10 @@ function initBetaLab() {
         en: {
             tagline: 'Industrial & Mechanical Engineering Student (Automation) @ unibz',
             h1Line1: 'Engineering systems.',
-            h1Static: 'Optimizing reality.',
-            pillars: ['Process Optimization', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
+            h1Static: 'Optimising reality.',
+            pillars: ['Process Optimisation', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
             quote: '“Progress begins in the mind and reveals itself in performance.”',
-            intro: 'I thrive at the crossroads of electronics, digitalization, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
+            intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
             ctaExp: 'View Experience',
             ctaContact: 'Get in Touch',
             cvLocal: 'Download CV (PDF)',
@@ -1907,7 +1907,7 @@ function initBetaLab() {
             cvUpdated: 'CV: May 2026 · Site: Dec 2026',
             cvUpdatedClassic: 'CV: May 2026 · Site: December 2026',
             basePhrases: [
-                'Optimizing reality.',
+                'Optimising reality.',
                 'Automating processes.',
                 'Driving efficiency.',
                 'Transforming data.',
@@ -1916,7 +1916,7 @@ function initBetaLab() {
             extra11: ['Curious Learner.', 'Problem Solver.'],
             sublinePhrases: [
                 'Automating industrial systems',
-                'Driving process optimization',
+                'Driving process optimisation',
                 'Enabling digital transformation',
                 'Turning plant data into action',
                 'Bridging technology & business'

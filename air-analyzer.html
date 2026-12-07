@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Air Analyzer Case Study | Daniel Karasani</title>
+    <title>Air Analyser Case Study | Daniel Karasani</title>
     <meta name="description" content="End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.">
     <meta name="author" content="Daniel Karasani">
     <link rel="canonical" href="https://danielkarasani.github.io/air-analyzer.html">
@@ -13,16 +13,16 @@
     <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/air-analyzer.html">
 
     <!-- Open Graph & Twitter Card -->
-    <meta property="og:title" content="Air Analyzer Case Study | Daniel Karasani">
+    <meta property="og:title" content="Air Analyser Case Study | Daniel Karasani">
     <meta property="og:description" content="End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/air-analyzer-real-front.webp">
     <meta property="og:url" content="https://danielkarasani.github.io/air-analyzer.html">
     <meta property="og:type" content="article">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:locale" content="en_GB">
     <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:locale:alternate" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Air Analyzer Case Study | Daniel Karasani">
+    <meta name="twitter:title" content="Air Analyser Case Study | Daniel Karasani">
     <meta name="twitter:description" content="End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.">
     <meta name="twitter:image" content="https://danielkarasani.github.io/images/air-analyzer-real-front.webp">
 
@@ -39,7 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="prefetch" href="air-analyzer-de.html">
     <link rel="prefetch" href="air-analyzer-it.html">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyzer: Precision Indoor Air Quality Monitoring","description":"End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-real-front.webp","inLanguage":"en"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyser: Precision Indoor Air Quality Monitoring","description":"End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-real-front.webp","inLanguage":"en"}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -55,8 +55,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=14">
-    <script src="script.js?v=14" defer></script>
+    <link rel="stylesheet" href="styles.css?v=15">
+    <script src="script.js?v=15" defer></script>
 
     <script>
         (function(){
@@ -86,7 +86,7 @@ html.preloader-skipped #preloader{display:none!important}
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div id="preloader" aria-hidden="true">
-        <div class="loader-text">INITIALIZING ENGINEERING SYSTEM...</div>
+        <div class="loader-text">INITIALISING ENGINEERING SYSTEM...</div>
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
@@ -127,7 +127,7 @@ html.preloader-skipped #preloader{display:none!important}
     <section class="hero case-study-hero">
         <div class="container reveal active">
             <span class="tagline">TFO Merano Matura Project · Oct 2020 – May 2021</span>
-            <h1>Air Analyzer: Precision Indoor Air Quality Monitoring</h1>
+            <h1>Air Analyser: Precision Indoor Air Quality Monitoring</h1>
             <p class="quote">“Jetzt wird’s angezeigt!” (Now it’s displayed!)</p>
         </div>
     </section>
@@ -156,24 +156,24 @@ html.preloader-skipped #preloader{display:none!important}
             </div>
         </div>
 
-        <p class="case-study-intro">The genesis of the Air Analyzer was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. By engineering a standalone station that transparently measures and visualizes key air parameters, the invisible becomes tangible and actionable.</p>
+        <p class="case-study-intro">The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. By engineering a standalone station that transparently measures and visualises key air parameters, the invisible becomes tangible and actionable.</p>
 
         <h2>System Architecture & Hardware Design</h2>
-        <p>To optimize component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:</p>
+        <p>To optimise component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:</p>
         <ul>
             <li><strong>Main Board:</strong> Houses the NXP microcontroller, dual linear voltage regulators (LM1117 5V and 3.3V), and the primary industrial sensor array.</li>
-            <li><strong>HMI Board:</strong> Integrates the 2.8-inch SPI TFT color display, tactile control switches, backlight potentiometer, a 90 dB piezo alarm buzzer for threshold warnings, and status LEDs.</li>
+            <li><strong>HMI Board:</strong> Integrates the 2.8-inch SPI TFT colour display, tactile control switches, backlight potentiometer, a 90 dB piezo alarm buzzer for threshold warnings, and status LEDs.</li>
         </ul>
 
         <h2>Original Hardware Photos & EAGLE Documentation</h2>
         <p style="font-size:0.92rem; margin-bottom:12px;">Extracted directly from the 2021 Matura project documentation. Click any figure to inspect in full resolution.</p>
         <div class="project-gallery">
-            <button type="button" class="gallery-trigger" aria-label="Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
-                <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
+            <button type="button" class="gallery-trigger" aria-label="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
+                <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
                 <span class="gallery-caption-bar">Finished Unit · Live TFT & Status LEDs</span>
             </button>
-            <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls">
-                <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
+            <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls">
+                <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
                 <span class="gallery-caption-bar">Enclosure Perspective & Power Input</span>
             </button>
             <button type="button" class="gallery-trigger" aria-label="Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers">
@@ -201,13 +201,13 @@ html.preloader-skipped #preloader{display:none!important}
             <li><strong>Sensirion SHT85:</strong> High-precision digital temperature and relative humidity sensor communicating over I2C with ±1.5% RH and ±0.1 °C accuracy.</li>
             <li><strong>Freescale/NXP MPL3115A2:</strong> Piezoresistive absolute barometric pressure sensor with integrated altitude calculation over I2C.</li>
             <li><strong>Grove Luminance Sensor:</strong> Measures ambient light intensity, paired with a custom-calculated Rail-to-Rail operational amplifier (AD8615) scaling the 2.3V output cleanly to 5V logic.</li>
-            <li><strong>KY-037 Acoustic Sound Sensor:</strong> Ambient noise monitoring module providing both analog signal output and threshold-triggered digital detection.</li>
+            <li><strong>KY-037 Acoustic Sound Sensor:</strong> Ambient noise monitoring module providing both analogue signal output and threshold-triggered digital detection.</li>
         </ul>
 
         <h2>Embedded Software & Protocol Integration</h2>
         <p>Rather than relying on high-level C abstractions, the entire firmware for the Freescale/NXP MC9S08AW32 was engineered in pure Assembler for deterministic timing and tight hardware control:</p>
         <ul>
-            <li><strong>Modular Architecture:</strong> Cleanly separates hardware initialization, sensor polling loops, TFT graphics rendering, and button/alarm state machines.</li>
+            <li><strong>Modular Architecture:</strong> Cleanly separates hardware initialisation, sensor polling loops, TFT graphics rendering, and button/alarm state machines.</li>
             <li><strong>Multi-Protocol Orchestration:</strong> Simultaneously coordinates I2C, UART, and SPI peripherals on a single 8-bit MCU.</li>
             <li><strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.</li>
         </ul>
@@ -215,7 +215,7 @@ html.preloader-skipped #preloader{display:none!important}
         <h2>Commercial Viability & Project Management</h2>
         <p>Executed under formal engineering project management using Gantt schedules, milestones, and defined Work Packages (WPs):</p>
         <ul>
-            <li><strong>Bill of Materials (BOM):</strong> Single-unit prototype component cost totaled approximately <strong>€258.27</strong>.</li>
+            <li><strong>Bill of Materials (BOM):</strong> Single-unit prototype component cost totalled approximately <strong>€258.27</strong>.</li>
             <li><strong>Logged Engineering Effort:</strong> Development, assembly, firmware, and documentation required exactly <strong>192 documented hours</strong>.</li>
             <li><strong>Scale Economics:</strong> Total Unit #1 R&amp;D cost was calculated at <strong>€3,854.77</strong>, with scaling projections demonstrating steep per-unit cost reduction at 1,000+ units.</li>
         </ul>
