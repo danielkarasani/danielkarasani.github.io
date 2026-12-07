@@ -92,7 +92,7 @@ const DATA = {
                 file: 'about.html',
                 canonical: `${SITE_URL}/about.html`,
                 title: 'About Daniel Karasani | Engineering Philosophy & Dual-Study Journey',
-                description: 'Learn about Daniel Karasani’s engineering philosophy, his four-year dual-study journey with unibz and Dr. Schär, and his current AR & AI maintenance thesis.'
+                description: 'Learn about Daniel Karasani’s engineering philosophy, his four-year industry path with unibz and Dr. Schär (1 yr internship + 3 yrs dual study), and his current AR & AI maintenance thesis.'
             },
             air: {
                 file: 'air-analyzer.html',
@@ -124,7 +124,7 @@ const DATA = {
             cvUpdated: 'CV: May 2026 · Site: Dec 2026'
         },
         highlights: [
-            { value: '4+ yrs', label: 'Dual-Study Industry Experience (Dr. Schär)' },
+            { value: '4 yrs', label: 'Dr. Schär (1 yr Internship + 3 yrs Dual Study)' },
             { value: 'B.Sc. L-09', label: 'Industrial & Mechanical Engineering (Automation)' },
             { value: 'DE · IT · EN', label: 'German Native · Italian C1 · English C1' },
             { value: '9 Verified', label: 'Language, AI, IT & Industrial Safety Credentials' }
@@ -181,9 +181,9 @@ const DATA = {
         },
         experience: {
             heading: 'Professional Experience',
-            lead: 'Four years of cooperative dual-study industrial engineering at Dr. Schär paired with family-business digital administration and hands-on electrical & HVAC traineeships.',
+            lead: 'Four years of industrial engineering at Dr. Schär (1 yr internship + 3 yrs cooperative dual study) paired with family-business digital administration and hands-on electrical & HVAC traineeships.',
             schaer: {
-                totalDates: 'Jul 2021 – Jul 2025 · 4 yrs 1 mo',
+                totalDates: 'Jul 2021 – Jul 2025 · 4 yrs (1 yr Internship + 3 yrs Dual Study)',
                 roles: [
                     {
                         title: 'Global Production Engineer',
@@ -237,7 +237,15 @@ const DATA = {
                         ],
                         skills: ['EAM Software', 'Spare Parts Management', 'Microsoft Office', 'Visual Basic / VBA']
                     }
-                ]
+                ],
+                reference: {
+                    badge: 'Verified Employer Reference · Arbeitszeugnis',
+                    period: 'Dual-Study Employment: Jul 2022 – Jul 2025',
+                    quote: '“He worked consistently with great independence, structure, and diligence, achieving consistently excellent results. Through his proactive commitment, he contributed significantly to the successful advancement of our technical processes. He always fulfilled all assigned tasks to our fullest satisfaction; his conduct toward supervisors and colleagues was exemplary at all times.”',
+                    originalNote: 'Translated excerpt from the official German Arbeitszeugnis (top evaluation tier: “stets zu unserer vollsten Zufriedenheit” · “jederzeit vorbildlich”).',
+                    source: 'Dr. Schär AG · Burgstall (IT), June 2025',
+                    availability: 'Full certificate & supervisor reference contact available upon request.'
+                }
             },
             idal: {
                 datePrefix: 'Feb 2022 – Present',
@@ -292,9 +300,9 @@ const DATA = {
                 name: 'Free University of Bolzano (unibz)',
                 faculty: 'Faculty of Engineering',
                 facultyUrl: 'https://www.unibz.it/en/faculties/engineering/',
-                dates: 'Sep 2021 – Expected Mar 2027 · Dual-Study Track (4 yrs @ Dr. Schär)',
+                dates: 'Sep 2021 – Expected Mar 2027 · Dual-Study Track (Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Class L-09)</strong> in Industrial and Mechanical Engineering.',
-                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus — including 4 years of integrated industry engineering at <strong>Dr. Schär</strong> (2021–2025). Expected graduation: <strong>March 2027 (Spring 2027)</strong>, followed by planned Master’s studies in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien</strong>.',
+                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus — paired with 4 years of industry experience at <strong>Dr. Schär</strong> (1 yr internship 2021–2022 + 3 yrs dual-study employment 2022–2025). Expected graduation: <strong>March 2027 (Spring 2027)</strong>, followed by planned Master’s studies in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien</strong>.',
                 courseworkTitle: 'Core Study Plan & Methods',
                 coursework: ['Automation Components', 'Process Engineering', 'Quality Management & FMEA', 'Production Planning & Control', 'Lean Manufacturing', 'Plant & Production Management', 'Production Logistics', 'Mechanical Design & Materials', 'Business Admin & Marketing'],
                 linkFaculty: 'Faculty of Engineering',
@@ -402,8 +410,8 @@ const DATA = {
                     body: 'I thrive at the crossroads of electronics, digitalization, and economics. While I love the deep technical challenges of routing custom PCBs, programming PLCs, and writing embedded code, my ultimate goal is systemic efficiency. I approach every project — from a single sensor module to an enterprise-wide EAM rollout — with the same question: <em>How does this create measurable value for the business?</em>'
                 },
                 {
-                    title: 'The Dual-Study Crucible (2021–2025)',
-                    body: 'For four years, I operated as a dual student, balancing the trilingual engineering curriculum at unibz with technical project management and global production engineering at Dr. Schär. That combination forced me to connect classroom theory directly to international manufacturing lines — consolidating cross-plant master data, authoring technical specifications, building PowerBI dashboards, and rolling out maintenance software across sites.'
+                    title: 'Four Years in Industry (2021–2025)',
+                    body: 'Over four years at Dr. Schär — beginning with a one-year technical project internship (2021–2022) followed by three years as a dual-study employee (2022–2025) — I balanced the trilingual engineering curriculum at unibz with technical project management and global production engineering. That combination forced me to connect classroom theory directly to international manufacturing lines — consolidating cross-plant master data, authoring technical specifications, building PowerBI dashboards, and rolling out maintenance software across sites.'
                 },
                 {
                     title: 'Current Focus & Next Chapter',
@@ -540,7 +548,7 @@ const DATA = {
                 file: 'about-de.html',
                 canonical: `${SITE_URL}/about-de.html`,
                 title: 'Über Daniel Karasani | Ingenieurphilosophie & Duales Studium',
-                description: 'Erfahren Sie mehr über Daniel Karasanis Ingenieurphilosophie, sein vierjähriges duales Studium bei unibz und Dr. Schär sowie seine aktuelle Abschlussarbeit zu AR & KI in der Instandhaltung.'
+                description: 'Erfahren Sie mehr über Daniel Karasanis Ingenieurphilosophie, seine vierjährige Industriepraxis bei unibz und Dr. Schär (1 Jahr Praktikum + 3 Jahre duales Studium) sowie seine aktuelle Abschlussarbeit zu AR & KI in der Instandhaltung.'
             },
             air: {
                 file: 'air-analyzer-de.html',
@@ -572,7 +580,7 @@ const DATA = {
             cvUpdated: 'CV: Mai 2026 · Website: Dez. 2026'
         },
         highlights: [
-            { value: '4+ Jahre', label: 'Duale Industrieerfahrung (Dr. Schär)' },
+            { value: '4 Jahre', label: 'Dr. Schär (1 J. Praktikum + 3 J. Duales Studium)' },
             { value: 'B.Sc. L-09', label: 'Industrie- & Maschineningenieurwesen (Automation)' },
             { value: 'DE · IT · EN', label: 'Deutsch Muttersprache · Italienisch C1 · Englisch C1' },
             { value: '9 Nachweise', label: 'Sprach-, KI-, IT- & Arbeitssicherheits-Zertifikate' }
@@ -629,9 +637,9 @@ const DATA = {
         },
         experience: {
             heading: 'Berufserfahrung',
-            lead: 'Vier Jahre duale Industrieerfahrung bei Dr. Schär, kombiniert mit digitaler kaufmännischer Verwaltung im Familienbetrieb und technischen Fachpraktika.',
+            lead: 'Vier Jahre Industriepraxis bei Dr. Schär (1 Jahr Praktikum + 3 Jahre berufsbegleitendes duales Studium), kombiniert mit digitaler kaufmännischer Verwaltung im Familienbetrieb und technischen Fachpraktika.',
             schaer: {
-                totalDates: 'Juli 2021 – Juli 2025 · 4 Jahre 1 Monat',
+                totalDates: 'Juli 2021 – Juli 2025 · 4 Jahre (1 J. Praktikum + 3 J. Duales Studium)',
                 roles: [
                     {
                         title: 'Global Production Engineer',
@@ -685,7 +693,15 @@ const DATA = {
                         ],
                         skills: ['EAM-Software', 'Ersatzteilwesen', 'Microsoft Office', 'Visual Basic / VBA']
                     }
-                ]
+                ],
+                reference: {
+                    badge: 'Offizielles Arbeitszeugnis · Verifizierte Referenz',
+                    period: 'Berufsbegleitendes Studium: Juli 2022 – Juli 2025',
+                    quote: '„Er arbeitete stets sehr selbstständig, strukturiert sowie sorgfältig und erzielte durchweg exzellente Ergebnisse. Mit seinem proaktiven Engagement trug er maßgeblich zur erfolgreichen Weiterentwicklung unserer technischen Prozesse bei. Er hat die ihm übertragenen Aufgaben stets zu unserer vollsten Zufriedenheit erledigt. Sein Verhalten gegenüber Vorgesetzten und Kollegen war jederzeit vorbildlich.“',
+                    originalNote: 'Originalauszug aus dem qualifizierten Arbeitszeugnis („Als Referenz stehen wir jederzeit gerne zur Verfügung“).',
+                    source: 'Dr. Schär AG · Burgstall (IT), Juni 2025',
+                    availability: 'Vollständiges Zeugnis sowie Referenzkontakt auf Anfrage gerne verfügbar.'
+                }
             },
             idal: {
                 datePrefix: 'Feb. 2022 – Heute',
@@ -740,9 +756,9 @@ const DATA = {
                 name: 'Freie Universität Bozen (unibz)',
                 faculty: 'Fakultät für Ingenieurwesen',
                 facultyUrl: 'https://www.unibz.it/de/faculties/engineering/',
-                dates: 'Sept. 2021 – vorauss. März 2027 · Duales Studium (4 Jahre bei Dr. Schär)',
+                dates: 'Sept. 2021 – vorauss. März 2027 · Duales Studium (Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Klasse L-09)</strong> in Industrie- und Maschineningenieurwesen.',
-                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0 — inklusive 4 Jahren integrierter Industriepraxis bei <strong>Dr. Schär</strong> (2021–2025). Voraussichtlicher Abschluss: <strong>März 2027 (Frühjahr 2027)</strong>, gefolgt vom geplanten Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong>.',
+                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0 — verbunden mit 4 Jahren Industriepraxis bei <strong>Dr. Schär</strong> (1 Jahr Praktikum 2021–2022 + 3 Jahre berufsbegleitende Anstellung 2022–2025). Voraussichtlicher Abschluss: <strong>März 2027 (Frühjahr 2027)</strong>, gefolgt vom geplanten Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong>.',
                 courseworkTitle: 'Studieninhalte & Methoden',
                 coursework: ['Automatisierungskomponenten', 'Verfahrenstechnik', 'Qualitätsmanagement & FMEA', 'Produktionsplanung & -steuerung', 'Lean Manufacturing', 'Produktions- & Anlagenmanagement', 'Produktionslogistik', 'Konstruktion & Werkstoffe', 'BWL & Marketing'],
                 linkFaculty: 'Fakultät für Ingenieurwesen',
@@ -850,8 +866,8 @@ const DATA = {
                     body: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Während ich die tiefen technischen Herausforderungen beim Leiterplatten-Routing, der SPS-Programmierung und Embedded-Entwicklung liebe, ist mein oberstes Ziel systemische Effizienz. Jedes Projekt – vom einzelnen Sensormodul bis zur unternehmensweiten EAM-Einführung – beginnt für mich mit derselben Frage: <em>Welchen messbaren Mehrwert schafft dies für das Unternehmen?</em>'
                 },
                 {
-                    title: 'Das duale Studium (2021–2025)',
-                    body: 'Vier Jahre lang verband ich als dualer Student das dreisprachige Ingenieurstudium an der unibz mit technischem Projektmanagement und Global Production Engineering bei Dr. Schär. Diese Praxisnähe ermöglichte es mir, Automatisierungskonzepte direkt an internationalen Produktionslinien umzusetzen – von der werksübergreifenden Stammdatenkonsolidierung über technische Pflichtenhefte bis hin zu PowerBI-Dashboards und EAM-Rollouts.'
+                    title: 'Vier Jahre Industriepraxis (2021–2025)',
+                    body: 'Vier Jahre lang verband ich bei Dr. Schär — zunächst ein Jahr im technischen Projektpraktikum (2021–2022) und anschließend drei Jahre als berufsbegleitender Student im dualen Studium (2022–2025) — das dreisprachige Ingenieurstudium an der unibz mit technischem Projektmanagement und Global Production Engineering. Diese Praxisnähe ermöglichte es mir, Automatisierungskonzepte direkt an internationalen Produktionslinien umzusetzen – von der werksübergreifenden Stammdatenkonsolidierung über technische Pflichtenhefte bis hin zu PowerBI-Dashboards und EAM-Rollouts.'
                 },
                 {
                     title: 'Aktueller Fokus & Nächste Schritte',
@@ -988,7 +1004,7 @@ const DATA = {
                 file: 'about-it.html',
                 canonical: `${SITE_URL}/about-it.html`,
                 title: 'Chi Sono | Daniel Karasani — Filosofia Ingegneristica e Percorso Duale',
-                description: 'Scopra la filosofia ingegneristica di Daniel Karasani, il percorso duale quadriennale con unibz e Dr. Schär e la ricerca attuale su Realtà Aumentata e IA nella manutenzione.'
+                description: 'Scopra la filosofia ingegneristica di Daniel Karasani, il suo percorso quadriennale in Dr. Schär con unibz (1 anno di tirocinio + 3 anni di studio duale) e la ricerca attuale su Realtà Aumentata e IA nella manutenzione.'
             },
             air: {
                 file: 'air-analyzer-it.html',
@@ -1020,7 +1036,7 @@ const DATA = {
             cvUpdated: 'CV: Mag 2026 · Sito: Dic 2026'
         },
         highlights: [
-            { value: '4+ anni', label: 'Esperienza Duale Industriale (Dr. Schär)' },
+            { value: '4 anni', label: 'Dr. Schär (1 anno Tirocinio + 3 anni Studio Duale)' },
             { value: 'B.Sc. L-09', label: 'Ingegneria Industriale e Meccanica (Automazione)' },
             { value: 'DE · IT · EN', label: 'Tedesco Madrelingua · Italiano C1 · Inglese C1' },
             { value: '9 Certificati', label: 'Lingue, IA, Informatica e Sicurezza Industriale' }
@@ -1077,9 +1093,9 @@ const DATA = {
         },
         experience: {
             heading: 'Esperienza Professionale',
-            lead: 'Quattro anni di percorso duale nell’ingegneria industriale presso Dr. Schär, affiancati dalla gestione amministrativa digitale nell’impresa di famiglia e tirocini tecnici sul campo.',
+            lead: 'Quattro anni di esperienza industriale presso Dr. Schär (1 anno di tirocinio + 3 anni di percorso duale), affiancati dalla gestione amministrativa digitale nell’impresa di famiglia e tirocini tecnici sul campo.',
             schaer: {
-                totalDates: 'Lug 2021 – Lug 2025 · 4 anni 1 mese',
+                totalDates: 'Lug 2021 – Lug 2025 · 4 anni (1 anno Tirocinio + 3 anni Studio Duale)',
                 roles: [
                     {
                         title: 'Global Production Engineer',
@@ -1133,7 +1149,15 @@ const DATA = {
                         ],
                         skills: ['Software EAM', 'Gestione Ricambi', 'Microsoft Office', 'Visual Basic / VBA']
                     }
-                ]
+                ],
+                reference: {
+                    badge: 'Referenza Aziendale Ufficiale · Arbeitszeugnis',
+                    period: 'Impiego Studio Duale: Lug 2022 – Lug 2025',
+                    quote: '«Ha lavorato costantemente in modo molto autonomo, strutturato e accurato, ottenendo costantemente risultati eccellenti. Con il suo impegno proattivo ha contribuito in misura determinante allo sviluppo dei nostri processi tecnici. Ha svolto tutti i compiti assegnati sempre con nostra piena e massima soddisfazione; il suo comportamento verso superiori e colleghi è sempre stato esemplare.»',
+                    originalNote: 'Estratto tradotto dall’Arbeitszeugnis ufficiale in lingua tedesca (valutazione massima: «stets zu unserer vollsten Zufriedenheit» · «jederzeit vorbildlich»).',
+                    source: 'Dr. Schär AG · Postal (BZ), Giugno 2025',
+                    availability: 'Certificato completo e contatto di referenza disponibili su richiesta.'
+                }
             },
             idal: {
                 datePrefix: 'Feb 2022 – Presente',
@@ -1188,9 +1212,9 @@ const DATA = {
                 name: 'Libera Università di Bolzano (unibz)',
                 faculty: 'Facoltà di Ingegneria',
                 facultyUrl: 'https://www.unibz.it/it/faculties/engineering/',
-                dates: 'Sett 2021 – Previsto Mar 2027 · Percorso Duale (4 anni in Dr. Schär)',
+                dates: 'Sett 2021 – Previsto Mar 2027 · Percorso Duale (Dr. Schär)',
                 degree: '<strong>Laurea Triennale (B.Sc., Classe L-09)</strong> in Ingegneria Industriale e Meccanica.',
-                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0 — comprensivo di 4 anni di esperienza industriale integrata presso <strong>Dr. Schär</strong> (2021–2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.',
+                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0 — affiancato da 4 anni di esperienza industriale presso <strong>Dr. Schär</strong> (1 anno di tirocinio 2021–2022 + 3 anni di impiego duale 2022–2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.',
                 courseworkTitle: 'Piano di Studi e Metodologie',
                 coursework: ['Componenti di Automazione', 'Ingegneria di Processo', 'Qualità e FMEA', 'Programmazione e Controllo Produzione', 'Lean Manufacturing', 'Gestione Impianti e Produzione', 'Logistica Produttiva', 'Progettazione Meccanica e Materiali', 'Gestione Aziendale e Marketing'],
                 linkFaculty: 'Facoltà di Ingegneria',
@@ -1298,8 +1322,8 @@ const DATA = {
                     body: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Sebbene ami le sfide tecniche più profonde legate alla progettazione di PCB, alla programmazione PLC e al codice embedded, il mio obiettivo ultimo è l’efficienza sistemica. Affronto ogni progetto — dal singolo modulo sensore al rollout aziendale di un software EAM — con la stessa domanda: <em>In che modo genera un valore misurabile per l’azienda?</em>'
                 },
                 {
-                    title: 'Il Percorso Duale (2021–2025)',
-                    body: 'Per quattro anni ho lavorato come studente duale, bilanciando il percorso universitario trilingue alla unibz con la gestione di progetti tecnici e il Global Production Engineering presso Dr. Schär. Questa esperienza mi ha permesso di applicare i modelli teorici di automazione direttamente sulle linee produttive internazionali — consolidando dati anagrafici multi-impianto, redigendo specifiche tecniche, gestendo dashboard PowerBI e supportando l’implementazione del software di manutenzione.'
+                    title: 'Quattro Anni in Industria (2021–2025)',
+                    body: 'Per quattro anni presso Dr. Schär — iniziando con un tirocinio annuale in progetti tecnici (2021–2022) seguito da tre anni come studente lavoratore nel percorso duale (2022–2025) — ho affiancato il percorso universitario trilingue alla unibz alla gestione di progetti tecnici e al Global Production Engineering. Questa esperienza mi ha permesso di applicare i modelli teorici di automazione direttamente sulle linee produttive internazionali — consolidando dati anagrafici multi-impianto, redigendo specifiche tecniche, gestendo dashboard PowerBI e supportando l’implementazione del software di manutenzione.'
                 },
                 {
                     title: 'Focus Attuale e Prossimo Capitolo',
@@ -1476,8 +1500,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=13">
-    <script src="script.js?v=13" defer></script>
+    <link rel="stylesheet" href="styles.css?v=14">
+    <script src="script.js?v=14" defer></script>
 
     <script>
         (function(){
@@ -1698,6 +1722,21 @@ ${bullets}
                         </div>`;
     }).join('\n');
 
+    const schaerRef = d.experience.schaer.reference;
+    const schaerRefHtml = schaerRef ? `
+                    <aside class="employer-reference" aria-label="${schaerRef.badge}">
+                        <div class="employer-reference-header">
+                            <span class="employer-reference-badge">${ICONS.checkBadge} ${schaerRef.badge}</span>
+                            <span class="employer-reference-period">${schaerRef.period}</span>
+                        </div>
+                        <blockquote class="employer-reference-quote">${schaerRef.quote}</blockquote>
+                        <p class="employer-reference-note">${schaerRef.originalNote}</p>
+                        <div class="employer-reference-footer">
+                            <span class="employer-reference-source">${schaerRef.source}</span>
+                            <span class="employer-reference-avail">${schaerRef.availability}</span>
+                        </div>
+                    </aside>` : '';
+
     const idal = d.experience.idal;
     const zoeschg = d.experience.traineeships.zoeschg;
     const frigo = d.experience.traineeships.frigotherm;
@@ -1814,7 +1853,7 @@ ${projectsHtml}
                         </div>
                         <h3 class="entity-title premium-title">Dr. Schär</h3>
                     </a>
-${schaerRolesHtml}
+${schaerRolesHtml}${schaerRefHtml}
                 </div>
             </article>
 
@@ -2221,8 +2260,8 @@ function buildBetaPage() {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=13">
-    <script src="script.js?v=13" defer></script>
+    <link rel="stylesheet" href="styles.css?v=14">
+    <script src="script.js?v=14" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -2514,7 +2553,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=13">
+    <link rel="stylesheet" href="/styles.css?v=14">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
