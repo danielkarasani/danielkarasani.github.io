@@ -12,7 +12,7 @@ Costruito su **19 fogli di lavoro integrati**, **65 grafici dinamici** e **macro
 - **Centro di Controllo Interattivo (`Startmenü`):** Dashboard guidata con pulsanti di selezione rapida (`KW` e singolo articolo) per aprire immediatamente la vista desiderata senza manipolare formule complesse.
 - **Analisi Storica e Previsionale (`Vorjahr`, `Saisonalitäten`, `Prognose KW`, `Prognose`):** Elaborazione completa delle 52 settimane dell'anno precedente su **12 referenze** (strudel di mele, 7 torte/tranci, 4 gusti gelato stagionali) con calcolo di **minimo, massimo, media, deviazione standard, coefficiente di variazione (CV)** e **6 fasce stagionali**.
 - **Parametri Economici (`Angaben`):** Livello di servizio al **95% (`z = 1,645`)**, costo di mantenimento a scorta del **30%**, tariffa manodopera standardizzata di **0,417 €/min (25 €/h)** e costi di riattrezzaggio/ordine differenziati (**Strudel 112,50 €**, **Tranci 8,33 €**, **Gelati 14,58 €**).
-- **12 Cruscotto Articolo:** Monitoraggio settimanale di domanda attesa, giacenza iniziale/finale, quantità prodotta e lotto suggerito.
+- **12 Cruscotti Articolo:** Monitoraggio settimanale di domanda attesa, giacenza iniziale/finale, quantità prodotta e lotto suggerito.
 
 ![Interfaccia utente Startmenü dell'applicativo PPS Konditorei MAX](images/pps-konditorei-tool-ui.webp)
 
