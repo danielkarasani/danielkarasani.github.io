@@ -6,9 +6,9 @@ const WORKSPACE_DIR = path.resolve(__dirname, '..');
 
 // List of 12 HTML files grouped by language
 const HTML_FILES = {
-  en: ['index.html', 'about.html', 'blog.html', 'air-analyzer.html'],
-  de: ['index-de.html', 'about-de.html', 'blog-de.html', 'air-analyzer-de.html'],
-  it: ['index-it.html', 'about-it.html', 'blog-it.html', 'air-analyzer-it.html']
+  en: ['index.html', 'about.html', 'blog.html', 'air-analyzer.html', 'privacy.html'],
+  de: ['index-de.html', 'about-de.html', 'blog-de.html', 'air-analyzer-de.html', 'privacy-de.html'],
+  it: ['index-it.html', 'about-it.html', 'blog-it.html', 'air-analyzer-it.html', 'privacy-it.html']
 };
 
 // Localized expectations

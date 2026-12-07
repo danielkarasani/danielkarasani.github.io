@@ -20,6 +20,7 @@ const HTML_FILES = [
     'about.html', 'about-de.html', 'about-it.html',
     'air-analyzer.html', 'air-analyzer-de.html', 'air-analyzer-it.html',
     'blog.html', 'blog-de.html', 'blog-it.html',
+    'privacy.html', 'privacy-de.html', 'privacy-it.html',
     'beta.html',
     '404.html',
     'browser-markdown-editor/index.html'

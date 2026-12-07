@@ -122,6 +122,12 @@ const DATA = {
                 canonical: `${SITE_URL}/blog.html`,
                 title: 'The Logic Log | Engineering Blog by Daniel Karasani',
                 description: 'Engineering insights, industrial maintenance research, and practical digital tools documented by Daniel Karasani.'
+            },
+            privacy: {
+                file: 'privacy.html',
+                canonical: `${SITE_URL}/privacy.html`,
+                title: 'Privacy & Legal Notice | Daniel Karasani',
+                description: 'GDPR (EU 2016/679) privacy and legal notice covering GitHub Pages static hosting, cookieless GoatCounter analytics, Web3Forms contact submissions, and local browser storage.'
             }
         },
         hero: {
@@ -437,17 +443,46 @@ const DATA = {
             tagline: 'Designed & Engineered for Performance.',
             copyright: 'Built by Daniel Karasani &copy; 2026. All rights reserved.',
             privacyBtn: 'Privacy & Legal Notice',
-            privacyCloseAria: 'Close privacy notice',
             emailLabel: 'Email',
-            betaLabel: 'Beta Lab',
-            privacyTitle: 'Privacy & Legal Notice',
-            privacyHtml: `
-                <p><strong>Site Owner:</strong> Daniel Karasani, Merano (BZ), South Tyrol, Italy — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
-                <p><strong>Hosting:</strong> This static portfolio is hosted on GitHub Pages (GitHub, Inc.). Standard server access logs may be processed by the hosting provider for security and reliability.</p>
-                <p><strong>Cookieless Analytics:</strong> This website uses privacy-friendly, cookieless <strong>GoatCounter</strong> analytics. No personal tracking cookies, ad profiles, or cross-site identifiers are stored on your device.</p>
-                <p><strong>Contact Form:</strong> Messages submitted via the contact form are transmitted securely via Web3Forms solely to respond to your inquiry and are never shared with third parties for marketing.</p>
-                <p><strong>Local Preferences:</strong> Your light/dark theme and language preferences are stored strictly in your browser’s <code>localStorage</code> and never leave your device.</p>
-            `
+            betaLabel: 'Beta Lab'
+        },
+        privacyPage: {
+            tagline: 'Transparency & Data Protection · GDPR (EU) 2016/679',
+            h1: 'Privacy & Legal Notice',
+            quote: 'Information on data processing in accordance with the General Data Protection Regulation (EU 2016/679) and applicable Italian law.',
+            intro: 'This personal portfolio documents engineering work, academic projects, and technical research without advertising trackers or commercial user profiling.',
+            sections: [
+                {
+                    title: '1. Data Controller / Site Owner',
+                    body: '<p>Daniel Karasani, Merano (BZ), South Tyrol, Italy — Email: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
+                },
+                {
+                    title: '2. Static Hosting &amp; Server Logs (GitHub Pages)',
+                    body: '<p>This static website is hosted on <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). When pages are requested, technical connection data (such as IP address, timestamp, requested URL, and user agent) may be temporarily processed in server access logs solely to ensure security, availability, and operational stability (Art. 6(1)(f) GDPR).</p>'
+                },
+                {
+                    title: '3. Cookieless Web Analytics (GoatCounter)',
+                    body: '<p>To understand aggregate traffic without tracking individuals, this website uses privacy-friendly, cookieless <strong>GoatCounter</strong> analytics. No personal tracking cookies, advertising profiles, or cross-site identifiers are stored or read on your device.</p>'
+                },
+                {
+                    title: '4. Contact Form (Web3Forms)',
+                    body: '<p>Messages submitted voluntarily through the homepage contact form (name, email address, and message) are transmitted over encrypted HTTPS via <strong>Web3Forms</strong> solely to respond to your enquiry (Art. 6(1)(b) and Art. 6(1)(f) GDPR) and are never sold or shared with third parties for marketing.</p>'
+                },
+                {
+                    title: '5. External Web Fonts, CDN Libraries &amp; Third-Party Links',
+                    body: '<p>Display and body typefaces (<code>Inter</code> and <code>Outfit</code>) are served via <strong>Google Fonts</strong>, and the interactive blog reader loads <code>marked</code> and <code>DOMPurify</code> from <strong>jsDelivr</strong>. External links (such as LinkedIn, GitHub, and pCloud document previews) lead to independent platforms governed by their own privacy policies.</p>'
+                },
+                {
+                    title: '6. Browser Local Storage &amp; Service Worker Cache',
+                    body: '<p>Your interface preferences (light/dark theme, preferred language, and visual-effects mode) remain strictly on your device inside <code>localStorage</code> and <code>sessionStorage</code>, alongside a local Service Worker offline asset cache.</p>'
+                },
+                {
+                    title: '7. Your Rights Under GDPR (Art. 15–21)',
+                    body: '<p>Under Articles 15–21 of the GDPR, you have the right to request access to, rectification or erasure of, or restriction of processing regarding personal data you may have submitted by contacting <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, as well as the right to lodge a complaint with the competent Italian supervisory authority (<em>Garante per la protezione dei dati personali</em>).</p>'
+                }
+            ],
+            ctaHome: 'Back to Home',
+            ctaContact: 'Get in Touch'
         },
         aboutPage: {
             h1: 'The Architecture of My Career',
@@ -548,7 +583,7 @@ const DATA = {
             loading: 'Loading...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-en.md', date: '19 May 2026', title: 'Why I Built a Single-File Portable Markdown Editor', desc: 'How a zero-install, 100% client-side Markdown workspace solves note-taking friction in locked-down industrial and corporate IT environments.', cta: 'Read Article' },
-                { file: 'posts/my-first-post.md', date: '15 May 2026', title: 'The Business Case for AR in Industrial Maintenance', desc: 'Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.', cta: 'Read Article' },
+                { file: 'posts/my-first-post.md', date: '15 May 2026', title: 'The Business Case for AR in Industrial Maintenance', desc: 'Anonymised Bachelor thesis methodology covering the CMMS–SCADA data gap, 10-step closed-loop AR–CMMS workflows, TVM investment hurdles (NPV/IRR vs. Simple ROI), SWOT, and tiered rollout.', cta: 'Read Article' },
                 { file: 'posts/vgr-plc-automation-en.md', date: '10 July 2024', title: 'PLC Control Architecture for a 3-Axis Vacuum Gripper Robot (VGR)', desc: 'Modular IEC 61131-3 Function Blocks (Homing calibration, closed-loop Position_Control with Z-first collision avoidance, PWM & encoder feedback) for a 24V Fischertechnik VGR station.', cta: 'Read Article' },
                 { file: 'posts/ikea-vistable-factory-en.md', date: '4 June 2024', title: 'Factory Planning, Line Balancing & visTABLE Layout: IKEA-ALVE Production Facility', desc: 'End-to-end European site break-even analysis, 5-station LCR/LNFT line balancing, Kanban/CONWIP pull sizing, quantitative Cobot rejection, and CRAFT/ALDEP 3D visTABLE factory layout.', cta: 'Read Article' },
                 { file: 'posts/duka-intralogistics-en.md', date: '20 January 2024', title: 'Shipping Warehouse Intralogistics Automation: Industry Challenge at duka AG', desc: 'Hybrid counterweight AGV & roller-conveyor architecture for a 25 pallets/h shipping facility — validated via AutoCAD time-motion modelling (81.1 s avg cycle) and a ~36% 3-year ROI case.', cta: 'Read Article' },
@@ -612,6 +647,12 @@ const DATA = {
                 canonical: `${SITE_URL}/blog-de.html`,
                 title: 'Das Logik-Logbuch | Engineering-Blog von Daniel Karasani',
                 description: 'Technische Einblicke, Forschung zur industriellen Instandhaltung und praxisnahe digitale Werkzeuge von Daniel Karasani.'
+            },
+            privacy: {
+                file: 'privacy-de.html',
+                canonical: `${SITE_URL}/privacy-de.html`,
+                title: 'Datenschutz & Rechtliche Hinweise | Daniel Karasani',
+                description: 'Datenschutzhinweise gemäß DSGVO (EU 2016/679) zu GitHub Pages, cookie-freier GoatCounter-Analyse, Web3Forms-Kontaktformular und lokalem Browserspeicher.'
             }
         },
         hero: {
@@ -927,17 +968,46 @@ const DATA = {
             tagline: 'Entworfen und konstruiert für höchste Leistung.',
             copyright: 'Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.',
             privacyBtn: 'Datenschutz & Rechtliche Hinweise',
-            privacyCloseAria: 'Datenschutzhinweis schließen',
             emailLabel: 'E-Mail',
-            betaLabel: 'Beta-Labor',
-            privacyTitle: 'Datenschutz & Rechtliche Hinweise',
-            privacyHtml: `
-                <p><strong>Verantwortlicher:</strong> Daniel Karasani, Meran (BZ), Südtirol, Italien — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
-                <p><strong>Hosting:</strong> Dieses statische Portfolio wird über GitHub Pages (GitHub, Inc.) bereitgestellt. Technische Zugriffsdaten werden vom Hosting-Anbieter zur Betriebssicherheit verarbeitet.</p>
-                <p><strong>Cookie-freie Analyse:</strong> Diese Website nutzt <strong>GoatCounter</strong> zur datenschutzfreundlichen, vollständig cookie-freien Reichweitenmessung ohne personenbezogenes Tracking.</p>
-                <p><strong>Kontaktformular:</strong> Über das Formular gesendete Angaben werden verschlüsselt über Web3Forms ausschließlich zur Bearbeitung Ihrer Anfrage übermittelt und nicht an Dritte zu Werbezwecken weitergegeben.</p>
-                <p><strong>Lokale Einstellungen:</strong> Ihre Wahl des Hell-/Dunkelmodus und der Sprache wird ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert.</p>
-            `
+            betaLabel: 'Beta-Labor'
+        },
+        privacyPage: {
+            tagline: 'Transparenz & Datenschutz · DSGVO (EU) 2016/679',
+            h1: 'Datenschutz & Rechtliche Hinweise',
+            quote: 'Informationen zur Datenverarbeitung gemäß Datenschutz-Grundverordnung (DSGVO / EU 2016/679) und anwendbarem italienischen Recht.',
+            intro: 'Dieses persönliche Portfolio dokumentiert ingenieurtechnische Projekte und akademische Forschung ohne Werbe-Tracking oder kommerzielle Profilbildung.',
+            sections: [
+                {
+                    title: '1. Verantwortlicher',
+                    body: '<p>Daniel Karasani, Meran (BZ), Südtirol, Italien — Kontakt per E-Mail: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
+                },
+                {
+                    title: '2. Statisches Hosting & Server-Protokolle (GitHub Pages)',
+                    body: '<p>Diese statische Website wird über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf können technische Verbindungsdaten in Server-Logfiles (IP-Adresse, Zeitstempel, angeforderte Ressource, Browser-Kennung) verarbeitet werden, um Betriebssicherheit und Verfügbarkeit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).</p>'
+                },
+                {
+                    title: '3. Cookie-freie Webanalyse (GoatCounter)',
+                    body: '<p>Zur datenschutzfreundlichen Reichweitenmessung ohne Einzelpersonen-Tracking nutzt diese Website <strong>GoatCounter</strong>. Es werden keinerlei Analyse-Cookies, Werbeprofile oder geräteübergreifende Tracking-IDs gespeichert oder ausgelesen.</p>'
+                },
+                {
+                    title: '4. Kontaktformular (Web3Forms)',
+                    body: '<p>Wenn Sie über das Kontaktformular auf der Startseite freiwillig Angaben übermitteln (Name, E-Mail-Adresse, Nachricht), werden diese verschlüsselt über <strong>Web3Forms</strong> ausschließlich zur Bearbeitung Ihrer Anfrage weitergeleitet (Art. 6 Abs. 1 lit. b und f DSGVO) und niemals zu Werbezwecken an Dritte verkauft oder weitergegeben.</p>'
+                },
+                {
+                    title: '5. Externe Webfonts, CDN-Bibliotheken & Drittanbieter-Links',
+                    body: '<p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) werden über <strong>Google Fonts</strong> bezogen; der integrierte Blog-Leser lädt <code>marked</code> und <code>DOMPurify</code> über <strong>jsDelivr</strong>. Weiterführende Links (etwa zu LinkedIn, GitHub oder Dokumentenvorschauen auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>'
+                },
+                {
+                    title: '6. Lokaler Browserspeicher & Service Worker Cache',
+                    body: '<p>Ihre Anzeigeeinstellungen (Hell-/Dunkelmodus, bevorzugte Sprache und Effektmodus) werden ausschließlich lokal im <code>localStorage</code> und <code>sessionStorage</code> Ihres Browsers gespeichert, ergänzt um einen Offline-Ressourcen-Cache des Service Workers.</p>'
+                },
+                {
+                    title: '7. Ihre Betroffenenrechte (Art. 15–21 DSGVO)',
+                    body: '<p>Gemäß Art. 15–21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung sowie Einschränkung der Verarbeitung Ihrer ggf. übermittelten personenbezogenen Daten per E-Mail an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a> sowie das Recht auf Beschwerde bei der zuständigen italienischen Datenschutzbehörde (<em>Garante per la protezione dei dati personali</em>).</p>'
+                }
+            ],
+            ctaHome: 'Zurück zur Startseite',
+            ctaContact: 'Kontakt aufnehmen'
         },
         aboutPage: {
             h1: 'Die Architektur meiner Karriere',
@@ -1038,7 +1108,7 @@ const DATA = {
             loading: 'Laden...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-de.md', date: '19. Mai 2026', title: 'Warum ich einen portablen Single-File Markdown-Editor entwickelt habe', desc: 'Wie ein installationsfreier, 100 % lokaler Markdown-Editor das Problem fehlender Admin-Rechte in Unternehmens- und Industrieumgebungen löst.', cta: 'Artikel lesen' },
-                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung', desc: 'Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten reduziert.', cta: 'Artikel lesen' },
+                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung', desc: 'Anonymisierte Bachelorarbeits-Methodik zu CMMS–SCADA-Lücken, 10-Stufen-AR–CMMS-Workflow, dynamischer Investitionsrechnung (NPV/IRR vs. Simple ROI), SWOT und Stufen-Rollout.', cta: 'Artikel lesen' },
                 { file: 'posts/vgr-plc-automation-de.md', date: '10. Juli 2024', title: 'SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)', desc: 'Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM & Encoder) für eine 24V-Fischertechnik-VGR-Station.', cta: 'Artikel lesen' },
                 { file: 'posts/ikea-vistable-factory-de.md', date: '4. Juni 2024', title: 'Fabrikplanung, Austaktung & visTABLE-Layout: Werk IKEA-ALVE', desc: 'Europäische 30-Jahres-Standortwahl, 5-Stationen-Austaktung (LCR/LNFT), Kanban/CONWIP-Dimensionierung, datenbasierte Cobot-Absage und 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.', cta: 'Artikel lesen' },
                 { file: 'posts/duka-intralogistics-de.md', date: '20. Januar 2024', title: 'Intralogistik-Automatisierung im Warenausgang: Industry Challenge bei duka AG', desc: 'Hybrides Gegengewichts-FTS- und Rollenbahnkonzept für einen 25-Paletten/h-Warenausgang – validiert per AutoCAD-Wegzeitmodell (81,1 s Zyklus) und ~36 % 3-Jahres-ROI.', cta: 'Artikel lesen' },
@@ -1102,6 +1172,12 @@ const DATA = {
                 canonical: `${SITE_URL}/blog-it.html`,
                 title: 'Il Diario della Logica | Blog di Ingegneria di Daniel Karasani',
                 description: 'Approfondimenti ingegneristici, ricerca sulla manutenzione industriale e strumenti digitali documentati da Daniel Karasani.'
+            },
+            privacy: {
+                file: 'privacy-it.html',
+                canonical: `${SITE_URL}/privacy-it.html`,
+                title: 'Informativa Privacy e Note Legali | Daniel Karasani',
+                description: 'Informativa sulla privacy ai sensi del GDPR (UE 2016/679) relativa a hosting GitHub Pages, statistiche senza cookie GoatCounter, modulo di contatto Web3Forms e archiviazione locale.'
             }
         },
         hero: {
@@ -1417,17 +1493,46 @@ const DATA = {
             tagline: 'Progettato e ingegnerizzato per massime prestazioni.',
             copyright: 'Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.',
             privacyBtn: 'Informativa Privacy e Note Legali',
-            privacyCloseAria: 'Chiudi informativa privacy',
             emailLabel: 'Email',
-            betaLabel: 'Laboratorio Beta',
-            privacyTitle: 'Informativa Privacy e Note Legali',
-            privacyHtml: `
-                <p><strong>Titolare del sito:</strong> Daniel Karasani, Merano (BZ), Alto Adige, Italia — <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
-                <p><strong>Hosting:</strong> Questo portfolio statico è ospitato su GitHub Pages (GitHub, Inc.). Il fornitore di hosting può trattare log tecnici di accesso per garantire sicurezza e disponibilità.</p>
-                <p><strong>Statistiche senza cookie:</strong> Il sito utilizza <strong>GoatCounter</strong>, uno strumento di analisi rispettoso della privacy e completamente privo di cookie di profilazione o tracciamento cross-site.</p>
-                <p><strong>Modulo di contatto:</strong> I dati inviati tramite il modulo vengono trasmessi in modo sicuro tramite Web3Forms esclusivamente per rispondere alla Sua richiesta e non vengono ceduti a terzi per scopi commerciali.</p>
-                <p><strong>Preferenze locali:</strong> Le preferenze di tema chiaro/scuro e lingua vengono salvate unicamente nel <code>localStorage</code> del Suo browser.</p>
-            `
+            betaLabel: 'Laboratorio Beta'
+        },
+        privacyPage: {
+            tagline: 'Trasparenza e Protezione dei Dati · GDPR (UE) 2016/679',
+            h1: 'Informativa sulla Privacy e Note Legali',
+            quote: 'Informativa sul trattamento dei dati ai sensi del Regolamento (UE) 2016/679 (GDPR) e della normativa italiana applicabile.',
+            intro: 'Questo portfolio personale presenta attività ingegneristiche, accademiche e progetti tecnici senza alcun tracciamento pubblicitario o profilazione commerciale.',
+            sections: [
+                {
+                    title: '1. Titolare del Trattamento',
+                    body: '<p>Daniel Karasani, Merano (BZ), Alto Adige, Italia — Contatto email: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
+                },
+                {
+                    title: '2. Hosting Statico e Log del Server (GitHub Pages)',
+                    body: '<p>Questo sito statico è ospitato su <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA). Durante la navigazione, il fornitore di hosting può registrare dati tecnici di connessione nei log di accesso (indirizzo IP, data e ora, risorsa richiesta, user agent) al solo fine di garantire sicurezza, disponibilità e integrità operativa del servizio (art. 6, par. 1, lett. f GDPR).</p>'
+                },
+                {
+                    title: '3. Statistiche di Visita senza Cookie (GoatCounter)',
+                    body: '<p>Per misurare il traffico aggregato nel pieno rispetto della riservatezza, il sito utilizza <strong>GoatCounter</strong>, uno strumento di analisi privo di cookie di profilazione, senza tracciamento cross-site e senza memorizzazione di identificatori personali sul Suo dispositivo.</p>'
+                },
+                {
+                    title: '4. Modulo di Contatto (Web3Forms)',
+                    body: '<p>I dati inseriti volontariamente nel modulo di contatto presente in home page (nome, indirizzo email e messaggio) vengono inoltrati tramite connessione cifrata HTTPS attraverso il servizio <strong>Web3Forms</strong> unicamente per rispondere alla Sua richiesta (art. 6, par. 1, lett. b e f GDPR) e non vengono ceduti né venduti a terzi per scopi di marketing.</p>'
+                },
+                {
+                    title: '5. Caratteri Web, Librerie CDN e Link Esterni',
+                    body: '<p>I caratteri tipografici (<code>Inter</code> e <code>Outfit</code>) sono caricati tramite <strong>Google Fonts</strong>, mentre il lettore articoli del blog utilizza le librerie <code>marked</code> e <code>DOMPurify</code> distribuite da <strong>jsDelivr</strong>. I collegamenti verso piattaforme esterne (come LinkedIn, GitHub e anteprime documentali su pCloud) rimandano a servizi di terze parti soggetti alle rispettive informative privacy.</p>'
+                },
+                {
+                    title: '6. Archiviazione Locale e Cache del Browser',
+                    body: '<p>Le preferenze di interfaccia (tema chiaro/scuro, lingua selezionata e modalità effetti visivi) vengono salvate esclusivamente in locale nel <code>localStorage</code> e <code>sessionStorage</code> del Suo browser, insieme alla cache tecnica offline del Service Worker per velocizzare il caricamento delle pagine.</p>'
+                },
+                {
+                    title: '7. Diritti dell’Interessato (Art. 15–21 GDPR)',
+                    body: '<p>Ai sensi degli articoli 15–21 del GDPR, Lei ha il diritto di richiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei dati personali eventualmente inviati scrivendo a <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, nonché il diritto di proporre reclamo al <em>Garante per la protezione dei dati personali</em>.</p>'
+                }
+            ],
+            ctaHome: 'Torna alla Home',
+            ctaContact: 'Contatti'
         },
         aboutPage: {
             h1: 'L’Architettura della mia Carriera',
@@ -1528,7 +1633,7 @@ const DATA = {
             loading: 'Caricamento...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-it.md', date: '19 Maggio 2026', title: 'Perché ho sviluppato un Editor Markdown Portatile in un Singolo File', desc: 'Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.', cta: 'Articolo' },
-                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale', desc: 'Esplorazione di come l’integrazione della Realtà Aumentata con l’IA e il Condition Monitoring riduca i fermi macchina.', cta: 'Articolo' },
+                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale', desc: 'Metodologia anonimizzata della tesi di laurea tra divario CMMS–SCADA, flusso AR–CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware.', cta: 'Articolo' },
                 { file: 'posts/vgr-plc-automation-it.md', date: '10 Luglio 2024', title: 'Architettura PLC per Robot a Ventosa a 3 Assi (VGR)', desc: 'Function Block modulari IEC 61131-3 (calibrazione Homing, Position_Control in anello chiuso con anti-collisione su asse Z, PWM ed encoder) per una cella VGR Fischertechnik a 24V.', cta: 'Articolo' },
                 { file: 'posts/ikea-vistable-factory-it.md', date: '4 Giugno 2024', title: 'Progettazione di Stabilimento, Bilanciamento & Layout visTABLE: Caso IKEA-ALVE', desc: 'Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.', cta: 'Articolo' },
                 { file: 'posts/duka-intralogistics-it.md', date: '20 Gennaio 2024', title: 'Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG', desc: 'Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.', cta: 'Articolo' },
@@ -1563,7 +1668,10 @@ function renderHead(d, pageKey, extraHead = '') {
     const itHref = DATA.it.pages[pageKey].canonical;
     const ogImage = pageKey === 'air'
         ? `${SITE_URL}/images/air-analyzer-real-front.webp`
-        : `${SITE_URL}/images/daniel-karasani-industrial-engineer.webp`;
+        : `${SITE_URL}/images/og-card-daniel-karasani.png`;
+    const ogImageMeta = pageKey === 'air'
+        ? ''
+        : `\n    <meta property="og:image:type" content="image/png">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="Daniel Karasani — Industrial &amp; Mechanical Engineering Portfolio">`;
 
     const prefetches = ['en', 'de', 'it']
         .filter(l => l !== d.lang)
@@ -1591,7 +1699,7 @@ function renderHead(d, pageKey, extraHead = '') {
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="${p.title}">
     <meta property="og:description" content="${p.description}">
-    <meta property="og:image" content="${ogImage}">
+    <meta property="og:image" content="${ogImage}">${ogImageMeta}
     <meta property="og:url" content="${p.canonical}">
     <meta property="og:type" content="${pageKey === 'air' ? 'article' : 'website'}">
     <meta property="og:locale" content="${d.ogLocale}">
@@ -1619,8 +1727,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=15">
-    <script src="script.js?v=15" defer></script>
+    <link rel="stylesheet" href="styles.css?v=16">
+    <script src="script.js?v=16" defer></script>
 
     <script>
         (function(){
@@ -1719,7 +1827,7 @@ function renderFooter(d, extraBeforeBodyClose = '') {
             <p>${d.footer.tagline}</p>
             <p>${d.footer.copyright}</p>
             <div class="footer-legal-row">
-                <button type="button" id="open-privacy-modal" class="footer-legal-btn">${d.footer.privacyBtn}</button>
+                <a href="${d.pages.privacy.file}" class="footer-legal-link">${d.footer.privacyBtn}</a>
                 <span class="footer-legal-sep" aria-hidden="true">·</span>
                 <a href="beta.html" class="footer-legal-link">${ICONS.flask} ${d.footer.betaLabel}</a>
             </div>
@@ -1727,16 +1835,6 @@ function renderFooter(d, extraBeforeBodyClose = '') {
     </footer>
 
     <button type="button" id="back-to-top" aria-label="${d.backToTopAria}">${ICONS.arrowUp}</button>
-
-    <div id="privacy-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="${d.footer.privacyTitle}">
-        <div class="modal-content">
-            <div class="modal-toolbar">
-                <button type="button" class="close-modal" aria-label="${d.footer.privacyCloseAria}">&times;</button>
-            </div>
-            <h2>${d.footer.privacyTitle}</h2>
-            ${d.footer.privacyHtml}
-        </div>
-    </div>
 ${extraBeforeBodyClose}
 </body>
 </html>`;
@@ -2354,6 +2452,38 @@ ${noscriptHtml}
 ${renderFooter(d, cdnScripts)}`;
 }
 
+function buildPrivacyPage(d) {
+    const pr = d.privacyPage;
+    const sectionsHtml = pr.sections.map(s => `        <h2>${s.title}</h2>
+        ${s.body}`).join('\n\n');
+
+    return `${renderHead(d, 'privacy')}
+${renderNav(d, 'privacy')}
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">${pr.tagline}</span>
+            <h1>${pr.h1}</h1>
+            <p class="quote">${pr.quote}</p>
+        </div>
+    </section>
+
+    <article class="case-study-body reveal active">
+        <p class="case-study-intro">${pr.intro}</p>
+
+${sectionsHtml}
+
+        <div class="case-study-actions">
+            <a href="${d.pages.index.file}" class="btn">${pr.ctaHome}</a>
+            <a href="${d.pages.index.file}#contact" class="btn btn-outline">${pr.ctaContact}</a>
+        </div>
+    </article>
+    </main>
+
+${renderFooter(d)}`;
+}
+
 function buildBetaPage() {
     const d = DATA.en;
     const airPr = d.projects.items[0];
@@ -2374,18 +2504,18 @@ function buildBetaPage() {
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-colour" content="#c89b72">
+    <meta name="theme-color" content="#c89b72">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=15">
-    <script src="script.js?v=15" defer></script>
+    <link rel="stylesheet" href="styles.css?v=16">
+    <script src="script.js?v=16" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
             try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
-            var dark=window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches;
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
             var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
             if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
@@ -2403,7 +2533,7 @@ function buildBetaPage() {
     </noscript>
 </head>
 <body>
-    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
 
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
@@ -2579,7 +2709,7 @@ ${renderProjectVisual(airPr, 'beta-air-slideshow')}
                     </article>
 
                     <div>
-                        <p style="font-size: 0.9rem; margin-bottom: 12px; colour: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
                         <div class="project-gallery" style="margin: 0;">
 ${galleryHtml}
                         </div>
@@ -2671,12 +2801,12 @@ function build404Page() {
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-colour" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=15">
+    <meta name="theme-color" content="#c89b72">
+    <link rel="stylesheet" href="/styles.css?v=16">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
-            if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches)){
+            if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
                 document.documentElement.classList.add('dark-theme');
             }
         })();
@@ -2702,7 +2832,8 @@ function buildSitemap() {
         { key: 'index', freq: 'monthly', prio: '1.0' },
         { key: 'about', freq: 'monthly', prio: '0.8' },
         { key: 'air', freq: 'monthly', prio: '0.8' },
-        { key: 'blog', freq: 'weekly', prio: '0.8' }
+        { key: 'blog', freq: 'weekly', prio: '0.8' },
+        { key: 'privacy', freq: 'yearly', prio: '0.4' }
     ];
 
     const entries = [];
@@ -2744,7 +2875,8 @@ function main() {
         fs.writeFileSync(path.join(ROOT, d.pages.about.file), buildAboutPage(d) + '\n', 'utf8');
         fs.writeFileSync(path.join(ROOT, d.pages.air.file), buildAirPage(d) + '\n', 'utf8');
         fs.writeFileSync(path.join(ROOT, d.pages.blog.file), buildBlogPage(d) + '\n', 'utf8');
-        console.log(`Built [${lang.toUpperCase()}]: ${d.pages.index.file}, ${d.pages.about.file}, ${d.pages.air.file}, ${d.pages.blog.file}`);
+        fs.writeFileSync(path.join(ROOT, d.pages.privacy.file), buildPrivacyPage(d) + '\n', 'utf8');
+        console.log(`Built [${lang.toUpperCase()}]: ${d.pages.index.file}, ${d.pages.about.file}, ${d.pages.air.file}, ${d.pages.blog.file}, ${d.pages.privacy.file}`);
     }
     fs.writeFileSync(path.join(ROOT, 'beta.html'), buildBetaPage() + '\n', 'utf8');
     fs.writeFileSync(path.join(ROOT, '404.html'), build404Page() + '\n', 'utf8');
