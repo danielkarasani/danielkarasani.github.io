@@ -9,7 +9,7 @@
 
 - **Generator:** [`scripts/build_site.js`](../scripts/build_site.js) generates all **14 HTML files** (`index`, `about`, `air-analyzer`, `blog` across `EN` / `DE` / `IT`, plus `beta.html` and `404.html`) and [`sitemap.xml`](../sitemap.xml).
   - Always edit templates/copy in `scripts/build_site.js` and re-run `node scripts/build_site.js` instead of editing generated HTML files manually.
-- **PWA / Cache Versioning:** Static assets and [`sw.js`](../sw.js) use cache version query parameters (currently `?v=13` as of `3b89a24`).
+- **PWA / Cache Versioning:** Static assets and [`sw.js`](../sw.js) use cache version query parameters (currently `?v=14`).
 - **Automated Checks (CI + pre-commit):**
   ```bash
   node scripts/verify_js_syntax.js
@@ -27,7 +27,7 @@
 - **Language Register:** Maintain formal **German (`Sie`)** and formal **Italian (`Lei`)** across body copy, UI controls, and tab-leave titles.
 - **Availability Line:** Keep `"Available for projects and collaborations..."` across hero/profile sections.
 - **Education & Career Trajectory:**
-  - **B.Sc. (`unibz`):** `Sep 2021 – Expected Mar 2027 · Dual-Study Track (4 yrs @ Dr. Schär)`.
+  - **B.Sc. (`unibz`):** `Sep 2021 – Expected Mar 2027 · Dual-Study Track (Dr. Schär)` (4 yrs total at Dr. Schär: `1 yr Internship 2021–2022` + `3 yrs Dual-Study 2022–2025`).
   - **Planned M.Sc.:** `Wirtschaftsingenieurwesen` at `TU Wien` starting `2027` (Autumn 2027 at the latest).
   - **JSON-LD Schema:** Keep `unibz` under `affiliation` (current enrollment) and `TFO` under `alumniOf` until B.Sc. graduation.
 - **Beta Lab (`beta.html`):** Keep `beta.html` in place unless Daniel explicitly chooses to unpublish/remove it.
@@ -48,6 +48,7 @@
    - `images/ar-maintenance-framework.svg` (`960×600` diagram)
    - `images/ar-hololens-public-domain.webp` (U.S. Air Force / DVIDS Public Domain `#8079273`, `960×640`)
    - `images/ar-automation-public-domain.webp` (Wikimedia Commons CC0 1.0 `Robot_arm_operates_machine_in_factory_setting.jpg`, `960×640`)
+5. **Arbeitszeugnis personal details (GDPR):** Never publish Daniel's date/place of birth or his supervisor's personal name on the public site or in `_archive/`; keep the reference excerpt attributed solely to `Dr. Schär AG` with full certificate/contact available on request.
 
 > [!WARNING]
 > Legacy pre-audit snapshot refs (`archive/pre-audit-2026-12` branch and `v-archive-2026-12-06` tag at `62ebf3d`) and git commit history prior to `4e329d3` contain unredacted legacy copy/assets. Never copy old files from those refs back onto `main` without stripping PII and confidential visuals first.
