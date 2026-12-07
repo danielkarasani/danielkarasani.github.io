@@ -41,9 +41,9 @@
       "it": "ar-maintenance-it.md"
     },
     "readTime": {
-      "en": "3 min read",
-      "de": "3 Min. Lesezeit",
-      "it": "3 min di lettura"
+      "en": "6 min read",
+      "de": "6 Min. Lesezeit",
+      "it": "6 min di lettura"
     },
     "date": {
       "en": "15 May 2026",
@@ -56,9 +56,9 @@
       "it": "Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale"
     },
     "description": {
-      "en": "Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.",
-      "de": "Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten in der Lebensmittelindustrie reduziert.",
-      "it": "Esplorazione di come l'integrazione della Realtà Aumentata con l'IA e il Condition Monitoring riduca i fermi macchina nella produzione alimentare."
+      "en": "Anonymised Bachelor thesis methodology covering the CMMS–SCADA data gap, 10-step closed-loop AR–CMMS workflows, TVM investment hurdles (NPV/IRR vs. Simple ROI), SWOT, and tiered rollout.",
+      "de": "Anonymisierte Bachelorarbeits-Methodik zu CMMS–SCADA-Lücken, 10-Stufen-AR–CMMS-Workflow, dynamischer Investitionsrechnung (NPV/IRR vs. Simple ROI), SWOT und Stufen-Rollout.",
+      "it": "Metodologia anonimizzata della tesi di laurea tra divario CMMS–SCADA, flusso AR–CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware."
     },
     "languages": [
       "en",
