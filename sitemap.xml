@@ -122,6 +122,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/blog.html" />
   </url>
   <url>
+    <loc>https://danielkarasani.github.io/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/privacy-de.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/privacy-it.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/privacy.html" />
+  </url>
+  <url>
+    <loc>https://danielkarasani.github.io/privacy-de.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/privacy-de.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/privacy-it.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/privacy.html" />
+  </url>
+  <url>
+    <loc>https://danielkarasani.github.io/privacy-it.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/privacy-de.html" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/privacy-it.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/privacy.html" />
+  </url>
+  <url>
     <loc>https://danielkarasani.github.io/browser-markdown-editor/index.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
