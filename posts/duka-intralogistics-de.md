@@ -2,7 +2,7 @@
 
 *Veröffentlicht am 20. Januar 2024 · Engineering & Research*
 
-Die Automatisierung eines hochfrequentierten Warenausgangs mithilfe fahrerloser Transportsysteme (FTS/AGV) erfordert es, reale Materialfluss-Engpässe ohne Unterbrechung laufender Kundenauslieferungen zu lösen. Im Rahmen einer siebenteiligen **Industry Challenge** mit dem Südtiroler Duschkabinen-Hersteller **duka AG** (rund **300.000 Duschkabinen pro Jahr**) entwickelte unser Team ein vollständig durchgerechnetes Automatisierungskonzept – validiert durch AutoCAD-Wegzeitmodelle, Video-Zeitstudien und eine dreistufige Wirtschaftlichkeitsanalyse.
+Die Automatisierung eines hochfrequentierten Warenausgangs mithilfe fahrerloser Transportsysteme (FTS/AGV) erfordert es, reale Materialfluss-Engpässe ohne Unterbrechung laufender Kundenauslieferungen zu lösen. Im Rahmen einer **Industry Challenge** in einem siebenköpfigen Studierendenteam mit dem Südtiroler Duschkabinen-Hersteller **duka AG** (rund **300.000 Duschkabinen pro Jahr**) entwickelte unser Team ein vollständig durchgerechnetes Automatisierungskonzept – validiert durch AutoCAD-Wegzeitmodelle, Video-Zeitstudien und eine dreistufige Wirtschaftlichkeitsanalyse.
 
 ![Hybride FTS-Intralogistikarchitektur für den Warenausgang der duka AG](images/duka-intralogistics-architecture.svg)
 

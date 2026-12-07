@@ -34,4 +34,4 @@ Measuring physical aisles directly inside the AutoCAD warehouse layout (**22.6 m
 
 ## Investment & Payback
 
-Combining vendor equipment budgets (**2 × €60,000** AGVs + **€40,000** automated empty-pallet magazine) with dismantling effort (**360 technician hours × €47.15/h = €16,974**) totals **€176,974** core CAPEX. Against annual operational savings of **€80,000/year** (reallocating **2 FTE/shift** across dual shifts from repetitive transport to higher-value tasks), the hybrid solution delivers a **1.5–3 year payback** and an estimated **~36% 3-year ROI** with a staged **4-phase switchover** timed around factory holiday windows.
+Combining vendor equipment budgets (**2 × €60,000** AGVs + **€40,000** automated empty-pallet magazine) with dismantling effort (**360 technician hours × €47.15/h = €16,974**) totals **€176,974** core CAPEX. Against annual operational savings of **€80,000/year** (reallocating **2 FTE** across two shifts from repetitive transport to higher-value tasks), the hybrid solution delivers a **1.5–3 year payback** and an estimated **~36% 3-year ROI** with a staged **4-phase switchover** timed around factory holiday windows.
