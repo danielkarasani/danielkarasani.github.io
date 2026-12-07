@@ -49,6 +49,23 @@ const AR_SLIDES = [
     { src: 'images/ar-automation-public-domain.webp', contain: false }
 ];
 
+const VGR_SLIDES = [
+    { src: 'images/vgr-plc-overview.svg', contain: false },
+    { src: 'images/vgr-plc-state-chart.webp', contain: true },
+    { src: 'images/vgr-plc-code.webp', contain: true }
+];
+
+const IKEA_SLIDES = [
+    { src: 'images/ikea-vistable-layout-1.webp', contain: false },
+    { src: 'images/ikea-vistable-layout-2.webp', contain: false },
+    { src: 'images/ikea-vistable-assembly.webp', contain: false }
+];
+
+const PPS_SLIDES = [
+    { src: 'images/pps-konditorei-architecture.svg', contain: false },
+    { src: 'images/pps-konditorei-tool-ui.webp', contain: true }
+];
+
 // ============================================================================
 // TRILINGUAL CONTENT MODEL (EN / DE / IT — FORMAL SIE IN DE, FORMAL LEI IN IT)
 // ============================================================================
@@ -56,10 +73,10 @@ const DATA = {
     en: {
         lang: 'en',
         suffix: '',
-        ogLocale: 'en_US',
+        ogLocale: 'en_GB',
         ogAlternates: ['de_DE', 'it_IT'],
         skipLink: 'Skip to main content',
-        preloaderText: 'INITIALIZING ENGINEERING SYSTEM...',
+        preloaderText: 'INITIALISING ENGINEERING SYSTEM...',
         navAria: 'Main navigation',
         searchAria: 'Search site (Ctrl+K)',
         fxAria: 'Toggle visual effects (Full / Minimal)',
@@ -86,7 +103,7 @@ const DATA = {
                 file: 'index.html',
                 canonical: `${SITE_URL}/`,
                 title: 'Daniel Karasani | Industrial & Mechanical Engineering Portfolio',
-                description: 'Portfolio of Daniel Karasani — Industrial & Mechanical Engineering Student (Automation) at unibz specializing in Process Optimization, Digital Transformation, EAM Systems, and Data Analysis.'
+                description: 'Portfolio of Daniel Karasani — Industrial & Mechanical Engineering Student (Automation) at unibz specialising in Process Optimisation, Digital Transformation, EAM Systems, and Data Analysis.'
             },
             about: {
                 file: 'about.html',
@@ -97,7 +114,7 @@ const DATA = {
             air: {
                 file: 'air-analyzer.html',
                 canonical: `${SITE_URL}/air-analyzer.html`,
-                title: 'Air Analyzer Case Study | Daniel Karasani',
+                title: 'Air Analyser Case Study | Daniel Karasani',
                 description: 'End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.'
             },
             blog: {
@@ -110,12 +127,12 @@ const DATA = {
         hero: {
             tagline: 'Industrial & Mechanical Engineering Student (Automation) @ unibz',
             h1Line1: 'Engineering systems.',
-            h1Line2: 'Optimizing reality.',
-            rotatorSr: 'Focus areas: Automating industrial systems, Driving process optimization, Enabling digital transformation, Turning plant data into action, Bridging technology and business.',
+            h1Line2: 'Optimising reality.',
+            rotatorSr: 'Focus areas: Automating industrial systems, Driving process optimisation, Enabling digital transformation, Turning plant data into action, Bridging technology and business.',
             rotatorInitial: 'Automating industrial systems.',
-            pillars: ['Process Optimization', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
+            pillars: ['Process Optimisation', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
             quote: '“Progress begins in the mind and reveals itself in performance.”',
-            intro: 'I thrive at the crossroads of electronics, digitalization, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
+            intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
             ctaExp: 'View Experience',
             ctaContact: 'Get in Touch',
             cvLocal: 'Download CV (PDF)',
@@ -138,19 +155,19 @@ const DATA = {
             focusPillars: [
                 { icon: 'cpu', title: 'Industrial Engineering & IoT' },
                 { icon: 'trend', title: 'Economic Analysis & Strategy Development' },
-                { icon: 'sliders', title: 'Process Optimization & Digital Transformation' },
+                { icon: 'sliders', title: 'Process Optimisation & Digital Transformation' },
                 { icon: 'book', title: 'Knowledge Management' }
             ],
             cta: 'Read My Full Story'
         },
         projects: {
             heading: 'Featured Projects',
-            lead: 'From bare-metal embedded hardware and PCB routing to industrial AR research and privacy-first browser software.',
+            lead: 'From bare-metal Assembler PCBs and IEC 61131-3 PLC robotics to 3D factory planning, AGV intralogistics, and industrial AR thesis research.',
             items: [
                 {
                     slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Oct 2020 – May 2021',
-                    title: 'Air Analyzer: Precision IAQ',
+                    title: 'Air Analyser: Precision IAQ',
                     desc: 'End-to-end indoor air quality monitoring station featuring custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and 100% Assembler firmware on an NXP MC9S08AW32 microcontroller.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
                     linkHref: 'air-analyzer.html',
@@ -161,21 +178,51 @@ const DATA = {
                     slides: AR_SLIDES,
                     tagline: 'Bachelor Thesis Research · Ongoing',
                     title: 'AR in Industrial Maintenance',
-                    desc: 'Investigating digital transformation in food manufacturing by designing a framework that integrates Augmented Reality with AI and Condition Monitoring to minimize unplanned operational downtime.',
+                    desc: 'Investigating digital transformation in food manufacturing by designing a framework that integrates Augmented Reality with AI and Condition Monitoring to minimise unplanned operational downtime.',
                     chip: 'AR · AI · Smart Maintenance',
                     linkHref: 'blog.html?post=my-first-post.md',
                     linkLabel: 'Read Research Note',
                     external: false
                 },
                 {
-                    bgImg: 'images/markdown-editor-preview.webp',
-                    tagline: 'Open-Source Web App · Single-File PWA',
-                    title: 'Portable Markdown Editor',
-                    desc: 'Zero-installation, 100% client-side Markdown workspace built for locked-down corporate and industrial workstations. Supports live split preview, multi-note tabs, tagging, and ZIP export with zero vendor lock-in.',
-                    chip: 'Vanilla JS · Offline PWA',
-                    linkHref: 'browser-markdown-editor/index.html',
-                    linkLabel: 'Launch Live App',
-                    external: true
+                    slides: VGR_SLIDES,
+                    tagline: 'Industrial Automation · Jul 2024 · Solo Module',
+                    title: '3-Axis Vacuum Gripper Robot (PLC)',
+                    desc: 'Modular IEC 61131-3 FBD PLC controller for a 24V Fischertechnik VGR lab cell featuring Homing calibration, closed-loop 3-encoder/PWM axis control with Z-first collision avoidance, and pneumatic 3/2 valve sequencing.',
+                    chip: 'IEC 61131-3 · FBD · Encoders/PWM',
+                    linkHref: 'blog.html?post=vgr-plc-automation-en.md',
+                    linkLabel: 'View Case Study',
+                    external: false
+                },
+                {
+                    slides: IKEA_SLIDES,
+                    tagline: 'Factory Design · Jun 2024',
+                    title: 'IKEA-ALVE: Factory & visTABLE Layout',
+                    desc: '30-year European site break-even analysis, 5-station LCR/LNFT assembly balancing, Kanban/CONWIP pull sizing, quantitative Cobot rejection, and interactive 3D visTABLE factory layouts via CRAFT & ALDEP.',
+                    chip: 'visTABLE · CRAFT/ALDEP · Lean',
+                    linkHref: 'blog.html?post=ikea-vistable-factory-en.md',
+                    linkLabel: 'View Case Study',
+                    external: false
+                },
+                {
+                    bgImg: 'images/duka-intralogistics-architecture.svg',
+                    tagline: 'Industry Challenge duka AG · Jan 2024',
+                    title: 'Shipping Warehouse AGV Automation',
+                    desc: 'Hybrid counterweight AGV (without straddle legs) & roller-conveyor concept for a 25 pallets/h facility — AutoCAD time-motion validated (81.1 s avg cycle vs 2.4 min takt; ~36% 3-year ROI).',
+                    chip: 'AGV · AutoCAD · Intralogistics',
+                    linkHref: 'blog.html?post=duka-intralogistics-en.md',
+                    linkLabel: 'View Case Study',
+                    external: false
+                },
+                {
+                    slides: PPS_SLIDES,
+                    tagline: 'Production Planning · May 2023',
+                    title: 'Konditorei MAX: Excel/VBA PPS Tool',
+                    desc: '19-sheet, 65-chart VBA production planning workbench uniting 6-season demand forecasting, 95% service-level safety stock (z = 1.645), standardised labour costing, and EOQ batch sizing across 12 SKUs.',
+                    chip: 'Excel · VBA · EOQ & Forecasting',
+                    linkHref: 'blog.html?post=pps-konditorei-max-en.md',
+                    linkLabel: 'View Case Study',
+                    external: false
                 }
             ]
         },
@@ -192,9 +239,9 @@ const DATA = {
                         bullets: [
                             'Played a key role in the cross-plant implementation of enterprise maintenance software (EAM) through independent consolidation and governance of master data.',
                             'Developed structured user documentation and training video tutorials to strengthen user adoption and day-to-day application efficiency.',
-                            'Provided integral support to the global production engineering department across operational and organizational project tasks.'
+                            'Provided integral support to the global production engineering department across operational and organisational project tasks.'
                         ],
-                        skills: ['EAM Software (IFS Ultimo)', 'Data Analysis', 'Master Data', 'Technical Documentation', 'Process Optimization']
+                        skills: ['EAM Software (IFS Ultimo)', 'Data Analysis', 'Master Data', 'Technical Documentation', 'Process Optimisation']
                     },
                     {
                         title: 'Global Technical Project Manager',
@@ -211,15 +258,15 @@ const DATA = {
                         meta: 'Jul 2022 – Dec 2022 (6 mos) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Collaborated on high-priority, cross-group investment projects across all plants and authored technical specifications (general requirements & system specs).',
-                            'Supervised the technical and organizational cross-plant rollout of maintenance & servicing software (EAM).',
+                            'Supervised the technical and organisational cross-plant rollout of maintenance & servicing software (EAM).',
                             'Drove data-driven decision-making processes in production and maintained internal PowerBI dashboards.',
-                            'Identified performance optimizations and proposed capital investments for further automation and rationalization.'
+                            'Identified performance optimisations and proposed capital investments for further automation and rationalisation.'
                         ],
                         moreLabel: 'Show 6 more responsibilities (10 total)',
                         moreBullets: [
-                            'Drafted cross-plant technology guidelines and standardized engineering solutions across international sites.',
-                            'Optimized and stabilized production processes directly on behalf of respective plant managers.',
-                            'Steered technology projects utilizing internal corporate project management instruments.',
+                            'Drafted cross-plant technology guidelines and standardised engineering solutions across international sites.',
+                            'Optimised and stabilised production processes directly on behalf of respective plant managers.',
+                            'Steered technology projects utilising internal corporate project management instruments.',
                             'Reported project status, milestones, and progress transparently to senior leadership.',
                             'Supported technical purchasing workflows and vendor specification alignment.',
                             'Assisted in verifying and releasing technical project invoices.'
@@ -232,7 +279,7 @@ const DATA = {
                         meta: 'Jul 2021 – Jun 2022 (1 yr) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Participated in implementing and consolidating master data for cross-site maintenance software, with a dedicated focus on spare parts management.',
-                            'Optimized corporate standard documents by integrating structured form-control elements.',
+                            'Optimised corporate standard documents by integrating structured form-control elements.',
                             'Supported the specialist engineering department in operational project execution.'
                         ],
                         skills: ['EAM Software', 'Spare Parts Management', 'Microsoft Office', 'Visual Basic / VBA']
@@ -259,7 +306,7 @@ const DATA = {
                     'Support daily administrative operations of a self-employed construction business, ensuring smooth workflows and timely completion of office tasks.',
                     'Prepare and issue quotes, price calculations, and invoices using MS Office 365, improving document accuracy.',
                     'Manage email correspondence with clients, suppliers, and partners with clear, professional communication.',
-                    'Maintain an organized digital and physical filing system for records, contracts, and project documentation.',
+                    'Maintain an organised digital and physical filing system for records, contracts, and project documentation.',
                     'Assist with computer-based and digital office workflows to improve efficiency in a one-person enterprise.',
                     'Coordinate scheduling and client service requests, supporting business continuity and customer satisfaction.'
                 ],
@@ -313,12 +360,12 @@ const DATA = {
                 faculty: 'Technological High School · Merano',
                 dates: '2016 – 2021',
                 degree: '<strong>Upper Secondary Technical High School Diploma (Matura)</strong>',
-                detail: 'Electronics &amp; Electrical Engineering with specialization in <strong>Electronics, Robotics &amp; Industrial Informatics</strong>.',
+                detail: 'Electronics &amp; Electrical Engineering with specialisation in <strong>Electronics, Robotics &amp; Industrial Informatics</strong>.',
                 courseworkTitle: 'Core Technical Subjects',
                 coursework: ['Electronics', 'Automation Technology', 'Electrical & Electronic System Design', 'PCB Design (EAGLE)', 'Computer Science', 'Technical Drawing', 'Applied Technologies', 'Physics & Law/Economics'],
-                linkProject: 'View Air Analyzer Matura Case Study'
+                linkProject: 'View Air Analyser Matura Case Study'
             },
-            certsHeading: 'Licenses & Verified Certifications',
+            certsHeading: 'Licences & Verified Certifications',
             verifyLabel: 'Verify Credential',
             idPrefix: 'Credential ID:',
             issuedPrefix: 'Issued',
@@ -328,7 +375,7 @@ const DATA = {
                 { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'View Certificate (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Jun 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italiano C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
-                { icon: 'car', title: 'Driving License (Class B)', issuer: 'Ministry of Infrastructure and Transport (IT)', date: 'Oct 2020', id: '', url: '' },
+                { icon: 'car', title: 'Driving Licence (Class B)', issuer: 'Ministry of Infrastructure and Transport (IT)', date: 'Oct 2020', id: '', url: '' },
                 { icon: 'shield', title: 'Specific Health & Safety Training (ATECO C, F, H, J)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Jan 2019', id: '', url: '' },
                 { icon: 'monitor', title: 'ECDL — European Computer Driving Licence', issuer: 'AICA (Italian Computer Society)', date: 'Dec 2018', id: '2304856', url: '' },
                 { icon: 'shield', title: 'Occupational Health & Safety (General Basic — 4h)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Dec 2017', id: '', url: '' }
@@ -339,7 +386,7 @@ const DATA = {
             categories: [
                 {
                     title: 'Engineering & Operations',
-                    tags: ['Industrial Engineering', 'Digitalization', 'Technical Project Management', 'Process Optimization', 'Lean Six Sigma', 'Lean Manufacturing', 'Smart Manufacturing', 'FMEA', 'Warehouse Management (WMS)', 'Technical Documentation', 'Knowledge Management', 'Strategic Development']
+                    tags: ['Industrial Engineering', 'Digitalisation', 'Technical Project Management', 'Process Optimisation', 'Lean Six Sigma', 'Lean Manufacturing', 'Smart Manufacturing', 'FMEA', 'Warehouse Management (WMS)', 'Technical Documentation', 'Knowledge Management', 'Strategic Development']
                 },
                 {
                     title: 'Enterprise Systems & BI',
@@ -355,7 +402,7 @@ const DATA = {
                 },
                 {
                     title: 'Analytical & Leadership',
-                    tags: ['Analytical Problem Solving', 'Decision Making', 'Project Management', 'Organization', 'Time Management', 'Communication', 'Teamwork', 'Flexibility']
+                    tags: ['Analytical Problem Solving', 'Decision Making', 'Project Management', 'Organisation', 'Time Management', 'Communication', 'Teamwork', 'Flexibility']
                 },
                 {
                     title: 'Languages',
@@ -368,7 +415,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Core Expertise & Interests',
-            tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Innovation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimization', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Digital Twins', 'Human-Robot Collaboration', 'Sustainability', 'Circular Economy', 'New Didactic Systems', 'Personal Knowledge Management', 'Productivity', 'Engineering Mindset']
+            tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Innovation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimisation', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Digital Twins', 'Human-Robot Collaboration', 'Sustainability', 'Circular Economy', 'New Didactic Systems', 'Personal Knowledge Management', 'Productivity', 'Engineering Mindset']
         },
         cta: {
             heading: 'Let’s build something meaningful.',
@@ -407,7 +454,7 @@ const DATA = {
             blocks: [
                 {
                     title: 'My Engineering Philosophy',
-                    body: 'I thrive at the crossroads of electronics, digitalization, and economics. While I love the deep technical challenges of routing custom PCBs, programming PLCs, and writing embedded code, my ultimate goal is systemic efficiency. I approach every project — from a single sensor module to an enterprise-wide EAM rollout — with the same question: <em>How does this create measurable value for the business?</em>'
+                    body: 'I thrive at the crossroads of electronics, digitalisation, and economics. While I love the deep technical challenges of routing custom PCBs, programming PLCs, and writing embedded code, my ultimate goal is systemic efficiency. I approach every project — from a single sensor module to an enterprise-wide EAM rollout — with the same question: <em>How does this create measurable value for the business?</em>'
                 },
                 {
                     title: 'Four Years in Industry (2021–2025)',
@@ -423,7 +470,7 @@ const DATA = {
         },
         airPage: {
             tagline: 'TFO Merano Matura Project · Oct 2020 – May 2021',
-            h1: 'Air Analyzer: Precision Indoor Air Quality Monitoring',
+            h1: 'Air Analyser: Precision Indoor Air Quality Monitoring',
             quote: '“Jetzt wird’s angezeigt!” (Now it’s displayed!)',
             specs: [
                 { label: 'Microcontroller', value: 'NXP MC9S08AW32' },
@@ -432,18 +479,18 @@ const DATA = {
                 { label: 'Prototype BOM', value: '€258.27' },
                 { label: 'R&D Effort', value: '192 Hours' }
             ],
-            intro: 'The genesis of the Air Analyzer was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. By engineering a standalone station that transparently measures and visualizes key air parameters, the invisible becomes tangible and actionable.',
+            intro: 'The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. By engineering a standalone station that transparently measures and visualises key air parameters, the invisible becomes tangible and actionable.',
             s1Title: 'System Architecture & Hardware Design',
-            s1Text: 'To optimize component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:',
+            s1Text: 'To optimise component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:',
             s1List: [
                 '<strong>Main Board:</strong> Houses the NXP microcontroller, dual linear voltage regulators (LM1117 5V and 3.3V), and the primary industrial sensor array.',
-                '<strong>HMI Board:</strong> Integrates the 2.8-inch SPI TFT color display, tactile control switches, backlight potentiometer, a 90 dB piezo alarm buzzer for threshold warnings, and status LEDs.'
+                '<strong>HMI Board:</strong> Integrates the 2.8-inch SPI TFT colour display, tactile control switches, backlight potentiometer, a 90 dB piezo alarm buzzer for threshold warnings, and status LEDs.'
             ],
             s2Title: 'Original Hardware Photos & EAGLE Documentation',
             galleryHint: 'Extracted directly from the 2021 Matura project documentation. Click any figure to inspect in full resolution.',
             gallery: [
-                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Finished Air Analyzer unit powered on showing live 2.8-inch TFT boot screen and status LEDs', cap: 'Finished Unit · Live TFT & Status LEDs' },
-                { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Three-quarter perspective of the finished Air Analyzer enclosure showing DC power jack and controls', cap: 'Enclosure Perspective & Power Input' },
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs', cap: 'Finished Unit · Live TFT & Status LEDs' },
+                { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls', cap: 'Enclosure Perspective & Power Input' },
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers', cap: 'Main Board V2.0 PCB (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Custom HMI Board V2.0 PCB layout in Autodesk EAGLE with 2.8-inch TFT interface, 7 buttons, LEDs, and custom silkscreen', cap: 'HMI Board V2.0 PCB & Silkscreen' },
                 { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Autodesk EAGLE circuit schematic (Sheet 3/3) detailing SHT85, MPL3115A2, KY-037, SGP30, SPS30, and AD8615 Op-Amp conditioning', cap: 'Sensor Array & AD8615 Schematic (3/3)' },
@@ -456,19 +503,19 @@ const DATA = {
                 '<strong>Sensirion SHT85:</strong> High-precision digital temperature and relative humidity sensor communicating over I2C with ±1.5% RH and ±0.1 °C accuracy.',
                 '<strong>Freescale/NXP MPL3115A2:</strong> Piezoresistive absolute barometric pressure sensor with integrated altitude calculation over I2C.',
                 '<strong>Grove Luminance Sensor:</strong> Measures ambient light intensity, paired with a custom-calculated Rail-to-Rail operational amplifier (AD8615) scaling the 2.3V output cleanly to 5V logic.',
-                '<strong>KY-037 Acoustic Sound Sensor:</strong> Ambient noise monitoring module providing both analog signal output and threshold-triggered digital detection.'
+                '<strong>KY-037 Acoustic Sound Sensor:</strong> Ambient noise monitoring module providing both analogue signal output and threshold-triggered digital detection.'
             ],
             s4Title: 'Embedded Software & Protocol Integration',
             s4Text: 'Rather than relying on high-level C abstractions, the entire firmware for the Freescale/NXP MC9S08AW32 was engineered in pure Assembler for deterministic timing and tight hardware control:',
             s4List: [
-                '<strong>Modular Architecture:</strong> Cleanly separates hardware initialization, sensor polling loops, TFT graphics rendering, and button/alarm state machines.',
+                '<strong>Modular Architecture:</strong> Cleanly separates hardware initialisation, sensor polling loops, TFT graphics rendering, and button/alarm state machines.',
                 '<strong>Multi-Protocol Orchestration:</strong> Simultaneously coordinates I2C, UART, and SPI peripherals on a single 8-bit MCU.',
                 '<strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.'
             ],
             s5Title: 'Commercial Viability & Project Management',
             s5Text: 'Executed under formal engineering project management using Gantt schedules, milestones, and defined Work Packages (WPs):',
             s5List: [
-                '<strong>Bill of Materials (BOM):</strong> Single-unit prototype component cost totaled approximately <strong>€258.27</strong>.',
+                '<strong>Bill of Materials (BOM):</strong> Single-unit prototype component cost totalled approximately <strong>€258.27</strong>.',
                 '<strong>Logged Engineering Effort:</strong> Development, assembly, firmware, and documentation required exactly <strong>192 documented hours</strong>.',
                 '<strong>Scale Economics:</strong> Total Unit #1 R&amp;D cost was calculated at <strong>€3,854.77</strong>, with scaling projections demonstrating steep per-unit cost reduction at 1,000+ units.'
             ],
@@ -500,8 +547,12 @@ const DATA = {
             closeAria: 'Close article',
             loading: 'Loading...',
             noscriptPosts: [
-                { file: 'posts/browser-markdown-editor-en.md', date: 'May 19, 2026', title: 'Why I Built a Single-File Portable Markdown Editor', desc: 'How a zero-install, 100% client-side Markdown workspace solves note-taking friction in locked-down industrial and corporate IT environments.', cta: 'Read Article' },
-                { file: 'posts/my-first-post.md', date: 'May 15, 2026', title: 'The Business Case for AR in Industrial Maintenance', desc: 'Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.', cta: 'Read Article' }
+                { file: 'posts/browser-markdown-editor-en.md', date: '19 May 2026', title: 'Why I Built a Single-File Portable Markdown Editor', desc: 'How a zero-install, 100% client-side Markdown workspace solves note-taking friction in locked-down industrial and corporate IT environments.', cta: 'Read Article' },
+                { file: 'posts/my-first-post.md', date: '15 May 2026', title: 'The Business Case for AR in Industrial Maintenance', desc: 'Exploring how integrating Augmented Reality with AI and Condition Monitoring reduces operational downtime in food manufacturing.', cta: 'Read Article' },
+                { file: 'posts/vgr-plc-automation-en.md', date: '10 July 2024', title: 'PLC Control Architecture for a 3-Axis Vacuum Gripper Robot (VGR)', desc: 'Modular IEC 61131-3 Function Blocks (Homing calibration, closed-loop Position_Control with Z-first collision avoidance, PWM & encoder feedback) for a 24V Fischertechnik VGR station.', cta: 'Read Article' },
+                { file: 'posts/ikea-vistable-factory-en.md', date: '4 June 2024', title: 'Factory Planning, Line Balancing & visTABLE Layout: IKEA-ALVE Production Facility', desc: 'End-to-end European site break-even analysis, 5-station LCR/LNFT line balancing, Kanban/CONWIP pull sizing, quantitative Cobot rejection, and CRAFT/ALDEP 3D visTABLE factory layout.', cta: 'Read Article' },
+                { file: 'posts/duka-intralogistics-en.md', date: '20 January 2024', title: 'Shipping Warehouse Intralogistics Automation: Industry Challenge at duka AG', desc: 'Hybrid counterweight AGV & roller-conveyor architecture for a 25 pallets/h shipping facility — validated via AutoCAD time-motion modelling (81.1 s avg cycle) and a ~36% 3-year ROI case.', cta: 'Read Article' },
+                { file: 'posts/pps-konditorei-max-en.md', date: '5 May 2023', title: 'Excel/VBA Production Planning & Control (PPS) System: Konditorei MAX', desc: '19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.', cta: 'Read Article' }
             ]
         }
     },
@@ -513,7 +564,7 @@ const DATA = {
         lang: 'de',
         suffix: '-de',
         ogLocale: 'de_DE',
-        ogAlternates: ['en_US', 'it_IT'],
+        ogAlternates: ['en_GB', 'it_IT'],
         skipLink: 'Zum Hauptinhalt springen',
         preloaderText: 'ENGINEERING-SYSTEM WIRD INITIALISIERT...',
         navAria: 'Hauptnavigation',
@@ -601,7 +652,7 @@ const DATA = {
         },
         projects: {
             heading: 'Ausgewählte Projekte',
-            lead: 'Von hardwarenaher Elektronik und Leiterplatten-Entwicklung über industrielle AR-Forschung bis hin zu datenschutzfreundlicher Browser-Software.',
+            lead: 'Von Assembler-Embedded-Hardware und IEC-61131-3-SPS-Robotik über 3D-Fabrikplanung und FTS-Intralogistik bis zur industriellen AR-Forschung.',
             items: [
                 {
                     slides: AIR_SLIDES,
@@ -624,14 +675,44 @@ const DATA = {
                     external: false
                 },
                 {
-                    bgImg: 'images/markdown-editor-preview.webp',
-                    tagline: 'Open-Source Web-App · Single-File PWA',
-                    title: 'Portabler Markdown-Editor',
-                    desc: 'Installationsfreier, 100 % lokaler Markdown-Editor für restriktive Unternehmens- und Industrie-Arbeitsplätze. Live-Split-Vorschau, Tabs, Tags und ZIP-Export ganz ohne Vendor-Lock-in.',
-                    chip: 'Vanilla JS · Offline PWA',
-                    linkHref: 'browser-markdown-editor/index.html',
-                    linkLabel: 'Live-App starten',
-                    external: true
+                    slides: VGR_SLIDES,
+                    tagline: 'Industrieautomation · Juli 2024 · Einzelmodul',
+                    title: '3-Achs-Vakuum-Sauggreifer (SPS)',
+                    desc: 'Modulare IEC-61131-3-Steuerung (FUP/FBD) für eine 24V-Fischertechnik-VGR-Station: Homing-Referenzierung, Encoder/PWM-Regelkreis mit Z-Vorrang-Kollisionsschutz und 3/2-Wege-Ventil.',
+                    chip: 'IEC 61131-3 · FBD · Encoder/PWM',
+                    linkHref: 'blog-de.html?post=vgr-plc-automation-de.md',
+                    linkLabel: 'Fallstudie ansehen',
+                    external: false
+                },
+                {
+                    slides: IKEA_SLIDES,
+                    tagline: 'Fabrikplanung · Juni 2024',
+                    title: 'IKEA-ALVE: Werk & visTABLE-Layout',
+                    desc: 'Europäische 30-Jahres-Standortanalyse, 5-Stationen-Montageaustaktung (LCR vs. LNFT), Kanban/CONWIP-Regelkreise, quantitative Cobot-Ablehnung sowie 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.',
+                    chip: 'visTABLE · CRAFT/ALDEP · Lean',
+                    linkHref: 'blog-de.html?post=ikea-vistable-factory-de.md',
+                    linkLabel: 'Fallstudie ansehen',
+                    external: false
+                },
+                {
+                    bgImg: 'images/duka-intralogistics-architecture.svg',
+                    tagline: 'Industry Challenge duka AG · Jan. 2024',
+                    title: 'FTS-Intralogistik im Warenausgang',
+                    desc: 'Hybrides Konzept mit 2 Gegengewichts-FTS ohne Radarme und erweiterten Rollenbahnen für 25 Paletten/h – per AutoCAD-Wegzeitstudie validiert (81,1 s vs. 2,4 Min. Takt; ~36 % 3-Jahres-ROI).',
+                    chip: 'FTS/AGV · AutoCAD · Intralogistik',
+                    linkHref: 'blog-de.html?post=duka-intralogistics-de.md',
+                    linkLabel: 'Fallstudie ansehen',
+                    external: false
+                },
+                {
+                    slides: PPS_SLIDES,
+                    tagline: 'Produktionsplanung · Mai 2023',
+                    title: 'Konditorei MAX: PPS-Tool (Excel/VBA)',
+                    desc: 'Integriertes 19-Blätter-Werkzeug mit 65 Diagrammen, 6-Saison-Prognose, 95-%-Servicegrad-Sicherheitsbestand (z = 1,645), standardisierten Rüstkosten und EOQ-Losgrößen über 12 Artikel.',
+                    chip: 'Excel · VBA · EOQ & Prognose',
+                    linkHref: 'blog-de.html?post=pps-konditorei-max-de.md',
+                    linkLabel: 'Fallstudie ansehen',
+                    external: false
                 }
             ]
         },
@@ -957,7 +1038,11 @@ const DATA = {
             loading: 'Laden...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-de.md', date: '19. Mai 2026', title: 'Warum ich einen portablen Single-File Markdown-Editor entwickelt habe', desc: 'Wie ein installationsfreier, 100 % lokaler Markdown-Editor das Problem fehlender Admin-Rechte in Unternehmens- und Industrieumgebungen löst.', cta: 'Artikel lesen' },
-                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung', desc: 'Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten reduziert.', cta: 'Artikel lesen' }
+                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung', desc: 'Untersuchung, wie die Integration von Augmented Reality mit KI und Zustandsüberwachung ungeplante Ausfallzeiten reduziert.', cta: 'Artikel lesen' },
+                { file: 'posts/vgr-plc-automation-de.md', date: '10. Juli 2024', title: 'SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)', desc: 'Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM & Encoder) für eine 24V-Fischertechnik-VGR-Station.', cta: 'Artikel lesen' },
+                { file: 'posts/ikea-vistable-factory-de.md', date: '4. Juni 2024', title: 'Fabrikplanung, Austaktung & visTABLE-Layout: Werk IKEA-ALVE', desc: 'Europäische 30-Jahres-Standortwahl, 5-Stationen-Austaktung (LCR/LNFT), Kanban/CONWIP-Dimensionierung, datenbasierte Cobot-Absage und 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.', cta: 'Artikel lesen' },
+                { file: 'posts/duka-intralogistics-de.md', date: '20. Januar 2024', title: 'Intralogistik-Automatisierung im Warenausgang: Industry Challenge bei duka AG', desc: 'Hybrides Gegengewichts-FTS- und Rollenbahnkonzept für einen 25-Paletten/h-Warenausgang – validiert per AutoCAD-Wegzeitmodell (81,1 s Zyklus) und ~36 % 3-Jahres-ROI.', cta: 'Artikel lesen' },
+                { file: 'posts/pps-konditorei-max-de.md', date: '5. Mai 2023', title: 'Produktionsplanung & -steuerung (PPS) in Excel/VBA: Konditorei MAX', desc: '19-Blätter-Excel/VBA-PPS-Werkzeug mit 65 Diagrammen, 6-Saison-Prognose, 95-%-Servicegrad-Sicherheitsbestand (z = 1,645) und Andler-EOQ-Optimierung über 12 Artikel.', cta: 'Artikel lesen' }
             ]
         }
     },
@@ -969,7 +1054,7 @@ const DATA = {
         lang: 'it',
         suffix: '-it',
         ogLocale: 'it_IT',
-        ogAlternates: ['en_US', 'de_DE'],
+        ogAlternates: ['en_GB', 'de_DE'],
         skipLink: 'Vai al contenuto principale',
         preloaderText: 'INIZIALIZZAZIONE DEL SISTEMA...',
         navAria: 'Navigazione principale',
@@ -1057,7 +1142,7 @@ const DATA = {
         },
         projects: {
             heading: 'Progetti in Evidenza',
-            lead: 'Dalla progettazione elettronica e PCB su misura alla ricerca sulla Realtà Aumentata industriale, fino ad applicazioni web orientate alla privacy.',
+            lead: 'Dall’elettronica Assembler e robotica PLC IEC 61131-3 alla progettazione di fabbrica in 3D, intralogistica AGV e ricerca tesi su Realtà Aumentata.',
             items: [
                 {
                     slides: AIR_SLIDES,
@@ -1080,14 +1165,44 @@ const DATA = {
                     external: false
                 },
                 {
-                    bgImg: 'images/markdown-editor-preview.webp',
-                    tagline: 'Web App Open-Source · PWA Single-File',
-                    title: 'Editor Markdown Portatile',
-                    desc: 'Ambiente Markdown senza installazione e 100% client-side, ideato per postazioni aziendali e industriali con policy restrittive. Anteprima live affiancata, schede, tag ed esportazione ZIP.',
-                    chip: 'Vanilla JS · PWA Offline',
-                    linkHref: 'browser-markdown-editor/index.html',
-                    linkLabel: 'App Live',
-                    external: true
+                    slides: VGR_SLIDES,
+                    tagline: 'Automazione PLC · Lug 2024 · Modulo Individuale',
+                    title: 'Robot a Ventosa 3 Assi (PLC)',
+                    desc: 'Logica di controllo modulare IEC 61131-3 (FBD) per stazione VGR Fischertechnik a 24V: calibrazione Homing, anello chiuso su 3 encoder/PWM con anti-collisione sull’asse Z e valvola 3/2.',
+                    chip: 'IEC 61131-3 · FBD · Encoder/PWM',
+                    linkHref: 'blog-it.html?post=vgr-plc-automation-it.md',
+                    linkLabel: 'Caso di Studio',
+                    external: false
+                },
+                {
+                    slides: IKEA_SLIDES,
+                    tagline: 'Progettazione Impianti · Giu 2024',
+                    title: 'IKEA-ALVE: Stabilimento & visTABLE',
+                    desc: 'Selezione europea del sito su 30 anni, bilanciamento di linea a 5 stazioni (LCR vs. LNFT), loop pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT & ALDEP.',
+                    chip: 'visTABLE · CRAFT/ALDEP · Lean',
+                    linkHref: 'blog-it.html?post=ikea-vistable-factory-it.md',
+                    linkLabel: 'Caso di Studio',
+                    external: false
+                },
+                {
+                    bgImg: 'images/duka-intralogistics-architecture.svg',
+                    tagline: 'Industry Challenge duka AG · Gen 2024',
+                    title: 'Automazione Intralogistica AGV',
+                    desc: 'Concetto ibrido con 2 AGV a contrappeso senza razze e rulliere per spedizioni da 25 pallet/h — validato su AutoCAD (ciclo medio 81,1 s vs takt 2,4 min) con ROI triennale di ~36%.',
+                    chip: 'AGV · AutoCAD · Intralogistica',
+                    linkHref: 'blog-it.html?post=duka-intralogistics-it.md',
+                    linkLabel: 'Caso di Studio',
+                    external: false
+                },
+                {
+                    slides: PPS_SLIDES,
+                    tagline: 'Pianificazione Produzione · Mag 2023',
+                    title: 'Konditorei MAX: Tool PPS Excel/VBA',
+                    desc: 'Applicativo gestionale da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645), costi di setup standardizzati e lotti EOQ ottimizzati su 12 referenze.',
+                    chip: 'Excel · VBA · EOQ & Forecast',
+                    linkHref: 'blog-it.html?post=pps-konditorei-max-it.md',
+                    linkLabel: 'Caso di Studio',
+                    external: false
                 }
             ]
         },
@@ -1413,7 +1528,11 @@ const DATA = {
             loading: 'Caricamento...',
             noscriptPosts: [
                 { file: 'posts/browser-markdown-editor-it.md', date: '19 Maggio 2026', title: 'Perché ho sviluppato un Editor Markdown Portatile in un Singolo File', desc: 'Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.', cta: 'Articolo' },
-                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale', desc: 'Esplorazione di come l’integrazione della Realtà Aumentata con l’IA e il Condition Monitoring riduca i fermi macchina.', cta: 'Articolo' }
+                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale', desc: 'Esplorazione di come l’integrazione della Realtà Aumentata con l’IA e il Condition Monitoring riduca i fermi macchina.', cta: 'Articolo' },
+                { file: 'posts/vgr-plc-automation-it.md', date: '10 Luglio 2024', title: 'Architettura PLC per Robot a Ventosa a 3 Assi (VGR)', desc: 'Function Block modulari IEC 61131-3 (calibrazione Homing, Position_Control in anello chiuso con anti-collisione su asse Z, PWM ed encoder) per una cella VGR Fischertechnik a 24V.', cta: 'Articolo' },
+                { file: 'posts/ikea-vistable-factory-it.md', date: '4 Giugno 2024', title: 'Progettazione di Stabilimento, Bilanciamento & Layout visTABLE: Caso IKEA-ALVE', desc: 'Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.', cta: 'Articolo' },
+                { file: 'posts/duka-intralogistics-it.md', date: '20 Gennaio 2024', title: 'Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG', desc: 'Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.', cta: 'Articolo' },
+                { file: 'posts/pps-konditorei-max-it.md', date: '5 Maggio 2023', title: 'Sistema di Pianificazione Produzione (PPS) in Excel/VBA: Caso Konditorei MAX', desc: 'Applicativo PPS in Excel/VBA da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645) e ottimizzazione lotti EOQ su 12 referenze.', cta: 'Articolo' }
             ]
         }
     }
@@ -1500,8 +1619,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=14">
-    <script src="script.js?v=14" defer></script>
+    <link rel="stylesheet" href="styles.css?v=15">
+    <script src="script.js?v=15" defer></script>
 
     <script>
         (function(){
@@ -1653,7 +1772,7 @@ function buildIndexPage(d) {
             { '@type': 'EducationalOrganization', name: d.education.tfo.name }
         ],
         knowsLanguage: ['de', 'it', 'en'],
-        knowsAbout: ['Industrial Engineering', 'Automation', 'Process Optimization', 'Digital Transformation', 'Data Analysis', 'EAM Software', 'PowerBI', 'FMEA', 'Lean Six Sigma'],
+        knowsAbout: ['Industrial Engineering', 'Automation', 'Process Optimisation', 'Digital Transformation', 'Data Analysis', 'EAM Software', 'PowerBI', 'FMEA', 'Lean Six Sigma'],
         address: {
             '@type': 'PostalAddress',
             addressLocality: d.lang === 'de' ? 'Meran' : 'Merano',
@@ -2249,24 +2368,24 @@ function buildBetaPage() {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beta Lab — Experimental Feature Sandbox | Daniel Karasani</title>
-    <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behavior before promoting changes to production.">
+    <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behaviour before promoting changes to production.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#c89b72">
+    <meta name="theme-colour" content="#c89b72">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=14">
-    <script src="script.js?v=14" defer></script>
+    <link rel="stylesheet" href="styles.css?v=15">
+    <script src="script.js?v=15" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
             try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
-            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var dark=window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches;
             var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
             if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
@@ -2284,12 +2403,12 @@ function buildBetaPage() {
     </noscript>
 </head>
 <body>
-    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
 
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <div id="preloader" aria-hidden="true">
-        <div class="loader-text">INITIALIZING BETA LAB...</div>
+        <div class="loader-text">INITIALISING BETA LAB...</div>
         <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
 
@@ -2301,7 +2420,7 @@ function buildBetaPage() {
             <ul class="nav-links">
                 <li><a href="index.html?lang=en">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="air-analyzer.html">Air Analyzer</a></li>
+                <li><a href="air-analyzer.html">Air Analyser</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="beta.html" aria-current="page" class="nav-active">Beta Lab</a></li>
             </ul>
@@ -2421,8 +2540,8 @@ function buildBetaPage() {
                 <div class="beta-panel-head">
                     <div>
                         <span class="beta-badge">Live Feature #1 · Authentic PDF Media</span>
-                        <h2>Air Analyzer Real PDF Slideshow &amp; Framing Tester</h2>
-                        <p class="beta-panel-desc">All AI-generated Air Analyzer renders have been archived and replaced with real hardware photos, EAGLE PCB layouts, and schematics extracted directly from your 2021 Matura PDF. Test slideshow cadence and CAD framing below (hover pauses playback; dots let visitors jump directly).</p>
+                        <h2>Air Analyser Real PDF Slideshow &amp; Framing Tester</h2>
+                        <p class="beta-panel-desc">All AI-generated Air Analyser renders have been archived and replaced with real hardware photos, EAGLE PCB layouts, and schematics extracted directly from your 2021 Matura PDF. Test slideshow cadence and CAD framing below (hover pauses playback; dots let visitors jump directly).</p>
                     </div>
                 </div>
 
@@ -2460,7 +2579,7 @@ ${renderProjectVisual(airPr, 'beta-air-slideshow')}
                     </article>
 
                     <div>
-                        <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 12px; colour: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
                         <div class="project-gallery" style="margin: 0;">
 ${galleryHtml}
                         </div>
@@ -2488,7 +2607,7 @@ ${galleryHtml}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">prefers-reduced-motion</div>
                         <div id="tel-motion" class="beta-telemetry-val">Detecting...</div>
-                        <div class="beta-telemetry-note">Honors OS reduced-motion by default, overrideable anytime via the header Effects button.</div>
+                        <div class="beta-telemetry-note">Honours OS reduced-motion by default, overrideable anytime via the header Effects button.</div>
                     </div>
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Saved Language (#2)</div>
@@ -2503,7 +2622,7 @@ ${galleryHtml}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Cookieless Analytics (#5)</div>
                         <div id="tel-gc" class="beta-telemetry-val">Checking...</div>
-                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyzer PDF clicks with zero cookies.</div>
+                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyser PDF clicks with zero cookies.</div>
                     </div>
                 </div>
 
@@ -2552,12 +2671,12 @@ function build404Page() {
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=14">
+    <meta name="theme-colour" content="#c89b72">
+    <link rel="stylesheet" href="/styles.css?v=15">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
-            if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){
+            if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-colour-scheme: dark)').matches)){
                 document.documentElement.classList.add('dark-theme');
             }
         })();
