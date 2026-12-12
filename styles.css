@@ -1643,6 +1643,10 @@ body.dark-theme .header-with-logo:hover .premium-title {
     border-left: 3px solid var(--accent);
 }
 
+.sub-role .employer-reference {
+    margin-top: 18px;
+}
+
 .employer-reference-header {
     display: flex;
     flex-wrap: wrap;
