@@ -6,7 +6,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://danielkarasani.github.io';
-const TODAY = '2026-12-06';
+const TODAY = '2026-12-12';
 
 // ============================================================================
 // CRISP MONOCHROME SVG ICONS (ZERO OS EMOJI DRIFT)
@@ -21,9 +21,12 @@ const ICONS = {
     download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>',
     checkBadge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
     cpu: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>',
+    cog: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>',
     trend: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>',
     sliders: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>',
     book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+    landmark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>',
+    fileSearch: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><circle cx="11.5" cy="14.5" r="2.5"></circle><line x1="13.3" y1="16.3" x2="15.5" y2="18.5"></line></svg>',
     globe: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>',
     spark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
     shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
@@ -159,10 +162,12 @@ const DATA = {
             statement: '“I believe the best engineering doesn’t just push technology forward — it pushes the business forward.”',
             focusHeading: 'Professional Focus Areas',
             focusPillars: [
-                { icon: 'cpu', title: 'Industrial Engineering & IoT' },
+                { icon: 'cog', title: 'Industrial Engineering' },
                 { icon: 'trend', title: 'Economic Analysis & Strategy Development' },
                 { icon: 'sliders', title: 'Process Optimisation & Digital Transformation' },
-                { icon: 'book', title: 'Knowledge Management' }
+                { icon: 'book', title: 'Knowledge Management' },
+                { icon: 'landmark', title: 'Political Consulting' },
+                { icon: 'fileSearch', title: 'Fact, Data & Thematic Research' }
             ],
             cta: 'Read My Full Story'
         },
@@ -400,7 +405,7 @@ const DATA = {
                 },
                 {
                     title: 'Software, CAD & Hardware',
-                    tags: ['AutoCAD', 'ANSYS', 'MSC Adams', 'visTABLE', 'Autodesk EAGLE (PCB)', 'Electronics', 'Electrical Engineering', 'Mechanical Engineering', 'Electrical Installation']
+                    tags: ['AutoCAD', 'ANSYS (Basic)', 'MSC Adams', 'visTABLE', 'Autodesk EAGLE (PCB)', 'Electronics', 'Electrical Engineering', 'Mechanical Engineering', 'Electrical Installation']
                 },
                 {
                     title: 'Automation, Simulation & Code',
@@ -413,7 +418,7 @@ const DATA = {
                 {
                     title: 'Languages',
                     isLang: true,
-                    tags: ['German (Native)', 'Italian (C1 Certified)', 'English (C1 Certified · IELTS 6.5)']
+                    tags: ['German (Native)', 'Italian (C1 · Bilingualism Certificate, Province of Bolzano)', 'English (C1 · IELTS Band 6.5)']
                 }
             ],
             verifiedTitle: 'Passed LinkedIn Skill Assessments:',
@@ -421,7 +426,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Core Expertise & Interests',
-            tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Innovation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimisation', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Digital Twins', 'Human-Robot Collaboration', 'Sustainability', 'Circular Economy', 'New Didactic Systems', 'Personal Knowledge Management', 'Productivity', 'Engineering Mindset']
+            tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Innovation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimisation', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Sustainability', 'Circular Economy', 'New Didactic Systems', 'Personal Knowledge Management', 'Productivity', 'Political Consulting', 'Fact & Data Research', 'Thematic Research', 'Engineering Mindset']
         },
         cta: {
             heading: 'Let’s build something meaningful.',
@@ -684,10 +689,12 @@ const DATA = {
             statement: '„Ich glaube, dass exzellentes Engineering nicht nur die Technologie vorantreibt – sondern das gesamte Unternehmen.“',
             focusHeading: 'Fachliche Schwerpunkte',
             focusPillars: [
-                { icon: 'cpu', title: 'Industrieingenieurwesen & IoT' },
+                { icon: 'cog', title: 'Industrieingenieurwesen' },
                 { icon: 'trend', title: 'Wirtschaftsanalyse & Strategieentwicklung' },
                 { icon: 'sliders', title: 'Prozessoptimierung & Digitale Transformation' },
-                { icon: 'book', title: 'Wissensmanagement' }
+                { icon: 'book', title: 'Wissensmanagement' },
+                { icon: 'landmark', title: 'Politikberatung' },
+                { icon: 'fileSearch', title: 'Fakten-, Daten- & Themenrecherche' }
             ],
             cta: 'Vollständige Story lesen'
         },
@@ -925,7 +932,7 @@ const DATA = {
                 },
                 {
                     title: 'Software, CAD & Hardware',
-                    tags: ['AutoCAD', 'ANSYS', 'MSC Adams', 'visTABLE', 'Autodesk EAGLE (PCB)', 'Elektronik', 'Elektrotechnik', 'Maschinenbau', 'Elektroinstallation']
+                    tags: ['AutoCAD', 'ANSYS (Grundkenntnisse)', 'MSC Adams', 'visTABLE', 'Autodesk EAGLE (PCB)', 'Elektronik', 'Elektrotechnik', 'Maschinenbau', 'Elektroinstallation']
                 },
                 {
                     title: 'Automatisierung, Simulation & Code',
@@ -938,7 +945,7 @@ const DATA = {
                 {
                     title: 'Sprachen',
                     isLang: true,
-                    tags: ['Deutsch (Muttersprache)', 'Italienisch (C1 Zertifiziert)', 'Englisch (C1 Zertifiziert · IELTS 6.5)']
+                    tags: ['Deutsch (Muttersprache)', 'Italienisch (C1 · Zweisprachigkeitsnachweis Provinz Bozen)', 'Englisch (C1 · IELTS Band 6.5)']
                 }
             ],
             verifiedTitle: 'Bestandene LinkedIn-Kenntnistests:',
@@ -946,7 +953,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Themenfelder & Expertise',
-            tags: ['Industrieingenieurwesen', 'Automatisierung', 'Digitale Transformation', 'Innovation', 'Industrie 4.0 & 5.0', 'Künstliche Intelligenz', 'Prozessoptimierung', 'Datenanalyse', 'Produktionsprozesse', 'Lean Management', 'Kontinuierliche Verbesserung', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotik', 'Digitale Zwillinge', 'Mensch-Roboter-Kollaboration', 'Nachhaltigkeit', 'Kreislaufwirtschaft', 'Neue Didaktiksysteme', 'Persönliches Wissensmanagement', 'Produktivität', 'Engineering-Mindset']
+            tags: ['Industrieingenieurwesen', 'Automatisierung', 'Digitale Transformation', 'Innovation', 'Industrie 4.0 & 5.0', 'Künstliche Intelligenz', 'Prozessoptimierung', 'Datenanalyse', 'Produktionsprozesse', 'Lean Management', 'Kontinuierliche Verbesserung', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotik', 'Nachhaltigkeit', 'Kreislaufwirtschaft', 'Neue Didaktiksysteme', 'Persönliches Wissensmanagement', 'Produktivität', 'Politikberatung', 'Fakten- & Datenrecherche', 'Themenrecherche', 'Engineering-Mindset']
         },
         cta: {
             heading: 'Lassen Sie uns gemeinsam Großes aufbauen.',
@@ -1209,10 +1216,12 @@ const DATA = {
             statement: '«Credo che la migliore ingegneria non porti avanti solo la tecnologia, ma faccia progredire l’intera azienda.»',
             focusHeading: 'Interessi Professionali',
             focusPillars: [
-                { icon: 'cpu', title: 'Ingegneria Industriale e IoT' },
+                { icon: 'cog', title: 'Ingegneria Industriale' },
                 { icon: 'trend', title: 'Analisi Economica e Sviluppo Strategie' },
                 { icon: 'sliders', title: 'Ottimizzazione Processi e Trasformazione Digitale' },
-                { icon: 'book', title: 'Gestione della Conoscenza' }
+                { icon: 'book', title: 'Gestione della Conoscenza' },
+                { icon: 'landmark', title: 'Consulenza Politica' },
+                { icon: 'fileSearch', title: 'Ricerca Fattuale, Dati e Analisi Tematica' }
             ],
             cta: 'Storia Completa'
         },
@@ -1450,7 +1459,7 @@ const DATA = {
                 },
                 {
                     title: 'Software, CAD e Hardware',
-                    tags: ['AutoCAD', 'ANSYS', 'MSC Adams', 'visTABLE', 'Autodesk EAGLE (PCB)', 'Elettronica', 'Elettrotecnica', 'Ingegneria Meccanica', 'Installazioni Elettriche']
+                    tags: ['AutoCAD', 'ANSYS (Base)', 'MSC Adams', 'visTABLE', 'Autodesk EAGLE (PCB)', 'Elettronica', 'Elettrotecnica', 'Ingegneria Meccanica', 'Installazioni Elettriche']
                 },
                 {
                     title: 'Automazione, Simulazione e Codice',
@@ -1463,7 +1472,7 @@ const DATA = {
                 {
                     title: 'Lingue',
                     isLang: true,
-                    tags: ['Tedesco (Madrelingua)', 'Italiano (C1 Certificato)', 'Inglese (C1 Certificato · IELTS 6.5)']
+                    tags: ['Tedesco (Madrelingua)', 'Italiano (C1 · Attestato di Bilinguismo Provincia di Bolzano)', 'Inglese (C1 · IELTS Band 6.5)']
                 }
             ],
             verifiedTitle: 'Valutazioni delle Competenze LinkedIn superate:',
@@ -1471,7 +1480,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Ambiti di Specializzazione',
-            tags: ['Ingegneria Industriale', 'Automazione Industriale', 'Trasformazione Digitale', 'Innovazione', 'Industria 4.0 e 5.0', 'Intelligenza Artificiale', 'Ottimizzazione dei Processi', 'Analisi dei Dati', 'Processi Produttivi', 'Lean Management', 'Miglioramento Continuo', 'Smart Maintenance', 'Realtà Aumentata e Virtuale', 'Robotica', 'Gemelli Digitali', 'Collaborazione Uomo-Robot', 'Sostenibilità', 'Economia Circolare', 'Nuovi Sistemi Didattici', 'Gestione Conoscenza Personale', 'Produttività', 'Mentalità Ingegneristica']
+            tags: ['Ingegneria Industriale', 'Automazione Industriale', 'Trasformazione Digitale', 'Innovazione', 'Industria 4.0 e 5.0', 'Intelligenza Artificiale', 'Ottimizzazione dei Processi', 'Analisi dei Dati', 'Processi Produttivi', 'Lean Management', 'Miglioramento Continuo', 'Smart Maintenance', 'Realtà Aumentata e Virtuale', 'Robotica', 'Sostenibilità', 'Economia Circolare', 'Nuovi Sistemi Didattici', 'Gestione Conoscenza Personale', 'Produttività', 'Consulenza Politica', 'Ricerca Fattuale e Dati', 'Ricerca Tematica', 'Mentalità Ingegneristica']
         },
         cta: {
             heading: 'Costruiamo qualcosa di concreto insieme.',
@@ -1727,8 +1736,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=16">
-    <script src="script.js?v=16" defer></script>
+    <link rel="stylesheet" href="styles.css?v=17">
+    <script src="script.js?v=17" defer></script>
 
     <script>
         (function(){
@@ -1870,7 +1879,7 @@ function buildIndexPage(d) {
             { '@type': 'EducationalOrganization', name: d.education.tfo.name }
         ],
         knowsLanguage: ['de', 'it', 'en'],
-        knowsAbout: ['Industrial Engineering', 'Automation', 'Process Optimisation', 'Digital Transformation', 'Data Analysis', 'EAM Software', 'PowerBI', 'FMEA', 'Lean Six Sigma'],
+        knowsAbout: ['Industrial Engineering', 'Automation', 'Process Optimisation', 'Digital Transformation', 'Data Analysis', 'EAM Software', 'PowerBI', 'FMEA', 'Lean Six Sigma', 'Political Consulting', 'Thematic & Data Research'],
         address: {
             '@type': 'PostalAddress',
             addressLocality: d.lang === 'de' ? 'Meran' : 'Merano',
@@ -2509,8 +2518,8 @@ function buildBetaPage() {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=16">
-    <script src="script.js?v=16" defer></script>
+    <link rel="stylesheet" href="styles.css?v=17">
+    <script src="script.js?v=17" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -2802,7 +2811,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=16">
+    <link rel="stylesheet" href="/styles.css?v=17">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
