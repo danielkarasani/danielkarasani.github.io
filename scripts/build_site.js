@@ -327,16 +327,24 @@ const DATA = {
                 dates: 'Jul 2019 – Aug 2020',
                 heading: 'Technical Traineeships',
                 zoeschg: {
-                    title: 'Electrician Traineeship | Zoeschg GmbH (Electric Innovation)',
+                    title: 'Electrical Technician Traineeship | Zoeschg GmbH (Electric Innovation)',
                     badges: ['Internship', 'On-site'],
                     meta: 'Jul 2020 – Aug 2020 (2 mos) · Merano, South Tyrol, Italy',
                     bullets: [
-                        'Assisted in electrical installation, wiring, and troubleshooting across residential and commercial environments.',
-                        'Maintained and installed electrical systems, smart lighting systems, and electric vehicle (EV) charging stations.',
-                        'Supported setup and functional testing of electrical installations under supervision.',
+                        'Performed maintenance and servicing of electrical installations and systems.',
+                        'Installed smart lighting systems across residential and commercial environments.',
+                        'Installed electric vehicle (EV) charging stations and supported functional testing under supervision.',
                         'Built hands-on practical fluency with electrical tools, workplace safety procedures, and field workflows.'
                     ],
-                    skills: ['Electrical Installation', 'Smart Lighting', 'EV Charging Stations']
+                    skills: ['Electrical Installation', 'Electrical Maintenance', 'Smart Lighting', 'EV Charging Stations'],
+                    reference: {
+                        badge: 'Verified Internship Confirmation · Praktikumsbestätigung',
+                        period: 'Internship: 1 Jul – 31 Aug 2020',
+                        quote: '“Mr Karasani proved to be very courteous, collegial, punctual, and highly conscientious, and we wish him all the best for his future professional career.”',
+                        originalNote: 'Translated excerpt from the official German internship confirmation (“sehr zuvorkommend, kollegial, pünktlich und sehr gewissenhaft”).',
+                        source: 'Zoeschg GmbH – Srl · Merano (BZ), April 2021',
+                        availability: 'Full internship confirmation available upon request.'
+                    }
                 },
                 frigotherm: {
                     title: 'Refrigeration Technician Traineeship | Frigotherm Ferrari GmbH/Srl',
@@ -858,12 +866,20 @@ const DATA = {
                     badges: ['Praktikum', 'Vor Ort'],
                     meta: 'Juli 2020 – Aug. 2020 (2 Monate) · Meran, Südtirol, Italien',
                     bullets: [
-                        'Unterstützung bei elektrischen Installationen, Verkabelungen und Fehlersuche im Wohn- und Gewerbebereich.',
-                        'Wartung und Installation von Elektroanlagen, intelligenten Beleuchtungssystemen sowie elektrischen Ladestationen (E-Mobilität).',
-                        'Mithilfe beim Aufbau und der Prüfung elektrischer Anlagen unter Fachaufsicht.',
+                        'Wartung und Instandhaltung von Elektroanlagen im Wohn- und Gewerbebereich.',
+                        'Installation von intelligenten Beleuchtungssystemen.',
+                        'Installation von elektrischen Ladestationen (E-Mobilität) sowie Mithilfe bei der Prüfung elektrischer Anlagen unter Fachaufsicht.',
                         'Praxiserfahrung im Umgang mit Werkzeugen, Sicherheitsvorschriften und technischen Baustellenabläufen.'
                     ],
-                    skills: ['Elektroinstallation', 'Smarte Beleuchtung', 'E-Ladestationen']
+                    skills: ['Elektroinstallation', 'Wartung Elektroanlagen', 'Intelligente Beleuchtung', 'E-Ladestationen'],
+                    reference: {
+                        badge: 'Offizielle Praktikumsbestätigung · Verifizierte Referenz',
+                        period: 'Praktikum: 01.07.2020 – 31.08.2020',
+                        quote: '„Herr Karasani erwies sich als sehr zuvorkommend, kollegial, pünktlich und sehr gewissenhaft und wir wünschen ihm für seine weitere berufliche Laufbahn alles Gute.“',
+                        originalNote: 'Originalauszug aus der offiziellen Praktikumsbestätigung (Tätigkeitsbereich: Wartung der Elektroanlagen, Installation intelligenter Beleuchtungssysteme & elektrischer Ladestationen).',
+                        source: 'Zoeschg GmbH – Srl · Meran (BZ), April 2021',
+                        availability: 'Vollständige Praktikumsbestätigung auf Anfrage gerne verfügbar.'
+                    }
                 },
                 frigotherm: {
                     title: 'Kältetechniker (Praktikum) | Frigotherm Ferrari GmbH/Srl',
@@ -1381,16 +1397,24 @@ const DATA = {
                 dates: 'Lug 2019 – Ago 2020',
                 heading: 'Tirocini Tecnici',
                 zoeschg: {
-                    title: 'Tirocinio Elettricista | Zoeschg GmbH (Electric Innovation)',
+                    title: 'Tirocinio Elettrotecnico | Zoeschg GmbH (Electric Innovation)',
                     badges: ['Tirocinio', 'In sede'],
                     meta: 'Lug 2020 – Ago 2020 (2 mesi) · Merano, Alto Adige, Italia',
                     bullets: [
-                        'Supporto in installazioni elettriche, cablaggi e ricerca guasti in ambito residenziale e commerciale.',
-                        'Manutenzione e installazione di impianti elettrici, sistemi di illuminazione smart e stazioni di ricarica per veicoli elettrici.',
-                        'Affiancamento nel montaggio e collaudo di impianti elettrici sotto supervisione tecnica.',
+                        'Manutenzione di impianti elettrici in ambito residenziale e commerciale.',
+                        'Installazione di sistemi di illuminazione intelligenti.',
+                        'Installazione di stazioni di ricarica elettriche (e-mobility) e supporto al collaudo degli impianti sotto supervisione tecnica.',
                         'Esperienza pratica con strumentazione, procedure di sicurezza e flussi operativi di cantiere.'
                     ],
-                    skills: ['Impianti Elettrici', 'Illuminazione Smart', 'Colonnine di Ricarica']
+                    skills: ['Impianti Elettrici', 'Manutenzione Elettrica', 'Illuminazione Intelligente', 'Stazioni di Ricarica Elettriche'],
+                    reference: {
+                        badge: 'Conferma Ufficiale di Tirocinio · Referenza Verificata',
+                        period: 'Tirocinio: 01/07/2020 – 31/08/2020',
+                        quote: '«Il Sig. Karasani si è dimostrato molto cortese, collaborativo, puntuale e molto coscienzioso; gli auguriamo tutto il meglio per il suo futuro percorso professionale.»',
+                        originalNote: 'Estratto tradotto dalla conferma ufficiale di tirocinio in lingua tedesca («sehr zuvorkommend, kollegial, pünktlich und sehr gewissenhaft»).',
+                        source: 'Zoeschg GmbH – Srl · Merano (BZ), Aprile 2021',
+                        availability: 'Attestato ufficiale di tirocinio completo disponibile su richiesta.'
+                    }
                 },
                 frigotherm: {
                     title: 'Tirocinio Tecnico Frigorista | Frigotherm Ferrari GmbH/Srl',
@@ -1736,8 +1760,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=17">
-    <script src="script.js?v=17" defer></script>
+    <link rel="stylesheet" href="styles.css?v=18">
+    <script src="script.js?v=18" defer></script>
 
     <script>
         (function(){
@@ -1948,23 +1972,24 @@ ${bullets}
                         </div>`;
     }).join('\n');
 
-    const schaerRef = d.experience.schaer.reference;
-    const schaerRefHtml = schaerRef ? `
-                    <aside class="employer-reference" aria-label="${schaerRef.badge}">
-                        <div class="employer-reference-header">
-                            <span class="employer-reference-badge">${ICONS.checkBadge} ${schaerRef.badge}</span>
-                            <span class="employer-reference-period">${schaerRef.period}</span>
-                        </div>
-                        <blockquote class="employer-reference-quote">${schaerRef.quote}</blockquote>
-                        <p class="employer-reference-note">${schaerRef.originalNote}</p>
-                        <div class="employer-reference-footer">
-                            <span class="employer-reference-source">${schaerRef.source}</span>
-                            <span class="employer-reference-avail">${schaerRef.availability}</span>
-                        </div>
-                    </aside>` : '';
+    const renderEmployerReference = (ref, pad = '                    ') => ref ? `
+${pad}<aside class="employer-reference" aria-label="${ref.badge}">
+${pad}    <div class="employer-reference-header">
+${pad}        <span class="employer-reference-badge">${ICONS.checkBadge} ${ref.badge}</span>
+${pad}        <span class="employer-reference-period">${ref.period}</span>
+${pad}    </div>
+${pad}    <blockquote class="employer-reference-quote">${ref.quote}</blockquote>
+${pad}    <p class="employer-reference-note">${ref.originalNote}</p>
+${pad}    <div class="employer-reference-footer">
+${pad}        <span class="employer-reference-source">${ref.source}</span>
+${pad}        <span class="employer-reference-avail">${ref.availability}</span>
+${pad}    </div>
+${pad}</aside>` : '';
 
+    const schaerRefHtml = renderEmployerReference(d.experience.schaer.reference, '                    ');
     const idal = d.experience.idal;
     const zoeschg = d.experience.traineeships.zoeschg;
+    const zoeschgRefHtml = renderEmployerReference(zoeschg.reference, '                        ');
     const frigo = d.experience.traineeships.frigotherm;
 
     const certsHtml = d.education.certs.map(c => {
@@ -2126,7 +2151,7 @@ ${idal.bullets.map(b => `                            <li>${b}</li>`).join('\n')}
                         <ul>
 ${zoeschg.bullets.map(b => `                            <li>${b}</li>`).join('\n')}
                         </ul>
-                        <div class="role-skills">${zoeschg.skills.map(s => `<span class="role-skill-pill">${s}</span>`).join('')}</div>
+                        <div class="role-skills">${zoeschg.skills.map(s => `<span class="role-skill-pill">${s}</span>`).join('')}</div>${zoeschgRefHtml}
                     </div>
 
                     <div class="sub-role">
@@ -2518,8 +2543,8 @@ function buildBetaPage() {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=17">
-    <script src="script.js?v=17" defer></script>
+    <link rel="stylesheet" href="styles.css?v=18">
+    <script src="script.js?v=18" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -2811,7 +2836,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=17">
+    <link rel="stylesheet" href="/styles.css?v=18">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}

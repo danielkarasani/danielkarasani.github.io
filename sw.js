@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'daniel-portfolio-cache-';
-const CACHE_NAME = 'daniel-portfolio-cache-v17';
+const CACHE_NAME = 'daniel-portfolio-cache-v18';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
