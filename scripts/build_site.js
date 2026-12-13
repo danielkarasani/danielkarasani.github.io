@@ -6,7 +6,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://danielkarasani.github.io';
-const TODAY = '2026-12-12';
+const TODAY = '2026-12-13';
 
 // ============================================================================
 // CRISP MONOCHROME SVG ICONS (ZERO OS EMOJI DRIFT)
@@ -348,15 +348,23 @@ const DATA = {
                 },
                 frigotherm: {
                     title: 'Refrigeration Technician Traineeship | Frigotherm Ferrari GmbH/Srl',
-                    badges: ['Internship', 'On-site'],
+                    badges: ['Internship', 'Full-time', 'On-site'],
                     meta: 'Jul 2019 – Aug 2019 (2 mos) · Lana, South Tyrol, Italy',
                     bullets: [
-                        'Assisted in assembling and installing commercial refrigeration and air-conditioning systems.',
+                        'Worked full-time primarily in the assembly and installation of commercial refrigeration systems.',
                         'Performed routine maintenance, servicing, and first-line troubleshooting tasks.',
                         'Supported field technicians with system diagnostics and component replacements.',
                         'Built practical foundations in thermodynamics, cooling circuits, and HVAC operations.'
                     ],
-                    skills: ['Mechanics', 'Electrical Installation', 'HVAC & Thermodynamics']
+                    skills: ['Refrigeration Assembly', 'Mechanics', 'Electrical Installation', 'HVAC & Thermodynamics'],
+                    reference: {
+                        badge: 'Verified Employment Confirmation · Arbeitsbestätigung',
+                        period: 'Full-time Employment: 1 Jul – 31 Aug 2019',
+                        quote: '“He consistently performed his work to the fullest satisfaction of his supervisors and was a very strong support to us throughout the summer months.”',
+                        originalNote: 'Translated excerpt from the official German employment confirmation (“immer zur vollsten Zufriedenheit der Vorgesetzten” · primary area: refrigeration system assembly).',
+                        source: 'Frigotherm Ferrari Srl / GmbH · Lana (BZ), May 2020',
+                        availability: 'Full employment confirmation available upon request.'
+                    }
                 }
             }
         },
@@ -883,15 +891,23 @@ const DATA = {
                 },
                 frigotherm: {
                     title: 'Kältetechniker (Praktikum) | Frigotherm Ferrari GmbH/Srl',
-                    badges: ['Praktikum', 'Vor Ort'],
+                    badges: ['Praktikum', 'Vollzeit', 'Vor Ort'],
                     meta: 'Juli 2019 – Aug. 2019 (2 Monate) · Lana, Südtirol, Italien',
                     bullets: [
-                        'Mitarbeit bei der Montage und Installation von Kälte- und Klimaanlagen.',
+                        'Ganztägige Mitarbeit vorwiegend im Bereich Montage und Installation von Kühlanlagen.',
                         'Durchführung grundlegender Wartungs-, Service- und Fehlerbehebungsaufgaben.',
                         'Unterstützung der Techniker bei Systemdiagnosen und Komponentenaustausch.',
                         'Aufbau praxisnaher Grundlagen in Thermodynamik, Kältetechnik und HLK-Systemen.'
                     ],
-                    skills: ['Mechanik', 'Elektroinstallation', 'Kälte- & Klimatechnik']
+                    skills: ['Kühlanlagenmontage', 'Mechanik', 'Elektroinstallation', 'Kälte- & Klimatechnik'],
+                    reference: {
+                        badge: 'Offizielle Arbeitsbestätigung · Verifizierte Referenz',
+                        period: 'Vollzeitanstellung: 01.07.2019 – 31.08.2019',
+                        quote: '„Er hat seine Arbeit immer zur vollsten Zufriedenheit der Vorgesetzten ausgeführt und war uns über die Sommermonate eine sehr gute Unterstützung.“',
+                        originalNote: 'Originalauszug aus der offiziellen Arbeitsbestätigung (Haupttätigkeitsbereich: Montage von Kühlanlagen; ganztägige Anstellung).',
+                        source: 'Frigotherm Ferrari Srl / GmbH · Lana (BZ), Mai 2020',
+                        availability: 'Vollständige Arbeitsbestätigung auf Anfrage gerne verfügbar.'
+                    }
                 }
             }
         },
@@ -1418,15 +1434,23 @@ const DATA = {
                 },
                 frigotherm: {
                     title: 'Tirocinio Tecnico Frigorista | Frigotherm Ferrari GmbH/Srl',
-                    badges: ['Tirocinio', 'In sede'],
+                    badges: ['Tirocinio', 'Tempo pieno', 'In sede'],
                     meta: 'Lug 2019 – Ago 2019 (2 mesi) · Lana, Alto Adige, Italia',
                     bullets: [
-                        'Supporto nell’assemblaggio e installazione di impianti di refrigerazione e climatizzazione.',
+                        'Impiego a tempo pieno principalmente nel montaggio e nell’installazione di impianti frigoriferi.',
                         'Esecuzione di attività di manutenzione ordinaria, assistenza tecnica e diagnosi guasti.',
                         'Affiancamento ai tecnici nelle verifiche diagnostiche e sostituzione di componenti.',
                         'Apprendimento pratico dei principi di termodinamica, circuiti frigoriferi e sistemi HVAC.'
                     ],
-                    skills: ['Meccanica', 'Installazione Elettrica', 'HVAC e Termodinamica']
+                    skills: ['Montaggio Impianti Frigoriferi', 'Meccanica', 'Installazione Elettrica', 'HVAC e Termodinamica'],
+                    reference: {
+                        badge: 'Attestato di Servizio Ufficiale · Referenza Verificata',
+                        period: 'Impiego a Tempo Pieno: 01/07/2019 – 31/08/2019',
+                        quote: '«Ha svolto il proprio lavoro sempre con la massima soddisfazione dei superiori ed è stato per noi un ottimo supporto durante i mesi estivi.»',
+                        originalNote: 'Estratto tradotto dall’attestato di servizio ufficiale in lingua tedesca («immer zur vollsten Zufriedenheit der Vorgesetzten» · ambito principale: montaggio di impianti frigoriferi).',
+                        source: 'Frigotherm Ferrari Srl / GmbH · Lana (BZ), Maggio 2020',
+                        availability: 'Attestato di servizio completo disponibile su richiesta.'
+                    }
                 }
             }
         },
@@ -1760,8 +1784,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=18">
-    <script src="script.js?v=18" defer></script>
+    <link rel="stylesheet" href="styles.css?v=19">
+    <script src="script.js?v=19" defer></script>
 
     <script>
         (function(){
@@ -1991,6 +2015,7 @@ ${pad}</aside>` : '';
     const zoeschg = d.experience.traineeships.zoeschg;
     const zoeschgRefHtml = renderEmployerReference(zoeschg.reference, '                        ');
     const frigo = d.experience.traineeships.frigotherm;
+    const frigoRefHtml = renderEmployerReference(frigo.reference, '                        ');
 
     const certsHtml = d.education.certs.map(c => {
         const idLine = c.id ? `<span class="cert-id">${d.education.idPrefix} ${c.id}</span>` : '';
@@ -2168,7 +2193,7 @@ ${zoeschg.bullets.map(b => `                            <li>${b}</li>`).join('\n
                         <ul>
 ${frigo.bullets.map(b => `                            <li>${b}</li>`).join('\n')}
                         </ul>
-                        <div class="role-skills">${frigo.skills.map(s => `<span class="role-skill-pill">${s}</span>`).join('')}</div>
+                        <div class="role-skills">${frigo.skills.map(s => `<span class="role-skill-pill">${s}</span>`).join('')}</div>${frigoRefHtml}
                     </div>
                 </div>
             </article>
@@ -2543,8 +2568,8 @@ function buildBetaPage() {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=18">
-    <script src="script.js?v=18" defer></script>
+    <link rel="stylesheet" href="styles.css?v=19">
+    <script src="script.js?v=19" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -2836,7 +2861,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=18">
+    <link rel="stylesheet" href="/styles.css?v=19">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
