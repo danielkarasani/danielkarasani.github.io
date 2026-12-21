@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progettazione di Stabilimento, Bilanciamento &amp; Layout visTABLE: Caso IKEA-ALVE | Daniel Karasani</title>
+    <meta name="description" content="Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.">
+    <meta name="author" content="Daniel Karasani">
+    <link rel="canonical" href="https://danielkarasani.github.io/ikea-vistable-factory-it.html">
+    <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/ikea-vistable-factory.html">
+    <link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/ikea-vistable-factory-de.html">
+    <link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/ikea-vistable-factory-it.html">
+    <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/ikea-vistable-factory.html">
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:title" content="Progettazione di Stabilimento, Bilanciamento &amp; Layout visTABLE: Caso IKEA-ALVE | Daniel Karasani">
+    <meta property="og:description" content="Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.">
+    <meta property="og:image" content="https://danielkarasani.github.io/images/og/ikea-vistable-factory.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Progettazione di Stabilimento, Bilanciamento &amp; Layout visTABLE: Caso IKEA-ALVE">
+    <meta property="og:url" content="https://danielkarasani.github.io/ikea-vistable-factory-it.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Progettazione di Stabilimento, Bilanciamento &amp; Layout visTABLE: Caso IKEA-ALVE | Daniel Karasani">
+    <meta name="twitter:description" content="Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.">
+    <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/ikea-vistable-factory.jpg">
+
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+
+    <!-- Fonts & Performance Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="prefetch" href="ikea-vistable-factory.html">
+    <link rel="prefetch" href="ikea-vistable-factory-de.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Progettazione di Stabilimento, Bilanciamento & Layout visTABLE: Caso IKEA-ALVE","description":"Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.","datePublished":"2024-06-04","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/ikea-vistable-factory.jpg","mainEntityOfPage":"https://danielkarasani.github.io/ikea-vistable-factory-it.html","inLanguage":"it"}</script>
+    <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
+    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+    <style id="critical-path-css">:root{--bg-main:#fcfaf8;--bg-hero:#efe9e0;--text-dark:#261f1b;--text-muted:#584d46;--accent:#c89b72;--accent-text:#84542b;--nav-bg:rgba(252,250,248,0.88)}
+html.dark-theme{color-scheme:dark}
+html.dark-theme,body.dark-theme,html.dark-theme body{--bg-main:#161210;--bg-hero:#1d1815;--text-dark:#f8f4ef;--text-muted:#c2b6ac;--accent:#d8b08d;--accent-text:#e3be9c;--nav-bg:rgba(22,18,16,0.9)}
+body{background-color:var(--bg-main);color:var(--text-dark)}
+#preloader{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#231d19;z-index:10010;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .3s ease,visibility .3s ease}
+html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
+.loader-text{color:#f8f4ef;font-family:'Courier New',Courier,monospace;font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:2px;margin-bottom:18px;text-align:center;padding:0 20px}
+.loader-bar{width:min(240px,72vw);height:2px;background:rgba(248,244,239,.2);position:relative;overflow:hidden}
+.loader-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);animation:loadBar .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+html.preloader-skipped #preloader{display:none!important}
+.loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
+    <link rel="stylesheet" href="styles.css?v=20">
+    <script src="script.js?v=20" defer></script>
+
+    <script>
+        (function(){
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
+            function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
+            setTimeout(hide,1500);
+        })();
+    </script>
+    <noscript>
+        <style>
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
+        </style>
+    </noscript>
+</head>
+<body>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-text">INIZIALIZZAZIONE DEL SISTEMA...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Navigazione principale">
+        <div class="nav-container">
+            <a href="index-it.html" class="logo">Daniel<span class="logo-last-name">&nbsp;Karasani</span><span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="about-it.html">Chi Sono</a></li>
+                <li><a href="index-it.html#projects">Progetti</a></li>
+                <li><a href="index-it.html#experience">Esperienza</a></li>
+                <li><a href="index-it.html#education">Formazione</a></li>
+                <li><a href="index-it.html#skills">Competenze</a></li>
+                <li><a href="blog-it.html" aria-current="page" class="nav-active">Blog</a></li>
+                <li><a href="index-it.html#contact">Contatto</a></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="lang-switcher">
+                <a href="ikea-vistable-factory.html" data-lang="en" aria-label="Passa alla lingua inglese">EN</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="ikea-vistable-factory-de.html" data-lang="de" aria-label="Passa alla lingua tedesca">DE</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="ikea-vistable-factory-it.html" data-lang="it" class="active" aria-current="true" aria-label="Passa alla lingua italiana">IT</a>
+                </div>
+                <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Cerca nel sito (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva effetti visivi (Completo / Minimale)" title="Attiva/disattiva effetti visivi (Completo / Minimale)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
+                <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva tema chiaro e scuro" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+                <button type="button" class="hamburger-menu" aria-label="Attiva/disattiva menu di navigazione" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+    </nav>
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">Ingegneria e Ricerca · 4 Giugno 2024 · 5 min di lettura</span>
+            <h1>Progettazione di Stabilimento, Bilanciamento &amp; Layout <code>visTABLE</code>: Caso IKEA-ALVE</h1>
+            <p class="quote">Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.</p>
+        </div>
+    </section>
+
+    <article class="case-study-body reveal active">
+        <div class="post-body">
+<p>Progettare un sito produttivo industriale richiede di integrare strategia localizzativa, logistica interna ed ergonomia di linea. In un progetto accademico a due svolto alla Libera Università di Bolzano (<code>unibz</code>), abbiamo sviluppato da zero lo stabilimento <strong>IKEA-ALVE</strong>: dalla scelta geografica europea al bilanciamento di assemblaggio, fino all'<strong>ottimizzazione del layout 3D in <code>visTABLE</code></strong>.</p>
+<p><img src="images/ikea-vistable-layout-1.webp" alt="Vista d'insieme 3D dello stabilimento IKEA-ALVE in visTABLE" loading="lazy" decoding="async"></p>
+<h2>1. Selezione del Sito Europeo &amp; Break-Even a 30 Anni</h2>
+<p>Confrontando quattro sedi europee candidate — <strong>Spagna, Portogallo, Slovacchia e Polonia</strong> — su investimenti iniziali, ~10% di minori costi fissi strutturali, trasporti, lavoro, fiscalità e incentivi su un orizzonte trentennale, l'analisi di break-even ha definito tre fasce di convenienza:</p>
+<ul>
+    <li><strong>Slovacchia:</strong> Più conveniente a bassissimi volumi (<strong>≤ 900 unità</strong>).</li>
+    <li><strong>Portogallo:</strong> Fascia intermedia ottimale tra <strong>100 e 3.800 unità</strong> (secondo la sensibilità ai costi fissi).</li>
+    <li><strong>Spagna:</strong> Scelta migliore oltre <strong>3.900 unità</strong>, unendo minori costi variabili/distributivi/fiscali, ~10% di costi fissi in meno e maggiori sussidi pubblici.</li>
+    <li><strong>Polonia:</strong> Mai risultata la soluzione a costo totale minimo lungo l'intera curva.</li>
+</ul>
+<h2>2. Bilanciamento della Linea di Montaggio &amp; Collo di Bottiglia</h2>
+<p>Sulla base della domanda di mercato, la linea è stata dimensionata su un <strong>takt time cliente di ~1.329 s</strong> con limite massimo di <strong>tempo produttivo di 1.268 s</strong> distribuito su <strong>5 stazioni sequenziali</strong>. Sul grafo delle precedenze abbiamo confrontato due euristiche classiche:</p>
+<ul>
+    <li><strong>LCR</strong> (<em>Longest Operation Time First</em>) vs. <strong>LNFT</strong> (<em>Least Number of Following Tasks</em>): <strong>LNFT</strong> ha garantito un'efficienza di bilanciamento leggermente superiore.</li>
+    <li>La <strong>Stazione 2</strong> si è confermata il collo di bottiglia critico della linea.</li>
+</ul>
+<p><img src="images/ikea-vistable-assembly.webp" alt="Dettaglio ergonomico 3D delle cinque postazioni di assemblaggio in visTABLE" loading="lazy" decoding="async"></p>
+<h2>3. Controllo Pull Lean (Kanban &amp; CONWIP) e Esclusione Ragionata del Cobot</h2>
+<p>Per governare i flussi tra le postazioni, abbiamo dimensionato i circuiti <strong>Kanban</strong> e <strong>CONWIP</strong> su tre componenti di fissaggio (spine in legno e due viti, incluso il codice <strong><code>101350</code></strong>).</p>
+<p>Valutando l'introduzione di un <strong>Cobot</strong> (OEE base <strong>75%</strong>, cadenza <strong>2,748 unità/h</strong>), il calcolo di capacità ha portato a <strong>scartarne l'adozione</strong> in configurazione standard perché avrebbe ridotto la produttività della linea. Tuttavia, l'analisi di affidabilità ha dimostrato che l'introduzione di una <strong>ridondanza parallela sui componenti elettronici critici di controllo</strong> eleva sensibilmente l'affidabilità oltre la soglia del 75%, definendo il criterio ingegneristico per una futura automazione.</p>
+<h2>4. <code>CRAFT</code>, <code>ALDEP</code> &amp; Modellazione Interattiva 3D in <code>visTABLE</code></h2>
+<p>Sulla matrice origine-destinazione tra <strong>otto reparti</strong> (Produzione <code>488,9 m²</code>, Magazzino <code>451,0 m²</code>, Corridoi <code>311,4 m²</code>, Ricevimento <code>130,0 m²</code>, Manutenzione <code>105,0 m²</code>, Spedizioni <code>100,0 m²</code>, Uffici/R&amp;S, Vendita Diretta):</p>
+<ul>
+    <li><strong><code>CRAFT</code></strong> ha raggiunto un punteggio di adiacenza pari a <strong><code>112</code></strong>.</li>
+    <li><strong><code>ALDEP</code></strong> ha individuato una configurazione ammissibile con ampiezza <strong><code>4</code></strong> e molteplici alternative con ampiezza <strong><code>5</code></strong>.</li>
+    <li>La scelta finale è nata da un'<strong>Analisi del Valore (<em>Nutzwertanalyse</em>)</strong> integrata con valutazione economico-finanziaria, validata in <strong><code>visTABLE</code> 3D</strong> per verificare corsie carrelli, banchine e rifornimento a bordo linea.</li>
+</ul>
+<p><img src="images/ikea-vistable-layout-2.webp" alt="Mappa 2D dei flussi materiali e delle superfici di reparto in visTABLE" loading="lazy" decoding="async"></p>
+        </div>
+
+        <div class="case-study-actions">
+            <a href="blog-it.html" class="btn">Tutti gli Articoli</a>
+            <a href="index-it.html#contact" class="btn btn-outline">Contatti</a>
+        </div>
+    </article>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+            <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
+            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email</a>
+        </div>
+        <div class="footer-details">
+            <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.</p>
+            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV</p>
+            <p>Progettato e ingegnerizzato per massime prestazioni.</p>
+            <p>Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.</p>
+            <div class="footer-legal-row">
+                <a href="privacy-it.html" class="footer-legal-link">Informativa Privacy e Note Legali</a>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Laboratorio Beta</a>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" id="back-to-top" aria-label="Inizio pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+
+</body>
+</html>

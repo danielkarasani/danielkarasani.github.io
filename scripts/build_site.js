@@ -6,7 +6,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://danielkarasani.github.io';
-const TODAY = '2026-12-13';
+const TODAY = '2026-12-21';
 
 // ============================================================================
 // CRISP MONOCHROME SVG ICONS (ZERO OS EMOJI DRIFT)
@@ -153,7 +153,7 @@ const DATA = {
             { value: '4 yrs', label: 'Dr. Schär (1 yr Internship + 3 yrs Dual Study)' },
             { value: 'B.Sc. L-09', label: 'Industrial & Mechanical Engineering (Automation)' },
             { value: 'DE · IT · EN', label: 'German Native · Italian C1 · English C1' },
-            { value: '9 Verified', label: 'Language, AI, IT & Industrial Safety Credentials' }
+            { value: '9 Credentials', label: 'Language, AI, IT & Industrial Safety' }
         ],
         about: {
             heading: 'Who I Am',
@@ -174,6 +174,19 @@ const DATA = {
         projects: {
             heading: 'Featured Projects',
             lead: 'From bare-metal Assembler PCBs and IEC 61131-3 PLC robotics to 3D factory planning, AGV intralogistics, and industrial AR thesis research.',
+            spotlight: {
+                kicker: 'Currently Building',
+                title: 'Octapse: Local-First Notes & Tasks',
+                status: 'In active development · No public download yet',
+                desc: 'A note-taking and task app for Linux and Android that keeps everything as plain Markdown files in a folder you choose. No account, works offline.',
+                role: '<strong>My role:</strong> product owner and architect. I write the specifications, architecture decisions, and quality gates; implementation is done with AI coding agents under my review.',
+                chips: ['Tauri 2', 'Rust', 'Svelte 5', 'SQLite FTS5'],
+                imgAlt: 'Octapse preview card: Your tasks live inside your notes, and Octapse finds them.',
+                caseHref: 'octapse.html',
+                caseLabel: 'Read Case Study',
+                siteHref: 'https://octapse-site.octapse.workers.dev',
+                siteLabel: 'Octapse Website'
+            },
             items: [
                 {
                     slides: AIR_SLIDES,
@@ -191,7 +204,7 @@ const DATA = {
                     title: 'AR in Industrial Maintenance',
                     desc: 'Investigating digital transformation in food manufacturing by designing a framework that integrates Augmented Reality with AI and Condition Monitoring to minimise unplanned operational downtime.',
                     chip: 'AR · AI · Smart Maintenance',
-                    linkHref: 'blog.html?post=my-first-post.md',
+                    linkHref: 'ar-maintenance.html',
                     linkLabel: 'Read Research Note',
                     external: false
                 },
@@ -201,7 +214,7 @@ const DATA = {
                     title: '3-Axis Vacuum Gripper Robot (PLC)',
                     desc: 'Modular IEC 61131-3 FBD PLC controller for a 24V Fischertechnik VGR lab cell featuring Homing calibration, closed-loop 3-encoder/PWM axis control with Z-first collision avoidance, and pneumatic 3/2 valve sequencing.',
                     chip: 'IEC 61131-3 · FBD · Encoders/PWM',
-                    linkHref: 'blog.html?post=vgr-plc-automation-en.md',
+                    linkHref: 'vgr-plc-automation.html',
                     linkLabel: 'View Case Study',
                     external: false
                 },
@@ -211,7 +224,7 @@ const DATA = {
                     title: 'IKEA-ALVE: Factory & visTABLE Layout',
                     desc: '30-year European site break-even analysis, 5-station LCR/LNFT assembly balancing, Kanban/CONWIP pull sizing, quantitative Cobot rejection, and interactive 3D visTABLE factory layouts via CRAFT & ALDEP.',
                     chip: 'visTABLE · CRAFT/ALDEP · Lean',
-                    linkHref: 'blog.html?post=ikea-vistable-factory-en.md',
+                    linkHref: 'ikea-vistable-factory.html',
                     linkLabel: 'View Case Study',
                     external: false
                 },
@@ -221,7 +234,7 @@ const DATA = {
                     title: 'Shipping Warehouse AGV Automation',
                     desc: 'Hybrid counterweight AGV (without straddle legs) & roller-conveyor concept for a 25 pallets/h facility — AutoCAD time-motion validated (81.1 s avg cycle vs 2.4 min takt; ~36% 3-year ROI).',
                     chip: 'AGV · AutoCAD · Intralogistics',
-                    linkHref: 'blog.html?post=duka-intralogistics-en.md',
+                    linkHref: 'duka-intralogistics.html',
                     linkLabel: 'View Case Study',
                     external: false
                 },
@@ -231,7 +244,7 @@ const DATA = {
                     title: 'Konditorei MAX: Excel/VBA PPS Tool',
                     desc: '19-sheet, 65-chart VBA production planning workbench uniting 6-season demand forecasting, 95% service-level safety stock (z = 1.645), standardised labour costing, and EOQ batch sizing across 12 SKUs.',
                     chip: 'Excel · VBA · EOQ & Forecasting',
-                    linkHref: 'blog.html?post=pps-konditorei-max-en.md',
+                    linkHref: 'pps-konditorei-max.html',
                     linkLabel: 'View Case Study',
                     external: false
                 }
@@ -392,7 +405,7 @@ const DATA = {
                 coursework: ['Electronics', 'Automation Technology', 'Electrical & Electronic System Design', 'PCB Design (EAGLE)', 'Computer Science', 'Technical Drawing', 'Applied Technologies', 'Physics & Law/Economics'],
                 linkProject: 'View Air Analyser Matura Case Study'
             },
-            certsHeading: 'Licences & Verified Certifications',
+            certsHeading: 'Licences & Certifications',
             verifyLabel: 'Verify Credential',
             idPrefix: 'Credential ID:',
             issuedPrefix: 'Issued',
@@ -413,11 +426,11 @@ const DATA = {
             categories: [
                 {
                     title: 'Engineering & Operations',
-                    tags: ['Industrial Engineering', 'Digitalisation', 'Technical Project Management', 'Process Optimisation', 'Lean Six Sigma', 'Lean Manufacturing', 'Smart Manufacturing', 'FMEA', 'Warehouse Management (WMS)', 'Technical Documentation', 'Knowledge Management', 'Strategic Development']
+                    tags: ['Industrial Engineering', 'Digitalisation', 'Technical Project Management', 'Process Optimisation', 'Lean Manufacturing', 'Smart Manufacturing', 'FMEA', 'Technical Documentation', 'Knowledge Management', 'Strategic Development']
                 },
                 {
                     title: 'Enterprise Systems & BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Data Analysis', 'Databases', 'Data Privacy']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Data Analysis', 'Data Privacy']
                 },
                 {
                     title: 'Software, CAD & Hardware',
@@ -429,12 +442,12 @@ const DATA = {
                 },
                 {
                     title: 'Analytical & Leadership',
-                    tags: ['Analytical Problem Solving', 'Decision Making', 'Project Management', 'Organisation', 'Time Management', 'Communication', 'Teamwork', 'Flexibility']
+                    tags: ['Analytical Problem Solving', 'Decision Making', 'Project Management', 'Organisation', 'Time Management', 'Communication']
                 },
                 {
                     title: 'Languages',
                     isLang: true,
-                    tags: ['German (Native)', 'Italian (C1 · Bilingualism Certificate, Province of Bolzano)', 'English (C1 · IELTS Band 6.5)']
+                    tags: ['German (Native)', 'Italian (C1 · Bilingualism Certificate, Province of Bolzano)', 'English (C1 · unibz Language Certificate)']
                 }
             ],
             verifiedTitle: 'Passed LinkedIn Skill Assessments:',
@@ -456,7 +469,7 @@ const DATA = {
             emailPh: 'name@company.com',
             msgLabel: 'Message',
             msgPh: 'How can I help?',
-            submit: 'Send Secure Message'
+            submit: 'Send Message'
         },
         footer: {
             availability: 'Available for projects and collaborations in Merano, South Tyrol and beyond.',
@@ -490,8 +503,8 @@ const DATA = {
                     body: '<p>Messages submitted voluntarily through the homepage contact form (name, email address, and message) are transmitted over encrypted HTTPS via <strong>Web3Forms</strong> solely to respond to your enquiry (Art. 6(1)(b) and Art. 6(1)(f) GDPR) and are never sold or shared with third parties for marketing.</p>'
                 },
                 {
-                    title: '5. External Web Fonts, CDN Libraries &amp; Third-Party Links',
-                    body: '<p>Display and body typefaces (<code>Inter</code> and <code>Outfit</code>) are served via <strong>Google Fonts</strong>, and the interactive blog reader loads <code>marked</code> and <code>DOMPurify</code> from <strong>jsDelivr</strong>. External links (such as LinkedIn, GitHub, and pCloud document previews) lead to independent platforms governed by their own privacy policies.</p>'
+                    title: '5. External Web Fonts &amp; Third-Party Links',
+                    body: '<p>Display and body typefaces (<code>Inter</code> and <code>Outfit</code>) are served via <strong>Google Fonts</strong>. Articles and case studies are pre-rendered as static pages, so no script libraries are loaded from third-party CDNs. External links (such as LinkedIn, GitHub, and pCloud document previews) lead to independent platforms governed by their own privacy policies.</p>'
                 },
                 {
                     title: '6. Browser Local Storage &amp; Service Worker Cache',
@@ -598,18 +611,9 @@ const DATA = {
                 { val: 'az', label: 'Alphabetical (A–Z)' },
                 { val: 'za', label: 'Alphabetical (Z–A)' }
             ],
-            modalAria: 'Blog article reader',
-            copyLink: 'Copy link',
-            closeAria: 'Close article',
-            loading: 'Loading...',
-            noscriptPosts: [
-                { file: 'posts/browser-markdown-editor-en.md', date: '19 May 2026', title: 'Why I Built a Single-File Portable Markdown Editor', desc: 'How a zero-install, 100% client-side Markdown workspace solves note-taking friction in locked-down industrial and corporate IT environments.', cta: 'Read Article' },
-                { file: 'posts/my-first-post.md', date: '15 May 2026', title: 'The Business Case for AR in Industrial Maintenance', desc: 'Anonymised Bachelor thesis methodology covering the CMMS–SCADA data gap, 10-step closed-loop AR–CMMS workflows, TVM investment hurdles (NPV/IRR vs. Simple ROI), SWOT, and tiered rollout.', cta: 'Read Article' },
-                { file: 'posts/vgr-plc-automation-en.md', date: '10 July 2024', title: 'PLC Control Architecture for a 3-Axis Vacuum Gripper Robot (VGR)', desc: 'Modular IEC 61131-3 Function Blocks (Homing calibration, closed-loop Position_Control with Z-first collision avoidance, PWM & encoder feedback) for a 24V Fischertechnik VGR station.', cta: 'Read Article' },
-                { file: 'posts/ikea-vistable-factory-en.md', date: '4 June 2024', title: 'Factory Planning, Line Balancing & visTABLE Layout: IKEA-ALVE Production Facility', desc: 'End-to-end European site break-even analysis, 5-station LCR/LNFT line balancing, Kanban/CONWIP pull sizing, quantitative Cobot rejection, and CRAFT/ALDEP 3D visTABLE factory layout.', cta: 'Read Article' },
-                { file: 'posts/duka-intralogistics-en.md', date: '20 January 2024', title: 'Shipping Warehouse Intralogistics Automation: Industry Challenge at duka AG', desc: 'Hybrid counterweight AGV & roller-conveyor architecture for a 25 pallets/h shipping facility — validated via AutoCAD time-motion modelling (81.1 s avg cycle) and a ~36% 3-year ROI case.', cta: 'Read Article' },
-                { file: 'posts/pps-konditorei-max-en.md', date: '5 May 2023', title: 'Excel/VBA Production Planning & Control (PPS) System: Konditorei MAX', desc: '19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.', cta: 'Read Article' }
-            ]
+            listHeading: 'All Articles',
+            readCta: 'Read Article',
+            backCta: 'All Articles'
         }
     },
 
@@ -717,6 +721,19 @@ const DATA = {
         projects: {
             heading: 'Ausgewählte Projekte',
             lead: 'Von Assembler-Embedded-Hardware und IEC-61131-3-SPS-Robotik über 3D-Fabrikplanung und FTS-Intralogistik bis zur industriellen AR-Forschung.',
+            spotlight: {
+                kicker: 'Aktuelles Projekt',
+                title: 'Octapse: Local-First-Notizen & Aufgaben',
+                status: 'In aktiver Entwicklung · Noch kein öffentlicher Download',
+                desc: 'Eine App für Notizen und Aufgaben unter Linux und Android, die alles als einfache Markdown-Dateien in einem frei gewählten Ordner speichert. Kein Konto, funktioniert offline.',
+                role: '<strong>Meine Rolle:</strong> Product Owner und Architekt. Ich schreibe Spezifikationen, Architekturentscheidungen und Qualitätsprüfungen; die Implementierung erfolgt mit KI-Coding-Agenten unter meiner Prüfung.',
+                chips: ['Tauri 2', 'Rust', 'Svelte 5', 'SQLite FTS5'],
+                imgAlt: 'Octapse-Vorschaukarte: Your tasks live inside your notes, and Octapse finds them.',
+                caseHref: 'octapse-de.html',
+                caseLabel: 'Fallstudie lesen',
+                siteHref: 'https://octapse-site.octapse.workers.dev/de',
+                siteLabel: 'Octapse-Website'
+            },
             items: [
                 {
                     slides: AIR_SLIDES,
@@ -734,7 +751,7 @@ const DATA = {
                     title: 'AR in der Instandhaltung',
                     desc: 'Untersuchung der digitalen Transformation in der Lebensmittelproduktion: Entwicklung eines Rahmenwerks zur Integration von Augmented Reality, KI und Zustandsüberwachung zur Reduktion ungeplanter Ausfallzeiten.',
                     chip: 'AR · KI · Smart Maintenance',
-                    linkHref: 'blog-de.html?post=ar-maintenance-de.md',
+                    linkHref: 'ar-maintenance-de.html',
                     linkLabel: 'Beitrag lesen',
                     external: false
                 },
@@ -744,7 +761,7 @@ const DATA = {
                     title: '3-Achs-Vakuum-Sauggreifer (SPS)',
                     desc: 'Modulare IEC-61131-3-Steuerung (FUP/FBD) für eine 24V-Fischertechnik-VGR-Station: Homing-Referenzierung, Encoder/PWM-Regelkreis mit Z-Vorrang-Kollisionsschutz und 3/2-Wege-Ventil.',
                     chip: 'IEC 61131-3 · FBD · Encoder/PWM',
-                    linkHref: 'blog-de.html?post=vgr-plc-automation-de.md',
+                    linkHref: 'vgr-plc-automation-de.html',
                     linkLabel: 'Fallstudie ansehen',
                     external: false
                 },
@@ -754,7 +771,7 @@ const DATA = {
                     title: 'IKEA-ALVE: Werk & visTABLE-Layout',
                     desc: 'Europäische 30-Jahres-Standortanalyse, 5-Stationen-Montageaustaktung (LCR vs. LNFT), Kanban/CONWIP-Regelkreise, quantitative Cobot-Ablehnung sowie 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.',
                     chip: 'visTABLE · CRAFT/ALDEP · Lean',
-                    linkHref: 'blog-de.html?post=ikea-vistable-factory-de.md',
+                    linkHref: 'ikea-vistable-factory-de.html',
                     linkLabel: 'Fallstudie ansehen',
                     external: false
                 },
@@ -764,7 +781,7 @@ const DATA = {
                     title: 'FTS-Intralogistik im Warenausgang',
                     desc: 'Hybrides Konzept mit 2 Gegengewichts-FTS ohne Radarme und erweiterten Rollenbahnen für 25 Paletten/h – per AutoCAD-Wegzeitstudie validiert (81,1 s vs. 2,4 Min. Takt; ~36 % 3-Jahres-ROI).',
                     chip: 'FTS/AGV · AutoCAD · Intralogistik',
-                    linkHref: 'blog-de.html?post=duka-intralogistics-de.md',
+                    linkHref: 'duka-intralogistics-de.html',
                     linkLabel: 'Fallstudie ansehen',
                     external: false
                 },
@@ -774,7 +791,7 @@ const DATA = {
                     title: 'Konditorei MAX: PPS-Tool (Excel/VBA)',
                     desc: 'Integriertes 19-Blätter-Werkzeug mit 65 Diagrammen, 6-Saison-Prognose, 95-%-Servicegrad-Sicherheitsbestand (z = 1,645), standardisierten Rüstkosten und EOQ-Losgrößen über 12 Artikel.',
                     chip: 'Excel · VBA · EOQ & Prognose',
-                    linkHref: 'blog-de.html?post=pps-konditorei-max-de.md',
+                    linkHref: 'pps-konditorei-max-de.html',
                     linkLabel: 'Fallstudie ansehen',
                     external: false
                 }
@@ -935,7 +952,7 @@ const DATA = {
                 coursework: ['Elektronik', 'Automation', 'Projektierung elektr. Systeme', 'PCB-Design (EAGLE)', 'Informatik', 'Technisches Zeichnen', 'Angewandte Technologien', 'Physik, Recht & Wirtschaft'],
                 linkProject: 'Air Analyzer Matura-Fallstudie ansehen'
             },
-            certsHeading: 'Lizenzen & Verifizierte Zertifikate',
+            certsHeading: 'Lizenzen & Zertifikate',
             verifyLabel: 'Nachweis anzeigen',
             idPrefix: 'Nachweis-ID:',
             issuedPrefix: 'Ausgestellt',
@@ -956,11 +973,11 @@ const DATA = {
             categories: [
                 {
                     title: 'Engineering & Betrieb',
-                    tags: ['Ingenieurwesen', 'Digitalisierung', 'Technisches Projektmanagement', 'Prozessoptimierung', 'Lean Six Sigma', 'Schlanke Produktion', 'Smart Manufacturing', 'FMEA', 'Lagerverwaltungssysteme (WMS)', 'Technische Dokumentation', 'Wissensmanagement', 'Strategische Entwicklung']
+                    tags: ['Ingenieurwesen', 'Digitalisierung', 'Technisches Projektmanagement', 'Prozessoptimierung', 'Schlanke Produktion', 'Smart Manufacturing', 'FMEA', 'Technische Dokumentation', 'Wissensmanagement', 'Strategische Entwicklung']
                 },
                 {
                     title: 'Enterprise-Systeme & BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Datenanalyse', 'Datenbanken', 'Datenschutz']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Datenanalyse', 'Datenschutz']
                 },
                 {
                     title: 'Software, CAD & Hardware',
@@ -972,12 +989,12 @@ const DATA = {
                 },
                 {
                     title: 'Analytik & Zusammenarbeit',
-                    tags: ['Analytisches Problemlösen', 'Entscheidungsfähigkeit', 'Projektmanagement', 'Organisationsfähigkeit', 'Zeitmanagement', 'Kommunikation', 'Teamwork', 'Flexibilität']
+                    tags: ['Analytisches Problemlösen', 'Entscheidungsfähigkeit', 'Projektmanagement', 'Organisationsfähigkeit', 'Zeitmanagement', 'Kommunikation']
                 },
                 {
                     title: 'Sprachen',
                     isLang: true,
-                    tags: ['Deutsch (Muttersprache)', 'Italienisch (C1 · Zweisprachigkeitsnachweis Provinz Bozen)', 'Englisch (C1 · IELTS Band 6.5)']
+                    tags: ['Deutsch (Muttersprache)', 'Italienisch (C1 · Zweisprachigkeitsnachweis Provinz Bozen)', 'Englisch (C1 · Sprachzertifikat unibz)']
                 }
             ],
             verifiedTitle: 'Bestandene LinkedIn-Kenntnistests:',
@@ -999,7 +1016,7 @@ const DATA = {
             emailPh: 'name@unternehmen.de',
             msgLabel: 'Ihre Nachricht',
             msgPh: 'Wie kann ich Ihnen weiterhelfen?',
-            submit: 'Nachricht sicher senden'
+            submit: 'Nachricht senden'
         },
         footer: {
             availability: 'Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.',
@@ -1033,8 +1050,8 @@ const DATA = {
                     body: '<p>Wenn Sie über das Kontaktformular auf der Startseite freiwillig Angaben übermitteln (Name, E-Mail-Adresse, Nachricht), werden diese verschlüsselt über <strong>Web3Forms</strong> ausschließlich zur Bearbeitung Ihrer Anfrage weitergeleitet (Art. 6 Abs. 1 lit. b und f DSGVO) und niemals zu Werbezwecken an Dritte verkauft oder weitergegeben.</p>'
                 },
                 {
-                    title: '5. Externe Webfonts, CDN-Bibliotheken & Drittanbieter-Links',
-                    body: '<p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) werden über <strong>Google Fonts</strong> bezogen; der integrierte Blog-Leser lädt <code>marked</code> und <code>DOMPurify</code> über <strong>jsDelivr</strong>. Weiterführende Links (etwa zu LinkedIn, GitHub oder Dokumentenvorschauen auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>'
+                    title: '5. Externe Webfonts & Drittanbieter-Links',
+                    body: '<p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) werden über <strong>Google Fonts</strong> bezogen. Artikel und Fallstudien werden als statische Seiten vorgerendert, sodass keine Skriptbibliotheken von Drittanbieter-CDNs geladen werden. Weiterführende Links (etwa zu LinkedIn, GitHub oder Dokumentenvorschauen auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>'
                 },
                 {
                     title: '6. Lokaler Browserspeicher & Service Worker Cache',
@@ -1141,18 +1158,9 @@ const DATA = {
                 { val: 'az', label: 'Alphabetisch (A–Z)' },
                 { val: 'za', label: 'Alphabetisch (Z–A)' }
             ],
-            modalAria: 'Blog-Artikel-Leser',
-            copyLink: 'Link kopieren',
-            closeAria: 'Artikel schließen',
-            loading: 'Laden...',
-            noscriptPosts: [
-                { file: 'posts/browser-markdown-editor-de.md', date: '19. Mai 2026', title: 'Warum ich einen portablen Single-File Markdown-Editor entwickelt habe', desc: 'Wie ein installationsfreier, 100 % lokaler Markdown-Editor das Problem fehlender Admin-Rechte in Unternehmens- und Industrieumgebungen löst.', cta: 'Artikel lesen' },
-                { file: 'posts/ar-maintenance-de.md', date: '15. Mai 2026', title: 'Der wirtschaftliche Nutzen von AR in der industriellen Instandhaltung', desc: 'Anonymisierte Bachelorarbeits-Methodik zu CMMS–SCADA-Lücken, 10-Stufen-AR–CMMS-Workflow, dynamischer Investitionsrechnung (NPV/IRR vs. Simple ROI), SWOT und Stufen-Rollout.', cta: 'Artikel lesen' },
-                { file: 'posts/vgr-plc-automation-de.md', date: '10. Juli 2024', title: 'SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)', desc: 'Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM & Encoder) für eine 24V-Fischertechnik-VGR-Station.', cta: 'Artikel lesen' },
-                { file: 'posts/ikea-vistable-factory-de.md', date: '4. Juni 2024', title: 'Fabrikplanung, Austaktung & visTABLE-Layout: Werk IKEA-ALVE', desc: 'Europäische 30-Jahres-Standortwahl, 5-Stationen-Austaktung (LCR/LNFT), Kanban/CONWIP-Dimensionierung, datenbasierte Cobot-Absage und 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.', cta: 'Artikel lesen' },
-                { file: 'posts/duka-intralogistics-de.md', date: '20. Januar 2024', title: 'Intralogistik-Automatisierung im Warenausgang: Industry Challenge bei duka AG', desc: 'Hybrides Gegengewichts-FTS- und Rollenbahnkonzept für einen 25-Paletten/h-Warenausgang – validiert per AutoCAD-Wegzeitmodell (81,1 s Zyklus) und ~36 % 3-Jahres-ROI.', cta: 'Artikel lesen' },
-                { file: 'posts/pps-konditorei-max-de.md', date: '5. Mai 2023', title: 'Produktionsplanung & -steuerung (PPS) in Excel/VBA: Konditorei MAX', desc: '19-Blätter-Excel/VBA-PPS-Werkzeug mit 65 Diagrammen, 6-Saison-Prognose, 95-%-Servicegrad-Sicherheitsbestand (z = 1,645) und Andler-EOQ-Optimierung über 12 Artikel.', cta: 'Artikel lesen' }
-            ]
+            listHeading: 'Alle Artikel',
+            readCta: 'Artikel lesen',
+            backCta: 'Alle Artikel'
         }
     },
 
@@ -1260,6 +1268,19 @@ const DATA = {
         projects: {
             heading: 'Progetti in Evidenza',
             lead: 'Dall’elettronica Assembler e robotica PLC IEC 61131-3 alla progettazione di fabbrica in 3D, intralogistica AGV e ricerca tesi su Realtà Aumentata.',
+            spotlight: {
+                kicker: 'Progetto in Corso',
+                title: 'Octapse: Note e Attività Local-First',
+                status: 'In sviluppo attivo · Download pubblico non ancora disponibile',
+                desc: 'Un’app per note e attività per Linux e Android che salva tutto in semplici file Markdown, in una cartella a scelta. Nessun account, funziona offline.',
+                role: '<strong>Il mio ruolo:</strong> product owner e architetto. Scrivo specifiche, decisioni architetturali e controlli di qualità; l’implementazione avviene con agenti di programmazione IA sotto la mia revisione.',
+                chips: ['Tauri 2', 'Rust', 'Svelte 5', 'SQLite FTS5'],
+                imgAlt: 'Scheda di anteprima di Octapse: Your tasks live inside your notes, and Octapse finds them.',
+                caseHref: 'octapse-it.html',
+                caseLabel: 'Leggi il Caso di Studio',
+                siteHref: 'https://octapse-site.octapse.workers.dev/it',
+                siteLabel: 'Sito di Octapse'
+            },
             items: [
                 {
                     slides: AIR_SLIDES,
@@ -1277,7 +1298,7 @@ const DATA = {
                     title: 'AR nella Manutenzione Industriale',
                     desc: 'Analisi della trasformazione digitale nel settore alimentare: definizione di un framework per integrare Realtà Aumentata, IA e Condition Monitoring al fine di ridurre i fermi macchina non pianificati.',
                     chip: 'AR · IA · Smart Maintenance',
-                    linkHref: 'blog-it.html?post=ar-maintenance-it.md',
+                    linkHref: 'ar-maintenance-it.html',
                     linkLabel: 'Approfondimento',
                     external: false
                 },
@@ -1287,7 +1308,7 @@ const DATA = {
                     title: 'Robot a Ventosa 3 Assi (PLC)',
                     desc: 'Logica di controllo modulare IEC 61131-3 (FBD) per stazione VGR Fischertechnik a 24V: calibrazione Homing, anello chiuso su 3 encoder/PWM con anti-collisione sull’asse Z e valvola 3/2.',
                     chip: 'IEC 61131-3 · FBD · Encoder/PWM',
-                    linkHref: 'blog-it.html?post=vgr-plc-automation-it.md',
+                    linkHref: 'vgr-plc-automation-it.html',
                     linkLabel: 'Caso di Studio',
                     external: false
                 },
@@ -1297,7 +1318,7 @@ const DATA = {
                     title: 'IKEA-ALVE: Stabilimento & visTABLE',
                     desc: 'Selezione europea del sito su 30 anni, bilanciamento di linea a 5 stazioni (LCR vs. LNFT), loop pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT & ALDEP.',
                     chip: 'visTABLE · CRAFT/ALDEP · Lean',
-                    linkHref: 'blog-it.html?post=ikea-vistable-factory-it.md',
+                    linkHref: 'ikea-vistable-factory-it.html',
                     linkLabel: 'Caso di Studio',
                     external: false
                 },
@@ -1307,7 +1328,7 @@ const DATA = {
                     title: 'Automazione Intralogistica AGV',
                     desc: 'Concetto ibrido con 2 AGV a contrappeso senza razze e rulliere per spedizioni da 25 pallet/h — validato su AutoCAD (ciclo medio 81,1 s vs takt 2,4 min) con ROI triennale di ~36%.',
                     chip: 'AGV · AutoCAD · Intralogistica',
-                    linkHref: 'blog-it.html?post=duka-intralogistics-it.md',
+                    linkHref: 'duka-intralogistics-it.html',
                     linkLabel: 'Caso di Studio',
                     external: false
                 },
@@ -1317,7 +1338,7 @@ const DATA = {
                     title: 'Konditorei MAX: Tool PPS Excel/VBA',
                     desc: 'Applicativo gestionale da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645), costi di setup standardizzati e lotti EOQ ottimizzati su 12 referenze.',
                     chip: 'Excel · VBA · EOQ & Forecast',
-                    linkHref: 'blog-it.html?post=pps-konditorei-max-it.md',
+                    linkHref: 'pps-konditorei-max-it.html',
                     linkLabel: 'Caso di Studio',
                     external: false
                 }
@@ -1478,7 +1499,7 @@ const DATA = {
                 coursework: ['Elettronica', 'Automazione', 'Progettazione Sistemi Elettrici/Elettronici', 'PCB Design (EAGLE)', 'Informatica', 'Disegno Tecnico', 'Tecnologie Applicate', 'Fisica, Diritto ed Economia'],
                 linkProject: 'Caso di Studio Air Analyzer'
             },
-            certsHeading: 'Licenze e Certificazioni Verificate',
+            certsHeading: 'Licenze e Certificazioni',
             verifyLabel: 'Certificato',
             idPrefix: 'ID Credenziale:',
             issuedPrefix: 'Rilasciato',
@@ -1499,11 +1520,11 @@ const DATA = {
             categories: [
                 {
                     title: 'Ingegneria e Operations',
-                    tags: ['Ingegneria Industriale', 'Digitalizzazione', 'Project Management Tecnico', 'Ottimizzazione Processi', 'Lean Six Sigma', 'Produzione Snella', 'Smart Manufacturing', 'FMEA', 'Sistemi di Gestione Magazzino (WMS)', 'Documentazione Tecnica', 'Gestione della Conoscenza', 'Sviluppo Strategico']
+                    tags: ['Ingegneria Industriale', 'Digitalizzazione', 'Project Management Tecnico', 'Ottimizzazione Processi', 'Produzione Snella', 'Smart Manufacturing', 'FMEA', 'Documentazione Tecnica', 'Gestione della Conoscenza', 'Sviluppo Strategico']
                 },
                 {
                     title: 'Sistemi Enterprise e BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics 365', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Analisi dei Dati', 'Database', 'Privacy dei Dati']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Analisi dei Dati', 'Privacy dei Dati']
                 },
                 {
                     title: 'Software, CAD e Hardware',
@@ -1515,12 +1536,12 @@ const DATA = {
                 },
                 {
                     title: 'Analisi e Competenze Trasversali',
-                    tags: ['Problem Solving Analitico', 'Decision Making', 'Project Management', 'Organizzazione', 'Gestione del Tempo', 'Comunicazione', 'Lavoro di Squadra', 'Flessibilità']
+                    tags: ['Problem Solving Analitico', 'Decision Making', 'Project Management', 'Organizzazione', 'Gestione del Tempo', 'Comunicazione']
                 },
                 {
                     title: 'Lingue',
                     isLang: true,
-                    tags: ['Tedesco (Madrelingua)', 'Italiano (C1 · Attestato di Bilinguismo Provincia di Bolzano)', 'Inglese (C1 · IELTS Band 6.5)']
+                    tags: ['Tedesco (Madrelingua)', 'Italiano (C1 · Attestato di Bilinguismo Provincia di Bolzano)', 'Inglese (C1 · Certificazione linguistica unibz)']
                 }
             ],
             verifiedTitle: 'Valutazioni delle Competenze LinkedIn superate:',
@@ -1542,7 +1563,7 @@ const DATA = {
             emailPh: 'nome@azienda.it',
             msgLabel: 'Il Suo Messaggio',
             msgPh: 'Come posso esserLe utile?',
-            submit: 'Invia Messaggio Sicuro'
+            submit: 'Invia Messaggio'
         },
         footer: {
             availability: 'Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.',
@@ -1576,8 +1597,8 @@ const DATA = {
                     body: '<p>I dati inseriti volontariamente nel modulo di contatto presente in home page (nome, indirizzo email e messaggio) vengono inoltrati tramite connessione cifrata HTTPS attraverso il servizio <strong>Web3Forms</strong> unicamente per rispondere alla Sua richiesta (art. 6, par. 1, lett. b e f GDPR) e non vengono ceduti né venduti a terzi per scopi di marketing.</p>'
                 },
                 {
-                    title: '5. Caratteri Web, Librerie CDN e Link Esterni',
-                    body: '<p>I caratteri tipografici (<code>Inter</code> e <code>Outfit</code>) sono caricati tramite <strong>Google Fonts</strong>, mentre il lettore articoli del blog utilizza le librerie <code>marked</code> e <code>DOMPurify</code> distribuite da <strong>jsDelivr</strong>. I collegamenti verso piattaforme esterne (come LinkedIn, GitHub e anteprime documentali su pCloud) rimandano a servizi di terze parti soggetti alle rispettive informative privacy.</p>'
+                    title: '5. Caratteri Web e Link Esterni',
+                    body: '<p>I caratteri tipografici (<code>Inter</code> e <code>Outfit</code>) sono caricati tramite <strong>Google Fonts</strong>. Articoli e casi di studio sono pre-renderizzati come pagine statiche, quindi nessuna libreria di script viene caricata da CDN di terze parti. I collegamenti verso piattaforme esterne (come LinkedIn, GitHub e anteprime documentali su pCloud) rimandano a servizi di terze parti soggetti alle rispettive informative privacy.</p>'
                 },
                 {
                     title: '6. Archiviazione Locale e Cache del Browser',
@@ -1684,18 +1705,9 @@ const DATA = {
                 { val: 'az', label: 'Alfabetico (A–Z)' },
                 { val: 'za', label: 'Alfabetico (Z–A)' }
             ],
-            modalAria: 'Lettore articoli del blog',
-            copyLink: 'Copia link',
-            closeAria: 'Chiudi articolo',
-            loading: 'Caricamento...',
-            noscriptPosts: [
-                { file: 'posts/browser-markdown-editor-it.md', date: '19 Maggio 2026', title: 'Perché ho sviluppato un Editor Markdown Portatile in un Singolo File', desc: 'Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.', cta: 'Articolo' },
-                { file: 'posts/ar-maintenance-it.md', date: '15 Maggio 2026', title: 'Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale', desc: 'Metodologia anonimizzata della tesi di laurea tra divario CMMS–SCADA, flusso AR–CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware.', cta: 'Articolo' },
-                { file: 'posts/vgr-plc-automation-it.md', date: '10 Luglio 2024', title: 'Architettura PLC per Robot a Ventosa a 3 Assi (VGR)', desc: 'Function Block modulari IEC 61131-3 (calibrazione Homing, Position_Control in anello chiuso con anti-collisione su asse Z, PWM ed encoder) per una cella VGR Fischertechnik a 24V.', cta: 'Articolo' },
-                { file: 'posts/ikea-vistable-factory-it.md', date: '4 Giugno 2024', title: 'Progettazione di Stabilimento, Bilanciamento & Layout visTABLE: Caso IKEA-ALVE', desc: 'Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.', cta: 'Articolo' },
-                { file: 'posts/duka-intralogistics-it.md', date: '20 Gennaio 2024', title: 'Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG', desc: 'Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.', cta: 'Articolo' },
-                { file: 'posts/pps-konditorei-max-it.md', date: '5 Maggio 2023', title: 'Sistema di Pianificazione Produzione (PPS) in Excel/VBA: Caso Konditorei MAX', desc: 'Applicativo PPS in Excel/VBA da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645) e ottimizzazione lotti EOQ su 12 referenze.', cta: 'Articolo' }
-            ]
+            listHeading: 'Tutti gli Articoli',
+            readCta: 'Leggi l’Articolo',
+            backCta: 'Tutti gli Articoli'
         }
     }
 };
@@ -1723,12 +1735,15 @@ function renderHead(d, pageKey, extraHead = '') {
     const enHref = DATA.en.pages[pageKey].canonical;
     const deHref = DATA.de.pages[pageKey].canonical;
     const itHref = DATA.it.pages[pageKey].canonical;
-    const ogImage = pageKey === 'air'
+    const ogImage = p.ogImage || (pageKey === 'air'
         ? `${SITE_URL}/images/air-analyzer-real-front.webp`
-        : `${SITE_URL}/images/og-card-daniel-karasani.png`;
-    const ogImageMeta = pageKey === 'air'
-        ? ''
-        : `\n    <meta property="og:image:type" content="image/png">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="Daniel Karasani — Industrial &amp; Mechanical Engineering Portfolio">`;
+        : `${SITE_URL}/images/og-card-daniel-karasani.png`);
+    const ogImageMeta = p.ogImage
+        ? `\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="${p.ogImageAlt}">`
+        : (pageKey === 'air'
+            ? ''
+            : `\n    <meta property="og:image:type" content="image/png">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="Daniel Karasani — Industrial &amp; Mechanical Engineering Portfolio">`);
+    const ogType = p.ogType || (pageKey === 'air' ? 'article' : 'website');
 
     const prefetches = ['en', 'de', 'it']
         .filter(l => l !== d.lang)
@@ -1758,7 +1773,7 @@ function renderHead(d, pageKey, extraHead = '') {
     <meta property="og:description" content="${p.description}">
     <meta property="og:image" content="${ogImage}">${ogImageMeta}
     <meta property="og:url" content="${p.canonical}">
-    <meta property="og:type" content="${pageKey === 'air' ? 'article' : 'website'}">
+    <meta property="og:type" content="${ogType}">
     <meta property="og:locale" content="${d.ogLocale}">
     <meta property="og:locale:alternate" content="${d.ogAlternates[0]}">
     <meta property="og:locale:alternate" content="${d.ogAlternates[1]}">
@@ -1784,8 +1799,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20">
+    <script src="script.js?v=20" defer></script>
 
     <script>
         (function(){
@@ -1820,7 +1835,7 @@ function renderNav(d, pageKey) {
         { href: `${prefix}#experience`, label: d.nav.experience, active: false },
         { href: `${prefix}#education`, label: d.nav.education, active: false },
         { href: `${prefix}#skills`, label: d.nav.skills, active: false },
-        { href: d.pages.blog.file, label: d.nav.blog, active: pageKey === 'blog' },
+        { href: d.pages.blog.file, label: d.nav.blog, active: pageKey === 'blog' || pageKey.startsWith('post-') },
         { href: `${prefix}#contact`, label: d.nav.contact, active: false }
     ];
 
@@ -1898,6 +1913,187 @@ ${extraBeforeBodyClose}
 }
 
 // ============================================================================
+// BLOG POSTS: BUILD-TIME MARKDOWN → STATIC, CRAWLABLE ARTICLE PAGES
+// ============================================================================
+// Every entry in blog-posts.json becomes one static page per language
+// (<slug>.html, <slug>-de.html, <slug>-it.html) with its own title, description,
+// canonical URL and link preview. The Markdown subset below is the one the posts
+// use; anything else stops the build instead of rendering wrongly.
+const POSTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'blog-posts.json'), 'utf8'));
+
+const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escAttr = s => escHtml(s).replace(/"/g, '&quot;');
+
+function renderInline(text) {
+    const codes = [];
+    let out = text.replace(/`([^`]+)`/g, (_, c) => {
+        codes.push(`<code>${escHtml(c)}</code>`);
+        return `\u0000${codes.length - 1}\u0000`;
+    });
+    out = escHtml(out);
+    out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) =>
+        `<img src="${src.replace(/"/g, '&quot;')}" alt="${alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">`);
+    out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => {
+        const ext = /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${href.replace(/"/g, '&quot;')}"${ext}>${label}</a>`;
+    });
+    out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+    return out.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[Number(i)]);
+}
+
+function renderMarkdown(md, file) {
+    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const html = [];
+    const fail = (n, why) => { throw new Error(`${file}:${n + 1}: unsupported Markdown (${why})`); };
+    const cells = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    let i = 0;
+    while (i < lines.length) {
+        const line = lines[i];
+        if (!line.trim()) { i++; continue; }
+        if (/^\s/.test(line)) fail(i, 'indented line');
+        if (/^```/.test(line)) fail(i, 'code fence');
+        if (/^</.test(line)) fail(i, 'raw HTML');
+
+        const h = line.match(/^(#{1,6}) (.+)$/);
+        if (h) {
+            if (h[1].length === 1) fail(i, 'second level-one heading');
+            html.push(`<h${h[1].length}>${renderInline(h[2].trim())}</h${h[1].length}>`);
+            i++; continue;
+        }
+        if (/^- /.test(line)) {
+            const items = [];
+            while (i < lines.length && /^- /.test(lines[i])) items.push(`    <li>${renderInline(lines[i].slice(2).trim())}</li>`), i++;
+            html.push(`<ul>\n${items.join('\n')}\n</ul>`);
+            continue;
+        }
+        if (/^\d+\. /.test(line)) {
+            const items = [];
+            while (i < lines.length && /^\d+\. /.test(lines[i])) items.push(`    <li>${renderInline(lines[i].replace(/^\d+\. /, '').trim())}</li>`), i++;
+            html.push(`<ol>\n${items.join('\n')}\n</ol>`);
+            continue;
+        }
+        if (/^> ?/.test(line)) {
+            const quote = [];
+            while (i < lines.length && /^> ?/.test(lines[i])) quote.push(lines[i].replace(/^> ?/, '')), i++;
+            html.push(`<blockquote><p>${renderInline(quote.join(' ').trim())}</p></blockquote>`);
+            continue;
+        }
+        if (/^\|/.test(line)) {
+            if (!lines[i + 1] || !/^\|[\s:|-]+\|\s*$/.test(lines[i + 1])) fail(i, 'table without separator row');
+            const head = cells(line);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && /^\|/.test(lines[i])) rows.push(cells(lines[i])), i++;
+            html.push(`<table tabindex="0">\n    <thead><tr>${head.map(c => `<th>${renderInline(c)}</th>`).join('')}</tr></thead>\n    <tbody>\n${rows.map(r => `        <tr>${r.map(c => `<td>${renderInline(c)}</td>`).join('')}</tr>`).join('\n')}\n    </tbody>\n</table>`);
+            continue;
+        }
+        const para = [];
+        while (i < lines.length && lines[i].trim() && !/^(#{1,6} |- |\d+\. |> ?|\||```|<|\s)/.test(lines[i])) para.push(lines[i].trim()), i++;
+        html.push(`<p>${renderInline(para.join(' '))}</p>`);
+    }
+    return html.join('\n');
+}
+
+// Splits a post into its title (the single "# " heading), drops the italic
+// "Published on …" line (the page hero shows the date) and renders the rest.
+function loadPost(post, lang) {
+    const file = post.files[lang];
+    const raw = fs.readFileSync(path.join(ROOT, 'posts', file), 'utf8').replace(/\r\n/g, '\n');
+    const m = raw.match(/^# (.+)\n+(?:\*[^*\n]+\*\n+)?/);
+    if (!m) throw new Error(`posts/${file}: must start with a "# Title" line`);
+    const body = raw.slice(m[0].length);
+    const firstImage = (body.match(/!\[[^\]]*\]\(([^)\s]+)\)/) || [])[1] || '';
+    return { title: renderInline(m[1].trim()), html: renderMarkdown(body, `posts/${file}`), firstImage };
+}
+
+const postKey = post => `post-${post.slug}`;
+const postFile = (post, d) => `${post.slug}${d.suffix}.html`;
+
+function registerPostPages() {
+    for (const post of POSTS) {
+        const ogFile = `images/og/${post.slug}.jpg`;
+        const hasOg = fs.existsSync(path.join(ROOT, ogFile));
+        for (const lang of ['en', 'de', 'it']) {
+            const d = DATA[lang];
+            d.pages[postKey(post)] = {
+                file: postFile(post, d),
+                canonical: `${SITE_URL}/${postFile(post, d)}`,
+                title: `${escAttr(post.title[lang])} | Daniel Karasani`,
+                description: escAttr(post.description[lang]),
+                ogType: 'article',
+                ogImage: hasOg ? `${SITE_URL}/${ogFile}` : '',
+                ogImageAlt: escAttr(post.title[lang])
+            };
+        }
+    }
+}
+
+function categoryLabel(d, category) {
+    const f = d.blogPage.filters.find(x => x.val === category);
+    return f ? f.label : category;
+}
+
+function buildPostPage(d, post) {
+    const key = postKey(post);
+    const page = d.pages[key];
+    const { title, html } = loadPost(post, d.lang);
+    const schemas = [{
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: post.title[d.lang],
+        description: post.description[d.lang],
+        datePublished: post.isoDate,
+        author: { '@type': 'Person', name: 'Daniel Karasani', url: `${SITE_URL}/` },
+        image: page.ogImage || `${SITE_URL}/images/og-card-daniel-karasani.png`,
+        mainEntityOfPage: page.canonical,
+        inLanguage: d.lang
+    }];
+    if (post.slug === 'octapse') {
+        schemas.push({
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: 'Octapse',
+            applicationCategory: 'ProductivityApplication',
+            operatingSystem: 'Linux, Android',
+            url: d.projects.spotlight.siteHref,
+            description: d.projects.spotlight.desc,
+            author: { '@type': 'Person', name: 'Daniel Karasani', url: `${SITE_URL}/` }
+        });
+    }
+    const extraHead = schemas.map(sc => `    <script type="application/ld+json">${JSON.stringify(sc).replace(/</g, '\\u003c')}</script>`).join('\n');
+    const metaLine = [categoryLabel(d, post.category), post.date[d.lang], post.readTime[d.lang]].map(escHtml).join(' · ');
+    const siteBtn = post.slug === 'octapse'
+        ? `\n            <a href="${d.projects.spotlight.siteHref}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${ICONS.ext} ${d.projects.spotlight.siteLabel}</a>`
+        : '';
+
+    return `${renderHead(d, key, extraHead)}
+${renderNav(d, key)}
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">${metaLine}</span>
+            <h1>${title}</h1>
+            <p class="quote">${escHtml(post.description[d.lang])}</p>
+        </div>
+    </section>
+
+    <article class="case-study-body reveal active">
+        <div class="post-body">
+${html}
+        </div>
+
+        <div class="case-study-actions">
+            <a href="${d.pages.blog.file}" class="btn">${d.blogPage.backCta}</a>${siteBtn}
+            <a href="${d.pages.index.file}#contact" class="btn btn-outline">${d.hero.ctaContact}</a>
+        </div>
+    </article>
+    </main>
+
+${renderFooter(d)}`;
+}
+
+// ============================================================================
 // PAGE GENERATORS
 // ============================================================================
 function renderProjectVisual(pr, extraId = '') {
@@ -1927,7 +2123,7 @@ function buildIndexPage(d) {
             { '@type': 'EducationalOrganization', name: d.education.tfo.name }
         ],
         knowsLanguage: ['de', 'it', 'en'],
-        knowsAbout: ['Industrial Engineering', 'Automation', 'Process Optimisation', 'Digital Transformation', 'Data Analysis', 'EAM Software', 'PowerBI', 'FMEA', 'Lean Six Sigma', 'Political Consulting', 'Thematic & Data Research'],
+        knowsAbout: ['Industrial Engineering', 'Automation', 'Process Optimisation', 'Digital Transformation', 'Data Analysis', 'EAM Software', 'PowerBI', 'FMEA', 'Lean Manufacturing', 'Personal Knowledge Management', 'Political Consulting', 'Thematic & Data Research'],
         address: {
             '@type': 'PostalAddress',
             addressLocality: d.lang === 'de' ? 'Meran' : 'Merano',
@@ -1970,6 +2166,25 @@ ${renderProjectVisual(pr)}
                 </div>
             </article>`;
     }).join('\n');
+
+    const sp = d.projects.spotlight;
+    const spotlightHtml = `            <article class="project-spotlight">
+                <a href="${sp.caseHref}" class="project-spotlight-visual" tabindex="-1" aria-hidden="true">
+                    <img src="images/octapse-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+                </a>
+                <div class="project-spotlight-content">
+                    <span class="project-tagline">${sp.kicker}</span>
+                    <h3><img src="images/octapse-mark.svg" alt="" width="30" height="30" class="project-spotlight-mark"> ${sp.title}</h3>
+                    <p class="project-spotlight-status"><span class="status-dot" aria-hidden="true"></span>${sp.status}</p>
+                    <p>${sp.desc}</p>
+                    <p class="project-spotlight-role">${sp.role}</p>
+                    <div class="project-spotlight-chips">${sp.chips.map(c => `<span class="role-skill-pill">${c}</span>`).join('')}</div>
+                    <div class="project-spotlight-actions">
+                        <a href="${sp.caseHref}" class="btn">${sp.caseLabel}</a>
+                        <a href="${sp.siteHref}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${ICONS.ext} ${sp.siteLabel}</a>
+                    </div>
+                </div>
+            </article>`;
 
     const schaerRolesHtml = d.experience.schaer.roles.map((r, idx) => {
         const cls = idx === 0 ? 'role-block' : 'sub-role';
@@ -2110,6 +2325,7 @@ ${focusHtml}
         <div class="container reveal">
             <h2>${d.projects.heading}</h2>
             <p class="section-lead">${d.projects.lead}</p>
+${spotlightHtml}
             <div class="projects-grid">
 ${projectsHtml}
             </div>
@@ -2442,27 +2658,23 @@ ${renderFooter(d)}`;
 
 function buildBlogPage(d) {
     const b = d.blogPage;
-    const extraHead = `    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">`;
-
     const filtersHtml = b.filters.map((f, idx) =>
         `            <button type="button" class="filter-btn${idx === 0 ? ' active' : ''}" data-filter="${f.val}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${f.label}</button>`
     ).join('\n');
 
     const sortsHtml = b.sorts.map(s => `                    <option value="${s.val}">${s.label}</option>`).join('\n');
 
-    const noscriptHtml = b.noscriptPosts.map(p => `                <a href="${p.file}" class="blog-card" target="_blank" rel="noopener noreferrer">
-                    <span class="blog-date">${p.date}</span>
-                    <h3>${p.title}</h3>
-                    <p>${p.desc}</p>
-                    <span class="project-link">${p.cta} ${ICONS.arrowRight}</span>
-                </a>`).join('\n');
+    const cardsHtml = POSTS.filter(p => p.languages.includes(d.lang)).map(p => `            <a href="${postFile(p, d)}" data-category="${escAttr(p.category)}" data-post-files="${escAttr(Object.values(p.files).concat(p.id).join(' '))}" class="blog-card hover-target">
+                <div class="blog-card-meta">
+                    <span class="blog-date">${escHtml(p.date[d.lang])}</span>
+                    <span class="blog-read-time">${escHtml(p.readTime[d.lang])}</span>
+                </div>
+                <h3>${escHtml(p.title[d.lang])}</h3>
+                <p>${escHtml(p.description[d.lang])}</p>
+                <span class="project-link">${b.readCta} ${ICONS.arrowRight}</span>
+            </a>`).join('\n');
 
-    const cdnScripts = `
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>`;
-
-    return `${renderHead(d, 'blog', extraHead)}
+    return `${renderHead(d, 'blog')}
 ${renderNav(d, 'blog')}
 
     <main id="main-content">
@@ -2490,25 +2702,14 @@ ${sortsHtml}
                 </select>
             </div>
         </div>
+        <h2 class="sr-only">${b.listHeading}</h2>
         <div class="blog-grid">
-            <noscript>
-${noscriptHtml}
-            </noscript>
+${cardsHtml}
         </div>
     </section>
     </main>
 
-    <div id="blog-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="${b.modalAria}">
-        <div class="modal-content">
-            <div class="modal-toolbar">
-                <button type="button" id="copy-post-link" class="modal-share-btn">${b.copyLink}</button>
-                <button type="button" class="close-modal" onclick="closePost()" aria-label="${b.closeAria}">&times;</button>
-            </div>
-            <div id="md-reader">${b.loading}</div>
-        </div>
-    </div>
-
-${renderFooter(d, cdnScripts)}`;
+${renderFooter(d)}`;
 }
 
 function buildPrivacyPage(d) {
@@ -2568,8 +2769,8 @@ function buildBetaPage() {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20">
+    <script src="script.js?v=20" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -2861,7 +3062,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=19">
+    <link rel="stylesheet" href="/styles.css?v=20">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
@@ -2892,7 +3093,8 @@ function buildSitemap() {
         { key: 'about', freq: 'monthly', prio: '0.8' },
         { key: 'air', freq: 'monthly', prio: '0.8' },
         { key: 'blog', freq: 'weekly', prio: '0.8' },
-        { key: 'privacy', freq: 'yearly', prio: '0.4' }
+        { key: 'privacy', freq: 'yearly', prio: '0.4' },
+        ...POSTS.map(post => ({ key: postKey(post), freq: 'yearly', prio: '0.7' }))
     ];
 
     const entries = [];
@@ -2928,6 +3130,7 @@ ${entries.join('\n')}
 }
 
 function main() {
+    registerPostPages();
     for (const lang of ['en', 'de', 'it']) {
         const d = DATA[lang];
         fs.writeFileSync(path.join(ROOT, d.pages.index.file), buildIndexPage(d) + '\n', 'utf8');
@@ -2935,7 +3138,10 @@ function main() {
         fs.writeFileSync(path.join(ROOT, d.pages.air.file), buildAirPage(d) + '\n', 'utf8');
         fs.writeFileSync(path.join(ROOT, d.pages.blog.file), buildBlogPage(d) + '\n', 'utf8');
         fs.writeFileSync(path.join(ROOT, d.pages.privacy.file), buildPrivacyPage(d) + '\n', 'utf8');
-        console.log(`Built [${lang.toUpperCase()}]: ${d.pages.index.file}, ${d.pages.about.file}, ${d.pages.air.file}, ${d.pages.blog.file}, ${d.pages.privacy.file}`);
+        for (const post of POSTS) {
+            fs.writeFileSync(path.join(ROOT, postFile(post, d)), buildPostPage(d, post) + '\n', 'utf8');
+        }
+        console.log(`Built [${lang.toUpperCase()}]: ${d.pages.index.file}, ${d.pages.about.file}, ${d.pages.air.file}, ${d.pages.blog.file}, ${d.pages.privacy.file} + ${POSTS.length} article pages`);
     }
     fs.writeFileSync(path.join(ROOT, 'beta.html'), buildBetaPage() + '\n', 'utf8');
     fs.writeFileSync(path.join(ROOT, '404.html'), build404Page() + '\n', 'utf8');

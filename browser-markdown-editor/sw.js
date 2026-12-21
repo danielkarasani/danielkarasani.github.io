@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'markdown-editor-cache-';
-const CACHE_NAME = 'markdown-editor-cache-v2';
+const CACHE_NAME = 'markdown-editor-cache-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

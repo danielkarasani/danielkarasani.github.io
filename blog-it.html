@@ -43,8 +43,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="prefetch" href="blog.html">
     <link rel="prefetch" href="blog-de.html">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20">
+    <script src="script.js?v=20" defer></script>
 
     <script>
         (function(){
@@ -159,58 +158,74 @@ html.preloader-skipped #preloader{display:none!important}
                 </select>
             </div>
         </div>
+        <h2 class="sr-only">Tutti gli Articoli</h2>
         <div class="blog-grid">
-            <noscript>
-                <a href="posts/browser-markdown-editor-it.md" class="blog-card" target="_blank" rel="noopener noreferrer">
+            <a href="octapse-it.html" data-category="General Topics" data-post-files="octapse-en.md octapse-de.md octapse-it.md octapse-en.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
+                    <span class="blog-date">21 Dicembre 2026</span>
+                    <span class="blog-read-time">4 min di lettura</span>
+                </div>
+                <h3>Octapse: Sviluppo di un’App Local-First per Note e Attività</h3>
+                <p>Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
+            <a href="portable-markdown-editor-it.html" data-category="General Topics" data-post-files="browser-markdown-editor-en.md browser-markdown-editor-de.md browser-markdown-editor-it.md browser-markdown-editor-en.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
                     <span class="blog-date">19 Maggio 2026</span>
-                    <h3>Perché ho sviluppato un Editor Markdown Portatile in un Singolo File</h3>
-                    <p>Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.</p>
-                    <span class="project-link">Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-                <a href="posts/ar-maintenance-it.md" class="blog-card" target="_blank" rel="noopener noreferrer">
+                    <span class="blog-read-time">2 min di lettura</span>
+                </div>
+                <h3>Perché ho sviluppato un Editor Markdown Portatile in un Singolo File</h3>
+                <p>Come un editor Markdown senza installazione e 100% client-side elimina i limiti dei sistemi aziendali e industriali protetti.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
+            <a href="ar-maintenance-it.html" data-category="Engineering &amp; Research" data-post-files="my-first-post.md ar-maintenance-de.md ar-maintenance-it.md my-first-post.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
                     <span class="blog-date">15 Maggio 2026</span>
-                    <h3>Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale</h3>
-                    <p>Metodologia anonimizzata della tesi di laurea tra divario CMMS–SCADA, flusso AR–CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware.</p>
-                    <span class="project-link">Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-                <a href="posts/vgr-plc-automation-it.md" class="blog-card" target="_blank" rel="noopener noreferrer">
+                    <span class="blog-read-time">6 min di lettura</span>
+                </div>
+                <h3>Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale</h3>
+                <p>Metodologia anonimizzata della tesi di laurea tra divario CMMS–SCADA, flusso AR–CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
+            <a href="vgr-plc-automation-it.html" data-category="Engineering &amp; Research" data-post-files="vgr-plc-automation-en.md vgr-plc-automation-de.md vgr-plc-automation-it.md vgr-plc-automation-en.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
                     <span class="blog-date">10 Luglio 2024</span>
-                    <h3>Architettura PLC per Robot a Ventosa a 3 Assi (VGR)</h3>
-                    <p>Function Block modulari IEC 61131-3 (calibrazione Homing, Position_Control in anello chiuso con anti-collisione su asse Z, PWM ed encoder) per una cella VGR Fischertechnik a 24V.</p>
-                    <span class="project-link">Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-                <a href="posts/ikea-vistable-factory-it.md" class="blog-card" target="_blank" rel="noopener noreferrer">
+                    <span class="blog-read-time">4 min di lettura</span>
+                </div>
+                <h3>Architettura PLC per Robot a Ventosa a 3 Assi (VGR)</h3>
+                <p>Function Block modulari IEC 61131-3 (calibrazione Homing, Position_Control in anello chiuso con anti-collisione sull’asse Z, PWM ed encoder) per una stazione VGR Fischertechnik a 24V.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
+            <a href="ikea-vistable-factory-it.html" data-category="Engineering &amp; Research" data-post-files="ikea-vistable-factory-en.md ikea-vistable-factory-de.md ikea-vistable-factory-it.md ikea-vistable-factory-en.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
                     <span class="blog-date">4 Giugno 2024</span>
-                    <h3>Progettazione di Stabilimento, Bilanciamento & Layout visTABLE: Caso IKEA-ALVE</h3>
-                    <p>Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.</p>
-                    <span class="project-link">Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-                <a href="posts/duka-intralogistics-it.md" class="blog-card" target="_blank" rel="noopener noreferrer">
+                    <span class="blog-read-time">5 min di lettura</span>
+                </div>
+                <h3>Progettazione di Stabilimento, Bilanciamento &amp; Layout visTABLE: Caso IKEA-ALVE</h3>
+                <p>Selezione europea del sito a 30 anni, bilanciamento su 5 stazioni (LCR/LNFT), pull Kanban/CONWIP, esclusione quantitativa del Cobot e layout 3D visTABLE con CRAFT e ALDEP.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
+            <a href="duka-intralogistics-it.html" data-category="Engineering &amp; Research" data-post-files="duka-intralogistics-en.md duka-intralogistics-de.md duka-intralogistics-it.md duka-intralogistics-en.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
                     <span class="blog-date">20 Gennaio 2024</span>
-                    <h3>Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG</h3>
-                    <p>Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.</p>
-                    <span class="project-link">Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-                <a href="posts/pps-konditorei-max-it.md" class="blog-card" target="_blank" rel="noopener noreferrer">
+                    <span class="blog-read-time">5 min di lettura</span>
+                </div>
+                <h3>Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG</h3>
+                <p>Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
+            <a href="pps-konditorei-max-it.html" data-category="Engineering &amp; Research" data-post-files="pps-konditorei-max-en.md pps-konditorei-max-de.md pps-konditorei-max-it.md pps-konditorei-max-en.md" class="blog-card hover-target">
+                <div class="blog-card-meta">
                     <span class="blog-date">5 Maggio 2023</span>
-                    <h3>Sistema di Pianificazione Produzione (PPS) in Excel/VBA: Caso Konditorei MAX</h3>
-                    <p>Applicativo PPS in Excel/VBA da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645) e ottimizzazione lotti EOQ su 12 referenze.</p>
-                    <span class="project-link">Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
-                </a>
-            </noscript>
+                    <span class="blog-read-time">4 min di lettura</span>
+                </div>
+                <h3>Sistema di Pianificazione Produzione (PPS) in Excel/VBA: Caso Konditorei MAX</h3>
+                <p>Applicativo PPS in Excel/VBA da 19 fogli e 65 grafici con previsioni su 6 stagioni, scorte di sicurezza al 95% (z = 1,645) e ottimizzazione lotti EOQ su 12 referenze.</p>
+                <span class="project-link">Leggi l’Articolo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+            </a>
         </div>
     </section>
     </main>
-
-    <div id="blog-modal" class="blog-modal" role="dialog" aria-modal="true" aria-label="Lettore articoli del blog">
-        <div class="modal-content">
-            <div class="modal-toolbar">
-                <button type="button" id="copy-post-link" class="modal-share-btn">Copia link</button>
-                <button type="button" class="close-modal" onclick="closePost()" aria-label="Chiudi articolo">&times;</button>
-            </div>
-            <div id="md-reader">Caricamento...</div>
-        </div>
-    </div>
 
     <footer>
         <div class="social-links">
@@ -233,7 +248,5 @@ html.preloader-skipped #preloader{display:none!important}
 
     <button type="button" id="back-to-top" aria-label="Inizio pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" integrity="sha384-H+hy9ULve6xfxRkWIh/YOtvDdpXgV2fmAGQkIDTxIgZwNoaoBal14Di2YTMR6MzR" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>
 </body>
 </html>

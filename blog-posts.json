@@ -1,6 +1,44 @@
 [
   {
+    "id": "octapse-en.md",
+    "slug": "octapse",
+    "isoDate": "2026-12-21",
+    "files": {
+      "en": "octapse-en.md",
+      "de": "octapse-de.md",
+      "it": "octapse-it.md"
+    },
+    "readTime": {
+      "en": "4 min read",
+      "de": "4 Min. Lesezeit",
+      "it": "4 min di lettura"
+    },
+    "date": {
+      "en": "21 December 2026",
+      "de": "21. Dezember 2026",
+      "it": "21 Dicembre 2026"
+    },
+    "title": {
+      "en": "Octapse: Building a Local-First Notes and Tasks App",
+      "de": "Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben",
+      "it": "Octapse: Sviluppo di un’App Local-First per Note e Attività"
+    },
+    "description": {
+      "en": "Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.",
+      "de": "Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.",
+      "it": "Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici."
+    },
+    "languages": [
+      "en",
+      "de",
+      "it"
+    ],
+    "category": "General Topics"
+  },
+  {
     "id": "browser-markdown-editor-en.md",
+    "slug": "portable-markdown-editor",
+    "isoDate": "2026-05-19",
     "files": {
       "en": "browser-markdown-editor-en.md",
       "de": "browser-markdown-editor-de.md",
@@ -35,6 +73,8 @@
   },
   {
     "id": "my-first-post.md",
+    "slug": "ar-maintenance",
+    "isoDate": "2026-05-15",
     "files": {
       "en": "my-first-post.md",
       "de": "ar-maintenance-de.md",
@@ -69,6 +109,8 @@
   },
   {
     "id": "vgr-plc-automation-en.md",
+    "slug": "vgr-plc-automation",
+    "isoDate": "2024-07-10",
     "files": {
       "en": "vgr-plc-automation-en.md",
       "de": "vgr-plc-automation-de.md",
@@ -103,6 +145,8 @@
   },
   {
     "id": "ikea-vistable-factory-en.md",
+    "slug": "ikea-vistable-factory",
+    "isoDate": "2024-06-04",
     "files": {
       "en": "ikea-vistable-factory-en.md",
       "de": "ikea-vistable-factory-de.md",
@@ -137,6 +181,8 @@
   },
   {
     "id": "duka-intralogistics-en.md",
+    "slug": "duka-intralogistics",
+    "isoDate": "2024-01-20",
     "files": {
       "en": "duka-intralogistics-en.md",
       "de": "duka-intralogistics-de.md",
@@ -171,6 +217,8 @@
   },
   {
     "id": "pps-konditorei-max-en.md",
+    "slug": "pps-konditorei-max",
+    "isoDate": "2023-05-05",
     "files": {
       "en": "pps-konditorei-max-en.md",
       "de": "pps-konditorei-max-de.md",

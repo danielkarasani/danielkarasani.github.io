@@ -551,6 +551,8 @@ function initCommandPalette() {
                 ? 'air-analyzer'
                 : (pathName.startsWith('privacy') ? 'privacy' : 'index')));
     const langTargetHref = (langCode) => {
+        const navLink = document.querySelector(`.lang-switcher a[data-lang="${langCode}"]`);
+        if (navLink && navLink.getAttribute('href')) return navLink.getAttribute('href');
         if (baseKey === 'index' && langCode === 'en') return 'index.html?lang=en';
         const targetSuffix = langCode === 'de' ? '-de' : (langCode === 'it' ? '-it' : '');
         return `${baseKey}${targetSuffix}.html`;
@@ -568,6 +570,7 @@ function initCommandPalette() {
                 { type: 'link', href: aboutFile, label: 'About Me — Full Story' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Featured Projects' },
                 { type: 'link', href: airFile, label: 'Case Study: Air Analyser' },
+                { type: 'link', href: `octapse${suffix}.html`, label: 'Case Study: Octapse (Notes & Tasks App)' },
                 { type: 'link', href: 'browser-markdown-editor/index.html', label: 'Live App: Portable Markdown Editor', blank: true },
                 { type: 'link', href: `${indexFile}#experience`, label: 'Professional Experience' },
                 { type: 'link', href: `${indexFile}#education`, label: 'Education & Certifications' },
@@ -595,6 +598,7 @@ function initCommandPalette() {
                 { type: 'link', href: aboutFile, label: 'Über mich — Vollständige Story' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Ausgewählte Projekte' },
                 { type: 'link', href: airFile, label: 'Fallstudie: Air Analyzer' },
+                { type: 'link', href: `octapse${suffix}.html`, label: 'Fallstudie: Octapse (Notiz- & Aufgaben-App)' },
                 { type: 'link', href: 'browser-markdown-editor/index.html', label: 'Live-App: Portabler Markdown-Editor', blank: true },
                 { type: 'link', href: `${indexFile}#experience`, label: 'Berufserfahrung' },
                 { type: 'link', href: `${indexFile}#education`, label: 'Ausbildung & Zertifikate' },
@@ -622,6 +626,7 @@ function initCommandPalette() {
                 { type: 'link', href: aboutFile, label: 'Chi Sono — Storia Completa' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Progetti in Evidenza' },
                 { type: 'link', href: airFile, label: 'Caso di Studio: Air Analyzer' },
+                { type: 'link', href: `octapse${suffix}.html`, label: 'Caso di Studio: Octapse (App per Note e Attività)' },
                 { type: 'link', href: 'browser-markdown-editor/index.html', label: 'App Live: Editor Markdown Portatile', blank: true },
                 { type: 'link', href: `${indexFile}#experience`, label: 'Esperienza Professionale' },
                 { type: 'link', href: `${indexFile}#education`, label: 'Formazione e Certificazioni' },
@@ -1341,318 +1346,29 @@ function initContactForm() {
 }
 
 // ==========================================
-// 9. LOCALIZED BLOG FEED & ARTICLE MODAL
+// 9. BLOG LIST (STATIC CARDS → STATIC ARTICLE PAGES)
 // ==========================================
-let currentOpenPost = null;
-let closePostTimer = null;
-let blogModalTrigger = null;
-
-function initBlogModalListeners() {
-    const modal = document.getElementById('blog-modal');
-    if (!modal || modal.dataset.listenersAttached === 'true') return;
-    modal.dataset.listenersAttached = 'true';
-
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) window.closePost();
-    });
-
-    const shareBtn = document.getElementById('copy-post-link');
-    if (shareBtn) {
-        const lang = document.documentElement.lang || 'en';
-        const copiedLabel = lang === 'de' ? 'Link kopiert!' : (lang === 'it' ? 'Link copiato!' : 'Link copied!');
-        shareBtn.addEventListener('click', () => {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(window.location.href).catch(() => {});
-            }
-            const orig = shareBtn.textContent;
-            shareBtn.textContent = copiedLabel;
-            setTimeout(() => { shareBtn.textContent = orig; }, 1600);
-        });
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (!modal.classList.contains('active')) return;
-        if (e.key === 'Escape') window.closePost();
-        else if (e.key === 'Tab') trapFocus(modal, e);
-    });
-}
-
-window.addEventListener('popstate', () => {
-    const url = new URL(window.location);
-    const postFile = url.searchParams.get('post');
-    const modal = document.getElementById('blog-modal');
-    if (postFile) {
-        if (!modal || !modal.classList.contains('active') || currentOpenPost !== postFile) {
-            window.openPost(postFile, false);
-        }
-    } else if (modal && modal.classList.contains('active')) {
-        window.closePost(false);
-    }
-});
-
-let blogFeedPosts = [];
-
-function syncBlogLangLinks(activeFile) {
-    if (!document.querySelector('.blog-grid')) return;
-    const links = document.querySelectorAll('.lang-switcher a[data-lang]');
-    if (!links.length) return;
-
-    const suffixByLang = { en: '', de: '-de', it: '-it' };
-    const matched = activeFile
-        ? blogFeedPosts.find(p => p.id === activeFile || (p.files && Object.values(p.files).includes(activeFile)))
-        : null;
-
-    links.forEach(link => {
-        const targetLang = link.getAttribute('data-lang');
-        if (!Object.prototype.hasOwnProperty.call(suffixByLang, targetLang)) return;
-        const baseHref = `blog${suffixByLang[targetLang]}.html`;
-        if (matched && targetLang) {
-            const targetFile = (matched.files && matched.files[targetLang]) || matched.id;
-            link.setAttribute('href', `${baseHref}?post=${encodeURIComponent(targetFile)}`);
-        } else if (activeFile) {
-            link.setAttribute('href', `${baseHref}?post=${encodeURIComponent(activeFile)}`);
-        } else {
-            link.setAttribute('href', baseHref);
-        }
-    });
-}
-
-window.openPost = async function (filename, pushHistory = true) {
-    const modal = document.getElementById('blog-modal');
-    const reader = document.getElementById('md-reader');
-    if (!modal || !reader) return;
-
-    if (typeof filename !== 'string' || !/^[a-zA-Z0-9._-]+\.md$/.test(filename) || filename.includes('..')) {
-        return;
-    }
-
-    if (closePostTimer) {
-        clearTimeout(closePostTimer);
-        closePostTimer = null;
-    }
-
-    blogModalTrigger = document.activeElement;
-    currentOpenPost = filename;
-    syncBlogLangLinks(filename);
-
-    const pageLang = document.documentElement.lang || 'en';
-    const blogTitleSuffix = {
-        en: 'The Logic Log',
-        de: 'Das Logik-Logbuch',
-        it: 'Il Diario della Logica'
-    };
-
-    const loadingText = pageLang === 'de'
-        ? '<em>Lade Artikel...</em>'
-        : (pageLang === 'it' ? '<em>Caricamento articolo...</em>' : '<em>Loading article...</em>');
-
-    const errorHTML = pageLang === 'de'
-        ? '<h2>Artikel nicht gefunden</h2><p>Das angeforderte Dokument konnte nicht geladen werden.</p>'
-        : (pageLang === 'it'
-            ? '<h2>Articolo non trovato</h2><p>Impossibile caricare il documento richiesto.</p>'
-            : '<h2>Article Not Found</h2><p>Could not load the requested document.</p>');
-
-    modal.classList.add('active');
-    document.body.classList.add('no-scroll');
-    reader.innerHTML = loadingText;
-
-    const closeBtn = modal.querySelector('.close-modal');
-    if (closeBtn) setTimeout(() => closeBtn.focus(), 50);
-
-    if (pushHistory) {
-        try {
-            const url = new URL(window.location);
-            if (url.searchParams.get('post') !== filename) {
-                url.searchParams.set('post', filename);
-                window.history.pushState({}, '', url);
-            }
-        } catch {
-            // Ignore restricted history API
-        }
-    }
-
-    try {
-        let markdownText = prefetchedMarkdown.get(filename);
-        if (typeof markdownText !== 'string') {
-            const response = await fetch(`posts/${encodeURIComponent(filename)}`);
-            if (!response.ok) throw new Error('Not found');
-            markdownText = await response.text();
-            prefetchedMarkdown.set(filename, markdownText);
-        }
-        if (currentOpenPost !== filename || !modal.classList.contains('active')) return;
-
-        if (typeof window.marked !== 'undefined' && typeof window.DOMPurify !== 'undefined') {
-            reader.innerHTML = window.DOMPurify.sanitize(window.marked.parse(markdownText));
-        } else {
-            const pre = document.createElement('pre');
-            pre.style.whiteSpace = 'pre-wrap';
-            pre.textContent = markdownText;
-            reader.innerHTML = '';
-            reader.appendChild(pre);
-        }
-
-        const matchTitle = markdownText.match(/^#\s+(.+)$/m);
-        if (matchTitle) {
-            activePageTitle = `${matchTitle[1].trim()} | ${blogTitleSuffix[pageLang] || blogTitleSuffix.en}`;
-            document.title = activePageTitle;
-        }
-    } catch {
-        if (currentOpenPost === filename) reader.innerHTML = errorHTML;
-    }
-};
-
-const prefetchedMarkdown = new Map();
-
-function prefetchBlogPosts(posts, lang, skipFile = '') {
-    if (navigator.connection && navigator.connection.saveData) return;
-    const files = posts
-        .map(post => (post.files && post.files[lang]) || post.id)
-        .filter(f => f && f !== skipFile && !prefetchedMarkdown.has(f));
-    if (!files.length) return;
-
-    const run = () => {
-        files.forEach(file => {
-            if (prefetchedMarkdown.has(file)) return;
-            fetch(`posts/${encodeURIComponent(file)}`, { priority: 'low' })
-                .then(res => (res.ok ? res.text() : null))
-                .then(text => {
-                    if (typeof text === 'string') prefetchedMarkdown.set(file, text);
-                })
-                .catch(() => {});
-        });
-    };
-
-    if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(run, { timeout: 2500 });
-    } else {
-        setTimeout(run, 1800);
-    }
-}
-
-window.closePost = function (pushHistory = true) {
-    const modal = document.getElementById('blog-modal');
-    const reader = document.getElementById('md-reader');
-    if (!modal) return;
-
-    currentOpenPost = null;
-    syncBlogLangLinks(null);
-    modal.classList.remove('active');
-    document.body.classList.remove('no-scroll');
-
-    if (closePostTimer) clearTimeout(closePostTimer);
-    if (reader) {
-        closePostTimer = setTimeout(() => {
-            if (!modal.classList.contains('active')) reader.innerHTML = '';
-            closePostTimer = null;
-        }, 350);
-    }
-
-    activePageTitle = originalTitle;
-    document.title = originalTitle;
-
-    if (pushHistory) {
-        try {
-            const url = new URL(window.location);
-            if (url.searchParams.has('post')) {
-                url.searchParams.delete('post');
-                window.history.pushState({}, '', url);
-            }
-        } catch {
-            // Ignore
-        }
-    }
-
-    if (blogModalTrigger && typeof blogModalTrigger.focus === 'function') {
-        blogModalTrigger.focus();
-    }
-};
-
-async function initDynamicBlogFeed() {
+// Articles are pre-rendered pages. Old shared links of the form
+// blog.html?post=<file>.md are forwarded to the matching article page.
+function initBlogFeed() {
     const grid = document.querySelector('.blog-grid');
     if (!grid) return;
 
-    const lang = document.documentElement.lang || 'en';
-    const readText = { en: 'Read Article', de: 'Artikel lesen', it: 'Articolo' }[lang] || 'Read Article';
-    const loadingText = { en: 'Loading articles...', de: 'Lade Beiträge...', it: 'Caricamento articoli...' }[lang];
-    const noscriptEl = grid.querySelector('noscript');
-
-    grid.innerHTML = `<div class="blog-empty-message">${loadingText}</div>`;
-    if (noscriptEl) grid.appendChild(noscriptEl);
-
-    function escapeHTML(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
     try {
-        const res = await fetch('blog-posts.json');
-        if (!res.ok) throw new Error('Feed error');
-        const posts = await res.json();
-        blogFeedPosts = Array.isArray(posts) ? posts : [];
-        if (currentOpenPost) syncBlogLangLinks(currentOpenPost);
-        const filtered = blogFeedPosts.filter(post => post.languages && post.languages.includes(lang));
-
-        grid.innerHTML = filtered.map(post => {
-            const fileId = (post.files && post.files[lang]) || post.id;
-            const dateStr = (post.date && (post.date[lang] || post.date.en)) || '';
-            const readTime = (post.readTime && (post.readTime[lang] || post.readTime.en)) || '';
-            const titleStr = (post.title && (post.title[lang] || post.title.en)) || '';
-            const descStr = (post.description && (post.description[lang] || post.description.en)) || '';
-            const catStr = post.category || 'General Topics';
-
-            return `
-                <a href="posts/${encodeURIComponent(fileId)}" data-post-id="${escapeHTML(fileId)}" data-category="${escapeHTML(catStr)}" class="blog-card hover-target">
-                    <div class="blog-card-meta">
-                        <span class="blog-date">${escapeHTML(dateStr)}</span>
-                        ${readTime ? `<span class="blog-read-time">${escapeHTML(readTime)}</span>` : ''}
-                    </div>
-                    <h3>${escapeHTML(titleStr)}</h3>
-                    <p>${escapeHTML(descStr)}</p>
-                    <span class="project-link">${readText}
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </span>
-                </a>
-            `;
-        }).join('');
-
-        if (noscriptEl) grid.appendChild(noscriptEl);
-
-        if (grid.dataset.clickBound !== 'true') {
-            grid.dataset.clickBound = 'true';
-            grid.addEventListener('click', (e) => {
-                const card = e.target instanceof Element ? e.target.closest('.blog-card[data-post-id]') : null;
-                if (card) {
-                    e.preventDefault();
-                    window.openPost(card.dataset.postId);
-                }
-            });
+        const legacyPost = new URLSearchParams(window.location.search).get('post');
+        if (legacyPost) {
+            const card = Array.from(grid.querySelectorAll('.blog-card[data-post-files]'))
+                .find(c => (c.dataset.postFiles || '').split(' ').includes(legacyPost));
+            if (card) {
+                window.location.replace(card.getAttribute('href'));
+                return;
+            }
         }
-
-        initBlogSorting();
-
-        const postParam = new URLSearchParams(window.location.search).get('post');
-        let resolvedOpenFile = '';
-        if (postParam) {
-            // Map legacy EN IDs cleanly to localized variant when opening on DE/IT blog
-            const matchedPost = posts.find(p => p.id === postParam || (p.files && Object.values(p.files).includes(postParam)));
-            resolvedOpenFile = (matchedPost && matchedPost.files && matchedPost.files[lang]) || postParam;
-            window.openPost(resolvedOpenFile, false);
-        }
-
-        prefetchBlogPosts(filtered, lang, resolvedOpenFile);
     } catch {
-        const errText = {
-            en: 'Could not load blog posts. Please refresh or try again later.',
-            de: 'Blog-Beiträge konnten nicht geladen werden. Bitte aktualisieren Sie die Seite.',
-            it: 'Impossibile caricare gli articoli del blog. La prego di aggiornare la pagina.'
-        }[lang];
-        grid.innerHTML = `<div class="blog-empty-message">${errText}</div>`;
-        if (noscriptEl) grid.appendChild(noscriptEl);
+        // Ignore URLSearchParams errors
     }
+
+    initBlogSorting();
 }
 
 function initBlogSorting() {
@@ -2297,15 +2013,12 @@ function bootApp() {
     initTiltCards();
     initProjectSlideshows();
     initContactForm();
-    initBlogModalListeners();
     initGalleryLightbox();
     initPrivacyModal();
     initPrintHelpers();
     initBetaLab();
 
-    if (document.querySelector('.blog-grid')) {
-        initDynamicBlogFeed();
-    }
+    initBlogFeed();
 }
 
 if (document.readyState === 'loading') {

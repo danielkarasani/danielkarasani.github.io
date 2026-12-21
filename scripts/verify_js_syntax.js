@@ -26,6 +26,10 @@ const HTML_FILES = [
     'browser-markdown-editor/index.html'
 ];
 
+// Article pages generated from blog-posts.json (<slug>.html, <slug>-de.html, <slug>-it.html)
+const POST_SLUGS = JSON.parse(fs.readFileSync(path.join(WORKSPACE_DIR, 'blog-posts.json'), 'utf8')).map(p => p.slug);
+for (const slug of POST_SLUGS) HTML_FILES.push(`${slug}.html`, `${slug}-de.html`, `${slug}-it.html`);
+
 function checkJsSyntax() {
     console.log("==================================================");
     console.log("Starting JavaScript Compilation & Syntax Validator");
