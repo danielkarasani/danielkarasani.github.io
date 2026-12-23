@@ -78,8 +78,9 @@ This project is intentionally kept simple and dependency-light to maximize porta
 *   **HTML5**
 *   **CSS3** (Utilizing CSS Variables for easy theming)
 *   **JavaScript (Vanilla ES6+)** - No frameworks!
-*   **Libraries (loaded via CDN):**
+*   **Libraries (embedded in `index.html`, so the editor works offline):**
     *   [marked.js](https://marked.js.org/): For parsing Markdown to HTML.
+    *   [DOMPurify](https://github.com/cure53/DOMPurify): For sanitising the rendered HTML.
     *   [JSZip](https://stuk.github.io/jszip/): For creating `.zip` archives when exporting all notes.
 
 ## Contributing
@@ -98,7 +99,7 @@ As mentioned, the initial code was AI-assisted. There's a fantastic opportunity 
 6.  **Push to Your Fork:** Upload your branch to your GitHub fork (`git push origin your-branch-name`).
 7.  **Open a Pull Request (PR):** Submit your changes back to this main repository. Describe your changes clearly in the PR description.
 
-Please try to adhere to the project's core philosophy: maintaining it as a **standalone, client-side application** that works from a single HTML file with minimal external runtime dependencies (CDNs are okay).
+Please try to adhere to the project's core philosophy: maintaining it as a **standalone, client-side application** that works from a single HTML file without external runtime dependencies.
 
 ## Future Ideas / Roadmap
 

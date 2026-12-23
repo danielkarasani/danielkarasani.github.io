@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG | Daniel Karasani</title>
+    <meta name="description" content="Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.">
+    <meta name="author" content="Daniel Karasani">
+    <link rel="canonical" href="https://danielkarasani.github.io/duka-intralogistics-it.html">
+    <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/duka-intralogistics.html">
+    <link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/duka-intralogistics-de.html">
+    <link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/duka-intralogistics-it.html">
+    <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/duka-intralogistics.html">
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:title" content="Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG | Daniel Karasani">
+    <meta property="og:description" content="Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.">
+    <meta property="og:image" content="https://danielkarasani.github.io/images/og/duka-intralogistics.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG">
+    <meta property="og:url" content="https://danielkarasani.github.io/duka-intralogistics-it.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG | Daniel Karasani">
+    <meta name="twitter:description" content="Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.">
+    <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/duka-intralogistics.jpg">
+
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="prefetch" href="duka-intralogistics.html">
+    <link rel="prefetch" href="duka-intralogistics-de.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG","description":"Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.","datePublished":"2024-01-20","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/duka-intralogistics.jpg","mainEntityOfPage":"https://danielkarasani.github.io/duka-intralogistics-it.html","inLanguage":"it"}</script>
+    <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
+    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+    <style id="critical-path-css">:root{--bg-main:#fcfaf8;--bg-hero:#efe9e0;--text-dark:#261f1b;--text-muted:#584d46;--accent:#c89b72;--accent-text:#84542b;--nav-bg:rgba(252,250,248,0.88)}
+html.dark-theme{color-scheme:dark}
+html.dark-theme,body.dark-theme,html.dark-theme body{--bg-main:#161210;--bg-hero:#1d1815;--text-dark:#f8f4ef;--text-muted:#c2b6ac;--accent:#d8b08d;--accent-text:#e3be9c;--nav-bg:rgba(22,18,16,0.9)}
+body{background-color:var(--bg-main);color:var(--text-dark)}
+#preloader{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#231d19;z-index:10010;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .3s ease,visibility .3s ease}
+html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
+.loader-text{color:#f8f4ef;font-family:'Courier New',Courier,monospace;font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:2px;margin-bottom:18px;text-align:center;padding:0 20px}
+.loader-bar{width:min(240px,72vw);height:2px;background:rgba(248,244,239,.2);position:relative;overflow:hidden}
+.loader-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);animation:loadBar .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+html.preloader-skipped #preloader{display:none!important}
+.loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
+
+    <script>
+        (function(){
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
+            function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
+            setTimeout(hide,1500);
+        })();
+    </script>
+    <noscript>
+        <style>
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
+        </style>
+    </noscript>
+</head>
+<body>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-text">INIZIALIZZAZIONE DEL SISTEMA...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Navigazione principale">
+        <div class="nav-container">
+            <a href="index-it.html" class="logo">Daniel<span class="logo-last-name">&nbsp;Karasani</span><span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="about-it.html">Chi Sono</a></li>
+                <li><a href="index-it.html#projects">Progetti</a></li>
+                <li><a href="index-it.html#experience">Esperienza</a></li>
+                <li><a href="index-it.html#education">Formazione</a></li>
+                <li><a href="index-it.html#skills">Competenze</a></li>
+                <li><a href="blog-it.html" aria-current="page" class="nav-active">Blog</a></li>
+                <li><a href="index-it.html#contact">Contatto</a></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="lang-switcher">
+                <a href="duka-intralogistics.html" data-lang="en" aria-label="Passa alla lingua inglese">EN</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="duka-intralogistics-de.html" data-lang="de" aria-label="Passa alla lingua tedesca">DE</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="duka-intralogistics-it.html" data-lang="it" class="active" aria-current="true" aria-label="Passa alla lingua italiana">IT</a>
+                </div>
+                <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Cerca nel sito (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva effetti visivi (Completo / Minimale)" title="Attiva/disattiva effetti visivi (Completo / Minimale)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
+                <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Attiva/disattiva tema chiaro e scuro" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+                <button type="button" class="hamburger-menu" aria-label="Attiva/disattiva menu di navigazione" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+    </nav>
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">Ingegneria e Ricerca · 20 Gennaio 2024 · 5 min di lettura</span>
+            <h1>Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG</h1>
+            <p class="quote">Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%.</p>
+        </div>
+    </section>
+
+    <article class="case-study-body reveal active">
+        <div class="post-body">
+<p>Introdurre veicoli a guida autonoma (AGV) in un reparto spedizioni ad alta cadenza significa eliminare i colli di bottiglia fisici senza interrompere le consegne ai clienti. Nel corso di una <strong>Industry Challenge</strong> in team di sette studenti presso l'azienda altoatesina <strong>duka AG</strong> (~<strong>300.000 box doccia all'anno</strong>), abbiamo progettato l'automazione della movimentazione interna validando tempi ciclo su planimetrie AutoCAD, rilievi video e analisi di rientro economico.</p>
+<p><img src="images/duka-intralogistics-architecture.svg" alt="Architettura intralogistica ibrida con AGV per il magazzino spedizioni duka AG" loading="lazy" decoding="async"></p>
+<h2>Analisi dei Flussi &amp; Diagnosi Operativa</h2>
+<p>L'analisi dei volumi nel magazzino spedizioni ha evidenziato tre direttrici di intervento:</p>
+<ul>
+    <li><strong>Magazzino Buffer &amp; Cadenza:</strong> Buffer automatizzato da <strong>2.800 posizioni pacchi</strong> (~<strong>1.400 pacchi/giorno</strong> in ingresso e uscita, ~7 pacchi/pallet), pari a <strong>25 pallet/ora (takt 2,4 min)</strong> verso <strong>224 corsie</strong> di carico per camion.</li>
+    <li><strong>Alimentazione Pallet Vuoti:</strong> Circa <strong>200 pallet vuoti/giorno</strong> (~150 con telaio protettivo blu, ~50 standard), gestiti manualmente tramite postazione <strong>Stapler-Weico</strong> e carrelli elevatori.</li>
+    <li><strong>Gestione Eccezioni:</strong> Il <strong>40% dei pallet giornalieri (~80/giorno)</strong> viene deviato sull'uscita <strong>Express</strong> per completamento manuale sull'ultimo collo, insieme a <strong>+10 ordini prioritari</strong>, <strong>+10 errori generali</strong> e <strong>~2 anomalie RFID/giorno</strong>.</li>
+</ul>
+<h2>Confronto a Tre Scenari &amp; Soluzione Ibrida Consigliata</h2>
+<p>Per coniugare efficienza ed esecuzione graduale, abbiamo confrontato tre scenari progettuali:</p>
+<table tabindex="0">
+    <thead><tr><th>Scenario</th><th>Configurazione Impianto</th><th>Valutazione Ingegneristica</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Minimal</strong></td><td>2 AGV mantenendo <em>Stapler-Weico</em></td><td>Esborso ridotto ma permane la gestione manuale dei pallet vuoti</td></tr>
+        <tr><td><strong>Maximal</strong></td><td>Rulliera integrale + controllo pallet + cella robotica telai</td><td>CAPEX elevato e rischi di fermo impianto in fase di cantiere</td></tr>
+        <tr><td><strong>Hybrid (Scelta Ottimale)</strong></td><td><strong>2× AGV a contrappeso senza razze</strong> (es. ROFA/MLR Phoenix AH 1.0) + estensione rulliere + <strong>buffer 3 pallet</strong> + magazzino automatico pallet</td><td>Sostituisce <em>Stapler-Weico</em>, permette presa trasversale dei pallet e posa in 4 fasi durante le fermate feriali</td></tr>
+    </tbody>
+</table>
+<p>L'adozione di AGV a contrappeso privi di razze anteriori consente il prelievo trasversale degli Europallet direttamente dalle linee a rulli esistenti senza opere murarie invasive.</p>
+<h2>Validazione Tempi-Metodi su AutoCAD</h2>
+<p>Misurando le tratte reali nel layout AutoCAD (<strong>22,6 m</strong>, <strong>45,9 m</strong> e <strong>23,3 m</strong>) a <strong>2,0 m/s (7,2 km/h)</strong> con tempi di carico/scarico cronometrati via video (<strong>10 s / 8 s</strong>):</p>
+<ul>
+    <li><strong>Tempo Ciclo Ottimizzato:</strong> <strong>81,1 s (1,4 min)</strong> di media e <strong>86,9 s (1,45 min)</strong> di picco.</li>
+    <li><strong>Caso Peggiore Non Ottimizzato:</strong> <strong>109,5 s (1,8 min)</strong> — ampiamente sotto al <strong>takt di 2,4 min</strong>.</li>
+    <li><strong>Dimensionamento Flotta:</strong> Un singolo AGV coprirebbe la cadenza nominale; <strong>due AGV</strong> garantiscono continuità operativa, ridondanza e servizio parallelo su uscita Express e magazzino pallet.</li>
+</ul>
+<h2>Investimento &amp; Rientro Economico</h2>
+<p>Con un CAPEX principale di <strong>176.974 €</strong> (<strong>2 × 60.000 €</strong> per gli AGV + <strong>40.000 €</strong> magazzino automatico pallet + <strong>360 h × 47,15 €/h = 16.974 €</strong> per smontaggi tecnici) e un risparmio annuo di <strong>80.000 €/anno</strong> (<strong>2 FTE</strong> riallocabili su doppio turno), il progetto consegue un <strong>payback tra 1,5 e 3 anni</strong> e un <strong>ROI triennale stimato di ~36%</strong>, pianificato in <strong>4 fasi</strong> durante le chiusure aziendali.</p>
+        </div>
+
+        <div class="case-study-actions">
+            <a href="blog-it.html" class="btn">Tutti gli Articoli</a>
+            <a href="index-it.html#contact" class="btn btn-outline">Contatti</a>
+        </div>
+    </article>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+            <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
+            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email</a>
+        </div>
+        <div class="footer-details">
+            <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.</p>
+            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Numero di telefono su richiesta</p>
+            <p>Progettato e ingegnerizzato per massime prestazioni.</p>
+            <p>Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.</p>
+            <div class="footer-legal-row">
+                <a href="privacy-it.html" class="footer-legal-link">Informativa Privacy e Note Legali</a>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Laboratorio Beta</a>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" id="back-to-top" aria-label="Inizio pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+
+</body>
+</html>

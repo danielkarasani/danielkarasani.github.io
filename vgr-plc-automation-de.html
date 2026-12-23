@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR) | Daniel Karasani</title>
+    <meta name="description" content="Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM &amp; Encoder) für eine 24V-Fischertechnik-VGR-Station.">
+    <meta name="author" content="Daniel Karasani">
+    <link rel="canonical" href="https://danielkarasani.github.io/vgr-plc-automation-de.html">
+    <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/vgr-plc-automation.html">
+    <link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/vgr-plc-automation-de.html">
+    <link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/vgr-plc-automation-it.html">
+    <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/vgr-plc-automation.html">
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:title" content="SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR) | Daniel Karasani">
+    <meta property="og:description" content="Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM &amp; Encoder) für eine 24V-Fischertechnik-VGR-Station.">
+    <meta property="og:image" content="https://danielkarasani.github.io/images/og/vgr-plc-automation.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)">
+    <meta property="og:url" content="https://danielkarasani.github.io/vgr-plc-automation-de.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR) | Daniel Karasani">
+    <meta name="twitter:description" content="Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM &amp; Encoder) für eine 24V-Fischertechnik-VGR-Station.">
+    <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/vgr-plc-automation.jpg">
+
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="prefetch" href="vgr-plc-automation.html">
+    <link rel="prefetch" href="vgr-plc-automation-it.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)","description":"Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM & Encoder) für eine 24V-Fischertechnik-VGR-Station.","datePublished":"2024-07-10","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/vgr-plc-automation.jpg","mainEntityOfPage":"https://danielkarasani.github.io/vgr-plc-automation-de.html","inLanguage":"de"}</script>
+    <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
+    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+    <style id="critical-path-css">:root{--bg-main:#fcfaf8;--bg-hero:#efe9e0;--text-dark:#261f1b;--text-muted:#584d46;--accent:#c89b72;--accent-text:#84542b;--nav-bg:rgba(252,250,248,0.88)}
+html.dark-theme{color-scheme:dark}
+html.dark-theme,body.dark-theme,html.dark-theme body{--bg-main:#161210;--bg-hero:#1d1815;--text-dark:#f8f4ef;--text-muted:#c2b6ac;--accent:#d8b08d;--accent-text:#e3be9c;--nav-bg:rgba(22,18,16,0.9)}
+body{background-color:var(--bg-main);color:var(--text-dark)}
+#preloader{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#231d19;z-index:10010;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .3s ease,visibility .3s ease}
+html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
+.loader-text{color:#f8f4ef;font-family:'Courier New',Courier,monospace;font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:2px;margin-bottom:18px;text-align:center;padding:0 20px}
+.loader-bar{width:min(240px,72vw);height:2px;background:rgba(248,244,239,.2);position:relative;overflow:hidden}
+.loader-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);animation:loadBar .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+html.preloader-skipped #preloader{display:none!important}
+.loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
+
+    <script>
+        (function(){
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
+            function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
+            setTimeout(hide,1500);
+        })();
+    </script>
+    <noscript>
+        <style>
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
+        </style>
+    </noscript>
+</head>
+<body>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a>
+
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-text">ENGINEERING-SYSTEM WIRD INITIALISIERT...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Hauptnavigation">
+        <div class="nav-container">
+            <a href="index-de.html" class="logo">Daniel<span class="logo-last-name">&nbsp;Karasani</span><span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="about-de.html">Über mich</a></li>
+                <li><a href="index-de.html#projects">Projekte</a></li>
+                <li><a href="index-de.html#experience">Erfahrung</a></li>
+                <li><a href="index-de.html#education">Ausbildung</a></li>
+                <li><a href="index-de.html#skills">Kompetenzen</a></li>
+                <li><a href="blog-de.html" aria-current="page" class="nav-active">Blog</a></li>
+                <li><a href="index-de.html#contact">Kontakt</a></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="lang-switcher">
+                <a href="vgr-plc-automation.html" data-lang="en" aria-label="Sprache auf Englisch umstellen">EN</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="vgr-plc-automation-de.html" data-lang="de" class="active" aria-current="true" aria-label="Sprache auf Deutsch umstellen">DE</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="vgr-plc-automation-it.html" data-lang="it" aria-label="Sprache auf Italienisch umstellen">IT</a>
+                </div>
+                <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Website durchsuchen (Strg+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Visuelle Effekte umschalten (Voll / Minimal)" title="Visuelle Effekte umschalten (Voll / Minimal)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
+                <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Licht- und Dunkelmodus umschalten" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+                <button type="button" class="hamburger-menu" aria-label="Navigationsmenü umschalten" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+    </nav>
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">Engineering &amp; Forschung · 10. Juli 2024 · 4 Min. Lesezeit</span>
+            <h1>SPS-Steuerungsarchitektur eines 3-Achs-Vakuum-Sauggreifers (VGR)</h1>
+            <p class="quote">Modulare IEC-61131-3-Funktionsbausteine (Homing-Kalibrierung, geschlossener Regelkreis mit Z-Vorrang-Kollisionsvermeidung, PWM &amp; Encoder) für eine 24V-Fischertechnik-VGR-Station.</p>
+        </div>
+    </section>
+
+    <article class="case-study-body reveal active">
+        <div class="post-body">
+<p>In automatisierten Fertigungszellen verbinden Mehrachs-Handhabungsgeräte Bearbeitungs-, Lager- und Sortierstationen zu einem durchgängigen Materialfluss. Im Rahmen des Labors <em>Process Control &amp; Industrial Automation</em> (PCIA) an der Freien Universität Bozen (<code>unibz</code>) kamen vier Stationen auf einer 24V-<strong>Fischertechnik Trainingsfabrik Industrie 4.0 (<code>#554868</code>)</strong> zum Einsatz: Bearbeitungsstation (<code>MPO</code>), Hochregallager (<code>HBW</code>), Sortierstrecke (<code>SSC+DSP</code>) sowie der zentrale <strong>3-Achs-Vakuum-Sauggreifer (<code>VGR</code>)</strong>. Die vollständige Steuerungslogik der <strong>VGR-Station</strong> habe ich als eigenständiges Einzelmodul entworfen und dokumentiert.</p>
+<p><img src="images/vgr-plc-overview.svg" alt="SPS-Steuerungsarchitektur des 3-Achs-Vakuum-Sauggreifers" loading="lazy" decoding="async"></p>
+<h2>Kinematik &amp; Hardware-Peripherie</h2>
+<p>Der VGR arbeitet in Zylinderkoordinaten (<code>angle</code>, <code>radius</code>, <code>height</code>) über einen Arbeitsraum von <strong>270° Rotationswinkel (X-Achse)</strong>, <strong>140 mm Radialhub (Y-Achse)</strong> und <strong>120 mm Vertikalhub (Z-Achse)</strong>. Über sieben definierte Aufnahme- und Ablagepositionen verbindet er sämtliche umliegenden Prozessstationen.</p>
+<table tabindex="0">
+    <thead><tr><th>Teilsystem</th><th>Kanalspezifikation</th><th>Aufgabe im Regelkreis</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Positionsrückmeldung</strong></td><td>3× Inkremental-Encoder</td><td>Kontinuierliche Istwert-Erfassung je Bewegungsachse</td></tr>
+        <tr><td><strong>Referenzierung</strong></td><td>3× Endschalter</td><td>Reproduzierbare Nullpunktkalibrierung beim Hochlauf</td></tr>
+        <tr><td><strong>Antriebsregelung</strong></td><td>3× PWM-Ausgänge</td><td>Drehzahl- und Richtungsvorgabe für alle drei Achsen</td></tr>
+        <tr><td><strong>Greiftechnik</strong></td><td>Kompressor + 3/2-Wege-Magnetventil</td><td>Aufbau des Unterdrucks und gezieltes Lösen der Werkstücke</td></tr>
+    </tbody>
+</table>
+<h2>Modulare Software-Architektur nach IEC 61131-3</h2>
+<p>Für maximale Wartbarkeit und klare Signalflüsse gliederte ich die Steuerung in ein übergeordnetes <strong><code>MAIN</code></strong>-Programm (POU) sowie spezialisierte Funktionsbausteine (FBs):</p>
+<p><img src="images/vgr-plc-state-chart.webp" alt="Zustandsdiagramm der VGR-Steuerung" loading="lazy" decoding="async"></p>
+<ol>
+    <li><strong>Referenzfahrt (<code>Homing</code>):</strong> Initialisiert die Encoder-Zähler auf <strong><code>20000</code></strong>, fährt gezielt auf <strong><code>1000</code></strong> gegen alle drei Endschalter, setzt die Referenzpunkte exakt auf <strong><code>1000</code></strong> und gibt erst mit <strong><code>homed := TRUE</code></strong> den Automatikbetrieb frei.</li>
+    <li><strong><code>Position2Coordinates</code>:</strong> Ordnet sieben symbolischen Zielstationen die jeweiligen Sollkoordinaten <code>(angle, radius, height)</code> zu.</li>
+    <li><strong><code>Position_Control</code> mit Kollisionsvermeidung:</strong> Vergleicht laufend Soll- und Istwerte der Encoder über Differenz- und Betragsbausteine (<code>SUB</code>, <code>ABSOLUTE</code>) zur Ansteuerung der drei PWM-Ausgänge. Dabei wird die <strong>Z-Achse stets zuerst</strong> auf sichere Arbeitshöhe gehoben, bevor Radial- oder Schwenkbewegungen kollisionsfrei verfahren werden.</li>
+    <li><strong>Pneumatische Greifsequenz:</strong> Steuert Kompressor und 3/2-Wege-Ventil synchron zum Zustand <strong><code>TargetReached</code></strong>.</li>
+</ol>
+<p><img src="images/vgr-plc-code.webp" alt="Geschlossener Regelkreis im Funktionsbaustein Position_Control" loading="lazy" decoding="async"></p>
+<h2>Systemanalyse &amp; Optimierungspotenziale</h2>
+<p>Nach erfolgreicher Inbetriebnahme auf dem realen Laboraufbau habe ich drei gezielte Verbesserungen für den industriellen Dauereinsatz festgehalten:</p>
+<ul>
+    <li>Konsolidierung der Achsregler in generische, parametrisierbare Funktionsbausteine statt mehrfacher Einzelinstanzen.</li>
+    <li>Konsequente Kapselung globaler Variablen (<code>GVL</code>) innerhalb von <strong><code>MAIN</code></strong> mit sauberer Übergabe über FB-Schnittstellen.</li>
+    <li><strong>Bedarfsgesteuerte Kompressor-Aktivierung</strong> ausschließlich während aktiver Greifphasen zur Senkung von Geräuschemissionen und Energiebedarf.</li>
+</ul>
+        </div>
+
+        <div class="case-study-actions">
+            <a href="blog-de.html" class="btn">Alle Artikel</a>
+            <a href="index-de.html#contact" class="btn btn-outline">Kontakt aufnehmen</a>
+        </div>
+    </article>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+            <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
+            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> E-Mail</a>
+        </div>
+        <div class="footer-details">
+            <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.</p>
+            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefonnummer auf Anfrage</p>
+            <p>Entworfen und konstruiert für höchste Leistung.</p>
+            <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
+            <div class="footer-legal-row">
+                <a href="privacy-de.html" class="footer-legal-link">Datenschutz & Rechtliche Hinweise</a>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta-Labor</a>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" id="back-to-top" aria-label="Nach oben scrollen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+
+</body>
+</html>

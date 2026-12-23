@@ -37,10 +37,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="privacy.html">
     <link rel="prefetch" href="privacy-it.html">
 
@@ -59,8 +58,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -151,14 +150,17 @@ html.preloader-skipped #preloader{display:none!important}
         <h2>4. Kontaktformular (Web3Forms)</h2>
         <p>Wenn Sie über das Kontaktformular auf der Startseite freiwillig Angaben übermitteln (Name, E-Mail-Adresse, Nachricht), werden diese verschlüsselt über <strong>Web3Forms</strong> ausschließlich zur Bearbeitung Ihrer Anfrage weitergeleitet (Art. 6 Abs. 1 lit. b und f DSGVO) und niemals zu Werbezwecken an Dritte verkauft oder weitergegeben.</p>
 
-        <h2>5. Externe Webfonts, CDN-Bibliotheken & Drittanbieter-Links</h2>
-        <p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) werden über <strong>Google Fonts</strong> bezogen; der integrierte Blog-Leser lädt <code>marked</code> und <code>DOMPurify</code> über <strong>jsDelivr</strong>. Weiterführende Links (etwa zu LinkedIn, GitHub oder Dokumentenvorschauen auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>
+        <h2>5. Externe Webfonts & Drittanbieter-Links</h2>
+        <p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) liegen auf dieser Website selbst; es wird keine Verbindung zu Google Fonts hergestellt. Artikel und Fallstudien werden als statische Seiten vorgerendert, sodass keine Skriptbibliotheken von Drittanbieter-CDNs geladen werden. Weiterführende Links (etwa zu LinkedIn, GitHub oder Zertifikaten auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>
 
         <h2>6. Lokaler Browserspeicher & Service Worker Cache</h2>
         <p>Ihre Anzeigeeinstellungen (Hell-/Dunkelmodus, bevorzugte Sprache und Effektmodus) werden ausschließlich lokal im <code>localStorage</code> und <code>sessionStorage</code> Ihres Browsers gespeichert, ergänzt um einen Offline-Ressourcen-Cache des Service Workers.</p>
 
         <h2>7. Ihre Betroffenenrechte (Art. 15–21 DSGVO)</h2>
         <p>Gemäß Art. 15–21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung sowie Einschränkung der Verarbeitung Ihrer ggf. übermittelten personenbezogenen Daten per E-Mail an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a> sowie das Recht auf Beschwerde bei der zuständigen italienischen Datenschutzbehörde (<em>Garante per la protezione dei dati personali</em>).</p>
+
+        <h2>8. Marken &amp; Logos</h2>
+        <p>Die auf dieser Website gezeigten Namen und Logos von Unternehmen, Hochschulen und Produkten sind Marken oder eingetragene Marken ihrer jeweiligen Inhaber. Sie dienen ausschließlich dazu, die in meinem Werdegang genannten Arbeitgeber, Ausbildungsstätten und Werkzeuge zu bezeichnen. Eine Partnerschaft oder Empfehlung durch die Inhaber ist damit nicht verbunden. Wenn Sie Inhaber einer Marke sind und eine Änderung oder Entfernung wünschen, schreiben Sie bitte an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>
 
         <div class="case-study-actions">
             <a href="index-de.html" class="btn">Zurück zur Startseite</a>
@@ -175,7 +177,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.</p>
-            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf</p>
+            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefonnummer auf Anfrage</p>
             <p>Entworfen und konstruiert für höchste Leistung.</p>
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">

@@ -37,14 +37,13 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="index.html">
     <link rel="prefetch" href="index-it.html">
     <link rel="preload" href="images/daniel-karasani-industrial-engineer.webp" as="image" type="image/webp">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Karasani","jobTitle":"Student des Industrie- & Maschineningenieurwesens (Automation) @ unibz","description":"Portfolio von Daniel Karasani — Student des Industrie- und Maschineningenieurwesens (Automation) an der unibz mit Fokus auf Prozessoptimierung, digitale Transformation, EAM-Systeme und Datenanalyse.","url":"https://danielkarasani.github.io/index-de.html","image":"https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp","email":"mailto:daniel.karasani@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Freie Universität Bozen (unibz)"},"alumniOf":[{"@type":"EducationalOrganization","name":"TFO „Oskar von Miller“ Meran"}],"knowsLanguage":["de","it","en"],"knowsAbout":["Industrial Engineering","Automation","Process Optimisation","Digital Transformation","Data Analysis","EAM Software","PowerBI","FMEA","Lean Six Sigma","Political Consulting","Thematic & Data Research"],"address":{"@type":"PostalAddress","addressLocality":"Meran","addressRegion":"Südtirol","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/daniel-karasani","https://github.com/danielkarasani"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Karasani","jobTitle":"Student des Industrie- & Maschineningenieurwesens (Automation) @ unibz","description":"Portfolio von Daniel Karasani — Student des Industrie- und Maschineningenieurwesens (Automation) an der unibz mit Fokus auf Prozessoptimierung, digitale Transformation, EAM-Systeme und Datenanalyse.","url":"https://danielkarasani.github.io/index-de.html","image":"https://danielkarasani.github.io/images/daniel-karasani-industrial-engineer.webp","email":"mailto:daniel.karasani@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"Freie Universität Bozen (unibz)"},"alumniOf":[{"@type":"EducationalOrganization","name":"TFO „Oskar von Miller“ Meran"}],"knowsLanguage":["de","it","en"],"knowsAbout":["Industrial Engineering","Automation","Process Optimisation","Digital Transformation","Data Analysis","EAM Software","PowerBI","FMEA","Lean Manufacturing","Personal Knowledge Management","Political Consulting","Thematic & Data Research"],"address":{"@type":"PostalAddress","addressLocality":"Meran","addressRegion":"Südtirol","addressCountry":"IT"},"sameAs":["https://www.linkedin.com/in/daniel-karasani","https://github.com/danielkarasani"]}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -148,9 +147,9 @@ html.preloader-skipped #preloader{display:none!important}
                     <a href="#contact" class="btn btn-outline">Kontakt aufnehmen</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Lebenslauf (PDF, EN)</a>
-                    <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Cloud-Ansicht (EN)</a>
-                    <span class="hero-cv-updated">CV: Mai 2026 · Website: Dez. 2026</span>
+                    <span class="on-request"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Lebenslauf (PDF) · auf Anfrage erhältlich</span>
+                    <a href="#contact" class="hero-cv-link"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Lebenslauf anfragen</a>
+                    <span class="hero-cv-updated">Website: Stand Dez. 2026</span>
                 </div>
             </div>
             <div class="hero-image reveal active">
@@ -225,6 +224,23 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="container reveal">
             <h2>Ausgewählte Projekte</h2>
             <p class="section-lead">Von Assembler-Embedded-Hardware und IEC-61131-3-SPS-Robotik über 3D-Fabrikplanung und FTS-Intralogistik bis zur industriellen AR-Forschung.</p>
+            <article class="project-spotlight">
+                <a href="octapse-de.html" class="project-spotlight-visual" tabindex="-1" aria-hidden="true">
+                    <img src="images/octapse-mockup-de.webp" alt="" width="1608" height="1005" loading="lazy" decoding="async">
+                </a>
+                <div class="project-spotlight-content">
+                    <span class="project-tagline">Aktuelles Projekt</span>
+                    <h3><img src="images/octapse-mark.svg" alt="" width="30" height="30" class="project-spotlight-mark"> Octapse: Local-First-Notizen & Aufgaben</h3>
+                    <p class="project-spotlight-status"><span class="status-dot" aria-hidden="true"></span>In aktiver Entwicklung · Noch kein öffentlicher Download</p>
+                    <p>Eine App für Notizen und Aufgaben unter Linux und Android, die alles als einfache Markdown-Dateien in einem frei gewählten Ordner speichert. Kein Konto, funktioniert offline.</p>
+                    <p class="project-spotlight-role"><strong>Meine Rolle:</strong> Idee und Ausrichtung stammen von mir. Ich entscheide, was die App können soll und welchen Regeln sie folgt; der Code entsteht mit einem KI-Programmierassistenten.</p>
+                    <div class="project-spotlight-chips"><span class="role-skill-pill">Tauri 2</span><span class="role-skill-pill">Rust</span><span class="role-skill-pill">Svelte 5</span><span class="role-skill-pill">SQLite FTS5</span></div>
+                    <div class="project-spotlight-actions">
+                        <a href="octapse-de.html" class="btn">Fallstudie lesen</a>
+                        <a href="https://octapse-site.octapse.workers.dev/de" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Octapse-Website</a>
+                    </div>
+                </div>
+            </article>
             <div class="projects-grid">
             <article class="project-card">
                 <div class="project-image project-slideshow" data-interval="3600" role="region" aria-roledescription="carousel" aria-label="Air Analyzer: Präzise Raumluft">
@@ -236,7 +252,7 @@ html.preloader-skipped #preloader{display:none!important}
                 <div class="project-content">
                     <span class="project-tagline">Hardware & Embedded · Okt. 2020 – Mai 2021</span>
                     <h3>Air Analyzer: Präzise Raumluft</h3>
-                    <p>Von Grund auf entwickelte Raumluftqualitäts-Messstation mit zwei eigenen EAGLE-PCBs, MCERTS-Feinstaub- & Gassensoren sowie 100 % Assembler-Firmware für NXP MC9S08AW32.</p>
+                    <p>Von Grund auf entwickelter Prototyp einer Raumluftqualitäts-Messstation mit zwei eigenen EAGLE-PCBs, MCERTS-Feinstaub- & Gassensoren sowie Assembler-Firmware für den NXP MC9S08AW32.</p>
                     <div class="project-footer">
                         <span class="project-chip">Assembler · EAGLE · I2C/SPI</span>
                         <a href="air-analyzer-de.html" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
@@ -255,7 +271,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <p>Untersuchung der digitalen Transformation in der Lebensmittelproduktion: Entwicklung eines Rahmenwerks zur Integration von Augmented Reality, KI und Zustandsüberwachung zur Reduktion ungeplanter Ausfallzeiten.</p>
                     <div class="project-footer">
                         <span class="project-chip">AR · KI · Smart Maintenance</span>
-                        <a href="blog-de.html?post=ar-maintenance-de.md" class="project-link">Beitrag lesen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <a href="ar-maintenance-de.html" class="project-link">Beitrag lesen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </div>
             </article>
@@ -271,7 +287,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <p>Modulare IEC-61131-3-Steuerung (FUP/FBD) für eine 24V-Fischertechnik-VGR-Station: Homing-Referenzierung, Encoder/PWM-Regelkreis mit Z-Vorrang-Kollisionsschutz und 3/2-Wege-Ventil.</p>
                     <div class="project-footer">
                         <span class="project-chip">IEC 61131-3 · FBD · Encoder/PWM</span>
-                        <a href="blog-de.html?post=vgr-plc-automation-de.md" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <a href="vgr-plc-automation-de.html" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </div>
             </article>
@@ -287,7 +303,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <p>Europäische 30-Jahres-Standortanalyse, 5-Stationen-Montageaustaktung (LCR vs. LNFT), Kanban/CONWIP-Regelkreise, quantitative Cobot-Ablehnung sowie 3D-Fabriklayout in visTABLE mit CRAFT & ALDEP.</p>
                     <div class="project-footer">
                         <span class="project-chip">visTABLE · CRAFT/ALDEP · Lean</span>
-                        <a href="blog-de.html?post=ikea-vistable-factory-de.md" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <a href="ikea-vistable-factory-de.html" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </div>
             </article>
@@ -299,7 +315,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <p>Hybrides Konzept mit 2 Gegengewichts-FTS ohne Radarme und erweiterten Rollenbahnen für 25 Paletten/h – per AutoCAD-Wegzeitstudie validiert (81,1 s vs. 2,4 Min. Takt; ~36 % 3-Jahres-ROI).</p>
                     <div class="project-footer">
                         <span class="project-chip">FTS/AGV · AutoCAD · Intralogistik</span>
-                        <a href="blog-de.html?post=duka-intralogistics-de.md" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <a href="duka-intralogistics-de.html" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </div>
             </article>
@@ -314,7 +330,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <p>Integriertes 19-Blätter-Werkzeug mit 65 Diagrammen, 6-Saison-Prognose, 95-%-Servicegrad-Sicherheitsbestand (z = 1,645), standardisierten Rüstkosten und EOQ-Losgrößen über 12 Artikel.</p>
                     <div class="project-footer">
                         <span class="project-chip">Excel · VBA · EOQ & Prognose</span>
-                        <a href="blog-de.html?post=pps-konditorei-max-de.md" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+                        <a href="pps-konditorei-max-de.html" class="project-link">Fallstudie ansehen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
                     </div>
                 </div>
             </article>
@@ -343,10 +359,21 @@ html.preloader-skipped #preloader{display:none!important}
                             <span class="date-muted">Juni 2023 – Juli 2025 (2 Jahre 2 Monate) · Burgstall, Südtirol, Italien</span>
                             <ul>
                                 <li>Maßgebliche Mitwirkung an der werksübergreifenden Implementierung der Instandhaltungssoftware (EAM) durch eigenständige Konsolidierung der Stammdaten.</li>
-                                <li>Entwicklung von Anwenderdokumentationen und Video-Tutorials zur Steigerung der Nutzerakzeptanz und Anwendungseffizienz.</li>
-                                <li>Integrale Unterstützung des Fachbereichs bei operativen und organisatorischen Projektaufgaben.</li>
+                                <li>Übernahme der Daten aus dem bisherigen System Microsoft Dynamics NAV in IFS Ultimo: Export, Aufbereitung und Import mit umfangreichen Excel-Dateien und SQL.</li>
+                                <li>Erweiterung von Ultimo um zusätzliche Prozesse und Funktionen sowie laufende Fehlerbehebung und Anpassung von Workflows gemeinsam mit dem Ultimo-Support.</li>
+                                <li>Erhebung und Konsolidierung der CO₂- und Verbrauchsdaten (Strom, Wasser, Energie, Abfälle) aller Produktionsstandorte in Vertretung einer Stelle in der Abteilung.</li>
                             </ul>
-                            <div class="role-skills"><span class="role-skill-pill">EAM-Software (IFS Ultimo)</span><span class="role-skill-pill">Datenanalyse</span><span class="role-skill-pill">Stammdaten</span><span class="role-skill-pill">Technische Dokumentation</span><span class="role-skill-pill">Prozessoptimierung</span></div>
+                            <details class="role-details">
+                                <summary>5 weitere Aufgabenbereiche anzeigen (9 gesamt)</summary>
+                                <ul>
+                                    <li>Entwicklung von Anwenderdokumentationen und Video-Tutorials zur Steigerung der Nutzerakzeptanz und Anwendungseffizienz.</li>
+                                    <li>Erstellung der Layouts von Produktionslinien und Maschinen für die visuelle Darstellung im Instandhaltungssystem.</li>
+                                    <li>Kennzeichnung der Maschinen im Werk Leifers mit Ultimo-QR-Etiketten, damit sie direkt mit der Smartphone-App gescannt werden können.</li>
+                                    <li>Manuelle Bestandsaufnahme im Lager des Werks Burgstall und später in Leifers, mit Korrektur der Bestände vor Ort und im System.</li>
+                                    <li>Integrale Unterstützung des Fachbereichs bei operativen und organisatorischen Projektaufgaben.</li>
+                                </ul>
+                            </details>
+                            <div class="role-skills"><span class="role-skill-pill">EAM-Software (IFS Ultimo)</span><span class="role-skill-pill">Datenmigration</span><span class="role-skill-pill">SQL</span><span class="role-skill-pill">Microsoft Dynamics NAV</span><span class="role-skill-pill">Stammdaten</span><span class="role-skill-pill">CO₂- & Verbrauchsdaten</span><span class="role-skill-pill">Bestandsführung</span><span class="role-skill-pill">Technische Dokumentation</span></div>
                         </div>
                         <div class="sub-role">
                             <div class="role-header">
@@ -512,6 +539,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
         </div>
+        <p class="trademark-note">Namen und Logos gehören ihren jeweiligen Inhabern und dienen nur zur Bezeichnung meiner Arbeitgeber und Ausbildungsstätten. <a href="privacy-de.html">Markenhinweis</a></p>
     </section>
 
     <section id="education" class="section-alt">
@@ -570,7 +598,7 @@ html.preloader-skipped #preloader{display:none!important}
             </div>
 
             <div class="certs-wrapper">
-                <h3 class="certs-heading">Lizenzen & Verifizierte Zertifikate</h3>
+                <h3 class="certs-heading">Lizenzen & Zertifikate</h3>
                 <div class="cert-grid">
                 <article class="cert-card">
                     <div class="cert-card-head">
@@ -713,29 +741,37 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Digitalisierung</span>
                         <span class="skill-tag">Technisches Projektmanagement</span>
                         <span class="skill-tag">Prozessoptimierung</span>
-                        <span class="skill-tag">Lean Six Sigma</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>6 weitere anzeigen</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Schlanke Produktion</span>
                         <span class="skill-tag">Smart Manufacturing</span>
                         <span class="skill-tag">FMEA</span>
-                        <span class="skill-tag">Lagerverwaltungssysteme (WMS)</span>
                         <span class="skill-tag">Technische Dokumentation</span>
                         <span class="skill-tag">Wissensmanagement</span>
                         <span class="skill-tag">Strategische Entwicklung</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Enterprise-Systeme & BI</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">PowerBI</span>
                         <span class="skill-tag">IFS Ultimo (EAM)</span>
-                        <span class="skill-tag">Microsoft Dynamics 365</span>
-                        <span class="skill-tag">Microsoft Dynamics NAV</span>
-                        <span class="skill-tag">Microsoft Office 365</span>
-                        <span class="skill-tag">Excel & VBA</span>
+                        <span class="skill-tag">Microsoft Dynamics (NAV / 365)</span>
                         <span class="skill-tag">Datenanalyse</span>
-                        <span class="skill-tag">Datenbanken</span>
-                        <span class="skill-tag">Datenschutz</span>
                     </div>
+                    <details class="role-details tag-details">
+                        <summary>5 weitere anzeigen</summary>
+                        <div class="skill-tags">
+                        <span class="skill-tag">Excel & VBA</span>
+                        <span class="skill-tag">Datenbanken & Datenmigration</span>
+                        <span class="skill-tag">Bestands- & Lagerverwaltung</span>
+                        <span class="skill-tag">Microsoft Office 365</span>
+                        <span class="skill-tag">Datenschutz</span>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Software, CAD & Hardware</h3>
@@ -744,12 +780,17 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">ANSYS (Grundkenntnisse)</span>
                         <span class="skill-tag">MSC Adams</span>
                         <span class="skill-tag">visTABLE</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>5 weitere anzeigen</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Autodesk EAGLE (PCB)</span>
                         <span class="skill-tag">Elektronik</span>
                         <span class="skill-tag">Elektrotechnik</span>
                         <span class="skill-tag">Maschinenbau</span>
                         <span class="skill-tag">Elektroinstallation</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Automatisierung, Simulation & Code</h3>
@@ -758,6 +799,10 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">C# / Visual Basic</span>
                         <span class="skill-tag">SQL</span>
                         <span class="skill-tag">Arduino (C/C++)</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>9 weitere anzeigen</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Assemblersprache</span>
                         <span class="skill-tag">Siemens Step 7 (SPS)</span>
                         <span class="skill-tag">Siemens LOGO!</span>
@@ -767,27 +812,33 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Open-Source-Tools</span>
                         <span class="skill-tag">Git</span>
                         <span class="skill-tag">Visual Studio</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Analytik & Zusammenarbeit</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Analytisches Problemlösen</span>
-                        <span class="skill-tag">Entscheidungsfähigkeit</span>
+                        <span class="skill-tag">Bereichsübergreifende Teamarbeit</span>
                         <span class="skill-tag">Projektmanagement</span>
+                        <span class="skill-tag">Entscheidungsfähigkeit</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>4 weitere anzeigen</summary>
+                        <div class="skill-tags">
+                        <span class="skill-tag">Anpassungsfähigkeit</span>
+                        <span class="skill-tag">Kommunikation</span>
                         <span class="skill-tag">Organisationsfähigkeit</span>
                         <span class="skill-tag">Zeitmanagement</span>
-                        <span class="skill-tag">Kommunikation</span>
-                        <span class="skill-tag">Teamwork</span>
-                        <span class="skill-tag">Flexibilität</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Sprachen</h3>
                     <div class="skill-tags">
                         <span class="skill-tag skill-tag-lang">Deutsch (Muttersprache)</span>
                         <span class="skill-tag skill-tag-lang">Italienisch (C1 · Zweisprachigkeitsnachweis Provinz Bozen)</span>
-                        <span class="skill-tag skill-tag-lang">Englisch (C1 · IELTS Band 6.5)</span>
+                        <span class="skill-tag skill-tag-lang">Englisch (C1 · Sprachzertifikat unibz)</span>
                     </div>
                 </div>
         </div>
@@ -800,30 +851,37 @@ html.preloader-skipped #preloader{display:none!important}
     <section class="section-alt">
         <div class="container reveal">
             <h2>Themenfelder & Expertise</h2>
-            <div class="keyword-cloud">
-            <span class="keyword-tag">Industrieingenieurwesen</span>
-            <span class="keyword-tag">Automatisierung</span>
-            <span class="keyword-tag">Digitale Transformation</span>
-            <span class="keyword-tag">Innovation</span>
-            <span class="keyword-tag">Industrie 4.0 & 5.0</span>
-            <span class="keyword-tag">Künstliche Intelligenz</span>
-            <span class="keyword-tag">Prozessoptimierung</span>
-            <span class="keyword-tag">Datenanalyse</span>
-            <span class="keyword-tag">Produktionsprozesse</span>
-            <span class="keyword-tag">Lean Management</span>
-            <span class="keyword-tag">Kontinuierliche Verbesserung</span>
-            <span class="keyword-tag">Smart Maintenance</span>
-            <span class="keyword-tag">Augmented & Virtual Reality</span>
-            <span class="keyword-tag">Robotik</span>
-            <span class="keyword-tag">Nachhaltigkeit</span>
-            <span class="keyword-tag">Kreislaufwirtschaft</span>
-            <span class="keyword-tag">Neue Didaktiksysteme</span>
-            <span class="keyword-tag">Persönliches Wissensmanagement</span>
-            <span class="keyword-tag">Produktivität</span>
-            <span class="keyword-tag">Politikberatung</span>
-            <span class="keyword-tag">Fakten- & Datenrecherche</span>
-            <span class="keyword-tag">Themenrecherche</span>
-            <span class="keyword-tag">Engineering-Mindset</span>
+            <div class="keyword-wrap">
+                    <div class="keyword-cloud">
+                        <span class="keyword-tag">Industrieingenieurwesen</span>
+                        <span class="keyword-tag">Automatisierung</span>
+                        <span class="keyword-tag">Digitale Transformation</span>
+                        <span class="keyword-tag">Innovation</span>
+                        <span class="keyword-tag">Industrie 4.0 & 5.0</span>
+                        <span class="keyword-tag">Künstliche Intelligenz</span>
+                        <span class="keyword-tag">Prozessoptimierung</span>
+                        <span class="keyword-tag">Datenanalyse</span>
+                        <span class="keyword-tag">Produktionsprozesse</span>
+                        <span class="keyword-tag">Lean Management</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>13 weitere Themen anzeigen</summary>
+                        <div class="keyword-cloud">
+                        <span class="keyword-tag">Kontinuierliche Verbesserung</span>
+                        <span class="keyword-tag">Smart Maintenance</span>
+                        <span class="keyword-tag">Augmented & Virtual Reality</span>
+                        <span class="keyword-tag">Robotik</span>
+                        <span class="keyword-tag">Nachhaltigkeit</span>
+                        <span class="keyword-tag">Kreislaufwirtschaft</span>
+                        <span class="keyword-tag">Neue Didaktiksysteme</span>
+                        <span class="keyword-tag">Persönliches Wissensmanagement</span>
+                        <span class="keyword-tag">Produktivität</span>
+                        <span class="keyword-tag">Politikberatung</span>
+                        <span class="keyword-tag">Fakten- & Datenrecherche</span>
+                        <span class="keyword-tag">Themenrecherche</span>
+                        <span class="keyword-tag">Engineering-Mindset</span>
+                        </div>
+                    </details>
             </div>
         </div>
     </section>
@@ -856,7 +914,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <textarea name="message" id="contact-message" rows="5" placeholder="Wie kann ich Ihnen weiterhelfen?" required></textarea>
                 </div>
 
-                <button type="submit" class="btn contact-submit-btn">Nachricht sicher senden</button>
+                <button type="submit" class="btn contact-submit-btn">Nachricht senden</button>
             </form>
         </div>
     </section>
@@ -870,7 +928,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.</p>
-            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf</p>
+            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefonnummer auf Anfrage</p>
             <p>Entworfen und konstruiert für höchste Leistung.</p>
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">

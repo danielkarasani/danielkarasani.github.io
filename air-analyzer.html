@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Air Analyser Case Study | Daniel Karasani</title>
-    <meta name="description" content="End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.">
+    <meta name="description" content="Prototype of an indoor air quality monitoring station with custom dual PCBs, industrial Sensirion sensors, and Assembler firmware on an NXP MCU.">
     <meta name="author" content="Daniel Karasani">
     <link rel="canonical" href="https://danielkarasani.github.io/air-analyzer.html">
     <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/air-analyzer.html">
@@ -14,7 +14,7 @@
 
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Air Analyser Case Study | Daniel Karasani">
-    <meta property="og:description" content="End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.">
+    <meta property="og:description" content="Prototype of an indoor air quality monitoring station with custom dual PCBs, industrial Sensirion sensors, and Assembler firmware on an NXP MCU.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/air-analyzer-real-front.webp">
     <meta property="og:url" content="https://danielkarasani.github.io/air-analyzer.html">
     <meta property="og:type" content="article">
@@ -23,7 +23,7 @@
     <meta property="og:locale:alternate" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Air Analyser Case Study | Daniel Karasani">
-    <meta name="twitter:description" content="End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.">
+    <meta name="twitter:description" content="Prototype of an indoor air quality monitoring station with custom dual PCBs, industrial Sensirion sensors, and Assembler firmware on an NXP MCU.">
     <meta name="twitter:image" content="https://danielkarasani.github.io/images/air-analyzer-real-front.webp">
 
     <!-- Icons & PWA -->
@@ -33,13 +33,12 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="air-analyzer-de.html">
     <link rel="prefetch" href="air-analyzer-it.html">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyser: Precision Indoor Air Quality Monitoring","description":"End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-real-front.webp","inLanguage":"en"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyser: Precision Indoor Air Quality Monitoring","description":"Prototype of an indoor air quality monitoring station with custom dual PCBs, industrial Sensirion sensors, and Assembler firmware on an NXP MCU.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-real-front.webp","inLanguage":"en"}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -55,8 +54,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -140,7 +139,7 @@ html.preloader-skipped #preloader{display:none!important}
             </div>
             <div class="spec-item">
                 <span class="spec-label">Firmware</span>
-                <span class="spec-value">100% Assembler</span>
+                <span class="spec-value">Assembler</span>
             </div>
             <div class="spec-item">
                 <span class="spec-label">Buses</span>
@@ -156,7 +155,7 @@ html.preloader-skipped #preloader{display:none!important}
             </div>
         </div>
 
-        <p class="case-study-intro">The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. By engineering a standalone station that transparently measures and visualises key air parameters, the invisible becomes tangible and actionable.</p>
+        <p class="case-study-intro">The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. The goal was a standalone station that measures key air parameters and displays them clearly, so that the invisible becomes tangible and actionable.</p>
 
         <h2>System Architecture & Hardware Design</h2>
         <p>To optimise component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:</p>
@@ -168,9 +167,9 @@ html.preloader-skipped #preloader{display:none!important}
         <h2>Original Hardware Photos & EAGLE Documentation</h2>
         <p style="font-size:0.92rem; margin-bottom:12px;">Extracted directly from the 2021 Matura project documentation. Click any figure to inspect in full resolution.</p>
         <div class="project-gallery">
-            <button type="button" class="gallery-trigger" aria-label="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
-                <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
-                <span class="gallery-caption-bar">Finished Unit · Live TFT & Status LEDs</span>
+            <button type="button" class="gallery-trigger" aria-label="Air Analyser prototype powered on showing live 2.8-inch TFT boot screen and status LEDs">
+                <img src="images/air-analyzer-real-front.webp" alt="Air Analyser prototype powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Prototype · Live TFT & Status LEDs</span>
             </button>
             <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls">
                 <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
@@ -192,6 +191,18 @@ html.preloader-skipped #preloader{display:none!important}
                 <img src="images/air-analyzer-real-block-diagram.webp" alt="System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals" class="gallery-img gallery-img-cad" width="1135" height="893" loading="lazy" decoding="async">
                 <span class="gallery-caption-bar">System Power & Signal Block Diagram</span>
             </button>
+            <button type="button" class="gallery-trigger" aria-label="Program structure drawn as a flow chart: start, indicator LEDs, button routine, sensor reading, TFT routine, other">
+                <img src="images/air-analyzer-real-program-flow.webp" alt="Program structure drawn as a flow chart: start, indicator LEDs, button routine, sensor reading, TFT routine, other" class="gallery-img gallery-img-cad" width="605" height="1503" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Program Flow (planned structure)</span>
+            </button>
+            <button type="button" class="gallery-trigger" aria-label="Assembler excerpt with the SPI interrupt routine and the send routines for TFT commands and data">
+                <img src="images/air-analyzer-real-spi-code.webp" alt="Assembler excerpt with the SPI interrupt routine and the send routines for TFT commands and data" class="gallery-img gallery-img-cad" width="1438" height="924" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Assembler: SPI Routines for the TFT</span>
+            </button>
+            <button type="button" class="gallery-trigger" aria-label="Hand-drawn enclosure sketch with dimensions in inches and millimetres">
+                <img src="images/air-analyzer-real-enclosure-sketch.webp" alt="Hand-drawn enclosure sketch with dimensions in inches and millimetres" class="gallery-img gallery-img-cad" width="1540" height="1408" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Hand Sketch of the Enclosure</span>
+            </button>
         </div>
 
         <h2>Industrial-Grade Sensor Array</h2>
@@ -205,10 +216,11 @@ html.preloader-skipped #preloader{display:none!important}
         </ul>
 
         <h2>Embedded Software & Protocol Integration</h2>
-        <p>Rather than relying on high-level C abstractions, the entire firmware for the Freescale/NXP MC9S08AW32 was engineered in pure Assembler for deterministic timing and tight hardware control:</p>
+        <p>The device firmware for the Freescale/NXP MC9S08AW32 was written in Assembler, without a high-level language, for direct control of timing and hardware:</p>
         <ul>
-            <li><strong>Modular Architecture:</strong> Cleanly separates hardware initialisation, sensor polling loops, TFT graphics rendering, and button/alarm state machines.</li>
-            <li><strong>Multi-Protocol Orchestration:</strong> Simultaneously coordinates I2C, UART, and SPI peripherals on a single 8-bit MCU.</li>
+            <li><strong>Modular Architecture:</strong> Separate modules for hardware initialisation, indicator LEDs, button handling, buzzer, and TFT graphics.</li>
+            <li><strong>Interfaces:</strong> The boards provide I2C, UART, and SPI on a single 8-bit MCU; the display is driven over SPI.</li>
+            <li><strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. Reading the sensors in Assembler was not finished by the end of the school year. With an Arduino and its ready-made libraries, the sensors worked reliably.</li>
             <li><strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.</li>
         </ul>
 
@@ -221,8 +233,8 @@ html.preloader-skipped #preloader{display:none!important}
         </ul>
 
         <div class="case-study-actions">
-            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn js-local-doc-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download Full Documentation (PDF · German)</a>
-            <a href="https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk" target="_blank" rel="noopener noreferrer" class="btn btn-outline js-cloud-doc-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> View in Cloud (pCloud)</a>
+            <span class="btn btn-unavailable">Full documentation (62 pages, German) · available on request</span>
+            <a href="index.html#contact" class="btn btn-outline"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Ask for the Documentation</a>
         </div>
     </article>
     </main>
@@ -235,7 +247,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Available for projects and collaborations in Merano, South Tyrol and beyond.</p>
-            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV</p>
+            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone number on request</p>
             <p>Designed & Engineered for Performance.</p>
             <p>Built by Daniel Karasani &copy; 2026. All rights reserved.</p>
             <div class="footer-legal-row">

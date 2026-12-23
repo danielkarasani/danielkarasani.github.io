@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel/VBA Production Planning &amp; Control (PPS) System: Konditorei MAX | Daniel Karasani</title>
+    <meta name="description" content="19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.">
+    <meta name="author" content="Daniel Karasani">
+    <link rel="canonical" href="https://danielkarasani.github.io/pps-konditorei-max.html">
+    <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/pps-konditorei-max.html">
+    <link rel="alternate" hreflang="de" href="https://danielkarasani.github.io/pps-konditorei-max-de.html">
+    <link rel="alternate" hreflang="it" href="https://danielkarasani.github.io/pps-konditorei-max-it.html">
+    <link rel="alternate" hreflang="x-default" href="https://danielkarasani.github.io/pps-konditorei-max.html">
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:title" content="Excel/VBA Production Planning &amp; Control (PPS) System: Konditorei MAX | Daniel Karasani">
+    <meta property="og:description" content="19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.">
+    <meta property="og:image" content="https://danielkarasani.github.io/images/og/pps-konditorei-max.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Excel/VBA Production Planning &amp; Control (PPS) System: Konditorei MAX">
+    <meta property="og:url" content="https://danielkarasani.github.io/pps-konditorei-max.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale:alternate" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Excel/VBA Production Planning &amp; Control (PPS) System: Konditorei MAX | Daniel Karasani">
+    <meta name="twitter:description" content="19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.">
+    <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/pps-konditorei-max.jpg">
+
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#c89b72">
+
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="prefetch" href="pps-konditorei-max-de.html">
+    <link rel="prefetch" href="pps-konditorei-max-it.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Excel/VBA Production Planning & Control (PPS) System: Konditorei MAX","description":"19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.","datePublished":"2023-05-05","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/pps-konditorei-max.jpg","mainEntityOfPage":"https://danielkarasani.github.io/pps-konditorei-max.html","inLanguage":"en"}</script>
+    <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
+    <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+    <style id="critical-path-css">:root{--bg-main:#fcfaf8;--bg-hero:#efe9e0;--text-dark:#261f1b;--text-muted:#584d46;--accent:#c89b72;--accent-text:#84542b;--nav-bg:rgba(252,250,248,0.88)}
+html.dark-theme{color-scheme:dark}
+html.dark-theme,body.dark-theme,html.dark-theme body{--bg-main:#161210;--bg-hero:#1d1815;--text-dark:#f8f4ef;--text-muted:#c2b6ac;--accent:#d8b08d;--accent-text:#e3be9c;--nav-bg:rgba(22,18,16,0.9)}
+body{background-color:var(--bg-main);color:var(--text-dark)}
+#preloader{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;background:#231d19;z-index:10010;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .3s ease,visibility .3s ease}
+html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
+.loader-text{color:#f8f4ef;font-family:'Courier New',Courier,monospace;font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:2px;margin-bottom:18px;text-align:center;padding:0 20px}
+.loader-bar{width:min(240px,72vw);height:2px;background:rgba(248,244,239,.2);position:relative;overflow:hidden}
+.loader-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);animation:loadBar .55s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes loadBar{0%{width:0}100%{width:100%}}
+html.preloader-skipped #preloader{display:none!important}
+.loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
+
+    <script>
+        (function(){
+            var t=null,skip=false,fx=null;
+            try{t=localStorage.getItem('theme');skip=sessionStorage.getItem('preloader-completed')==='true';fx=localStorage.getItem('fx-mode');}catch(e){}
+            var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if(t==='dark'||(!t&&dark))document.documentElement.classList.add('dark-theme');
+            if(fx==='minimal'||(!fx&&rm)){document.documentElement.classList.add('minimal-mode','preloader-skipped');}
+            else{if(fx==='full'){document.documentElement.classList.add('fx-force-full');}if(skip){document.documentElement.classList.add('preloader-skipped');}}
+            function hide(){var p=document.getElementById('preloader');if(p&&(!document.body||!document.body.classList.contains('loaded'))){if(document.body)document.body.classList.add('loaded');try{sessionStorage.setItem('preloader-completed','true');}catch(e){}}}
+            setTimeout(hide,1500);
+        })();
+    </script>
+    <noscript>
+        <style>
+            #preloader,.cursor-outline,#search-toggle,#fx-toggle,#theme-toggle,.hamburger-menu,#back-to-top{display:none!important}
+            .reveal{opacity:1!important;transform:none!important}
+            .project-slideshow .project-slide:first-child{opacity:1!important}
+            @media(max-width:1140px){nav{position:static!important;height:auto!important;padding:12px 0!important}.nav-container{flex-wrap:wrap!important;justify-content:center!important;gap:10px!important}.nav-links{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;height:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;padding:8px 0!important;background:transparent!important;gap:6px!important}.nav-links li{width:auto!important;opacity:1!important;transform:none!important}.nav-links a{font-size:.9rem!important;padding:6px 10px!important;min-height:36px!important}.hero{padding-top:36px!important}}
+        </style>
+    </noscript>
+</head>
+<body>
+    <script>(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(!t&&d))document.body.classList.add('dark-theme');}catch(e){}})();</script>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="preloader" aria-hidden="true">
+        <div class="loader-text">INITIALISING ENGINEERING SYSTEM...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+
+    <div class="cursor-outline" aria-hidden="true"></div>
+
+    <nav aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Daniel<span class="logo-last-name">&nbsp;Karasani</span><span class="logo-dot">.</span></a>
+            <ul class="nav-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#experience">Experience</a></li>
+                <li><a href="index.html#education">Education</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="blog.html" aria-current="page" class="nav-active">Blog</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-utilities">
+                <div class="lang-switcher">
+                <a href="pps-konditorei-max.html" data-lang="en" class="active" aria-current="true" aria-label="Switch language to English">EN</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="pps-konditorei-max-de.html" data-lang="de" aria-label="Switch language to German">DE</a>
+                <span class="divider" aria-hidden="true">|</span>
+                <a href="pps-konditorei-max-it.html" data-lang="it" aria-label="Switch language to Italian">IT</a>
+                </div>
+                <button type="button" id="search-toggle" class="nav-icon-btn" aria-label="Search site (Ctrl+K)"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+                <button type="button" id="fx-toggle" class="nav-icon-btn" aria-label="Toggle visual effects (Full / Minimal)" title="Toggle visual effects (Full / Minimal)" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path><path d="M5 17v4"></path><path d="M7 19H3"></path></svg></button>
+                <button type="button" id="theme-toggle" class="nav-icon-btn" aria-label="Toggle light and dark theme" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+                <button type="button" class="hamburger-menu" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress-bar" role="presentation" aria-hidden="true"><div class="scroll-progress-fill"></div></div>
+    </nav>
+
+    <main id="main-content">
+    <section class="hero case-study-hero">
+        <div class="container reveal active">
+            <span class="tagline">Engineering &amp; Research · 5 May 2023 · 4 min read</span>
+            <h1>Excel/VBA Production Planning &amp; Control (PPS) System: Konditorei MAX</h1>
+            <p class="quote">19-sheet, 65-chart VBA production planning workbook integrating 6-season demand forecasting, 95% service-level safety stock (z = 1.645), and Andler EOQ optimisation across 12 bakery SKUs.</p>
+        </div>
+    </section>
+
+    <article class="case-study-body reveal active">
+        <div class="post-body">
+<p>Small- and medium-sized manufacturing businesses rarely fail from a lack of ERP theory—they struggle because classical formulas remain locked inside static lecture slides rather than usable operator workflows. In a three-student industrial engineering project at the Free University of Bozen-Bolzano (<code>unibz</code>), we designed a self-contained <strong>Production Planning &amp; Control (<code>PPS</code>) tool</strong> in <strong>Excel and VBA</strong> for the bakery/confectionery case study <strong>Konditorei MAX</strong>.</p>
+<p><img src="images/pps-konditorei-architecture.svg" alt="Konditorei MAX Excel/VBA PPS Architecture" loading="lazy" decoding="async"></p>
+<h2>Modular 19-Sheet System Architecture</h2>
+<p>Built across <strong>19 interconnected worksheets</strong>, <strong>65 automated charts</strong>, and custom <strong>VBA macros</strong>, the workbook separates master cost/forecast engineering from intuitive operator entry:</p>
+<ul>
+    <li><strong>Interactive Control Hub (<code>Startmenü</code>):</strong> Macro-driven dispatcher with spin-button selectors (<code>KW</code>, SKU selection) allowing planners to open any article view in one click without browsing formulas.</li>
+    <li><strong>Statistical &amp; Forecast Core (<code>Vorjahr</code>, <code>Saisonalitäten</code>, <code>Prognose KW</code>, <code>Prognose</code>):</strong> Processes full prior-year 52-week series across <strong>12 SKUs</strong> (apple strudel, 7 cakes/pastries, 4 seasonal ice-cream varieties), computing <strong>minimum, maximum, arithmetic mean, standard deviation, and coefficient of variation (CV)</strong> mapped against <strong>6 seasonal demand regimes</strong>.</li>
+    <li><strong>Master Parameter Sheet (<code>Angaben</code>):</strong> Enforces a <strong>95% target service level (<code>z = 1.645</code>)</strong>, <strong>30% annual inventory holding-cost index</strong>, standardised operator labour rate of <strong>€0.417/min (€25/h)</strong>, and category setup/order costs (<strong>Strudel €112.50</strong>, <strong>Slices/Pastries €8.33</strong>, <strong>Ice Cream €14.58</strong>).</li>
+    <li><strong>12 Dedicated Article Dashboards:</strong> Each SKU tracks weekly projected demand, beginning/ending inventory, cumulative production, and recommended batch sizes.</li>
+</ul>
+<p><img src="images/pps-konditorei-tool-ui.webp" alt="Konditorei MAX Startmenü VBA user interface" loading="lazy" decoding="async"></p>
+<h2>Quantified EOQ Batch Size Improvements (<code>Losgröße</code>)</h2>
+<p>Evaluating classical <strong>Andler Economic Order Quantity (EOQ)</strong> vs. legacy production batches revealed over-frequent setups on high-runner pastries and subtle over-batching on seasonal ice creams:</p>
+<table tabindex="0">
+    <thead><tr><th>SKU</th><th>Legacy Lot Size</th><th>Optimal EOQ Lot Size</th><th>Planning Insight</th></tr></thead>
+    <tbody>
+        <tr><td><strong>Apfelstrudel</strong></td><td>280</td><td><strong>396</strong></td><td>Higher setup cost (€112.50) justifies larger consolidated runs</td></tr>
+        <tr><td><strong>Cremeschnitte</strong></td><td>400</td><td><strong>900</strong></td><td>Strong weekly throughput supports 2.25× batch sizing</td></tr>
+        <tr><td><strong>Schokoschnitte</strong></td><td>400</td><td><strong>650</strong></td><td>Reduced setup frequency &amp; smoother bakery capacity</td></tr>
+        <tr><td><strong>Buchweizenschnitte</strong></td><td>200</td><td><strong>550</strong></td><td>Eliminates unnecessary small-batch setup changeovers</td></tr>
+        <tr><td><strong>Vanilleeis</strong></td><td>60</td><td><strong>105</strong></td><td>Larger seasonal campaign lot vs. holding cost</td></tr>
+        <tr><td><strong>Schokoeis</strong></td><td>60</td><td><strong>85</strong></td><td>Balanced holding vs. change-over trade-off</td></tr>
+        <tr><td><strong>Kastanienherz</strong></td><td>400</td><td><strong>400</strong></td><td>Legacy batch already matched mathematical optimum</td></tr>
+        <tr><td><strong>Früchteschnitte / Jogurtschnitte</strong></td><td>350</td><td><strong>300</strong></td><td>Tighter lot avoids spoilage/holding excess</td></tr>
+        <tr><td><strong>Kastanienschnitte</strong></td><td>400</td><td><strong>300</strong></td><td>Right-sized downward to trim carrying cost</td></tr>
+        <tr><td><strong>Erdbeereis / Zitroneneis</strong></td><td>45</td><td><strong>40</strong></td><td>Fine-tuned smaller summer batch size</td></tr>
+    </tbody>
+</table>
+<h2>Industrial Takeaway</h2>
+<p>By wrapping stochastic safety stock (<code>z = 1.645</code>), 6-season forecasting, and EOQ mathematics inside an operator-friendly VBA shell, production supervisors gain transparent weekly batch proposals backed directly by live cost sensitivity rather than intuition.</p>
+        </div>
+
+        <div class="case-study-actions">
+            <a href="blog.html" class="btn">All Articles</a>
+            <a href="index.html#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+    </article>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/daniel-karasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> LinkedIn</a>
+            <a href="https://github.com/danielkarasani" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> GitHub</a>
+            <a href="mailto:daniel.karasani@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Email</a>
+        </div>
+        <div class="footer-details">
+            <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Available for projects and collaborations in Merano, South Tyrol and beyond.</p>
+            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone number on request</p>
+            <p>Designed & Engineered for Performance.</p>
+            <p>Built by Daniel Karasani &copy; 2026. All rights reserved.</p>
+            <div class="footer-legal-row">
+                <a href="privacy.html" class="footer-legal-link">Privacy & Legal Notice</a>
+                <span class="footer-legal-sep" aria-hidden="true">·</span>
+                <a href="beta.html" class="footer-legal-link"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L4.8 18.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9.5V3"></path><path d="M8.5 14h7"></path></svg> Beta Lab</a>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" id="back-to-top" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
+
+</body>
+</html>

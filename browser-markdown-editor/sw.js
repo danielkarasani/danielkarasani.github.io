@@ -1,13 +1,10 @@
 const CACHE_PREFIX = 'markdown-editor-cache-';
-const CACHE_NAME = 'markdown-editor-cache-v2';
+const CACHE_NAME = 'markdown-editor-cache-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  '../DanielKarasani-favcon.svg',
-  'https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js',
-  'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
+  '../DanielKarasani-favcon.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -44,8 +41,7 @@ self.addEventListener('fetch', (event) => {
 
   // Never intercept GitHub API or unrelated third-party requests
   const isSelfOrigin = url.origin === self.location.origin;
-  const isAllowedCDN = url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'cdnjs.cloudflare.com';
-  if (!isSelfOrigin && !isAllowedCDN) return;
+  if (!isSelfOrigin) return;
 
   const isHtmlRequest =
     event.request.mode === 'navigate' ||

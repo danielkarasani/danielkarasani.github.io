@@ -11,9 +11,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style id="critical-path-css">:root{--bg-main:#fcfaf8;--bg-hero:#efe9e0;--text-dark:#261f1b;--text-muted:#584d46;--accent:#c89b72;--accent-text:#84542b;--nav-bg:rgba(252,250,248,0.88)}
 html.dark-theme{color-scheme:dark}
 html.dark-theme,body.dark-theme,html.dark-theme body{--bg-main:#161210;--bg-hero:#1d1815;--text-dark:#f8f4ef;--text-muted:#c2b6ac;--accent:#d8b08d;--accent-text:#e3be9c;--nav-bg:rgba(22,18,16,0.9)}
@@ -26,8 +25,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=19">
-    <script src="script.js?v=19" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -150,7 +149,7 @@ html.preloader-skipped #preloader{display:none!important}
                         <div class="beta-segmented" role="group" aria-label="Hero CTA layout">
                             <button type="button" class="beta-seg-btn" data-beta-cta data-val="current" aria-pressed="false">Current (2 Btns + Strip)</button>
                             <button type="button" class="beta-seg-btn active" data-beta-cta data-val="classic-13" aria-pressed="true">#13 Classic (3 Btns + Sub)</button>
-                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="hybrid" aria-pressed="false">Hybrid (Exp + CV PDF)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="hybrid" aria-pressed="false">Hybrid (Exp + CV request)</button>
                         </div>
                     </div>
                 </div>
@@ -222,7 +221,7 @@ html.preloader-skipped #preloader{display:none!important}
                         <div class="project-content">
                             <span class="project-tagline">Hardware & Embedded · Oct 2020 – May 2021</span>
                             <h3>Air Analyser: Precision IAQ</h3>
-                            <p>End-to-end indoor air quality monitoring station featuring custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and 100% Assembler firmware on an NXP MC9S08AW32 microcontroller.</p>
+                            <p>Prototype of an indoor air quality monitoring station with custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and Assembler firmware on an NXP MC9S08AW32 microcontroller.</p>
                             <div class="project-footer">
                                 <span class="project-chip">Assembler · EAGLE · I2C/SPI</span>
                                 <a href="air-analyzer.html" class="project-link">View Case Study <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
@@ -233,9 +232,9 @@ html.preloader-skipped #preloader{display:none!important}
                     <div>
                         <p style="font-size: 0.9rem; margin-bottom: 12px; color: var(--text-muted);">All 6 authentic extracted visuals (click any thumbnail to inspect in the full-resolution lightbox):</p>
                         <div class="project-gallery" style="margin: 0;">
-                    <button type="button" class="gallery-trigger" aria-label="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs">
-                        <img src="images/air-analyzer-real-front.webp" alt="Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
-                        <span class="gallery-caption-bar">Finished Unit · Live TFT & Status LEDs</span>
+                    <button type="button" class="gallery-trigger" aria-label="Air Analyser prototype powered on showing live 2.8-inch TFT boot screen and status LEDs">
+                        <img src="images/air-analyzer-real-front.webp" alt="Air Analyser prototype powered on showing live 2.8-inch TFT boot screen and status LEDs" class="gallery-img" width="642" height="560" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Prototype · Live TFT & Status LEDs</span>
                     </button>
                     <button type="button" class="gallery-trigger" aria-label="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls">
                         <img src="images/air-analyzer-real-angle.webp" alt="Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls" class="gallery-img" width="620" height="640" loading="lazy" decoding="async">
@@ -256,6 +255,18 @@ html.preloader-skipped #preloader{display:none!important}
                     <button type="button" class="gallery-trigger" aria-label="System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals">
                         <img src="images/air-analyzer-real-block-diagram.webp" alt="System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals" class="gallery-img gallery-img-cad" width="1135" height="893" loading="lazy" decoding="async">
                         <span class="gallery-caption-bar">System Power & Signal Block Diagram</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Program structure drawn as a flow chart: start, indicator LEDs, button routine, sensor reading, TFT routine, other">
+                        <img src="images/air-analyzer-real-program-flow.webp" alt="Program structure drawn as a flow chart: start, indicator LEDs, button routine, sensor reading, TFT routine, other" class="gallery-img gallery-img-cad" width="605" height="1503" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Program Flow (planned structure)</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Assembler excerpt with the SPI interrupt routine and the send routines for TFT commands and data">
+                        <img src="images/air-analyzer-real-spi-code.webp" alt="Assembler excerpt with the SPI interrupt routine and the send routines for TFT commands and data" class="gallery-img gallery-img-cad" width="1438" height="924" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Assembler: SPI Routines for the TFT</span>
+                    </button>
+                    <button type="button" class="gallery-trigger" aria-label="Hand-drawn enclosure sketch with dimensions in inches and millimetres">
+                        <img src="images/air-analyzer-real-enclosure-sketch.webp" alt="Hand-drawn enclosure sketch with dimensions in inches and millimetres" class="gallery-img gallery-img-cad" width="1540" height="1408" loading="lazy" decoding="async">
+                        <span class="gallery-caption-bar">Hand Sketch of the Enclosure</span>
                     </button>
                         </div>
                     </div>
@@ -297,7 +308,7 @@ html.preloader-skipped #preloader{display:none!important}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Cookieless Analytics (#5)</div>
                         <div id="tel-gc" class="beta-telemetry-val">Checking...</div>
-                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyser PDF clicks with zero cookies.</div>
+                        <div class="beta-telemetry-note">Counts page views and events with zero cookies.</div>
                     </div>
                 </div>
 
@@ -341,7 +352,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Available for projects and collaborations in Merano, South Tyrol and beyond.</p>
-            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV</p>
+            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone number on request</p>
             <p>Designed & Engineered for Performance.</p>
             <p>Built by Daniel Karasani &copy; 2026. All rights reserved.</p>
             <div class="footer-legal-row">

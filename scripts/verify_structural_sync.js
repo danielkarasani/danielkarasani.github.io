@@ -4,12 +4,18 @@ const path = require('path');
 // Base workspace path
 const WORKSPACE_DIR = path.resolve(__dirname, '..');
 
-// List of 12 HTML files grouped by language
+// Core HTML files grouped by language (article pages from blog-posts.json are appended below)
 const HTML_FILES = {
   en: ['index.html', 'about.html', 'blog.html', 'air-analyzer.html', 'privacy.html'],
   de: ['index-de.html', 'about-de.html', 'blog-de.html', 'air-analyzer-de.html', 'privacy-de.html'],
   it: ['index-it.html', 'about-it.html', 'blog-it.html', 'air-analyzer-it.html', 'privacy-it.html']
 };
+
+for (const post of JSON.parse(fs.readFileSync(path.join(WORKSPACE_DIR, 'blog-posts.json'), 'utf8'))) {
+  HTML_FILES.en.push(`${post.slug}.html`);
+  HTML_FILES.de.push(`${post.slug}-de.html`);
+  HTML_FILES.it.push(`${post.slug}-it.html`);
+}
 
 // Localized expectations
 const EXPECTED_ARIA_LABELS = {
