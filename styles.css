@@ -2111,6 +2111,23 @@ body.dark-theme .header-with-logo:hover .premium-title {
     text-underline-offset: 3px;
 }
 
+.cert-on-request {
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.cert-on-request::first-letter {
+    text-transform: uppercase;
+}
+
+.cert-on-request:hover,
+.cert-on-request:focus-visible {
+    color: var(--accent-text);
+    border-color: var(--accent-text);
+}
+
 /* --- SKILLS MATRIX (SYMMETRIC 3x2 GRID) --- */
 .skills-grid {
     display: grid;

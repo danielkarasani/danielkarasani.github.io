@@ -422,7 +422,7 @@ const DATA = {
             certs: [
                 { icon: 'globe', title: 'English C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Aug 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
                 { icon: 'globe', title: 'IELTS Academic: Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '', url: '' },
-                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano - South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'View Certificate (PDF)' },
+                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano - South Tyrol', date: 'Sep 2023', id: '', url: '', onRequest: true },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Jun 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italiano C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Driving Licence (Class B)', issuer: 'Ministry of Infrastructure and Transport (IT)', date: 'Oct 2020', id: '', url: '' },
@@ -993,7 +993,7 @@ const DATA = {
             certs: [
                 { icon: 'globe', title: 'Englisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'Aug. 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
                 { icon: 'globe', title: 'IELTS Academic: Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '', url: '' },
-                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen - Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Zertifikat ansehen (PDF)' },
+                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen - Land Südtirol', date: 'Sept. 2023', id: '', url: '', onRequest: true },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Juni 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italienisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'März 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Führerschein (Klasse B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Okt. 2020', id: '', url: '' },
@@ -1564,7 +1564,7 @@ const DATA = {
             certs: [
                 { icon: 'globe', title: 'Certificazione Inglese C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Ago 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
                 { icon: 'globe', title: 'IELTS Academic: Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '', url: '' },
-                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano - Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Visualizza Certificato (PDF)' },
+                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano - Alto Adige', date: 'Sett 2023', id: '', url: '', onRequest: true },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Giu 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Certificazione Italiano C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Patente di Guida (Categoria B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Ott 2020', id: '', url: '' },
@@ -1870,8 +1870,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=22">
-    <script src="script.js?v=22" defer></script>
+    <link rel="stylesheet" href="styles.css?v=23">
+    <script src="script.js?v=23" defer></script>
 
     <script>
         (function(){
@@ -2303,11 +2303,15 @@ ${pad}</aside>` : '';
     const frigo = d.experience.traineeships.frigotherm;
     const frigoRefHtml = renderEmployerReference(frigo.reference, '                        ');
 
+    // Placeholder: `onRequest: true` shows a grey "available on request" label. To link a document
+    // again, set `url: 'https://...'` (and optionally `linkLabel`) on the certificate; the link then replaces the label.
     const certsHtml = d.education.certs.map(c => {
         const idLine = c.id ? `<span class="cert-id">${d.education.idPrefix} ${c.id}</span>` : '';
         const verify = c.url
             ? `<a href="${c.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">${c.linkLabel || d.education.verifyLabel} ${ICONS.ext}</a>`
-            : '';
+            : c.onRequest
+                ? `<a href="#contact" class="on-request cert-on-request">${d.hero.cvAvail}</a>`
+                : '';
         return `                <article class="cert-card">
                     <div class="cert-card-head">
                         <span class="cert-icon">${ICONS[c.icon]}</span>
@@ -2854,8 +2858,8 @@ function buildBetaPage() {
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=22">
-    <script src="script.js?v=22" defer></script>
+    <link rel="stylesheet" href="styles.css?v=23">
+    <script src="script.js?v=23" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -3147,7 +3151,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=22">
+    <link rel="stylesheet" href="/styles.css?v=23">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
