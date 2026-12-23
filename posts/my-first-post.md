@@ -2,13 +2,13 @@
 
 *Published on 15 May 2026 · Engineering & Research*
 
-Unplanned equipment downtime remains one of the largest cost drivers in modern food manufacturing—where stringent hygiene regulations, diverse multilingual workforces, and continuous line interdependencies amplify every minute of stoppage. Building on my Bachelor thesis research into an anonymised European food-manufacturing environment, this note outlines the methodological framework, system architecture, and financial hurdles behind practical Augmented Reality (AR) deployment.
+Unplanned equipment downtime remains one of the largest cost drivers in modern food manufacturing, where stringent hygiene regulations, diverse multilingual workforces, and continuous line interdependencies amplify every minute of stoppage. Building on my Bachelor thesis research into an anonymised European food-manufacturing environment, this note outlines the methodological framework, system architecture, and financial hurdles behind practical Augmented Reality (AR) deployment.
 
 ![AR-Supported Industrial Maintenance Framework](images/ar-maintenance-framework.svg)
 
 > "A technological innovation is only as valuable as the operational friction it eliminates."
 
-## 1. Mixed-Methods Diagnosis & The CMMS–SCADA Data Gap
+## 1. Mixed-Methods Diagnosis & The CMMS-SCADA Data Gap
 
 Evaluating whether AR genuinely creates industrial value requires moving past technology-first hype (*Palmarini et al., 2018; Santi et al., 2021*). A **mixed-methods methodology** combining quantitative CMMS order-duration screening with qualitative shop-floor technician feedback uncovered two structural realities:
 - **CMMS Hours ≠ True Line Stoppage:** Logged maintenance order durations frequently reflect manual reporting variance or interventions executed during scheduled stops rather than net equipment outage. Accurate root-cause economics require synchronising CMMS records with automated **SCADA / PLC downtime telemetry**.
@@ -16,10 +16,10 @@ Evaluating whether AR genuinely creates industrial value requires moving past te
 
 Shifting from a *technology-driven* rollout to a **use-case-driven strategy** isolates two high-leverage archetypes:
 
-1. **Use Case 1 — Targeted Procedural & Remote Guidance:** Reserved strictly for complex, multi-step mechanical overhauls, precision timing adjustments, and specialist troubleshooting on high-impact packaging and processing assets where cognitive load and scarce expertise prolong recovery (*Alves et al., 2021; Mourtzis et al., 2020*).
-2. **Use Case 2 — AR Condition Monitoring (CM) & "Hidden Failures":** Overlaying live IIoT telemetry (vibration, temperature, pressure, current draw) onto physical assets via existing **QR equipment markers**—especially targeting utility "monitoring blind spots" (external cooling units, compressed air, HVAC) where faults otherwise surface only as lagging downstream symptoms.
+1. **Use Case 1: Targeted Procedural & Remote Guidance:** Reserved strictly for complex, multi-step mechanical overhauls, precision timing adjustments, and specialist troubleshooting on high-impact packaging and processing assets where cognitive load and scarce expertise prolong recovery (*Alves et al., 2021; Mourtzis et al., 2020*).
+2. **Use Case 2: AR Condition Monitoring (CM) & "Hidden Failures":** Overlaying live IIoT telemetry (vibration, temperature, pressure, current draw) onto physical assets via existing **QR equipment markers**, especially targeting utility "monitoring blind spots" (external cooling units, compressed air, HVAC) where faults otherwise surface only as lagging downstream symptoms.
 
-## 2. Ten-Step Closed-Loop AR–CMMS Workflow
+## 2. Ten-Step Closed-Loop AR-CMMS Workflow
 
 For industrial viability, AR cannot operate as an isolated viewer; it must act as the spatial frontend to an integrated CMMS + IIoT backbone (*Wang et al., 2024*):
 
@@ -36,7 +36,7 @@ For industrial viability, AR cannot operate as an isolated viewer; it must act a
 
 ## 3. Investment Appraisal Methodology: Why Simple ROI Misleads
 
-Financial justification is where industrial AR pilots most frequently stumble. A rigorous business case must benchmark naive **Simple ROI / Simple Payback** against **Time Value of Money (TVM)** discipline (**NPV, IRR, and Discounted Payback**) over a conservative **5-year hardware lifecycle** (reflecting HMD battery degradation and rapid device obsolescence) at a representative **10% corporate hurdle/discount rate** across **15%–30% critical downtime-reduction sensitivity scenarios**:
+Financial justification is where industrial AR pilots most frequently stumble. A rigorous business case must benchmark naive **Simple ROI / Simple Payback** against **Time Value of Money (TVM)** discipline (**NPV, IRR, and Discounted Payback**) over a conservative **5-year hardware lifecycle** (reflecting HMD battery degradation and rapid device obsolescence) at a representative **10% corporate hurdle/discount rate** across **15%-30% critical downtime-reduction sensitivity scenarios**:
 
 - **The 25% Trap:** Moderate failure-cost reductions (around 25%) can display a positive undiscounted ROI and ~4.4-year simple payback, yet still generate a **negative Net Present Value (NPV)** and an **IRR below the 10% hurdle rate**.
 - **The 30% Viability Threshold:** Achieving positive NPV and clearing the ~5-year technology lifecycle typically demands at least **~30% sustained reduction** in critical unplanned failure costs on continuously operated bottleneck lines.

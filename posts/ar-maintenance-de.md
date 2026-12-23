@@ -2,7 +2,7 @@
 
 *Veröffentlicht am 15. Mai 2026 · Engineering & Research*
 
-Ungeplante Anlagenstillstände zählen zu den größten Kostentreibern in der Lebensmittelindustrie – verschärft durch strenge Hygienevorschriften, mehrsprachige Instandhaltungsteams und eng verkettete Produktionslinien. Basierend auf der Methodik meiner Bachelorarbeit in einer anonymisierten europäischen Produktionsumgebung fasst dieser Beitrag das Bewertungsmodell, die Systemarchitektur sowie die finanzielle Realität hinter industrieller Augmented Reality (AR) zusammen.
+Ungeplante Anlagenstillstände zählen zu den größten Kostentreibern in der Lebensmittelindustrie, verschärft durch strenge Hygienevorschriften, mehrsprachige Instandhaltungsteams und eng verkettete Produktionslinien. Basierend auf der Methodik meiner Bachelorarbeit in einer anonymisierten europäischen Produktionsumgebung fasst dieser Beitrag das Bewertungsmodell, die Systemarchitektur sowie die finanzielle Realität hinter industrieller Augmented Reality (AR) zusammen.
 
 ![AR-gestütztes Instandhaltungs-Framework](images/ar-maintenance-framework.svg)
 
@@ -16,10 +16,10 @@ Ob AR tatsächlich messbaren Nutzen stiftet, lässt sich nicht technologiegetrie
 
 Der Strategiewechsel von einem *technologiegetriebenen* Rollout hin zu einem **anwendungsfallbasierten (Use-Case-driven) Konzept** fokussiert zwei wirkungsvolle Schwerpunkte:
 
-1. **Use Case 1 — Gezielte Expertenführung & Remote Support:** Beschränkt auf komplexe, mehrstufige mechanische Eingriffe, präzise Antriebs-/Justagearbeiten und Störungsdiagnosen an kritischen Verpackungs- und Prozessanlagen, bei denen hohe kognitive Last oder Expertenengpässe auftreten (*Alves et al., 2021; Mourtzis et al., 2020*).
-2. **Use Case 2 — AR-gestütztes Condition Monitoring (CM) & „Hidden Failures“:** Echtzeit-Einblendung von IIoT-Zustandsdaten (Vibration, Temperatur, Druck, Stromaufnahme) über bestehende **QR-Code-Etiketten** – insbesondere für oft übersehene Versorgungsaggregate (z. B. Druckluft, Kälteerzeuger, HVAC), deren Defekte sonst erst über verzögerte Folgesymptome auffallen.
+1. **Use Case 1: Gezielte Expertenführung & Remote Support:** Beschränkt auf komplexe, mehrstufige mechanische Eingriffe, präzise Antriebs-/Justagearbeiten und Störungsdiagnosen an kritischen Verpackungs- und Prozessanlagen, bei denen hohe kognitive Last oder Expertenengpässe auftreten (*Alves et al., 2021; Mourtzis et al., 2020*).
+2. **Use Case 2: AR-gestütztes Condition Monitoring (CM) & „Hidden Failures“:** Echtzeit-Einblendung von IIoT-Zustandsdaten (Vibration, Temperatur, Druck, Stromaufnahme) über bestehende **QR-Code-Etiketten**, insbesondere für oft übersehene Versorgungsaggregate (z. B. Druckluft, Kälteerzeuger, HVAC), deren Defekte sonst erst über verzögerte Folgesymptome auffallen.
 
-## 2. Zehn-Stufen-Workflow im geschlossenen AR–CMMS-Kreislauf
+## 2. Zehn-Stufen-Workflow im geschlossenen AR-CMMS-Kreislauf
 
 Im industriellen Alltag entfaltet AR seinen Mehrwert erst als visuelle Schnittstelle zu CMMS und IIoT (*Wang et al., 2024*):
 
@@ -51,4 +51,4 @@ Für eine belastbare Investitionsentscheidung reicht eine undiskontierte Betrach
 | **Chancen (Opportunities)** | Konvergenz mit IIoT, Digitalen Zwillingen und KI-gestützter Predictive Maintenance; sinkende Hardwarekosten |
 | **Risiken (Threats)** | Hohe (~30 %) Break-even-Schwelle, schnelle Hardware-Obsoleszenz, OT/IT-Cybersicherheit sowie Akzeptanzhürden im Betrieb |
 
-Statt einer verfrühten Vollbeschaffung teurer AR-Datenbrillen empfiehlt die Methodik einen **mehrstufigen Rollout im Sinne von Industrie 5.0**: Start auf robusten **Industrie-Tablets und Smartphones** mit bestehenden QR-Codes zur Validierung von Live-CM-Daten an kritischen Engpässen – und gezielter Einsatz von **Optical-/Video-See-Through-HMDs** ausschließlich dort, wo beidhändiges Arbeiten zwingend erforderlich ist.
+Statt einer verfrühten Vollbeschaffung teurer AR-Datenbrillen empfiehlt die Methodik einen **mehrstufigen Rollout im Sinne von Industrie 5.0**: Start auf robusten **Industrie-Tablets und Smartphones** mit bestehenden QR-Codes zur Validierung von Live-CM-Daten an kritischen Engpässen und gezielter Einsatz von **Optical-/Video-See-Through-HMDs** ausschließlich dort, wo beidhändiges Arbeiten zwingend erforderlich ist.

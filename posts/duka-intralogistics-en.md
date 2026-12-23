@@ -29,9 +29,9 @@ Eliminating straddle legs on the counterweight AGVs proved critical: it allows o
 
 Measuring physical aisles directly inside the AutoCAD warehouse layout (**22.6 m**, **45.9 m**, and **23.3 m** runs) at **2.0 m/s (7.2 km/h)** cruise speed combined with **10 s / 8 s video-timed load transfers**:
 - **Smart Cycle Time:** **81.1 s (1.4 min)** average, **86.9 s (1.45 min)** peak.
-- **Non-Optimised Worst Case:** **109.5 s (1.8 min)** — still comfortably faster than the **2.4 min shipping takt**.
+- **Non-Optimised Worst Case:** **109.5 s (1.8 min)**, still comfortably faster than the **2.4 min shipping takt**.
 - **Fleet Sizing Decision:** One AGV satisfies nominal line throughput, whereas **two AGVs** provide operational redundancy plus parallel coverage of Express-exit and empty-pallet magazine cycles.
 
 ## Investment & Payback
 
-Combining vendor equipment budgets (**2 × €60,000** AGVs + **€40,000** automated empty-pallet magazine) with dismantling effort (**360 technician hours × €47.15/h = €16,974**) totals **€176,974** core CAPEX. Against annual operational savings of **€80,000/year** (reallocating **2 FTE** across two shifts from repetitive transport to higher-value tasks), the hybrid solution delivers a **1.5–3 year payback** and an estimated **~36% 3-year ROI** with a staged **4-phase switchover** timed around factory holiday windows.
+Combining vendor equipment budgets (**2 × €60,000** AGVs + **€40,000** automated empty-pallet magazine) with dismantling effort (**360 technician hours × €47.15/h = €16,974**) totals **€176,974** core CAPEX. Against annual operational savings of **€80,000/year** (reallocating **2 FTE** across two shifts from repetitive transport to higher-value tasks), the hybrid solution delivers a **1.5-3 year payback** and an estimated **~36% 3-year ROI** with a staged **4-phase switchover** timed around factory holiday windows.

@@ -54,8 +54,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=21">
-    <script src="script.js?v=21" defer></script>
+    <link rel="stylesheet" href="styles.css?v=22">
+    <script src="script.js?v=22" defer></script>
 
     <script>
         (function(){
@@ -125,7 +125,7 @@ html.preloader-skipped #preloader{display:none!important}
     <main id="main-content">
     <section class="hero case-study-hero">
         <div class="container reveal active">
-            <span class="tagline">Matura-Projekt der TFO Meran · Okt. 2020 – Mai 2021</span>
+            <span class="tagline">Matura-Projekt der TFO Meran · Okt. 2020 - Mai 2021</span>
             <h1>Air Analyzer: Präzise Raumluftüberwachung</h1>
             <p class="quote">„Jetzt wird’s angezeigt!“</p>
         </div>
@@ -155,7 +155,7 @@ html.preloader-skipped #preloader{display:none!important}
             </div>
         </div>
 
-        <p class="case-study-intro">Die Idee zum Air Analyzer entstand während der COVID-19-Lockdowns – einer Zeit, die eindrücklich verdeutlichte, wie stark die Raumluftqualität Gesundheit und Konzentration beeinflusst. Zu oft bleiben gesundheitsschädliche Gewohnheiten bestehen, weil schlechte Luft unsichtbar bleibt. Ziel war eine eigenständige Messstation, die zentrale Luftparameter erfasst und verständlich anzeigt, damit das Unsichtbare greifbar und veränderbar wird.</p>
+        <p class="case-study-intro">Die Idee zum Air Analyzer entstand während der COVID-19-Lockdowns, einer Zeit, die eindrücklich verdeutlichte, wie stark die Raumluftqualität Gesundheit und Konzentration beeinflusst. Zu oft bleiben gesundheitsschädliche Gewohnheiten bestehen, weil schlechte Luft unsichtbar bleibt. Ziel war eine eigenständige Messstation, die zentrale Luftparameter erfasst und verständlich anzeigt, damit das Unsichtbare greifbar und veränderbar wird.</p>
 
         <h2>Systemarchitektur & Hardware-Design</h2>
         <p>Für optimale Bauteilplatzierung, Luftzirkulation und Modularität wurde die Hardware auf zwei individuell in EAGLE geroutete Leiterplatten aufgeteilt und über ein Flachbandkabel verbunden:</p>
@@ -221,7 +221,7 @@ html.preloader-skipped #preloader{display:none!important}
             <li><strong>Modularer Aufbau:</strong> Eigene Module für Hardware-Initialisierung, Kontrollleuchten, Tasten, Summer und TFT-Grafik.</li>
             <li><strong>Schnittstellen:</strong> Die Platinen stellen I2C, UART und SPI an einem einzigen 8-Bit-Mikrocontroller bereit; das Display wird über SPI angesteuert.</li>
             <li><strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Gesamtsystem mit allen Sensoren lief nur mit einem Arduino und dessen fertigen Bibliotheken. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig: Wegen der Corona-Beschränkungen gab es weniger Laborstunden, sodass die Leiterplatten nur eingeschränkt getestet werden konnten und einige Fehler offenblieben.</li>
-            <li><strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert – eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.</li>
+            <li><strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert: Eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.</li>
         </ul>
 
         <h2>Wirtschaftlichkeit & Projektmanagement</h2>

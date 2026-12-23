@@ -2,13 +2,13 @@
 
 *Veröffentlicht am 4. Juni 2024 · Engineering & Research*
 
-Eine durchdachte Fabrikplanung verbindet langfristige Standortökonomie mit zentimetergenauer Intralogistik und ergonomischer Arbeitsplatzgestaltung. Im Rahmen eines zweiköpfigen Industrieprojekts an der Freien Universität Bozen (`unibz`) entwarfen wir ein vollständiges Greenfield-Produktionskonzept für das Produkt **IKEA-ALVE** – von der europäischen Standortbewertung über Lean-Austaktung bis zur **3D-Layoutoptimierung in `visTABLE`**.
+Eine durchdachte Fabrikplanung verbindet langfristige Standortökonomie mit zentimetergenauer Intralogistik und ergonomischer Arbeitsplatzgestaltung. Im Rahmen eines zweiköpfigen Industrieprojekts an der Freien Universität Bozen (`unibz`) entwarfen wir ein vollständiges Greenfield-Produktionskonzept für das Produkt **IKEA-ALVE**: von der europäischen Standortbewertung über Lean-Austaktung bis zur **3D-Layoutoptimierung in `visTABLE`**.
 
 ![3D-Fabriklayout für IKEA-ALVE in visTABLE](images/ikea-vistable-layout-1.webp)
 
 ## 1. Europäische Standortwahl & 30-Jahres-Break-Even
 
-Der Vergleich von vier europäischen Zielstandorten – **Spanien, Portugal, Slowakei und Polen** – über Investitionskosten, rund 10 % geringere Fixkosten in Spanien, Transportaufwand, Lohnniveau sowie Steuer- und Fördereffekte über einen 30-Jahres-Horizont ergab klare Mengenkorridore:
+Der Vergleich von vier europäischen Zielstandorten (**Spanien, Portugal, Slowakei und Polen**) über Investitionskosten, rund 10 % geringere Fixkosten in Spanien, Transportaufwand, Lohnniveau sowie Steuer- und Fördereffekte über einen 30-Jahres-Horizont ergab klare Mengenkorridore:
 - **Slowakei:** Günstigster Standort bei Kleinserien (**≤ 900 Einheiten**).
 - **Portugal:** Optimaler Mittelbereich zwischen **100 und 3.800 Einheiten** (je nach Fixkostensensitivität).
 - **Spanien:** Überlegener Gesamtstandort ab **> 3.900 Einheiten** dank niedrigster variabler Kosten, geringer Transport- und Steuerlasten sowie höchster Subventionen.

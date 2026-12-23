@@ -83,7 +83,7 @@
     <rect width="260" height="150" rx="16" fill="rgba(38,32,28,0.88)" stroke="rgba(216,176,141,0.28)" stroke-width="1.5"/>
     <text x="22" y="42" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.2" fill="#c89b72">BUSINESS CASE OUTCOME</text>
     <text x="22" y="88" font-family="Outfit, Inter, system-ui, sans-serif" font-size="34" font-weight="800" fill="#f8f4ef">~36% ROI</text>
-    <text x="22" y="116" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#c2b6ac">3-year ROI · 1.5–3 yr payback</text>
+    <text x="22" y="116" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#c2b6ac">3-year ROI · 1.5-3 yr payback</text>
     <text x="22" y="136" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#9d9086">Low disruption · Minimal vs Maximal tier</text>
   </g>
 </svg>

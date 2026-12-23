@@ -8,7 +8,7 @@ Progettare un sito produttivo industriale richiede di integrare strategia locali
 
 ## 1. Selezione del Sito Europeo & Break-Even a 30 Anni
 
-Confrontando quattro sedi europee candidate — **Spagna, Portogallo, Slovacchia e Polonia** — su investimenti iniziali, ~10% di minori costi fissi strutturali, trasporti, lavoro, fiscalità e incentivi su un orizzonte trentennale, l'analisi di break-even ha definito tre fasce di convenienza:
+Confrontando quattro sedi europee candidate (**Spagna, Portogallo, Slovacchia e Polonia**) su investimenti iniziali, ~10% di minori costi fissi strutturali, trasporti, lavoro, fiscalità e incentivi su un orizzonte trentennale, l'analisi di break-even ha definito tre fasce di convenienza:
 - **Slovacchia:** Più conveniente a bassissimi volumi (**≤ 900 unità**).
 - **Portogallo:** Fascia intermedia ottimale tra **100 e 3.800 unità** (secondo la sensibilità ai costi fissi).
 - **Spagna:** Scelta migliore oltre **3.900 unità**, unendo minori costi variabili/distributivi/fiscali, ~10% di costi fissi in meno e maggiori sussidi pubblici.

@@ -29,7 +29,7 @@ L'adozione di AGV a contrappeso privi di razze anteriori consente il prelievo tr
 
 Misurando le tratte reali nel layout AutoCAD (**22,6 m**, **45,9 m** e **23,3 m**) a **2,0 m/s (7,2 km/h)** con tempi di carico/scarico cronometrati via video (**10 s / 8 s**):
 - **Tempo Ciclo Ottimizzato:** **81,1 s (1,4 min)** di media e **86,9 s (1,45 min)** di picco.
-- **Caso Peggiore Non Ottimizzato:** **109,5 s (1,8 min)** — ampiamente sotto al **takt di 2,4 min**.
+- **Caso Peggiore Non Ottimizzato:** **109,5 s (1,8 min)**, ampiamente sotto al **takt di 2,4 min**.
 - **Dimensionamento Flotta:** Un singolo AGV coprirebbe la cadenza nominale; **due AGV** garantiscono continuità operativa, ridondanza e servizio parallelo su uscita Express e magazzino pallet.
 
 ## Investimento & Rientro Economico

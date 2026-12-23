@@ -70,7 +70,7 @@ const PPS_SLIDES = [
 ];
 
 // ============================================================================
-// TRILINGUAL CONTENT MODEL (EN / DE / IT — FORMAL SIE IN DE, FORMAL LEI IN IT)
+// TRILINGUAL CONTENT MODEL (EN / DE / IT: FORMAL SIE IN DE, FORMAL LEI IN IT)
 // ============================================================================
 const DATA = {
     en: {
@@ -106,7 +106,7 @@ const DATA = {
                 file: 'index.html',
                 canonical: `${SITE_URL}/`,
                 title: 'Daniel Karasani | Industrial & Mechanical Engineering Portfolio',
-                description: 'Portfolio of Daniel Karasani — Industrial & Mechanical Engineering Student (Automation) at unibz specialising in Process Optimisation, Digital Transformation, EAM Systems, and Data Analysis.'
+                description: 'Portfolio of Daniel Karasani, Industrial & Mechanical Engineering Student (Automation) at unibz specialising in Process Optimisation, Digital Transformation, EAM Systems, and Data Analysis.'
             },
             about: {
                 file: 'about.html',
@@ -141,7 +141,7 @@ const DATA = {
             rotatorInitial: 'Automating industrial systems.',
             pillars: ['Process Optimisation', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
             quote: '“Progress begins in the mind and reveals itself in performance.”',
-            intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
+            intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code, and I never lose sight of measurable business reality.',
             ctaExp: 'View Experience',
             ctaContact: 'Get in Touch',
             cvLabel: 'CV (PDF)',
@@ -159,7 +159,7 @@ const DATA = {
             heading: 'Who I Am',
             p1: 'I’ve always been fascinated by how things work, but I’m even more obsessed with how to make them work better. As an aspiring engineer, I view the world through a lens of analytical curiosity, grounded in pragmatic execution.',
             p2: 'To me, innovation isn’t about ignoring the past; it’s about building upon it. I strive to understand the history of a system so I can focus my energy on solutions that solve actual problems and create real value through innovation.',
-            statement: '“I believe the best engineering doesn’t just push technology forward — it pushes the business forward.”',
+            statement: '“I believe the best engineering doesn’t just push technology forward. It pushes the business forward.”',
             focusHeading: 'Professional Focus Areas',
             focusPillars: [
                 { icon: 'cog', title: 'Industrial Engineering' },
@@ -189,7 +189,7 @@ const DATA = {
             items: [
                 {
                     slides: AIR_SLIDES,
-                    tagline: 'Hardware & Embedded · Oct 2020 – May 2021',
+                    tagline: 'Hardware & Embedded · Oct 2020 - May 2021',
                     title: 'Air Analyser: Precision IAQ',
                     desc: 'Prototype of an indoor air quality monitoring station with custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and Assembler firmware on an NXP MC9S08AW32 microcontroller.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
@@ -231,7 +231,7 @@ const DATA = {
                     bgImg: 'images/duka-intralogistics-architecture.svg',
                     tagline: 'Industry Challenge duka AG · Jan 2024',
                     title: 'Shipping Warehouse AGV Automation',
-                    desc: 'Hybrid counterweight AGV (without straddle legs) & roller-conveyor concept for a 25 pallets/h facility — AutoCAD time-motion validated (81.1 s avg cycle vs 2.4 min takt; ~36% 3-year ROI).',
+                    desc: 'Hybrid counterweight AGV (without straddle legs) & roller-conveyor concept for a 25 pallets/h facility, validated with AutoCAD time-motion studies (81.1 s avg cycle vs 2.4 min takt; ~36% 3-year ROI).',
                     chip: 'AGV · AutoCAD · Intralogistics',
                     linkHref: 'duka-intralogistics.html',
                     linkLabel: 'View Case Study',
@@ -255,12 +255,12 @@ const DATA = {
             trademarkLink: 'Trademark notice',
             lead: 'Four years of industrial engineering at Dr. Schär (1 yr internship + 3 yrs cooperative dual study) paired with family-business digital administration and hands-on electrical & HVAC traineeships.',
             schaer: {
-                totalDates: 'Jul 2021 – Jul 2025 · 4 yrs (1 yr Internship + 3 yrs Dual Study)',
+                totalDates: 'Jul 2021 - Jul 2025 · 4 yrs (1 yr Internship + 3 yrs Dual Study)',
                 roles: [
                     {
                         title: 'Global Production Engineer',
                         badges: ['Dual Study', 'On-site'],
-                        meta: 'Jun 2023 – Jul 2025 (2 yrs 2 mos) · Postal (Burgstall), South Tyrol, Italy',
+                        meta: 'Jun 2023 - Jul 2025 (2 yrs 2 mos) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Played a key role in the cross-plant implementation of enterprise maintenance software (EAM) through independent consolidation and governance of master data.',
                             'Moved data from the previous Microsoft Dynamics NAV system into IFS Ultimo, exporting, preparing, and importing it with large Excel files and SQL.',
@@ -280,7 +280,7 @@ const DATA = {
                     {
                         title: 'Global Technical Project Manager',
                         badges: ['Dual Study', 'On-site'],
-                        meta: 'Jan 2023 – Jun 2023 (6 mos) · Postal (Burgstall), South Tyrol, Italy',
+                        meta: 'Jan 2023 - Jun 2023 (6 mos) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Managed and coordinated technical engineering projects across international food manufacturing sites.'
                         ],
@@ -289,7 +289,7 @@ const DATA = {
                     {
                         title: 'Corporate Technical Project Manager',
                         badges: ['Dual Study', 'On-site'],
-                        meta: 'Jul 2022 – Dec 2022 (6 mos) · Postal (Burgstall), South Tyrol, Italy',
+                        meta: 'Jul 2022 - Dec 2022 (6 mos) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Collaborated on high-priority, cross-group investment projects across all plants and authored technical specifications (general requirements & system specs).',
                             'Supervised the technical and organisational cross-plant rollout of maintenance & servicing software (EAM).',
@@ -310,7 +310,7 @@ const DATA = {
                     {
                         title: 'Corporate Technical Project Intern',
                         badges: ['Internship', 'Hybrid'],
-                        meta: 'Jul 2021 – Jun 2022 (1 yr) · Postal (Burgstall), South Tyrol, Italy',
+                        meta: 'Jul 2021 - Jun 2022 (1 yr) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Participated in implementing and consolidating master data for cross-site maintenance software, with a dedicated focus on spare parts management.',
                             'Optimised corporate standard documents by integrating structured form-control elements.',
@@ -321,7 +321,7 @@ const DATA = {
                 ],
                 reference: {
                     badge: 'Verified Employer Reference · Arbeitszeugnis',
-                    period: 'Dual-Study Employment: Jul 2022 – Jul 2025',
+                    period: 'Dual-Study Employment: Jul 2022 - Jul 2025',
                     quote: '“He worked consistently with great independence, structure, and diligence, achieving consistently excellent results. Through his proactive commitment, he contributed significantly to the successful advancement of our technical processes. He always fulfilled all assigned tasks to our fullest satisfaction; his conduct toward supervisors and colleagues was exemplary at all times.”',
                     originalNote: 'Translated excerpt from the official German Arbeitszeugnis (top evaluation tier: “stets zu unserer vollsten Zufriedenheit” · “jederzeit vorbildlich”).',
                     source: 'Dr. Schär AG · Burgstall (IT), June 2025',
@@ -329,7 +329,7 @@ const DATA = {
                 }
             },
             idal: {
-                datePrefix: 'Feb 2022 – Present',
+                datePrefix: 'Feb 2022 - Present',
                 durationFallback: '4 yrs 10 mos',
                 company: 'IDAL BAU of Karasani Fatos',
                 role: 'Office Assistant in Administration',
@@ -347,12 +347,12 @@ const DATA = {
                 skills: ['Microsoft Office 365', 'Digital Workflows', 'Cost Calculations', 'Client Communication']
             },
             traineeships: {
-                dates: 'Jul 2019 – Aug 2020',
+                dates: 'Jul 2019 - Aug 2020',
                 heading: 'Technical Traineeships',
                 zoeschg: {
                     title: 'Electrical Technician Traineeship | Zoeschg GmbH (Electric Innovation)',
                     badges: ['Internship', 'On-site'],
-                    meta: 'Jul 2020 – Aug 2020 (2 mos) · Merano, South Tyrol, Italy',
+                    meta: 'Jul 2020 - Aug 2020 (2 mos) · Merano, South Tyrol, Italy',
                     bullets: [
                         'Performed maintenance and servicing of electrical installations and systems.',
                         'Installed smart lighting systems across residential and commercial environments.',
@@ -362,17 +362,17 @@ const DATA = {
                     skills: ['Electrical Installation', 'Electrical Maintenance', 'Smart Lighting', 'EV Charging Stations'],
                     reference: {
                         badge: 'Verified Internship Confirmation · Praktikumsbestätigung',
-                        period: 'Internship: 1 Jul – 31 Aug 2020',
+                        period: 'Internship: 1 Jul - 31 Aug 2020',
                         quote: '“Mr Karasani proved to be very courteous, collegial, punctual, and highly conscientious, and we wish him all the best for his future professional career.”',
                         originalNote: 'Translated excerpt from the official German internship confirmation (“sehr zuvorkommend, kollegial, pünktlich und sehr gewissenhaft”).',
-                        source: 'Zoeschg GmbH – Srl · Merano (BZ), April 2021',
+                        source: 'Zoeschg GmbH - Srl · Merano (BZ), April 2021',
                         availability: 'Full internship confirmation available upon request.'
                     }
                 },
                 frigotherm: {
                     title: 'Refrigeration Technician Traineeship | Frigotherm Ferrari GmbH/Srl',
                     badges: ['Internship', 'Full-time', 'On-site'],
-                    meta: 'Jul 2019 – Aug 2019 (2 mos) · Lana, South Tyrol, Italy',
+                    meta: 'Jul 2019 - Aug 2019 (2 mos) · Lana, South Tyrol, Italy',
                     bullets: [
                         'Worked full-time primarily in the assembly and installation of commercial refrigeration systems.',
                         'Performed routine maintenance, servicing, and first-line troubleshooting tasks.',
@@ -382,7 +382,7 @@ const DATA = {
                     skills: ['Refrigeration Assembly', 'Mechanics', 'Electrical Installation', 'HVAC & Thermodynamics'],
                     reference: {
                         badge: 'Verified Employment Confirmation · Arbeitsbestätigung',
-                        period: 'Full-time Employment: 1 Jul – 31 Aug 2019',
+                        period: 'Full-time Employment: 1 Jul - 31 Aug 2019',
                         quote: '“He consistently performed his work to the fullest satisfaction of his supervisors and was a very strong support to us throughout the summer months.”',
                         originalNote: 'Translated excerpt from the official German employment confirmation (“immer zur vollsten Zufriedenheit der Vorgesetzten” · primary area: refrigeration system assembly).',
                         source: 'Frigotherm Ferrari Srl / GmbH · Lana (BZ), May 2020',
@@ -397,9 +397,9 @@ const DATA = {
                 name: 'Free University of Bolzano (unibz)',
                 faculty: 'Faculty of Engineering',
                 facultyUrl: 'https://www.unibz.it/en/faculties/engineering/',
-                dates: 'Sep 2021 – Expected Mar 2027 · Dual-Study Track (Dr. Schär)',
+                dates: 'Sep 2021 - Expected Mar 2027 · Dual-Study Track (Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Class L-09)</strong> in Industrial and Mechanical Engineering.',
-                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus — paired with 4 years of industry experience at <strong>Dr. Schär</strong> (1 yr internship 2021–2022 + 3 yrs dual-study employment 2022–2025). Expected graduation: <strong>March 2027 (Spring 2027)</strong>, followed by planned Master’s studies in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien</strong>.',
+                detail: 'Trilingual dual study programme (<em>Cooperative &amp; Work-Integrated Higher Education</em>) with a major in <strong>Industrial Automation</strong> and Industry 4.0 focus, combined with 4 years of industry experience at <strong>Dr. Schär</strong> (1 yr internship 2021-2022 + 3 yrs dual-study employment 2022-2025). Expected graduation: <strong>March 2027 (Spring 2027)</strong>, followed by planned Master’s studies in <strong>Industrial Engineering &amp; Management (Wirtschaftsingenieurwesen)</strong> at <strong>TU Wien</strong>.',
                 courseworkTitle: 'Core Study Plan & Methods',
                 coursework: ['Automation Components', 'Process Engineering', 'Quality Management & FMEA', 'Production Planning & Control', 'Lean Manufacturing', 'Plant & Production Management', 'Production Logistics', 'Mechanical Design & Materials', 'Business Admin & Marketing'],
                 linkFaculty: 'Faculty of Engineering',
@@ -408,7 +408,7 @@ const DATA = {
             tfo: {
                 name: 'TFO “Oskar von Miller” Merano',
                 faculty: 'Technological High School · Merano',
-                dates: '2016 – 2021',
+                dates: '2016 - 2021',
                 degree: '<strong>Upper Secondary Technical High School Diploma (Matura)</strong>',
                 detail: 'Electronics &amp; Electrical Engineering with specialisation in <strong>Electronics, Robotics &amp; Industrial Informatics</strong>.',
                 courseworkTitle: 'Core Technical Subjects',
@@ -421,14 +421,14 @@ const DATA = {
             issuedPrefix: 'Issued',
             certs: [
                 { icon: 'globe', title: 'English C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Aug 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '', url: '' },
-                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'View Certificate (PDF)' },
+                { icon: 'globe', title: 'IELTS Academic: Band 6.5', issuer: 'IELTS Official', date: 'May 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Bilingualism Certificate C1 (German / Italian)', issuer: 'Autonomous Province of Bolzano - South Tyrol', date: 'Sep 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'View Certificate (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Jun 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italiano C1 Certification', issuer: 'Free University of Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Driving Licence (Class B)', issuer: 'Ministry of Infrastructure and Transport (IT)', date: 'Oct 2020', id: '', url: '' },
-                { icon: 'shield', title: 'Specific Health & Safety Training (ATECO C, F, H, J)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Jan 2019', id: '', url: '' },
-                { icon: 'monitor', title: 'ECDL — European Computer Driving Licence', issuer: 'AICA (Italian Computer Society)', date: 'Dec 2018', id: '2304856', url: '' },
-                { icon: 'shield', title: 'Occupational Health & Safety (General Basic — 4h)', issuer: 'Autonomous Province of Bolzano – South Tyrol', date: 'Dec 2017', id: '', url: '' }
+                { icon: 'shield', title: 'Specific Health & Safety Training (ATECO C, F, H, J)', issuer: 'Autonomous Province of Bolzano - South Tyrol', date: 'Jan 2019', id: '', url: '' },
+                { icon: 'monitor', title: 'ECDL: European Computer Driving Licence', issuer: 'AICA (Italian Computer Society)', date: 'Dec 2018', id: '2304856', url: '' },
+                { icon: 'shield', title: 'Occupational Health & Safety (General Basic, 4h)', issuer: 'Autonomous Province of Bolzano - South Tyrol', date: 'Dec 2017', id: '', url: '' }
             ]
         },
         skills: {
@@ -500,7 +500,7 @@ const DATA = {
             sections: [
                 {
                     title: '1. Data Controller / Site Owner',
-                    body: '<p>Daniel Karasani, Merano (BZ), South Tyrol, Italy — Email: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
+                    body: '<p>Daniel Karasani, Merano (BZ), South Tyrol, Italy. Email: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
                 },
                 {
                     title: '2. Static Hosting &amp; Server Logs (GitHub Pages)',
@@ -523,8 +523,8 @@ const DATA = {
                     body: '<p>Your interface preferences (light/dark theme, preferred language, and visual-effects mode) remain strictly on your device inside <code>localStorage</code> and <code>sessionStorage</code>, alongside a local Service Worker offline asset cache.</p>'
                 },
                 {
-                    title: '7. Your Rights Under GDPR (Art. 15–21)',
-                    body: '<p>Under Articles 15–21 of the GDPR, you have the right to request access to, rectification or erasure of, or restriction of processing regarding personal data you may have submitted by contacting <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, as well as the right to lodge a complaint with the competent Italian supervisory authority (<em>Garante per la protezione dei dati personali</em>).</p>'
+                    title: '7. Your Rights Under GDPR (Art. 15-21)',
+                    body: '<p>Under Articles 15-21 of the GDPR, you have the right to request access to, rectification or erasure of, or restriction of processing regarding personal data you may have submitted by contacting <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, as well as the right to lodge a complaint with the competent Italian supervisory authority (<em>Garante per la protezione dei dati personali</em>).</p>'
                 },
                 {
                     title: '8. Trademarks &amp; Logos',
@@ -539,11 +539,11 @@ const DATA = {
             blocks: [
                 {
                     title: 'My Engineering Philosophy',
-                    body: 'I thrive at the crossroads of electronics, digitalisation, and economics. While I love the deep technical challenges of routing custom PCBs, programming PLCs, and writing embedded code, my ultimate goal is systemic efficiency. I approach every project — from a single sensor module to an enterprise-wide EAM rollout — with the same question: <em>How does this create measurable value for the business?</em>'
+                    body: 'I thrive at the crossroads of electronics, digitalisation, and economics. While I love the deep technical challenges of routing custom PCBs, programming PLCs, and writing embedded code, my ultimate goal is systemic efficiency. I approach every project, from a single sensor module to an enterprise-wide EAM rollout, with the same question: <em>How does this create measurable value for the business?</em>'
                 },
                 {
-                    title: 'Four Years in Industry (2021–2025)',
-                    body: 'Over four years at Dr. Schär — beginning with a one-year technical project internship (2021–2022) followed by three years as a dual-study employee (2022–2025) — I balanced the trilingual engineering curriculum at unibz with technical project management and global production engineering. That combination forced me to connect classroom theory directly to international manufacturing lines — consolidating cross-plant master data, authoring technical specifications, building PowerBI dashboards, and rolling out maintenance software across sites.'
+                    title: 'Four Years in Industry (2021-2025)',
+                    body: 'Over four years at Dr. Schär, beginning with a one-year technical project internship (2021-2022) followed by three years as a dual-study employee (2022-2025), I balanced the trilingual engineering curriculum at unibz with technical project management and global production engineering. That combination forced me to connect classroom theory directly to international manufacturing lines: consolidating cross-plant master data, authoring technical specifications, building PowerBI dashboards, and rolling out maintenance software across sites.'
                 },
                 {
                     title: 'Research, Facts & Public Policy',
@@ -558,7 +558,7 @@ const DATA = {
             ctaTimeline: 'View Full Experience'
         },
         airPage: {
-            tagline: 'TFO Merano Matura Project · Oct 2020 – May 2021',
+            tagline: 'TFO Merano Matura Project · Oct 2020 - May 2021',
             h1: 'Air Analyser: Precision Indoor Air Quality Monitoring',
             quote: '“Jetzt wird’s angezeigt!” (Now it’s displayed!)',
             specs: [
@@ -568,7 +568,7 @@ const DATA = {
                 { label: 'Prototype BOM', value: '€258.27' },
                 { label: 'R&D Effort', value: '192 Hours' }
             ],
-            intro: 'The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. The goal was a standalone station that measures key air parameters and displays them clearly, so that the invisible becomes tangible and actionable.',
+            intro: 'The genesis of the Air Analyser was driven by the COVID-19 lockdowns, a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. The goal was a standalone station that measures key air parameters and displays them clearly, so that the invisible becomes tangible and actionable.',
             s1Title: 'System Architecture & Hardware Design',
             s1Text: 'To optimise component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:',
             s1List: [
@@ -603,7 +603,7 @@ const DATA = {
                 '<strong>Modular Architecture:</strong> Separate modules for hardware initialisation, indicator LEDs, button handling, buzzer, and TFT graphics.',
                 '<strong>Interfaces:</strong> The boards provide I2C, UART, and SPI on a single 8-bit MCU; the display is driven over SPI.',
                 '<strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. The complete system, sensors included, ran only with an Arduino and its ready-made libraries. Reading the sensors in Assembler was not finished by the end of the school year: COVID-19 restrictions cut laboratory hours, which limited testing of the PCBs and left some faults unresolved.',
-                '<strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.'
+                '<strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line. An excessive baud rate clipped the 5V signal to 3V, which was fixed by reconfiguring the internal clock prescaler.'
             ],
             s5Title: 'Commercial Viability & Project Management',
             s5Text: 'Executed under formal engineering project management using Gantt schedules, milestones, and defined Work Packages (WPs):',
@@ -632,8 +632,8 @@ const DATA = {
                 { val: 'default', label: 'Default' },
                 { val: 'newest', label: 'Newest First' },
                 { val: 'oldest', label: 'Oldest First' },
-                { val: 'az', label: 'Alphabetical (A–Z)' },
-                { val: 'za', label: 'Alphabetical (Z–A)' }
+                { val: 'az', label: 'Alphabetical (A-Z)' },
+                { val: 'za', label: 'Alphabetical (Z-A)' }
             ],
             listHeading: 'All Articles',
             readCta: 'Read Article',
@@ -676,8 +676,8 @@ const DATA = {
             index: {
                 file: 'index-de.html',
                 canonical: `${SITE_URL}/index-de.html`,
-                title: 'Daniel Karasani | Portfolio – Industrie- und Maschineningenieurwesen',
-                description: 'Portfolio von Daniel Karasani — Student des Industrie- und Maschineningenieurwesens (Automation) an der unibz mit Fokus auf Prozessoptimierung, digitale Transformation, EAM-Systeme und Datenanalyse.'
+                title: 'Daniel Karasani | Portfolio: Industrie- und Maschineningenieurwesen',
+                description: 'Portfolio von Daniel Karasani, Student des Industrie- und Maschineningenieurwesens (Automation) an der unibz mit Fokus auf Prozessoptimierung, digitale Transformation, EAM-Systeme und Datenanalyse.'
             },
             about: {
                 file: 'about-de.html',
@@ -712,7 +712,7 @@ const DATA = {
             rotatorInitial: 'Industrielle Systeme automatisieren.',
             pillars: ['Prozessoptimierung', 'Digitale Transformation', 'Datenanalyse', 'Technik & Wirtschaft verbinden'],
             quote: '„Fortschritt beginnt im Kopf und zeigt sich in der Leistung.“',
-            intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code – und verliere dabei nie die unternehmerische Realität aus den Augen.',
+            intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code und verliere dabei nie die unternehmerische Realität aus den Augen.',
             ctaExp: 'Erfahrung ansehen',
             ctaContact: 'Kontakt aufnehmen',
             cvLabel: 'Lebenslauf (PDF)',
@@ -728,9 +728,9 @@ const DATA = {
         ],
         about: {
             heading: 'Wer ich bin',
-            p1: 'Mich hat schon immer fasziniert, wie Dinge funktionieren – doch noch mehr treibt mich die Frage an, wie man sie besser machen kann. Als angehender Ingenieur betrachte ich die Welt mit analytischer Neugier und verankere meine Ideen in pragmatischer Umsetzung.',
+            p1: 'Mich hat schon immer fasziniert, wie Dinge funktionieren. Doch noch mehr treibt mich die Frage an, wie man sie besser machen kann. Als angehender Ingenieur betrachte ich die Welt mit analytischer Neugier und verankere meine Ideen in pragmatischer Umsetzung.',
             p2: 'Für mich bedeutet Innovation nicht, die Vergangenheit zu ignorieren, sondern auf ihr aufzubauen. Ich bemühe mich, die Geschichte eines Systems zu verstehen, um meine Energie gezielt auf Lösungen zu richten, die reale Probleme lösen und echten Mehrwert schaffen.',
-            statement: '„Ich glaube, dass exzellentes Engineering nicht nur die Technologie vorantreibt – sondern das gesamte Unternehmen.“',
+            statement: '„Ich glaube, dass exzellentes Engineering nicht nur die Technologie vorantreibt, sondern das gesamte Unternehmen.“',
             focusHeading: 'Fachliche Schwerpunkte',
             focusPillars: [
                 { icon: 'cog', title: 'Industrieingenieurwesen' },
@@ -760,7 +760,7 @@ const DATA = {
             items: [
                 {
                     slides: AIR_SLIDES,
-                    tagline: 'Hardware & Embedded · Okt. 2020 – Mai 2021',
+                    tagline: 'Hardware & Embedded · Okt. 2020 - Mai 2021',
                     title: 'Air Analyzer: Präzise Raumluft',
                     desc: 'Von Grund auf entwickelter Prototyp einer Raumluftqualitäts-Messstation mit zwei eigenen EAGLE-PCBs, MCERTS-Feinstaub- & Gassensoren sowie Assembler-Firmware für den NXP MC9S08AW32.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
@@ -802,7 +802,7 @@ const DATA = {
                     bgImg: 'images/duka-intralogistics-architecture.svg',
                     tagline: 'Industry Challenge duka AG · Jan. 2024',
                     title: 'FTS-Intralogistik im Warenausgang',
-                    desc: 'Hybrides Konzept mit 2 Gegengewichts-FTS ohne Radarme und erweiterten Rollenbahnen für 25 Paletten/h – per AutoCAD-Wegzeitstudie validiert (81,1 s vs. 2,4 Min. Takt; ~36 % 3-Jahres-ROI).',
+                    desc: 'Hybrides Konzept mit 2 Gegengewichts-FTS ohne Radarme und erweiterten Rollenbahnen für 25 Paletten/h, per AutoCAD-Wegzeitstudie validiert (81,1 s vs. 2,4 Min. Takt; ~36 % 3-Jahres-ROI).',
                     chip: 'FTS/AGV · AutoCAD · Intralogistik',
                     linkHref: 'duka-intralogistics-de.html',
                     linkLabel: 'Fallstudie ansehen',
@@ -826,12 +826,12 @@ const DATA = {
             trademarkLink: 'Markenhinweis',
             lead: 'Vier Jahre Industriepraxis bei Dr. Schär (1 Jahr Praktikum + 3 Jahre berufsbegleitendes duales Studium), kombiniert mit digitaler kaufmännischer Verwaltung im Familienbetrieb und technischen Fachpraktika.',
             schaer: {
-                totalDates: 'Juli 2021 – Juli 2025 · 4 Jahre (1 J. Praktikum + 3 J. Duales Studium)',
+                totalDates: 'Juli 2021 - Juli 2025 · 4 Jahre (1 J. Praktikum + 3 J. Duales Studium)',
                 roles: [
                     {
                         title: 'Global Production Engineer',
                         badges: ['Duales Studium', 'Vor Ort'],
-                        meta: 'Juni 2023 – Juli 2025 (2 Jahre 2 Monate) · Burgstall, Südtirol, Italien',
+                        meta: 'Juni 2023 - Juli 2025 (2 Jahre 2 Monate) · Burgstall, Südtirol, Italien',
                         bullets: [
                             'Maßgebliche Mitwirkung an der werksübergreifenden Implementierung der Instandhaltungssoftware (EAM) durch eigenständige Konsolidierung der Stammdaten.',
                             'Übernahme der Daten aus dem bisherigen System Microsoft Dynamics NAV in IFS Ultimo: Export, Aufbereitung und Import mit umfangreichen Excel-Dateien und SQL.',
@@ -851,7 +851,7 @@ const DATA = {
                     {
                         title: 'Global Technical Project Manager',
                         badges: ['Duales Studium', 'Vor Ort'],
-                        meta: 'Jan. 2023 – Juni 2023 (6 Monate) · Burgstall, Südtirol, Italien',
+                        meta: 'Jan. 2023 - Juni 2023 (6 Monate) · Burgstall, Südtirol, Italien',
                         bullets: [
                             'Verantwortlich für technische Projekte im internationalen Umfeld der Lebensmittelindustrie.'
                         ],
@@ -860,7 +860,7 @@ const DATA = {
                     {
                         title: 'Corporate Technical Project Manager',
                         badges: ['Duales Studium', 'Vor Ort'],
-                        meta: 'Juli 2022 – Dez. 2022 (6 Monate) · Burgstall, Südtirol, Italien',
+                        meta: 'Juli 2022 - Dez. 2022 (6 Monate) · Burgstall, Südtirol, Italien',
                         bullets: [
                             'Mitarbeit bei hochprioritären, gruppenübergreifenden Investitionsprojekten für alle Werke sowie Erstellung des Pflichtenhefts Technik für technische Anlagen.',
                             'Technische und organisatorische Betreuung der werksübergreifenden Einführung der Wartungs- und Instandhaltungssoftware.',
@@ -881,7 +881,7 @@ const DATA = {
                     {
                         title: 'Corporate Technical Project Intern',
                         badges: ['Praktikum', 'Hybrid'],
-                        meta: 'Juli 2021 – Juni 2022 (1 Jahr) · Burgstall, Südtirol, Italien',
+                        meta: 'Juli 2021 - Juni 2022 (1 Jahr) · Burgstall, Südtirol, Italien',
                         bullets: [
                             'Mitarbeit bei der Implementierung und Datenkonsolidierung einer standortübergreifenden Instandhaltungssoftware mit Schwerpunkt Ersatzteilwesen.',
                             'Optimierung verschiedener Standard-Dokumente durch Integration von Formular-Steuerelementen.',
@@ -892,7 +892,7 @@ const DATA = {
                 ],
                 reference: {
                     badge: 'Offizielles Arbeitszeugnis · Verifizierte Referenz',
-                    period: 'Berufsbegleitendes Studium: Juli 2022 – Juli 2025',
+                    period: 'Berufsbegleitendes Studium: Juli 2022 - Juli 2025',
                     quote: '„Er arbeitete stets sehr selbstständig, strukturiert sowie sorgfältig und erzielte durchweg exzellente Ergebnisse. Mit seinem proaktiven Engagement trug er maßgeblich zur erfolgreichen Weiterentwicklung unserer technischen Prozesse bei. Er hat die ihm übertragenen Aufgaben stets zu unserer vollsten Zufriedenheit erledigt. Sein Verhalten gegenüber Vorgesetzten und Kollegen war jederzeit vorbildlich.“',
                     originalNote: 'Originalauszug aus dem qualifizierten Arbeitszeugnis („Als Referenz stehen wir jederzeit gerne zur Verfügung“).',
                     source: 'Dr. Schär AG · Burgstall (IT), Juni 2025',
@@ -900,7 +900,7 @@ const DATA = {
                 }
             },
             idal: {
-                datePrefix: 'Feb. 2022 – Heute',
+                datePrefix: 'Feb. 2022 - Heute',
                 durationFallback: '4 Jahre 10 Monate',
                 company: 'IDAL BAU des Karasani Fatos',
                 role: 'Administrative Büroassistenz in der Verwaltung',
@@ -918,12 +918,12 @@ const DATA = {
                 skills: ['Microsoft Office 365', 'Digitale Büroabläufe', 'Preiskalkulation', 'Kundenkommunikation']
             },
             traineeships: {
-                dates: 'Juli 2019 – Aug. 2020',
+                dates: 'Juli 2019 - Aug. 2020',
                 heading: 'Technische Praktika',
                 zoeschg: {
                     title: 'Elektrotechniker (Praktikum) | Zoeschg GmbH (Electric Innovation)',
                     badges: ['Praktikum', 'Vor Ort'],
-                    meta: 'Juli 2020 – Aug. 2020 (2 Monate) · Meran, Südtirol, Italien',
+                    meta: 'Juli 2020 - Aug. 2020 (2 Monate) · Meran, Südtirol, Italien',
                     bullets: [
                         'Wartung und Instandhaltung von Elektroanlagen im Wohn- und Gewerbebereich.',
                         'Installation von intelligenten Beleuchtungssystemen.',
@@ -933,17 +933,17 @@ const DATA = {
                     skills: ['Elektroinstallation', 'Wartung Elektroanlagen', 'Intelligente Beleuchtung', 'E-Ladestationen'],
                     reference: {
                         badge: 'Offizielle Praktikumsbestätigung · Verifizierte Referenz',
-                        period: 'Praktikum: 01.07.2020 – 31.08.2020',
+                        period: 'Praktikum: 01.07.2020 - 31.08.2020',
                         quote: '„Herr Karasani erwies sich als sehr zuvorkommend, kollegial, pünktlich und sehr gewissenhaft und wir wünschen ihm für seine weitere berufliche Laufbahn alles Gute.“',
                         originalNote: 'Originalauszug aus der offiziellen Praktikumsbestätigung (Tätigkeitsbereich: Wartung der Elektroanlagen, Installation intelligenter Beleuchtungssysteme & elektrischer Ladestationen).',
-                        source: 'Zoeschg GmbH – Srl · Meran (BZ), April 2021',
+                        source: 'Zoeschg GmbH - Srl · Meran (BZ), April 2021',
                         availability: 'Vollständige Praktikumsbestätigung auf Anfrage gerne verfügbar.'
                     }
                 },
                 frigotherm: {
                     title: 'Kältetechniker (Praktikum) | Frigotherm Ferrari GmbH/Srl',
                     badges: ['Praktikum', 'Vollzeit', 'Vor Ort'],
-                    meta: 'Juli 2019 – Aug. 2019 (2 Monate) · Lana, Südtirol, Italien',
+                    meta: 'Juli 2019 - Aug. 2019 (2 Monate) · Lana, Südtirol, Italien',
                     bullets: [
                         'Ganztägige Mitarbeit vorwiegend im Bereich Montage und Installation von Kühlanlagen.',
                         'Durchführung grundlegender Wartungs-, Service- und Fehlerbehebungsaufgaben.',
@@ -953,7 +953,7 @@ const DATA = {
                     skills: ['Kühlanlagenmontage', 'Mechanik', 'Elektroinstallation', 'Kälte- & Klimatechnik'],
                     reference: {
                         badge: 'Offizielle Arbeitsbestätigung · Verifizierte Referenz',
-                        period: 'Vollzeitanstellung: 01.07.2019 – 31.08.2019',
+                        period: 'Vollzeitanstellung: 01.07.2019 - 31.08.2019',
                         quote: '„Er hat seine Arbeit immer zur vollsten Zufriedenheit der Vorgesetzten ausgeführt und war uns über die Sommermonate eine sehr gute Unterstützung.“',
                         originalNote: 'Originalauszug aus der offiziellen Arbeitsbestätigung (Haupttätigkeitsbereich: Montage von Kühlanlagen; ganztägige Anstellung).',
                         source: 'Frigotherm Ferrari Srl / GmbH · Lana (BZ), Mai 2020',
@@ -968,9 +968,9 @@ const DATA = {
                 name: 'Freie Universität Bozen (unibz)',
                 faculty: 'Fakultät für Ingenieurwesen',
                 facultyUrl: 'https://www.unibz.it/de/faculties/engineering/',
-                dates: 'Sept. 2021 – vorauss. März 2027 · Duales Studium (Dr. Schär)',
+                dates: 'Sept. 2021 - vorauss. März 2027 · Duales Studium (Dr. Schär)',
                 degree: '<strong>Bachelor of Science (B.Sc., Klasse L-09)</strong> in Industrie- und Maschineningenieurwesen.',
-                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0 — verbunden mit 4 Jahren Industriepraxis bei <strong>Dr. Schär</strong> (1 Jahr Praktikum 2021–2022 + 3 Jahre berufsbegleitende Anstellung 2022–2025). Voraussichtlicher Abschluss: <strong>März 2027 (Frühjahr 2027)</strong>, gefolgt vom geplanten Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong>.',
+                detail: 'Dreisprachiges duales Studium (<em>Cooperative &amp; Work-Integrated Higher Education</em>) mit Studienzweig <strong>Industrielle Automatisierung</strong> und Fokus auf Industrie 4.0, verbunden mit 4 Jahren Industriepraxis bei <strong>Dr. Schär</strong> (1 Jahr Praktikum 2021-2022 + 3 Jahre berufsbegleitende Anstellung 2022-2025). Voraussichtlicher Abschluss: <strong>März 2027 (Frühjahr 2027)</strong>, gefolgt vom geplanten Masterstudium in <strong>Wirtschaftsingenieurwesen</strong> an der <strong>TU Wien</strong>.',
                 courseworkTitle: 'Studieninhalte & Methoden',
                 coursework: ['Automatisierungskomponenten', 'Verfahrenstechnik', 'Qualitätsmanagement & FMEA', 'Produktionsplanung & -steuerung', 'Lean Manufacturing', 'Produktions- & Anlagenmanagement', 'Produktionslogistik', 'Konstruktion & Werkstoffe', 'BWL & Marketing'],
                 linkFaculty: 'Fakultät für Ingenieurwesen',
@@ -979,7 +979,7 @@ const DATA = {
             tfo: {
                 name: 'TFO „Oskar von Miller“ Meran',
                 faculty: 'Technologische Fachoberschule · Meran',
-                dates: '2016 – 2021',
+                dates: '2016 - 2021',
                 degree: '<strong>Abitur / Staatliche Abschlussprüfung (Matura)</strong>',
                 detail: 'Fachrichtung Elektrotechnik und Elektronik mit Schwerpunkt <strong>Elektronik</strong> und Vertiefung <strong>Robotik / Industrieinformatik</strong>.',
                 courseworkTitle: 'Technische Hauptfächer',
@@ -992,14 +992,14 @@ const DATA = {
             issuedPrefix: 'Ausgestellt',
             certs: [
                 { icon: 'globe', title: 'Englisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'Aug. 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '', url: '' },
-                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Zertifikat ansehen (PDF)' },
+                { icon: 'globe', title: 'IELTS Academic: Band 6.5', issuer: 'IELTS Official', date: 'Mai 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Zweisprachigkeitsnachweis C1 (Deutsch / Italienisch)', issuer: 'Autonome Provinz Bozen - Land Südtirol', date: 'Sept. 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Zertifikat ansehen (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Juni 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Italienisch C1 Zertifizierung', issuer: 'Freie Universität Bozen (unibz)', date: 'März 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Führerschein (Klasse B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Okt. 2020', id: '', url: '' },
-                { icon: 'shield', title: 'Spezifische Arbeitsschutzschulung (ATECO C, F, H, J)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Jan. 2019', id: '', url: '' },
-                { icon: 'monitor', title: 'ECDL — Europäischer Computerführerschein', issuer: 'AICA', date: 'Dez. 2018', id: '2304856', url: '' },
-                { icon: 'shield', title: 'Arbeitsschutz — Grundausbildung (4 Stunden)', issuer: 'Autonome Provinz Bozen – Land Südtirol', date: 'Dez. 2017', id: '', url: '' }
+                { icon: 'shield', title: 'Spezifische Arbeitsschutzschulung (ATECO C, F, H, J)', issuer: 'Autonome Provinz Bozen - Land Südtirol', date: 'Jan. 2019', id: '', url: '' },
+                { icon: 'monitor', title: 'ECDL: Europäischer Computerführerschein', issuer: 'AICA', date: 'Dez. 2018', id: '2304856', url: '' },
+                { icon: 'shield', title: 'Arbeitsschutz: Grundausbildung (4 Stunden)', issuer: 'Autonome Provinz Bozen - Land Südtirol', date: 'Dez. 2017', id: '', url: '' }
             ]
         },
         skills: {
@@ -1042,7 +1042,7 @@ const DATA = {
         },
         cta: {
             heading: 'Lassen Sie uns gemeinsam Großes aufbauen.',
-            text: 'Ob Sie ein konkretes Projekt planen, eine Initiative zur digitalen Transformation umsetzen oder sich über die Zukunft der industriellen Automatisierung austauschen möchten – ich freue mich auf Ihre Kontaktaufnahme. Ansässig in Südtirol, international vernetzt.'
+            text: 'Ob Sie ein konkretes Projekt planen, eine Initiative zur digitalen Transformation umsetzen oder sich über die Zukunft der industriellen Automatisierung austauschen möchten: Ich freue mich auf Ihre Kontaktaufnahme. Ansässig in Südtirol, international vernetzt.'
         },
         contact: {
             heading: 'Kontakt aufnehmen',
@@ -1071,7 +1071,7 @@ const DATA = {
             sections: [
                 {
                     title: '1. Verantwortlicher',
-                    body: '<p>Daniel Karasani, Meran (BZ), Südtirol, Italien — Kontakt per E-Mail: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
+                    body: '<p>Daniel Karasani, Meran (BZ), Südtirol, Italien. Kontakt per E-Mail: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
                 },
                 {
                     title: '2. Statisches Hosting & Server-Protokolle (GitHub Pages)',
@@ -1094,8 +1094,8 @@ const DATA = {
                     body: '<p>Ihre Anzeigeeinstellungen (Hell-/Dunkelmodus, bevorzugte Sprache und Effektmodus) werden ausschließlich lokal im <code>localStorage</code> und <code>sessionStorage</code> Ihres Browsers gespeichert, ergänzt um einen Offline-Ressourcen-Cache des Service Workers.</p>'
                 },
                 {
-                    title: '7. Ihre Betroffenenrechte (Art. 15–21 DSGVO)',
-                    body: '<p>Gemäß Art. 15–21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung sowie Einschränkung der Verarbeitung Ihrer ggf. übermittelten personenbezogenen Daten per E-Mail an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a> sowie das Recht auf Beschwerde bei der zuständigen italienischen Datenschutzbehörde (<em>Garante per la protezione dei dati personali</em>).</p>'
+                    title: '7. Ihre Betroffenenrechte (Art. 15-21 DSGVO)',
+                    body: '<p>Gemäß Art. 15-21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung sowie Einschränkung der Verarbeitung Ihrer ggf. übermittelten personenbezogenen Daten per E-Mail an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a> sowie das Recht auf Beschwerde bei der zuständigen italienischen Datenschutzbehörde (<em>Garante per la protezione dei dati personali</em>).</p>'
                 },
                 {
                     title: '8. Marken &amp; Logos',
@@ -1110,11 +1110,11 @@ const DATA = {
             blocks: [
                 {
                     title: 'Meine Ingenieurphilosophie',
-                    body: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Während ich die tiefen technischen Herausforderungen beim Leiterplatten-Routing, der SPS-Programmierung und Embedded-Entwicklung liebe, ist mein oberstes Ziel systemische Effizienz. Jedes Projekt – vom einzelnen Sensormodul bis zur unternehmensweiten EAM-Einführung – beginnt für mich mit derselben Frage: <em>Welchen messbaren Mehrwert schafft dies für das Unternehmen?</em>'
+                    body: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Während ich die tiefen technischen Herausforderungen beim Leiterplatten-Routing, der SPS-Programmierung und Embedded-Entwicklung liebe, ist mein oberstes Ziel systemische Effizienz. Jedes Projekt, vom einzelnen Sensormodul bis zur unternehmensweiten EAM-Einführung, beginnt für mich mit derselben Frage: <em>Welchen messbaren Mehrwert schafft dies für das Unternehmen?</em>'
                 },
                 {
-                    title: 'Vier Jahre Industriepraxis (2021–2025)',
-                    body: 'Vier Jahre lang verband ich bei Dr. Schär — zunächst ein Jahr im technischen Projektpraktikum (2021–2022) und anschließend drei Jahre als berufsbegleitender Student im dualen Studium (2022–2025) — das dreisprachige Ingenieurstudium an der unibz mit technischem Projektmanagement und Global Production Engineering. Diese Praxisnähe ermöglichte es mir, Automatisierungskonzepte direkt an internationalen Produktionslinien umzusetzen – von der werksübergreifenden Stammdatenkonsolidierung über technische Pflichtenhefte bis hin zu PowerBI-Dashboards und EAM-Rollouts.'
+                    title: 'Vier Jahre Industriepraxis (2021-2025)',
+                    body: 'Vier Jahre lang verband ich bei Dr. Schär (zunächst ein Jahr im technischen Projektpraktikum, 2021-2022, und anschließend drei Jahre als berufsbegleitender Student im dualen Studium, 2022-2025) das dreisprachige Ingenieurstudium an der unibz mit technischem Projektmanagement und Global Production Engineering. Diese Praxisnähe ermöglichte es mir, Automatisierungskonzepte direkt an internationalen Produktionslinien umzusetzen: von der werksübergreifenden Stammdatenkonsolidierung über technische Pflichtenhefte bis hin zu PowerBI-Dashboards und EAM-Rollouts.'
                 },
                 {
                     title: 'Recherche, Fakten & Politik',
@@ -1129,7 +1129,7 @@ const DATA = {
             ctaTimeline: 'Berufserfahrung ansehen'
         },
         airPage: {
-            tagline: 'Matura-Projekt der TFO Meran · Okt. 2020 – Mai 2021',
+            tagline: 'Matura-Projekt der TFO Meran · Okt. 2020 - Mai 2021',
             h1: 'Air Analyzer: Präzise Raumluftüberwachung',
             quote: '„Jetzt wird’s angezeigt!“',
             specs: [
@@ -1139,7 +1139,7 @@ const DATA = {
                 { label: 'Prototyp-BOM', value: '258,27 €' },
                 { label: 'Aufwand', value: '192 Stunden' }
             ],
-            intro: 'Die Idee zum Air Analyzer entstand während der COVID-19-Lockdowns – einer Zeit, die eindrücklich verdeutlichte, wie stark die Raumluftqualität Gesundheit und Konzentration beeinflusst. Zu oft bleiben gesundheitsschädliche Gewohnheiten bestehen, weil schlechte Luft unsichtbar bleibt. Ziel war eine eigenständige Messstation, die zentrale Luftparameter erfasst und verständlich anzeigt, damit das Unsichtbare greifbar und veränderbar wird.',
+            intro: 'Die Idee zum Air Analyzer entstand während der COVID-19-Lockdowns, einer Zeit, die eindrücklich verdeutlichte, wie stark die Raumluftqualität Gesundheit und Konzentration beeinflusst. Zu oft bleiben gesundheitsschädliche Gewohnheiten bestehen, weil schlechte Luft unsichtbar bleibt. Ziel war eine eigenständige Messstation, die zentrale Luftparameter erfasst und verständlich anzeigt, damit das Unsichtbare greifbar und veränderbar wird.',
             s1Title: 'Systemarchitektur & Hardware-Design',
             s1Text: 'Für optimale Bauteilplatzierung, Luftzirkulation und Modularität wurde die Hardware auf zwei individuell in EAGLE geroutete Leiterplatten aufgeteilt und über ein Flachbandkabel verbunden:',
             s1List: [
@@ -1174,7 +1174,7 @@ const DATA = {
                 '<strong>Modularer Aufbau:</strong> Eigene Module für Hardware-Initialisierung, Kontrollleuchten, Tasten, Summer und TFT-Grafik.',
                 '<strong>Schnittstellen:</strong> Die Platinen stellen I2C, UART und SPI an einem einzigen 8-Bit-Mikrocontroller bereit; das Display wird über SPI angesteuert.',
                 '<strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Gesamtsystem mit allen Sensoren lief nur mit einem Arduino und dessen fertigen Bibliotheken. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig: Wegen der Corona-Beschränkungen gab es weniger Laborstunden, sodass die Leiterplatten nur eingeschränkt getestet werden konnten und einige Fehler offenblieben.',
-                '<strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert – eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.'
+                '<strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert: Eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.'
             ],
             s5Title: 'Wirtschaftlichkeit & Projektmanagement',
             s5Text: 'Durchgeführt nach strukturierten Projektmanagement-Methoden mit Gantt-Zeitplänen, Meilensteinen und definierten Arbeitspaketen (WPs):',
@@ -1203,8 +1203,8 @@ const DATA = {
                 { val: 'default', label: 'Standard' },
                 { val: 'newest', label: 'Neueste zuerst' },
                 { val: 'oldest', label: 'Älteste zuerst' },
-                { val: 'az', label: 'Alphabetisch (A–Z)' },
-                { val: 'za', label: 'Alphabetisch (Z–A)' }
+                { val: 'az', label: 'Alphabetisch (A-Z)' },
+                { val: 'za', label: 'Alphabetisch (Z-A)' }
             ],
             listHeading: 'Alle Artikel',
             readCta: 'Artikel lesen',
@@ -1248,12 +1248,12 @@ const DATA = {
                 file: 'index-it.html',
                 canonical: `${SITE_URL}/index-it.html`,
                 title: 'Daniel Karasani | Portfolio di Ingegneria Industriale e Meccanica',
-                description: 'Portfolio di Daniel Karasani — Studente di Ingegneria Industriale e Meccanica (Automazione) presso la unibz, specializzato in Ottimizzazione dei Processi, Trasformazione Digitale, sistemi EAM e Analisi dei Dati.'
+                description: 'Portfolio di Daniel Karasani, Studente di Ingegneria Industriale e Meccanica (Automazione) presso la unibz, specializzato in Ottimizzazione dei Processi, Trasformazione Digitale, sistemi EAM e Analisi dei Dati.'
             },
             about: {
                 file: 'about-it.html',
                 canonical: `${SITE_URL}/about-it.html`,
-                title: 'Chi Sono | Daniel Karasani — Filosofia Ingegneristica e Percorso Duale',
+                title: 'Chi Sono | Daniel Karasani: Filosofia Ingegneristica e Percorso Duale',
                 description: 'Scopra la filosofia ingegneristica di Daniel Karasani, il suo percorso quadriennale in Dr. Schär con unibz (1 anno di tirocinio + 3 anni di studio duale) e la ricerca attuale su Realtà Aumentata e IA nella manutenzione.'
             },
             air: {
@@ -1331,7 +1331,7 @@ const DATA = {
             items: [
                 {
                     slides: AIR_SLIDES,
-                    tagline: 'Hardware & Embedded · Ott 2020 – Mag 2021',
+                    tagline: 'Hardware & Embedded · Ott 2020 - Mag 2021',
                     title: 'Air Analyzer: Qualità dell’Aria',
                     desc: 'Prototipo di stazione di monitoraggio ambientale sviluppato da zero con doppia scheda PCB in EAGLE, sensori industriali MCERTS PM2.5/TVOC e firmware in Assembler per NXP MC9S08AW32.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
@@ -1373,7 +1373,7 @@ const DATA = {
                     bgImg: 'images/duka-intralogistics-architecture.svg',
                     tagline: 'Industry Challenge duka AG · Gen 2024',
                     title: 'Automazione Intralogistica AGV',
-                    desc: 'Concetto ibrido con 2 AGV a contrappeso senza razze e rulliere per spedizioni da 25 pallet/h — validato su AutoCAD (ciclo medio 81,1 s vs takt 2,4 min) con ROI triennale di ~36%.',
+                    desc: 'Concetto ibrido con 2 AGV a contrappeso senza razze e rulliere per spedizioni da 25 pallet/h, validato su AutoCAD (ciclo medio 81,1 s vs takt 2,4 min) con ROI triennale di ~36%.',
                     chip: 'AGV · AutoCAD · Intralogistica',
                     linkHref: 'duka-intralogistics-it.html',
                     linkLabel: 'Caso di Studio',
@@ -1397,12 +1397,12 @@ const DATA = {
             trademarkLink: 'Nota sui marchi',
             lead: 'Quattro anni di esperienza industriale presso Dr. Schär (1 anno di tirocinio + 3 anni di percorso duale), affiancati dalla gestione amministrativa digitale nell’impresa di famiglia e tirocini tecnici sul campo.',
             schaer: {
-                totalDates: 'Lug 2021 – Lug 2025 · 4 anni (1 anno Tirocinio + 3 anni Studio Duale)',
+                totalDates: 'Lug 2021 - Lug 2025 · 4 anni (1 anno Tirocinio + 3 anni Studio Duale)',
                 roles: [
                     {
                         title: 'Global Production Engineer',
                         badges: ['Studio Duale', 'In sede'],
-                        meta: 'Giu 2023 – Lug 2025 (2 anni 2 mesi) · Postal, Alto Adige, Italia',
+                        meta: 'Giu 2023 - Lug 2025 (2 anni 2 mesi) · Postal, Alto Adige, Italia',
                         bullets: [
                             'Collaborazione determinante all’implementazione multi-impianto del software di manutenzione (EAM) mediante consolidamento autonomo dei dati anagrafici.',
                             'Trasferimento dei dati dal precedente sistema Microsoft Dynamics NAV a IFS Ultimo: esportazione, preparazione e importazione con grandi file Excel e SQL.',
@@ -1422,7 +1422,7 @@ const DATA = {
                     {
                         title: 'Global Technical Project Manager',
                         badges: ['Studio Duale', 'In sede'],
-                        meta: 'Gen 2023 – Giu 2023 (6 mesi) · Postal, Alto Adige, Italia',
+                        meta: 'Gen 2023 - Giu 2023 (6 mesi) · Postal, Alto Adige, Italia',
                         bullets: [
                             'Responsabile del coordinamento di progetti tecnici nel settore dell’industria alimentare internazionale.'
                         ],
@@ -1431,7 +1431,7 @@ const DATA = {
                     {
                         title: 'Corporate Technical Project Manager',
                         badges: ['Studio Duale', 'In sede'],
-                        meta: 'Lug 2022 – Dic 2022 (6 mesi) · Postal, Alto Adige, Italia',
+                        meta: 'Lug 2022 - Dic 2022 (6 mesi) · Postal, Alto Adige, Italia',
                         bullets: [
                             'Collaborazione a progetti di investimento ad alta priorità trasversali a tutti gli stabilimenti ed elaborazione di specifiche tecniche per sistemi industriali.',
                             'Supervisione tecnica e organizzativa dell’introduzione multi-impianto del software di manutenzione e assistenza.',
@@ -1452,7 +1452,7 @@ const DATA = {
                     {
                         title: 'Corporate Technical Project Intern',
                         badges: ['Tirocinio', 'Ibrido'],
-                        meta: 'Lug 2021 – Giu 2022 (1 anno) · Postal, Alto Adige, Italia',
+                        meta: 'Lug 2021 - Giu 2022 (1 anno) · Postal, Alto Adige, Italia',
                         bullets: [
                             'Partecipazione all’implementazione e al consolidamento dei dati di un software di manutenzione multi-sito con focus sulla gestione dei ricambi.',
                             'Ottimizzazione di documenti standard aziendali tramite l’integrazione di controlli modulo strutturati.',
@@ -1463,7 +1463,7 @@ const DATA = {
                 ],
                 reference: {
                     badge: 'Referenza Aziendale Ufficiale · Arbeitszeugnis',
-                    period: 'Impiego Studio Duale: Lug 2022 – Lug 2025',
+                    period: 'Impiego Studio Duale: Lug 2022 - Lug 2025',
                     quote: '«Ha lavorato costantemente in modo molto autonomo, strutturato e accurato, ottenendo costantemente risultati eccellenti. Con il suo impegno proattivo ha contribuito in misura determinante allo sviluppo dei nostri processi tecnici. Ha svolto tutti i compiti assegnati sempre con nostra piena e massima soddisfazione; il suo comportamento verso superiori e colleghi è sempre stato esemplare.»',
                     originalNote: 'Estratto tradotto dall’Arbeitszeugnis ufficiale in lingua tedesca (valutazione massima: «stets zu unserer vollsten Zufriedenheit» · «jederzeit vorbildlich»).',
                     source: 'Dr. Schär AG · Postal (BZ), Giugno 2025',
@@ -1471,7 +1471,7 @@ const DATA = {
                 }
             },
             idal: {
-                datePrefix: 'Feb 2022 – Presente',
+                datePrefix: 'Feb 2022 - Presente',
                 durationFallback: '4 anni 10 mesi',
                 company: 'IDAL BAU di Karasani Fatos',
                 role: 'Assistente Amministrativo d’Ufficio',
@@ -1489,12 +1489,12 @@ const DATA = {
                 skills: ['Microsoft Office 365', 'Amministrazione Digitale', 'Preventivi e Calcoli', 'Gestione Clienti']
             },
             traineeships: {
-                dates: 'Lug 2019 – Ago 2020',
+                dates: 'Lug 2019 - Ago 2020',
                 heading: 'Tirocini Tecnici',
                 zoeschg: {
                     title: 'Tirocinio Elettrotecnico | Zoeschg GmbH (Electric Innovation)',
                     badges: ['Tirocinio', 'In sede'],
-                    meta: 'Lug 2020 – Ago 2020 (2 mesi) · Merano, Alto Adige, Italia',
+                    meta: 'Lug 2020 - Ago 2020 (2 mesi) · Merano, Alto Adige, Italia',
                     bullets: [
                         'Manutenzione di impianti elettrici in ambito residenziale e commerciale.',
                         'Installazione di sistemi di illuminazione intelligenti.',
@@ -1504,17 +1504,17 @@ const DATA = {
                     skills: ['Impianti Elettrici', 'Manutenzione Elettrica', 'Illuminazione Intelligente', 'Stazioni di Ricarica Elettriche'],
                     reference: {
                         badge: 'Conferma Ufficiale di Tirocinio · Referenza Verificata',
-                        period: 'Tirocinio: 01/07/2020 – 31/08/2020',
+                        period: 'Tirocinio: 01/07/2020 - 31/08/2020',
                         quote: '«Il Sig. Karasani si è dimostrato molto cortese, collaborativo, puntuale e molto coscienzioso; gli auguriamo tutto il meglio per il suo futuro percorso professionale.»',
                         originalNote: 'Estratto tradotto dalla conferma ufficiale di tirocinio in lingua tedesca («sehr zuvorkommend, kollegial, pünktlich und sehr gewissenhaft»).',
-                        source: 'Zoeschg GmbH – Srl · Merano (BZ), Aprile 2021',
+                        source: 'Zoeschg GmbH - Srl · Merano (BZ), Aprile 2021',
                         availability: 'Attestato ufficiale di tirocinio completo disponibile su richiesta.'
                     }
                 },
                 frigotherm: {
                     title: 'Tirocinio Tecnico Frigorista | Frigotherm Ferrari GmbH/Srl',
                     badges: ['Tirocinio', 'Tempo pieno', 'In sede'],
-                    meta: 'Lug 2019 – Ago 2019 (2 mesi) · Lana, Alto Adige, Italia',
+                    meta: 'Lug 2019 - Ago 2019 (2 mesi) · Lana, Alto Adige, Italia',
                     bullets: [
                         'Impiego a tempo pieno principalmente nel montaggio e nell’installazione di impianti frigoriferi.',
                         'Esecuzione di attività di manutenzione ordinaria, assistenza tecnica e diagnosi guasti.',
@@ -1524,7 +1524,7 @@ const DATA = {
                     skills: ['Montaggio Impianti Frigoriferi', 'Meccanica', 'Installazione Elettrica', 'HVAC e Termodinamica'],
                     reference: {
                         badge: 'Attestato di Servizio Ufficiale · Referenza Verificata',
-                        period: 'Impiego a Tempo Pieno: 01/07/2019 – 31/08/2019',
+                        period: 'Impiego a Tempo Pieno: 01/07/2019 - 31/08/2019',
                         quote: '«Ha svolto il proprio lavoro sempre con la massima soddisfazione dei superiori ed è stato per noi un ottimo supporto durante i mesi estivi.»',
                         originalNote: 'Estratto tradotto dall’attestato di servizio ufficiale in lingua tedesca («immer zur vollsten Zufriedenheit der Vorgesetzten» · ambito principale: montaggio di impianti frigoriferi).',
                         source: 'Frigotherm Ferrari Srl / GmbH · Lana (BZ), Maggio 2020',
@@ -1539,9 +1539,9 @@ const DATA = {
                 name: 'Libera Università di Bolzano (unibz)',
                 faculty: 'Facoltà di Ingegneria',
                 facultyUrl: 'https://www.unibz.it/it/faculties/engineering/',
-                dates: 'Sett 2021 – Previsto Mar 2027 · Percorso Duale (Dr. Schär)',
+                dates: 'Sett 2021 - Previsto Mar 2027 · Percorso Duale (Dr. Schär)',
                 degree: '<strong>Laurea Triennale (B.Sc., Classe L-09)</strong> in Ingegneria Industriale e Meccanica.',
-                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0 — affiancato da 4 anni di esperienza industriale presso <strong>Dr. Schär</strong> (1 anno di tirocinio 2021–2022 + 3 anni di impiego duale 2022–2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.',
+                detail: 'Percorso di studio duale trilingue (<em>formazione universitaria cooperativa e integrata nel lavoro</em>) con indirizzo <strong>Automazione Industriale</strong> e focus su Industria 4.0, affiancato da 4 anni di esperienza industriale presso <strong>Dr. Schär</strong> (1 anno di tirocinio 2021-2022 + 3 anni di impiego duale 2022-2025). Laurea prevista: <strong>marzo 2027 (primavera 2027)</strong>, seguita dal previsto Master in <strong>Wirtschaftsingenieurwesen (Ingegneria Industriale e Gestionale)</strong> presso la <strong>TU Wien</strong>.',
                 courseworkTitle: 'Piano di Studi e Metodologie',
                 coursework: ['Componenti di Automazione', 'Ingegneria di Processo', 'Qualità e FMEA', 'Programmazione e Controllo Produzione', 'Lean Manufacturing', 'Gestione Impianti e Produzione', 'Logistica Produttiva', 'Progettazione Meccanica e Materiali', 'Gestione Aziendale e Marketing'],
                 linkFaculty: 'Facoltà di Ingegneria',
@@ -1550,7 +1550,7 @@ const DATA = {
             tfo: {
                 name: 'Istituto Tecnologico “Oskar von Miller” Merano',
                 faculty: 'TFO Merano · Scuola Superiore Tecnologica',
-                dates: '2016 – 2021',
+                dates: '2016 - 2021',
                 degree: '<strong>Diploma di Maturità Tecnica</strong>',
                 detail: 'Indirizzo Elettronica ed Elettrotecnica con articolazione <strong>Elettronica, Robotica e Informatica Industriale</strong>.',
                 courseworkTitle: 'Materie Tecniche Principali',
@@ -1563,14 +1563,14 @@ const DATA = {
             issuedPrefix: 'Rilasciato',
             certs: [
                 { icon: 'globe', title: 'Certificazione Inglese C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Ago 2025', id: 'QvtSslDJQVm-1PUg1i5puQ', url: 'https://bestr.it/award/show/QvtSslDJQVm-1PUg1i5puQ' },
-                { icon: 'globe', title: 'IELTS Academic — Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '', url: '' },
-                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Visualizza Certificato (PDF)' },
+                { icon: 'globe', title: 'IELTS Academic: Band 6.5', issuer: 'IELTS Official', date: 'Mag 2025', id: '', url: '' },
+                { icon: 'globe', title: 'Attestato di Bilinguismo C1 (Tedesco / Italiano)', issuer: 'Provincia Autonoma di Bolzano - Alto Adige', date: 'Sett 2023', id: '', url: 'https://e.pcloud.link/publink/show?code=XZBYxaZhXBx6epfLN7Bhq89tdT9k4cUN54k', linkLabel: 'Visualizza Certificato (PDF)' },
                 { icon: 'spark', title: 'Career Essentials in Generative AI', issuer: 'Microsoft & LinkedIn', date: 'Giu 2023', id: '', url: 'https://www.linkedin.com/learning/certificates/6bd8c3ec6b130cd04a8d83e5f5e0f8884868be1f4a182c84f0200d91ff7121a0/' },
                 { icon: 'globe', title: 'Certificazione Italiano C1', issuer: 'Libera Università di Bolzano (unibz)', date: 'Mar 2023', id: 'yWsoFiZRSviszT-v4Dv1kA', url: 'https://bestr.it/award/show/yWsoFiZRSviszT-v4Dv1kA' },
                 { icon: 'car', title: 'Patente di Guida (Categoria B)', issuer: 'Ministero delle Infrastrutture e dei Trasporti', date: 'Ott 2020', id: '', url: '' },
-                { icon: 'shield', title: 'Formazione Specifica Sicurezza (ATECO C, F, H, J)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Gen 2019', id: '', url: '' },
-                { icon: 'monitor', title: 'ECDL — Patente Europea del Computer', issuer: 'AICA', date: 'Dic 2018', id: '2304856', url: '' },
-                { icon: 'shield', title: 'Sicurezza sul Lavoro — Formazione Generale (4 ore)', issuer: 'Provincia Autonoma di Bolzano – Alto Adige', date: 'Dic 2017', id: '', url: '' }
+                { icon: 'shield', title: 'Formazione Specifica Sicurezza (ATECO C, F, H, J)', issuer: 'Provincia Autonoma di Bolzano - Alto Adige', date: 'Gen 2019', id: '', url: '' },
+                { icon: 'monitor', title: 'ECDL: Patente Europea del Computer', issuer: 'AICA', date: 'Dic 2018', id: '2304856', url: '' },
+                { icon: 'shield', title: 'Sicurezza sul Lavoro: Formazione Generale (4 ore)', issuer: 'Provincia Autonoma di Bolzano - Alto Adige', date: 'Dic 2017', id: '', url: '' }
             ]
         },
         skills: {
@@ -1642,7 +1642,7 @@ const DATA = {
             sections: [
                 {
                     title: '1. Titolare del Trattamento',
-                    body: '<p>Daniel Karasani, Merano (BZ), Alto Adige, Italia — Contatto email: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
+                    body: '<p>Daniel Karasani, Merano (BZ), Alto Adige, Italia. Contatto email: <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
                 },
                 {
                     title: '2. Hosting Statico e Log del Server (GitHub Pages)',
@@ -1665,8 +1665,8 @@ const DATA = {
                     body: '<p>Le preferenze di interfaccia (tema chiaro/scuro, lingua selezionata e modalità effetti visivi) vengono salvate esclusivamente in locale nel <code>localStorage</code> e <code>sessionStorage</code> del Suo browser, insieme alla cache tecnica offline del Service Worker per velocizzare il caricamento delle pagine.</p>'
                 },
                 {
-                    title: '7. Diritti dell’Interessato (Art. 15–21 GDPR)',
-                    body: '<p>Ai sensi degli articoli 15–21 del GDPR, Lei ha il diritto di richiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei dati personali eventualmente inviati scrivendo a <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, nonché il diritto di proporre reclamo al <em>Garante per la protezione dei dati personali</em>.</p>'
+                    title: '7. Diritti dell’Interessato (Art. 15-21 GDPR)',
+                    body: '<p>Ai sensi degli articoli 15-21 del GDPR, Lei ha il diritto di richiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei dati personali eventualmente inviati scrivendo a <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, nonché il diritto di proporre reclamo al <em>Garante per la protezione dei dati personali</em>.</p>'
                 },
                 {
                     title: '8. Marchi e Loghi',
@@ -1681,11 +1681,11 @@ const DATA = {
             blocks: [
                 {
                     title: 'La mia Filosofia Ingegneristica',
-                    body: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Sebbene ami le sfide tecniche più profonde legate alla progettazione di PCB, alla programmazione PLC e al codice embedded, il mio obiettivo ultimo è l’efficienza sistemica. Affronto ogni progetto — dal singolo modulo sensore al rollout aziendale di un software EAM — con la stessa domanda: <em>In che modo genera un valore misurabile per l’azienda?</em>'
+                    body: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Sebbene ami le sfide tecniche più profonde legate alla progettazione di PCB, alla programmazione PLC e al codice embedded, il mio obiettivo ultimo è l’efficienza sistemica. Affronto ogni progetto, dal singolo modulo sensore al rollout aziendale di un software EAM, con la stessa domanda: <em>In che modo genera un valore misurabile per l’azienda?</em>'
                 },
                 {
-                    title: 'Quattro Anni in Industria (2021–2025)',
-                    body: 'Per quattro anni presso Dr. Schär — iniziando con un tirocinio annuale in progetti tecnici (2021–2022) seguito da tre anni come studente lavoratore nel percorso duale (2022–2025) — ho affiancato il percorso universitario trilingue alla unibz alla gestione di progetti tecnici e al Global Production Engineering. Questa esperienza mi ha permesso di applicare i modelli teorici di automazione direttamente sulle linee produttive internazionali — consolidando dati anagrafici multi-impianto, redigendo specifiche tecniche, gestendo dashboard PowerBI e supportando l’implementazione del software di manutenzione.'
+                    title: 'Quattro Anni in Industria (2021-2025)',
+                    body: 'Per quattro anni presso Dr. Schär, iniziando con un tirocinio annuale in progetti tecnici (2021-2022) seguito da tre anni come studente lavoratore nel percorso duale (2022-2025), ho affiancato il percorso universitario trilingue alla unibz alla gestione di progetti tecnici e al Global Production Engineering. Questa esperienza mi ha permesso di applicare i modelli teorici di automazione direttamente sulle linee produttive internazionali: consolidando dati anagrafici multi-impianto, redigendo specifiche tecniche, gestendo dashboard PowerBI e supportando l’implementazione del software di manutenzione.'
                 },
                 {
                     title: 'Ricerca, Fatti e Politica',
@@ -1700,7 +1700,7 @@ const DATA = {
             ctaTimeline: 'Esperienza Completa'
         },
         airPage: {
-            tagline: 'Progetto di Maturità TFO Merano · Ott 2020 – Mag 2021',
+            tagline: 'Progetto di Maturità TFO Merano · Ott 2020 - Mag 2021',
             h1: 'Air Analyzer: Monitoraggio di Precisione della Qualità dell’Aria Interna',
             quote: '«Jetzt wird’s angezeigt!» (Ora viene visualizzato!)',
             specs: [
@@ -1745,7 +1745,7 @@ const DATA = {
                 '<strong>Architettura Modulare:</strong> moduli separati per inizializzazione hardware, LED di stato, pulsanti, buzzer e grafica TFT.',
                 '<strong>Interfacce:</strong> le schede offrono I2C, UART e SPI su un unico microcontrollore a 8 bit; il display è pilotato tramite SPI.',
                 '<strong>Stato del Progetto (maggio 2021):</strong> LED, pulsanti, buzzer e display funzionavano in Assembler. Il sistema completo, sensori inclusi, funzionava solo con un Arduino e le sue librerie già pronte. La lettura dei sensori in Assembler non è stata completata entro la fine dell’anno scolastico: le restrizioni COVID-19 avevano ridotto le ore di laboratorio, limitando i test dei PCB e lasciando irrisolti alcuni problemi.',
-                '<strong>Debug con Oscilloscopio:</strong> risolto un problema critico di avvio del display TFT analizzando il segnale di clock SPI — il baud rate eccessivo tagliava il segnale da 5V a 3V, corretto regolando il prescaler interno del clock.'
+                '<strong>Debug con Oscilloscopio:</strong> risolto un problema critico di avvio del display TFT analizzando il segnale di clock SPI: il baud rate eccessivo tagliava il segnale da 5V a 3V, corretto regolando il prescaler interno del clock.'
             ],
             s5Title: 'Fattibilità Commerciale e Gestione del Progetto',
             s5Text: 'Eseguito secondo rigorose metodologie di project management tramite diagrammi di Gantt, milestone e Pacchetti di Lavoro (WP) definiti:',
@@ -1774,8 +1774,8 @@ const DATA = {
                 { val: 'default', label: 'Predefinito' },
                 { val: 'newest', label: 'Più recenti' },
                 { val: 'oldest', label: 'Meno recenti' },
-                { val: 'az', label: 'Alfabetico (A–Z)' },
-                { val: 'za', label: 'Alfabetico (Z–A)' }
+                { val: 'az', label: 'Alfabetico (A-Z)' },
+                { val: 'za', label: 'Alfabetico (Z-A)' }
             ],
             listHeading: 'Tutti gli Articoli',
             readCta: 'Leggi l’Articolo',
@@ -1814,7 +1814,7 @@ function renderHead(d, pageKey, extraHead = '') {
         ? `\n    <meta property="og:image:type" content="image/jpeg">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="${p.ogImageAlt}">`
         : (pageKey === 'air'
             ? ''
-            : `\n    <meta property="og:image:type" content="image/png">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="Daniel Karasani — Industrial &amp; Mechanical Engineering Portfolio">`);
+            : `\n    <meta property="og:image:type" content="image/png">\n    <meta property="og:image:width" content="1200">\n    <meta property="og:image:height" content="630">\n    <meta property="og:image:alt" content="Daniel Karasani, Industrial &amp; Mechanical Engineering Portfolio">`);
     const ogType = p.ogType || (pageKey === 'air' ? 'article' : 'website');
 
     const prefetches = ['en', 'de', 'it']
@@ -1870,8 +1870,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=21">
-    <script src="script.js?v=21" defer></script>
+    <link rel="stylesheet" href="styles.css?v=22">
+    <script src="script.js?v=22" defer></script>
 
     <script>
         (function(){
@@ -2843,7 +2843,7 @@ function buildBetaPage() {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beta Lab — Experimental Feature Sandbox | Daniel Karasani</title>
+    <title>Beta Lab: Experimental Feature Sandbox | Daniel Karasani</title>
     <meta name="description" content="Private experimental sandbox for testing UI prototypes, typewriter variations, hero CTA layouts, and browser behaviour before promoting changes to production.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="DanielKarasani-favcon.svg">
@@ -2854,8 +2854,8 @@ function buildBetaPage() {
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=21">
-    <script src="script.js?v=21" defer></script>
+    <link rel="stylesheet" href="styles.css?v=22">
+    <script src="script.js?v=22" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -3109,7 +3109,7 @@ ${galleryHtml}
                     <a href="index.html" class="btn btn-sm btn-outline">Test index.html Redirect ${ICONS.arrowRight}</a>
                     <button type="button" id="beta-replay-preloader" class="btn btn-sm btn-outline">Replay Preloader</button>
                 </div>
-                <div id="beta-status-log" class="beta-status-log" role="status">Ready — adjust any toggle above to preview live changes.</div>
+                <div id="beta-status-log" class="beta-status-log" role="status">Ready: adjust any toggle above to preview live changes.</div>
 
                 <div class="edu-grid" style="margin-top: 26px;">
                     <article class="edu-card tilt-card hover-target">
@@ -3142,12 +3142,12 @@ function build404Page() {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Page Not Found | Daniel Karasani</title>
+    <title>404: Page Not Found | Daniel Karasani</title>
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=21">
+    <link rel="stylesheet" href="/styles.css?v=22">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}

@@ -58,8 +58,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=21">
-    <script src="script.js?v=21" defer></script>
+    <link rel="stylesheet" href="styles.css?v=22">
+    <script src="script.js?v=22" defer></script>
 
     <script>
         (function(){
@@ -155,7 +155,7 @@ html.preloader-skipped #preloader{display:none!important}
 <p><img src="images/vgr-plc-state-chart.webp" alt="VGR Control State Chart" loading="lazy" decoding="async"></p>
 <ol>
     <li><strong><code>Homing</code> Calibration Block:</strong> On startup, the homing routine writes an offset of <strong><code>20000</code></strong> to the encoder registers, targets <strong><code>1000</code></strong>, drives every axis cleanly onto its mechanical limit switch, calibrates each reference counter to <strong><code>1000</code></strong>, and asserts <strong><code>homed := TRUE</code></strong> before allowing autonomous cycles.</li>
-    <li><strong><code>Position2Coordinates</code> Lookup:</strong> Translates symbolic station IDs (<code>1</code>–<code>7</code>) into target tuples <code>(angle, radius, height)</code>.</li>
+    <li><strong><code>Position2Coordinates</code> Lookup:</strong> Translates symbolic station IDs (<code>1</code>-<code>7</code>) into target tuples <code>(angle, radius, height)</code>.</li>
     <li><strong><code>Position_Control</code> &amp; Collision Avoidance:</strong> Compares real-time encoder values against target coordinates via absolute-difference checks and modulates the three PWM outputs. Crucially, the Z-axis raises cleanly to safe target clearance <em>before</em> radial/rotational slewing completes, preventing physical collisions with peripheral stations.</li>
     <li><strong>Pneumatic Vacuum Sequencing:</strong> Synchronises compressor activation and the 3/2-way valve with <code>TargetReached</code> handshake signals.</li>
 </ol>

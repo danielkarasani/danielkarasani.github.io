@@ -36,7 +36,7 @@
 }
 
 /* ==========================================================================
-   DANIEL KARASANI — PORTFOLIO DESIGN SYSTEM
+   DANIEL KARASANI: PORTFOLIO DESIGN SYSTEM
    Warm architectural palette, WCAG 2.1 AA contrast, fluid mobile & desktop UX
    ========================================================================== */
 
@@ -2342,7 +2342,7 @@ body.dark-theme .keyword-tag:hover::before {
     flex-wrap: wrap;
 }
 
-/* --- CASE STUDY & BLOG SUBPAGE HERO (COMPACT — NEVER 100vh EMPTY) --- */
+/* --- CASE STUDY & BLOG SUBPAGE HERO (COMPACT, NEVER 100vh EMPTY) --- */
 .case-study-hero {
     min-height: auto;
     padding: calc(var(--nav-height) + 48px) 24px 72px;
@@ -3551,7 +3551,7 @@ footer {
    RESPONSIVE BREAKPOINTS (TABLET, MOBILE & NARROW SMARTPHONES)
    ========================================================================== */
 
-/* Compact single-row desktop nav for 1141px–1290px laptops (fits longer DE/IT labels cleanly) */
+/* Compact single-row desktop nav for 1141px-1290px laptops (fits longer DE/IT labels cleanly) */
 @media (max-width: 1290px) and (min-width: 1141px) {
     .nav-container {
         padding: 0 16px;

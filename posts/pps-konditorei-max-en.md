@@ -2,7 +2,7 @@
 
 *Published on 5 May 2023 · Engineering & Research*
 
-Small- and medium-sized manufacturing businesses rarely fail from a lack of ERP theory—they struggle because classical formulas remain locked inside static lecture slides rather than usable operator workflows. In a three-student industrial engineering project at the Free University of Bozen-Bolzano (`unibz`), we designed a self-contained **Production Planning & Control (`PPS`) tool** in **Excel and VBA** for the bakery/confectionery case study **Konditorei MAX**.
+Small- and medium-sized manufacturing businesses rarely fail from a lack of ERP theory. They struggle because classical formulas remain locked inside static lecture slides rather than usable operator workflows. In a three-student industrial engineering project at the Free University of Bozen-Bolzano (`unibz`), we designed a self-contained **Production Planning & Control (`PPS`) tool** in **Excel and VBA** for the bakery/confectionery case study **Konditorei MAX**.
 
 ![Konditorei MAX Excel/VBA PPS Architecture](images/pps-konditorei-architecture.svg)
 

@@ -56,7 +56,7 @@
     <text x="290" y="35" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#e3be9c">%</text>
     <text x="22" y="76" font-family="Outfit, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#f8f4ef">Inventory &amp; EOQ Model</text>
     <text x="22" y="104" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="500" fill="#c2b6ac">95% Service (z = 1.645) · 30% Hold</text>
-    <text x="22" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9d9086">Setup €8.33–€112.50 · Strudel EOQ 280→396</text>
+    <text x="22" y="130" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#9d9086">Setup €8.33-€112.50 · Strudel EOQ 280→396</text>
   </g>
 
   <!-- Module 04: VBA Dispatch Dashboards -->

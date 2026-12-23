@@ -96,9 +96,9 @@
       "it": "Il Valore Economico della Realtà Aumentata nella Manutenzione Industriale"
     },
     "description": {
-      "en": "Anonymised Bachelor thesis methodology covering the CMMS–SCADA data gap, 10-step closed-loop AR–CMMS workflows, TVM investment hurdles (NPV/IRR vs. Simple ROI), SWOT, and tiered rollout.",
-      "de": "Anonymisierte Bachelorarbeits-Methodik zu CMMS–SCADA-Lücken, 10-Stufen-AR–CMMS-Workflow, dynamischer Investitionsrechnung (NPV/IRR vs. Simple ROI), SWOT und Stufen-Rollout.",
-      "it": "Metodologia anonimizzata della tesi di laurea tra divario CMMS–SCADA, flusso AR–CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware."
+      "en": "Anonymised Bachelor thesis methodology covering the CMMS-SCADA data gap, 10-step closed-loop AR-CMMS workflows, TVM investment hurdles (NPV/IRR vs. Simple ROI), SWOT, and tiered rollout.",
+      "de": "Anonymisierte Bachelorarbeits-Methodik zu CMMS-SCADA-Lücken, 10-Stufen-AR-CMMS-Workflow, dynamischer Investitionsrechnung (NPV/IRR vs. Simple ROI), SWOT und Stufen-Rollout.",
+      "it": "Metodologia anonimizzata della tesi di laurea tra divario CMMS-SCADA, flusso AR-CMMS a 10 fasi, criteri TVM (NPV/IRR vs. ROI semplice), SWOT e roadmap hardware."
     },
     "languages": [
       "en",
@@ -204,9 +204,9 @@
       "it": "Automazione Intralogistica in Spedizione: Industry Challenge presso duka AG"
     },
     "description": {
-      "en": "Hybrid counterweight AGV & roller-conveyor architecture for a 25 pallets/h shipping facility — validated via AutoCAD time-motion modelling (81.1 s avg cycle) and a ~36% 3-year ROI case.",
-      "de": "Hybrides Gegengewichts-FTS- und Rollenbahnkonzept für einen 25-Paletten/h-Warenausgang – validiert per AutoCAD-Wegzeitmodell (81,1 s Zyklus) und ~36 % 3-Jahres-ROI.",
-      "it": "Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora — validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%."
+      "en": "Hybrid counterweight AGV & roller-conveyor architecture for a 25 pallets/h shipping facility, validated via AutoCAD time-motion modelling (81.1 s avg cycle) and a ~36% 3-year ROI case.",
+      "de": "Hybrides Gegengewichts-FTS- und Rollenbahnkonzept für einen 25-Paletten/h-Warenausgang, validiert per AutoCAD-Wegzeitmodell (81,1 s Zyklus) und ~36 % 3-Jahres-ROI.",
+      "it": "Architettura ibrida con AGV a contrappeso e rulliere per spedizioni da 25 pallet/ora, validata su AutoCAD (ciclo medio 81,1 s) con ROI triennale stimato di ~36%."
     },
     "languages": [
       "en",

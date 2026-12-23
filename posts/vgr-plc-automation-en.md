@@ -24,7 +24,7 @@ To keep machine logic transparent and maintainable, I structured the controller 
 ![VGR Control State Chart](images/vgr-plc-state-chart.webp)
 
 1. **`Homing` Calibration Block:** On startup, the homing routine writes an offset of **`20000`** to the encoder registers, targets **`1000`**, drives every axis cleanly onto its mechanical limit switch, calibrates each reference counter to **`1000`**, and asserts **`homed := TRUE`** before allowing autonomous cycles.
-2. **`Position2Coordinates` Lookup:** Translates symbolic station IDs (`1`–`7`) into target tuples `(angle, radius, height)`.
+2. **`Position2Coordinates` Lookup:** Translates symbolic station IDs (`1`-`7`) into target tuples `(angle, radius, height)`.
 3. **`Position_Control` & Collision Avoidance:** Compares real-time encoder values against target coordinates via absolute-difference checks and modulates the three PWM outputs. Crucially, the Z-axis raises cleanly to safe target clearance *before* radial/rotational slewing completes, preventing physical collisions with peripheral stations.
 4. **Pneumatic Vacuum Sequencing:** Synchronises compressor activation and the 3/2-way valve with `TargetReached` handshake signals.
 

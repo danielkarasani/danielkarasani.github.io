@@ -16,10 +16,10 @@ Valutare se l’AR generi un reale vantaggio industriale impone di superare l’
 
 Il passaggio da una logica *technology-driven* a una strategia **guidata dai casi d’uso** individua due archetipi ad alto impatto:
 
-1. **Use Case 1 — Guida Procedurale Mirata e Supporto Remoto:** Applicata esclusivamente a revisioni meccaniche complesse, calibrazioni di precisione e ricerca guasti su macchinari critici di confezionamento e processo, dove carico cognitivo e carenza di competenze specialistiche rallentano il ripristino (*Alves et al., 2021; Mourtzis et al., 2020*).
-2. **Use Case 2 — Condition Monitoring (CM) in AR e «Guasti Nascosti»:** Sovrapposizione in tempo reale di parametri IIoT (vibrazioni, temperature, pressioni, assorbimenti elettrici) mediante i **codici QR già presenti sugli impianti**, affrontando in particolare gli impianti ausiliari spesso trascurati (centrali frigo esterne, aria compressa, HVAC) per abbandonare la manutenzione a guasto (Run-To-Failure).
+1. **Use Case 1: Guida Procedurale Mirata e Supporto Remoto:** Applicata esclusivamente a revisioni meccaniche complesse, calibrazioni di precisione e ricerca guasti su macchinari critici di confezionamento e processo, dove carico cognitivo e carenza di competenze specialistiche rallentano il ripristino (*Alves et al., 2021; Mourtzis et al., 2020*).
+2. **Use Case 2: Condition Monitoring (CM) in AR e «Guasti Nascosti»:** Sovrapposizione in tempo reale di parametri IIoT (vibrazioni, temperature, pressioni, assorbimenti elettrici) mediante i **codici QR già presenti sugli impianti**, affrontando in particolare gli impianti ausiliari spesso trascurati (centrali frigo esterne, aria compressa, HVAC) per abbandonare la manutenzione a guasto (Run-To-Failure).
 
-## 2. Flusso Operativo a 10 Fasi nel Ciclo Chiuso AR–CMMS
+## 2. Flusso Operativo a 10 Fasi nel Ciclo Chiuso AR-CMMS
 
 Per creare valore continuo, l’AR deve operare come interfaccia spaziale integrata con l’ecosistema CMMS e IIoT (*Wang et al., 2024*):
 

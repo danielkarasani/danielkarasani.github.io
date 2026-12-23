@@ -428,7 +428,7 @@ let activePageTitle = document.title;
 
 function initDynamicTabTitle() {
     const awayTitles = {
-        en: 'Come back! 👀 — Daniel Karasani',
+        en: 'Come back! 👀 Daniel Karasani',
         de: 'Kommen Sie gerne zurück! 👀',
         it: 'Torni presto! 👀'
     };
@@ -548,7 +548,7 @@ function initCommandPalette() {
             copiedEmail: "Email copied!",
             items: [
                 { type: 'link', href: indexFile, label: 'Home Page' },
-                { type: 'link', href: aboutFile, label: 'About Me — Full Story' },
+                { type: 'link', href: aboutFile, label: 'About Me: Full Story' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Featured Projects' },
                 { type: 'link', href: airFile, label: 'Case Study: Air Analyser' },
                 { type: 'link', href: `octapse${suffix}.html`, label: 'Case Study: Octapse (Notes & Tasks App)' },
@@ -576,7 +576,7 @@ function initCommandPalette() {
             copiedEmail: "E-Mail kopiert!",
             items: [
                 { type: 'link', href: indexFile, label: 'Startseite' },
-                { type: 'link', href: aboutFile, label: 'Über mich — Vollständige Story' },
+                { type: 'link', href: aboutFile, label: 'Über mich: Vollständige Story' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Ausgewählte Projekte' },
                 { type: 'link', href: airFile, label: 'Fallstudie: Air Analyzer' },
                 { type: 'link', href: `octapse${suffix}.html`, label: 'Fallstudie: Octapse (Notiz- & Aufgaben-App)' },
@@ -604,7 +604,7 @@ function initCommandPalette() {
             copiedEmail: "E-mail copiata!",
             items: [
                 { type: 'link', href: indexFile, label: 'Home Page' },
-                { type: 'link', href: aboutFile, label: 'Chi Sono — Storia Completa' },
+                { type: 'link', href: aboutFile, label: 'Chi Sono: Storia Completa' },
                 { type: 'link', href: `${indexFile}#projects`, label: 'Progetti in Evidenza' },
                 { type: 'link', href: airFile, label: 'Caso di Studio: Air Analyzer' },
                 { type: 'link', href: `octapse${suffix}.html`, label: 'Caso di Studio: Octapse (App per Note e Attività)' },
@@ -1603,7 +1603,7 @@ function initBetaLab() {
             h1Static: 'Optimising reality.',
             pillars: ['Process Optimisation', 'Digital Transformation', 'Data Analysis', 'Bridging Technology & Business'],
             quote: '“Progress begins in the mind and reveals itself in performance.”',
-            intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
+            intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code, and I never lose sight of measurable business reality.',
             ctaExp: 'View Experience',
             ctaContact: 'Get in Touch',
             cvRequest: 'Ask for My CV',
@@ -1630,7 +1630,7 @@ function initBetaLab() {
             h1Static: 'Realität optimieren.',
             pillars: ['Prozessoptimierung', 'Digitale Transformation', 'Datenanalyse', 'Technik & Wirtschaft verbinden'],
             quote: '„Fortschritt beginnt im Kopf und zeigt sich in der Leistung.“',
-            intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code – und verliere dabei nie die unternehmerische Realität aus den Augen.',
+            intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code und verliere dabei nie die unternehmerische Realität aus den Augen.',
             ctaExp: 'Erfahrung ansehen',
             ctaContact: 'Kontakt aufnehmen',
             cvRequest: 'Lebenslauf anfragen',
@@ -1923,10 +1923,10 @@ function initBetaLab() {
             const v = btn.getAttribute('data-set-saved-lang');
             if (v === 'clear') {
                 try { window.localStorage.removeItem('lang'); } catch {}
-                logStatus('Cleared localStorage.lang — visiting index.html will now stay on EN.');
+                logStatus('Cleared localStorage.lang. Visiting index.html will now stay on EN.');
             } else {
                 safeStorageSet('local', 'lang', v);
-                logStatus(`Saved localStorage.lang = "${v}" — visiting index.html will auto-redirect to ${v === 'en' ? 'index.html' : 'index-' + v + '.html'}.`);
+                logStatus(`Saved localStorage.lang = "${v}". Visiting index.html will auto-redirect to ${v === 'en' ? 'index.html' : 'index-' + v + '.html'}.`);
             }
             refreshTelemetry();
         });
