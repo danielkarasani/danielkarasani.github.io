@@ -136,4 +136,4 @@ Companion textual diff history across legacy backups and `PR #3` lives in [`CONT
 - **Skills:** restored where the site backs them, in more precise wording (Dynamics NAV / 365, databases and data migration, inventory and warehouse management, cross-functional teamwork, adaptability). `Lean Six Sigma` stays out because there is no belt certificate; `Lean Manufacturing` covers it. Long lists collapse into native `<details>`, so all entries remain on the page.
 - **Political Consulting:** backed by a new block on the About page. The AI-written manuscript on Italian politics is not mentioned until it has been reviewed (private repository `political-research`).
 - **Portrait:** re-exported at `1200×1178` from the `2086×2048` original in the history.
-- **Open:** the Air Analyser documentation states that sensor read-out was not finished in May 2021, while the case study describes it as working; Daniel has to confirm which is right.
+- **Air Analyser status corrected (confirmed by Daniel):** the sensor read-out in Assembler was not finished by the end of the school year; with Arduino libraries the sensors worked. Do not describe the Assembler firmware as complete.

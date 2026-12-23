@@ -118,7 +118,7 @@ const DATA = {
                 file: 'air-analyzer.html',
                 canonical: `${SITE_URL}/air-analyzer.html`,
                 title: 'Air Analyser Case Study | Daniel Karasani',
-                description: 'End-to-end indoor air quality monitoring station engineered with custom dual PCBs, industrial Sensirion sensors, and 100% Assembler firmware on an NXP MCU.'
+                description: 'Prototype of an indoor air quality monitoring station with custom dual PCBs, industrial Sensirion sensors, and Assembler firmware on an NXP MCU.'
             },
             blog: {
                 file: 'blog.html',
@@ -191,7 +191,7 @@ const DATA = {
                     slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Oct 2020 – May 2021',
                     title: 'Air Analyser: Precision IAQ',
-                    desc: 'End-to-end indoor air quality monitoring station featuring custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and 100% Assembler firmware on an NXP MC9S08AW32 microcontroller.',
+                    desc: 'Prototype of an indoor air quality monitoring station with custom dual-board EAGLE PCBs, MCERTS optical PM2.5 & VOC sensors, and Assembler firmware on an NXP MC9S08AW32 microcontroller.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
                     linkHref: 'air-analyzer.html',
                     linkLabel: 'View Case Study',
@@ -563,12 +563,12 @@ const DATA = {
             quote: '“Jetzt wird’s angezeigt!” (Now it’s displayed!)',
             specs: [
                 { label: 'Microcontroller', value: 'NXP MC9S08AW32' },
-                { label: 'Firmware', value: '100% Assembler' },
+                { label: 'Firmware', value: 'Assembler' },
                 { label: 'Buses', value: 'I2C · SPI · UART' },
                 { label: 'Prototype BOM', value: '€258.27' },
                 { label: 'R&D Effort', value: '192 Hours' }
             ],
-            intro: 'The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. By engineering a standalone station that transparently measures and visualises key air parameters, the invisible becomes tangible and actionable.',
+            intro: 'The genesis of the Air Analyser was driven by the COVID-19 lockdowns — a period that highlighted how critically indoor air quality affects concentration and health. Too often, health-damaging indoor habits persist simply because poor air remains invisible. The goal was a standalone station that measures key air parameters and displays them clearly, so that the invisible becomes tangible and actionable.',
             s1Title: 'System Architecture & Hardware Design',
             s1Text: 'To optimise component layout, airflow, and serviceability, the hardware architecture was split into two custom-routed EAGLE PCBs connected via ribbon cable:',
             s1List: [
@@ -578,7 +578,7 @@ const DATA = {
             s2Title: 'Original Hardware Photos & EAGLE Documentation',
             galleryHint: 'Extracted directly from the 2021 Matura project documentation. Click any figure to inspect in full resolution.',
             gallery: [
-                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Finished Air Analyser unit powered on showing live 2.8-inch TFT boot screen and status LEDs', cap: 'Finished Unit · Live TFT & Status LEDs' },
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Air Analyser prototype powered on showing live 2.8-inch TFT boot screen and status LEDs', cap: 'Prototype · Live TFT & Status LEDs' },
                 { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Three-quarter perspective of the finished Air Analyser enclosure showing DC power jack and controls', cap: 'Enclosure Perspective & Power Input' },
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers', cap: 'Main Board V2.0 PCB (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Custom HMI Board V2.0 PCB layout in Autodesk EAGLE with 2.8-inch TFT interface, 7 buttons, LEDs, and custom silkscreen', cap: 'HMI Board V2.0 PCB & Silkscreen' },
@@ -598,10 +598,11 @@ const DATA = {
                 '<strong>KY-037 Acoustic Sound Sensor:</strong> Ambient noise monitoring module providing both analogue signal output and threshold-triggered digital detection.'
             ],
             s4Title: 'Embedded Software & Protocol Integration',
-            s4Text: 'Rather than relying on high-level C abstractions, the entire firmware for the Freescale/NXP MC9S08AW32 was engineered in pure Assembler for deterministic timing and tight hardware control:',
+            s4Text: 'The device firmware for the Freescale/NXP MC9S08AW32 was written in Assembler, without a high-level language, for direct control of timing and hardware:',
             s4List: [
-                '<strong>Modular Architecture:</strong> Cleanly separates hardware initialisation, sensor polling loops, TFT graphics rendering, and button/alarm state machines.',
-                '<strong>Multi-Protocol Orchestration:</strong> Simultaneously coordinates I2C, UART, and SPI peripherals on a single 8-bit MCU.',
+                '<strong>Modular Architecture:</strong> Separate modules for hardware initialisation, indicator LEDs, button handling, buzzer, and TFT graphics.',
+                '<strong>Interfaces:</strong> The boards provide I2C, UART, and SPI on a single 8-bit MCU; the display is driven over SPI.',
+                '<strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. Reading the sensors in Assembler was not finished by the end of the school year. With an Arduino and its ready-made libraries, the sensors worked reliably.',
                 '<strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.'
             ],
             s5Title: 'Commercial Viability & Project Management',
@@ -688,7 +689,7 @@ const DATA = {
                 file: 'air-analyzer-de.html',
                 canonical: `${SITE_URL}/air-analyzer-de.html`,
                 title: 'Air Analyzer Fallstudie | Daniel Karasani',
-                description: 'Eigenständig entwickelte Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und 100 % Assembler-Firmware für NXP.'
+                description: 'Eigenständig entwickelter Prototyp einer Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und Assembler-Firmware für NXP.'
             },
             blog: {
                 file: 'blog-de.html',
@@ -761,7 +762,7 @@ const DATA = {
                     slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Okt. 2020 – Mai 2021',
                     title: 'Air Analyzer: Präzise Raumluft',
-                    desc: 'Von Grund auf entwickelte Raumluftqualitäts-Messstation mit zwei eigenen EAGLE-PCBs, MCERTS-Feinstaub- & Gassensoren sowie 100 % Assembler-Firmware für NXP MC9S08AW32.',
+                    desc: 'Von Grund auf entwickelter Prototyp einer Raumluftqualitäts-Messstation mit zwei eigenen EAGLE-PCBs, MCERTS-Feinstaub- & Gassensoren sowie Assembler-Firmware für den NXP MC9S08AW32.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
                     linkHref: 'air-analyzer-de.html',
                     linkLabel: 'Fallstudie ansehen',
@@ -1133,12 +1134,12 @@ const DATA = {
             quote: '„Jetzt wird’s angezeigt!“',
             specs: [
                 { label: 'Mikrocontroller', value: 'NXP MC9S08AW32' },
-                { label: 'Firmware', value: '100 % Assembler' },
+                { label: 'Firmware', value: 'Assembler' },
                 { label: 'Schnittstellen', value: 'I2C · SPI · UART' },
                 { label: 'Prototyp-BOM', value: '258,27 €' },
                 { label: 'Aufwand', value: '192 Stunden' }
             ],
-            intro: 'Die Idee zum Air Analyzer entstand während der COVID-19-Lockdowns – einer Zeit, die eindrücklich verdeutlichte, wie stark die Raumluftqualität Gesundheit und Konzentration beeinflusst. Zu oft bleiben gesundheitsschädliche Gewohnheiten bestehen, weil schlechte Luft unsichtbar bleibt. Durch die Entwicklung einer eigenständigen Messstation, die zentrale Luftparameter transparent anzeigt, wird das Unsichtbare greifbar und veränderbar.',
+            intro: 'Die Idee zum Air Analyzer entstand während der COVID-19-Lockdowns – einer Zeit, die eindrücklich verdeutlichte, wie stark die Raumluftqualität Gesundheit und Konzentration beeinflusst. Zu oft bleiben gesundheitsschädliche Gewohnheiten bestehen, weil schlechte Luft unsichtbar bleibt. Ziel war eine eigenständige Messstation, die zentrale Luftparameter erfasst und verständlich anzeigt, damit das Unsichtbare greifbar und veränderbar wird.',
             s1Title: 'Systemarchitektur & Hardware-Design',
             s1Text: 'Für optimale Bauteilplatzierung, Luftzirkulation und Modularität wurde die Hardware auf zwei individuell in EAGLE geroutete Leiterplatten aufgeteilt und über ein Flachbandkabel verbunden:',
             s1List: [
@@ -1148,7 +1149,7 @@ const DATA = {
             s2Title: 'Original-Hardwarefotos & EAGLE-Dokumentation',
             galleryHint: 'Direkt aus der Matura-Projektdokumentation 2021 extrahiert. Klicken Sie auf eine Abbildung für die Vollansicht.',
             gallery: [
-                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Fertiges Air-Analyzer-Gerät im Betrieb mit aktivem 2,8-Zoll-TFT-Startbildschirm und Status-LEDs', cap: 'Endgerät · Aktives TFT & Status-LEDs' },
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Air-Analyzer-Prototyp im Betrieb mit aktivem 2,8-Zoll-TFT-Startbildschirm und Status-LEDs', cap: 'Prototyp · Aktives TFT & Status-LEDs' },
                 { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Schrägansicht des fertigen Air-Analyzer-Gehäuses mit seitlichem Stromanschluss und Bedienelementen', cap: 'Gehäuseperspektive & Stromversorgung' },
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Zweilagiges Hauptplatinen-Layout V2.0 in Autodesk EAGLE mit NXP MC9S08AW32 und Sensirion-Anschlüssen', cap: 'Hauptplatine V2.0 PCB (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'HMI-Platinen-Layout V2.0 in Autodesk EAGLE mit 2,8-Zoll-TFT-Anschluss, 7 Tastern, LEDs und Bestückungsdruck', cap: 'HMI-Platine V2.0 PCB & Bestückungsdruck' },
@@ -1168,10 +1169,11 @@ const DATA = {
                 '<strong>KY-037 Akustiksensor:</strong> Modul zur Überwachung der Umgebungsgeräusche mit analogem Signalausgang und schwellwertgesteuertem Digitalausgang.'
             ],
             s4Title: 'Embedded Software & Protokoll-Integration',
-            s4Text: 'Anstelle von Hochsprachen wie C wurde die gesamte Firmware für den Freescale/NXP MC9S08AW32 vollständig in Assembler entwickelt, um deterministisches Timing und maximale Hardware-Kontrolle zu erreichen:',
+            s4Text: 'Die Firmware des Geräts für den Freescale/NXP MC9S08AW32 wurde in Assembler statt in einer Hochsprache geschrieben, um Timing und Hardware direkt zu steuern:',
             s4List: [
-                '<strong>Modulare Codebasis:</strong> Saubere Trennung von Hardware-Initialisierung, Sensorabfragen, TFT-Rendering und Tasten-/Alarmlogik.',
-                '<strong>Multiprotokoll-Orchestrierung:</strong> Gleichzeitige Ansteuerung von I2C, UART und SPI auf einem 8-Bit-Mikrocontroller.',
+                '<strong>Modularer Aufbau:</strong> Eigene Module für Hardware-Initialisierung, Kontrollleuchten, Tasten, Summer und TFT-Grafik.',
+                '<strong>Schnittstellen:</strong> Die Platinen stellen I2C, UART und SPI an einem einzigen 8-Bit-Mikrocontroller bereit; das Display wird über SPI angesteuert.',
+                '<strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig. Mit einem Arduino und dessen fertigen Bibliotheken funktionierten die Sensoren einwandfrei.',
                 '<strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert – eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.'
             ],
             s5Title: 'Wirtschaftlichkeit & Projektmanagement',
@@ -1258,7 +1260,7 @@ const DATA = {
                 file: 'air-analyzer-it.html',
                 canonical: `${SITE_URL}/air-analyzer-it.html`,
                 title: 'Caso di Studio Air Analyzer | Daniel Karasani',
-                description: 'Stazione per il monitoraggio della qualità dell’aria interna sviluppata end-to-end con PCB personalizzati in EAGLE, sensori industriali Sensirion e firmware in Assembler.'
+                description: 'Prototipo di stazione per il monitoraggio della qualità dell’aria interna con PCB personalizzati in EAGLE, sensori industriali Sensirion e firmware in Assembler.'
             },
             blog: {
                 file: 'blog-it.html',
@@ -1331,7 +1333,7 @@ const DATA = {
                     slides: AIR_SLIDES,
                     tagline: 'Hardware & Embedded · Ott 2020 – Mag 2021',
                     title: 'Air Analyzer: Qualità dell’Aria',
-                    desc: 'Stazione di monitoraggio ambientale sviluppata da zero con doppia scheda PCB in EAGLE, sensori industriali MCERTS PM2.5/TVOC e firmware al 100% in Assembler per NXP MC9S08AW32.',
+                    desc: 'Prototipo di stazione di monitoraggio ambientale sviluppato da zero con doppia scheda PCB in EAGLE, sensori industriali MCERTS PM2.5/TVOC e firmware in Assembler per NXP MC9S08AW32.',
                     chip: 'Assembler · EAGLE · I2C/SPI',
                     linkHref: 'air-analyzer-it.html',
                     linkLabel: 'Caso di Studio',
@@ -1703,12 +1705,12 @@ const DATA = {
             quote: '«Jetzt wird’s angezeigt!» (Ora viene visualizzato!)',
             specs: [
                 { label: 'Microcontrollore', value: 'NXP MC9S08AW32' },
-                { label: 'Firmware', value: '100% Assembler' },
+                { label: 'Firmware', value: 'Assembler' },
                 { label: 'Protocolli', value: 'I2C · SPI · UART' },
                 { label: 'BOM Prototipo', value: '€258,27' },
                 { label: 'Impegno R&S', value: '192 Ore' }
             ],
-            intro: 'La genesi dell’Air Analyzer è nata durante i lockdown legati al COVID-19, un periodo che ha evidenziato quanto la qualità dell’aria negli ambienti chiusi incida su salute e concentrazione. Troppo spesso persistono abitudini dannose per la salute semplicemente perché l’aria viziata resta invisibile. Progettando una stazione autonoma che visualizza in modo trasparente i parametri chiave, l’invisibile diventa tangibile e gestibile.',
+            intro: 'La genesi dell’Air Analyzer è nata durante i lockdown legati al COVID-19, un periodo che ha evidenziato quanto la qualità dell’aria negli ambienti chiusi incida su salute e concentrazione. Troppo spesso persistono abitudini dannose per la salute semplicemente perché l’aria viziata resta invisibile. L’obiettivo era una stazione autonoma che misurasse i parametri chiave e li mostrasse in modo chiaro, affinché l’invisibile diventasse tangibile e gestibile.',
             s1Title: 'Architettura di Sistema e Design Hardware',
             s1Text: 'Per ottimizzare posizionamento dei componenti, flusso d’aria e modularità, l’architettura hardware è stata divisa in due PCB progettati su misura in EAGLE e collegati tramite cavo a nastro:',
             s1List: [
@@ -1718,7 +1720,7 @@ const DATA = {
             s2Title: 'Foto Hardware Originali e Documentazione EAGLE',
             galleryHint: 'Estratte direttamente dalla documentazione di maturità 2021. Clicchi su qualsiasi figura per ingrandirla a schermo intero.',
             gallery: [
-                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Unità Air Analyzer completata in funzione con display TFT da 2,8 pollici attivo e LED di stato', cap: 'Dispositivo Finale · TFT e LED di Stato' },
+                { src: 'images/air-analyzer-real-front.webp', w: 642, h: 560, cad: false, alt: 'Prototipo di Air Analyzer in funzione con display TFT da 2,8 pollici attivo e LED di stato', cap: 'Prototipo · TFT e LED di Stato' },
                 { src: 'images/air-analyzer-real-angle.webp', w: 620, h: 640, cad: false, alt: 'Vista prospettica del contenitore Air Analyzer con ingresso alimentazione DC e comandi', cap: 'Prospettiva Contenitore e Alimentazione' },
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Layout PCB a doppio strato della Main Board V2.0 in Autodesk EAGLE con NXP MC9S08AW32 e sensori Sensirion', cap: 'PCB Main Board V2.0 (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Layout PCB della HMI Board V2.0 in Autodesk EAGLE con interfaccia TFT 2,8 pollici, 7 pulsanti, LED e serigrafia', cap: 'PCB HMI Board V2.0 e Serigrafia' },
@@ -1738,10 +1740,11 @@ const DATA = {
                 '<strong>Modulo Sensore Acustico KY-037:</strong> sensore per il monitoraggio del rumore ambientale con uscita analogica e rilevamento digitale a soglia.'
             ],
             s4Title: 'Software Embedded e Integrazione dei Protocolli',
-            s4Text: 'Invece di affidarsi ad astrazioni di alto livello come il C, l’intero firmware per il Freescale/NXP MC9S08AW32 è stato sviluppato interamente in Assembler per ottenere controllo deterministico e massima efficienza:',
+            s4Text: 'Il firmware del dispositivo per il Freescale/NXP MC9S08AW32 è stato scritto in Assembler, senza un linguaggio di alto livello, per controllare direttamente temporizzazione e hardware:',
             s4List: [
-                '<strong>Architettura Modulare:</strong> separa chiaramente inizializzazione hardware, interrogazione dei sensori, rendering grafico TFT e logica di pulsanti/allarmi.',
-                '<strong>Orchestrazione Multi-Protocollo:</strong> coordina simultaneamente comunicazioni I2C, UART e SPI su un singolo microcontrollore a 8 bit.',
+                '<strong>Architettura Modulare:</strong> moduli separati per inizializzazione hardware, LED di stato, pulsanti, buzzer e grafica TFT.',
+                '<strong>Interfacce:</strong> le schede offrono I2C, UART e SPI su un unico microcontrollore a 8 bit; il display è pilotato tramite SPI.',
+                '<strong>Stato del Progetto (maggio 2021):</strong> LED, pulsanti, buzzer e display funzionavano in Assembler. La lettura dei sensori in Assembler non è stata completata entro la fine dell’anno scolastico. Con un Arduino e le sue librerie già pronte, i sensori funzionavano correttamente.',
                 '<strong>Debug con Oscilloscopio:</strong> risolto un problema critico di avvio del display TFT analizzando il segnale di clock SPI — il baud rate eccessivo tagliava il segnale da 5V a 3V, corretto regolando il prescaler interno del clock.'
             ],
             s5Title: 'Fattibilità Commerciale e Gestione del Progetto',
