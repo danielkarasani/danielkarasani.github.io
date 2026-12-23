@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Octapse: Building a Local-First Notes and Tasks App | Daniel Karasani</title>
-    <meta name="description" content="Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.">
+    <meta name="description" content="Why no notes app fully satisfied me, and how I am building my own: tasks inside notes, everything saved as plain Markdown files, and the code written with AI under clear rules.">
     <meta name="author" content="Daniel Karasani">
     <link rel="canonical" href="https://danielkarasani.github.io/octapse.html">
     <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/octapse.html">
@@ -14,7 +14,7 @@
 
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Octapse: Building a Local-First Notes and Tasks App | Daniel Karasani">
-    <meta property="og:description" content="Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.">
+    <meta property="og:description" content="Why no notes app fully satisfied me, and how I am building my own: tasks inside notes, everything saved as plain Markdown files, and the code written with AI under clear rules.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/og/octapse.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <meta property="og:locale:alternate" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Octapse: Building a Local-First Notes and Tasks App | Daniel Karasani">
-    <meta name="twitter:description" content="Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.">
+    <meta name="twitter:description" content="Why no notes app fully satisfied me, and how I am building my own: tasks inside notes, everything saved as plain Markdown files, and the code written with AI under clear rules.">
     <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/octapse.jpg">
 
     <!-- Icons & PWA -->
@@ -37,13 +37,12 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="octapse-de.html">
     <link rel="prefetch" href="octapse-it.html">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Octapse: Building a Local-First Notes and Tasks App","description":"Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.","datePublished":"2026-12-21","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/octapse.jpg","mainEntityOfPage":"https://danielkarasani.github.io/octapse.html","inLanguage":"en"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Octapse: Building a Local-First Notes and Tasks App","description":"Why no notes app fully satisfied me, and how I am building my own: tasks inside notes, everything saved as plain Markdown files, and the code written with AI under clear rules.","datePublished":"2026-12-21","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/octapse.jpg","mainEntityOfPage":"https://danielkarasani.github.io/octapse.html","inLanguage":"en"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Octapse","applicationCategory":"ProductivityApplication","operatingSystem":"Linux, Android","url":"https://octapse-site.octapse.workers.dev","description":"A note-taking and task app for Linux and Android that keeps everything as plain Markdown files in a folder you choose. No account, works offline.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"}}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -133,16 +132,18 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="container reveal active">
             <span class="tagline">General Topics · 21 December 2026 · 4 min read</span>
             <h1>Octapse: Building a Local-First Notes and Tasks App</h1>
-            <p class="quote">Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.</p>
+            <p class="quote">Why no notes app fully satisfied me, and how I am building my own: tasks inside notes, everything saved as plain Markdown files, and the code written with AI under clear rules.</p>
         </div>
     </section>
 
     <article class="case-study-body reveal active">
         <div class="post-body">
 <p>Octapse is a note-taking and task app for Linux and Android. Everything you write stays as ordinary Markdown files in a folder you choose. There is no account, and the app works offline. It is in active development: test builds exist for both platforms, and there is no public download yet.</p>
-<p><img src="images/octapse-card.webp" alt="Octapse preview card: “Your tasks live inside your notes, and Octapse finds them.”" loading="lazy" decoding="async"></p>
+<p><img src="images/octapse-mockup-en.webp" alt="Design preview of Octapse: a weekly plan with tasks in the desktop window and the same note on a phone" loading="lazy" decoding="async"></p>
+<p><em>Design preview. Real screenshots will follow once the app is finished.</em></p>
 <h2>Why I Am Building It</h2>
-<p>Octapse continues the idea behind my <a href="portable-markdown-editor.html">Portable Markdown Editor</a>: notes should be plain files that stay readable without any particular app. Octapse takes that idea from a single-file tool to a full application, and adds the part I missed most: tasks that live inside the notes they belong to, collected automatically into one list.</p>
+<p>I am passionate about personal knowledge management: note-taking apps, productivity suites, and everything around them. Yet no app fully satisfied me. Some were missing features I needed; others felt heavy and slow. So I decided to build my own.</p>
+<p>Octapse continues the idea behind my <a href="portable-markdown-editor.html">Portable Markdown Editor</a>: notes should be plain files that stay readable without any particular app. It adds the part I missed most: tasks that live inside the notes they belong to, collected automatically into one list.</p>
 <h2>What It Does</h2>
 <ul>
     <li><strong>Notes in plain Markdown</strong> with a live-preview editor, <code>[[links]]</code> between notes, and backlinks.</li>
@@ -151,6 +152,8 @@ html.preloader-skipped #preloader{display:none!important}
     <li><strong>Optional modules</strong> planned for the first release, such as Kanban boards, an Eisenhower matrix, a canvas, and mind maps. Each one stays off until it is switched on.</li>
     <li><strong>No account and no tracking.</strong> The app works without an internet connection.</li>
 </ul>
+<p><img src="images/octapse-mockup-notes-en.webp" alt="Design preview of two Octapse notes: a lecture note with a formula and a sketch, and an engineering note with a table and a chart" loading="lazy" decoding="async"></p>
+<p><em>Design preview: formulas, sketches, and tables inside ordinary notes.</em></p>
 <h2>Design Rules That Do Not Bend</h2>
 <p>Four rules shape every decision in the project:</p>
 <ol>
@@ -160,26 +163,11 @@ html.preloader-skipped #preloader{display:none!important}
     <li><strong>The core stays lean.</strong> Optional features are separate modules, and the core never depends on them.</li>
 </ol>
 <h2>How It Is Built</h2>
-<p>The app uses a <strong>Tauri 2</strong> shell with a <strong>Rust</strong> core, a <strong>Svelte 5</strong> interface in strict <strong>TypeScript</strong>, the <strong>CodeMirror 6</strong> editor, and <strong>SQLite FTS5</strong> for search. The interface and the core meet only at one typed contract, which is generated from the Rust side.</p>
-<table tabindex="0">
-    <thead><tr><th>Measure (December 2026)</th><th>Count</th></tr></thead>
-    <tbody>
-        <tr><td>Rust crates in the workspace</td><td>29</td></tr>
-        <tr><td>Feature modules</td><td>20</td></tr>
-        <tr><td>Architecture decision records</td><td>59</td></tr>
-        <tr><td>Continuous-integration workflows</td><td>9</td></tr>
-    </tbody>
-</table>
-<p>Quality is checked by machines before a person looks at it:</p>
-<ul>
-    <li><strong>Compiler-level rules:</strong> <code>unsafe</code> code is forbidden, and <code>unwrap</code> and <code>panic</code> are denied across the Rust workspace.</li>
-    <li><strong>Dependency checks:</strong> licences and security advisories are verified automatically.</li>
-    <li><strong>Performance gates:</strong> the measured code paths run in continuous integration against a generated vault of 100,000 notes.</li>
-    <li><strong>Real-app tests:</strong> the built app is exercised on Linux and on an Android emulator.</li>
-</ul>
+<p>The app is built with <strong>Tauri 2</strong> and a <strong>Rust</strong> core, a <strong>Svelte 5</strong> interface in <strong>TypeScript</strong>, the <strong>CodeMirror 6</strong> editor, and <strong>SQLite FTS5</strong> for search. Tauri uses the web view that is already on the device instead of shipping a whole browser with the app, which helps to keep it light.</p>
+<p>Automatic checks guard the quality: tests of the code, licence and security checks of the libraries it uses, speed checks against a generated folder of 100,000 notes, and tests of the real app on Linux and on an Android emulator.</p>
 <h2>My Role</h2>
-<p>I am the product owner and architect. I write the specifications and the architecture decisions, define the quality gates, and review every change before it is merged. Most of the implementation is written with AI coding agents that work to those specifications.</p>
-<p>For me this is engineering practice applied to software: written requirements, documented decisions, and acceptance checks that a change must pass, whoever or whatever wrote it.</p>
+<p>Octapse is my idea. I decide what the app should do, which rules it has to follow, and what comes next.</p>
+<p>I am not an experienced programmer in modern, efficient languages such as Rust, so I started the project with AI: the code is written with Claude Code, following the direction I set. For me this is engineering practice applied to software: clear requirements, documented decisions, and checks that every version has to pass.</p>
 <h2>Status and Links</h2>
 <ul>
     <li><strong>Status:</strong> in active development. Test builds exist for Linux and Android; there is no public download and no release date yet.</li>
@@ -205,7 +193,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Available for projects and collaborations in Merano, South Tyrol and beyond.</p>
-            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV</p>
+            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone number on request</p>
             <p>Designed & Engineered for Performance.</p>
             <p>Built by Daniel Karasani &copy; 2026. All rights reserved.</p>
             <div class="footer-legal-row">

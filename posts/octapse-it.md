@@ -4,11 +4,15 @@
 
 Octapse è un’app per note e attività per Linux e Android. Tutto ciò che si scrive resta in normali file Markdown, in una cartella scelta dall’utente. Non serve alcun account e l’app funziona offline. È in sviluppo attivo: esistono versioni di prova per entrambe le piattaforme, ma non c’è ancora un download pubblico.
 
-![Scheda di anteprima di Octapse: «Your tasks live inside your notes, and Octapse finds them.»](images/octapse-card.webp)
+![Anteprima del design di Octapse: un piano settimanale con attività nella finestra desktop e la stessa nota sul telefono](images/octapse-mockup-it.webp)
+
+*Anteprima del design. Gli screenshot reali arriveranno quando l’app sarà pronta.*
 
 ## Perché la sto sviluppando
 
-Octapse prosegue l’idea del mio [Editor Markdown Portatile](portable-markdown-editor-it.html): le note devono essere semplici file, leggibili anche senza un’app specifica. Octapse porta questa idea da uno strumento in un singolo file a un’applicazione completa e aggiunge ciò che più mi mancava: attività scritte dentro le note a cui appartengono e raccolte automaticamente in un unico elenco.
+Sono appassionato di gestione della conoscenza personale: app per note, suite di produttività e tutto ciò che vi ruota attorno. Eppure nessuna app mi ha soddisfatto del tutto. Ad alcune mancavano funzioni di cui ho bisogno, altre mi sembravano pesanti e lente. Così ho deciso di svilupparne una mia.
+
+Octapse prosegue l’idea del mio [Editor Markdown Portatile](portable-markdown-editor-it.html): le note devono essere semplici file, leggibili anche senza un’app specifica. A questa idea aggiunge ciò che più mi mancava: attività scritte dentro le note a cui appartengono e raccolte automaticamente in un unico elenco.
 
 ## Che cosa fa
 
@@ -17,6 +21,10 @@ Octapse prosegue l’idea del mio [Editor Markdown Portatile](portable-markdown-
 - **Ricerca full-text** sull’intera cartella.
 - **Moduli opzionali** previsti per la prima versione, come bacheche Kanban, matrice di Eisenhower, canvas e mappe mentali. Ogni modulo resta disattivato finché non viene attivato.
 - **Nessun account e nessun tracciamento.** L’app funziona senza connessione a Internet.
+
+![Anteprima del design di due note in Octapse: una nota di lezione con formula e schizzo e una nota tecnica con tabella e grafico](images/octapse-mockup-notes-it.webp)
+
+*Anteprima del design: formule, schizzi e tabelle dentro normali note.*
 
 ## Regole di progetto senza eccezioni
 
@@ -29,27 +37,15 @@ Quattro regole guidano ogni decisione del progetto:
 
 ## Come è costruita
 
-L’app usa un guscio **Tauri 2** con nucleo in **Rust**, un’interfaccia **Svelte 5** in **TypeScript** rigoroso, l’editor **CodeMirror 6** e **SQLite FTS5** per la ricerca. Interfaccia e nucleo si incontrano soltanto in un contratto tipizzato, generato dal lato Rust.
+L’app è costruita con **Tauri 2** e un nucleo in **Rust**, un’interfaccia **Svelte 5** in **TypeScript**, l’editor **CodeMirror 6** e **SQLite FTS5** per la ricerca. Tauri usa il componente web già presente sul dispositivo invece di includere un intero browser, il che aiuta a mantenere l’app leggera.
 
-| Indicatore (dicembre 2026) | Numero |
-| :--- | :--- |
-| Crate Rust nel workspace | 29 |
-| Moduli funzionali | 20 |
-| Decisioni architetturali (ADR) | 59 |
-| Workflow di integrazione continua | 9 |
-
-La qualità viene verificata in automatico prima della revisione umana:
-
-- **Regole a livello di compilatore:** il codice `unsafe` è vietato, `unwrap` e `panic` sono negati in tutto il workspace Rust.
-- **Controlli sulle dipendenze:** licenze e avvisi di sicurezza vengono verificati automaticamente.
-- **Soglie di prestazione:** i percorsi di codice misurati vengono eseguiti in integrazione continua su un archivio generato di 100.000 note.
-- **Test sull’app reale:** l’app compilata viene provata su Linux e su un emulatore Android.
+Controlli automatici tutelano la qualità: test del codice, verifiche di licenze e sicurezza delle librerie utilizzate, prove di velocità su una cartella generata di 100.000 note e test dell’app reale su Linux e su un emulatore Android.
 
 ## Il mio ruolo
 
-Sono product owner e architetto. Scrivo le specifiche e le decisioni architetturali, definisco i controlli di qualità e rivedo ogni modifica prima dell’integrazione. La maggior parte dell’implementazione è scritta con agenti di programmazione basati su IA, che lavorano secondo queste specifiche.
+L’idea di Octapse è mia. Decido che cosa deve fare l’app, quali regole deve seguire e quali sono i prossimi passi.
 
-Per me è pratica ingegneristica applicata al software: requisiti scritti, decisioni documentate e verifiche di accettazione che ogni modifica deve superare, chiunque o qualunque cosa l’abbia scritta.
+Non sono un programmatore esperto in linguaggi moderni ed efficienti come Rust, perciò ho avviato il progetto con l’aiuto dell’IA: il codice è scritto con Claude Code, secondo la direzione che stabilisco. Per me è pratica ingegneristica applicata al software: requisiti chiari, decisioni documentate e verifiche che ogni versione deve superare.
 
 ## Stato e link
 

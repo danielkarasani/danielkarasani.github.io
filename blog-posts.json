@@ -24,9 +24,9 @@
       "it": "Octapse: Sviluppo di un’App Local-First per Note e Attività"
     },
     "description": {
-      "en": "Why I am building a notes and tasks app that keeps everything as plain Markdown files, and how I run it as an engineering project with written specifications, architecture decision records, and automated quality gates.",
-      "de": "Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.",
-      "it": "Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici."
+      "en": "Why no notes app fully satisfied me, and how I am building my own: tasks inside notes, everything saved as plain Markdown files, and the code written with AI under clear rules.",
+      "de": "Warum mich keine Notiz-App ganz überzeugt hat und wie ich meine eigene entwickle: Aufgaben direkt in Notizen, alles als einfache Markdown-Dateien gespeichert, der Code mit KI nach klaren Regeln geschrieben.",
+      "it": "Perché nessuna app per note mi ha soddisfatto del tutto e come sto sviluppando la mia: attività dentro le note, tutto salvato in semplici file Markdown e codice scritto con l’IA secondo regole chiare."
     },
     "languages": [
       "en",

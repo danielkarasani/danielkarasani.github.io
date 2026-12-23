@@ -33,10 +33,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="air-analyzer.html">
     <link rel="prefetch" href="air-analyzer-it.html">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Air Analyzer: Präzise Raumluftüberwachung","description":"Eigenständig entwickelte Raumluftqualitäts-Messstation mit zwei EAGLE-Leiterplatten, Sensirion-Industriesensoren und 100 % Assembler-Firmware für NXP.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/air-analyzer-real-front.webp","inLanguage":"de"}</script>
@@ -55,8 +54,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -192,6 +191,18 @@ html.preloader-skipped #preloader{display:none!important}
                 <img src="images/air-analyzer-real-block-diagram.webp" alt="Blockschaltbild der Stromversorgung und Signalarchitektur vom 9-V-Netzteil über LM1117 5V/3,3V bis zu µC und HMI" class="gallery-img gallery-img-cad" width="1135" height="893" loading="lazy" decoding="async">
                 <span class="gallery-caption-bar">Anlagenschema & Blockschaltbild</span>
             </button>
+            <button type="button" class="gallery-trigger" aria-label="Programmaufbau als Ablaufdiagramm: Start, Kontrolllampen, Tasterroutine, Sensoren-Auslesung, TFT-Routine, Sonstiges">
+                <img src="images/air-analyzer-real-program-flow.webp" alt="Programmaufbau als Ablaufdiagramm: Start, Kontrolllampen, Tasterroutine, Sensoren-Auslesung, TFT-Routine, Sonstiges" class="gallery-img gallery-img-cad" width="605" height="1503" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Programmablauf (geplanter Aufbau)</span>
+            </button>
+            <button type="button" class="gallery-trigger" aria-label="Assembler-Ausschnitt mit SPI-Interrupt-Routine und Senderoutinen für TFT-Befehle und -Daten">
+                <img src="images/air-analyzer-real-spi-code.webp" alt="Assembler-Ausschnitt mit SPI-Interrupt-Routine und Senderoutinen für TFT-Befehle und -Daten" class="gallery-img gallery-img-cad" width="1438" height="924" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Assembler: SPI-Routinen für das TFT</span>
+            </button>
+            <button type="button" class="gallery-trigger" aria-label="Handgezeichnete Gehäuseskizze mit Maßen in Zoll und Millimetern">
+                <img src="images/air-analyzer-real-enclosure-sketch.webp" alt="Handgezeichnete Gehäuseskizze mit Maßen in Zoll und Millimetern" class="gallery-img gallery-img-cad" width="1540" height="1408" loading="lazy" decoding="async">
+                <span class="gallery-caption-bar">Handskizze des Gehäuses</span>
+            </button>
         </div>
 
         <h2>Industrietaugliches Sensor-Array</h2>
@@ -221,8 +232,8 @@ html.preloader-skipped #preloader{display:none!important}
         </ul>
 
         <div class="case-study-actions">
-            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn js-local-doc-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Vollständige Dokumentation (PDF · Deutsch)</a>
-            <a href="https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk" target="_blank" rel="noopener noreferrer" class="btn btn-outline js-cloud-doc-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> In Cloud ansehen (pCloud)</a>
+            <span class="btn btn-unavailable">Vollständige Dokumentation (62 Seiten) · auf Anfrage erhältlich</span>
+            <a href="index-de.html#contact" class="btn btn-outline"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Dokumentation anfragen</a>
         </div>
     </article>
     </main>
@@ -235,7 +246,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.</p>
-            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf</p>
+            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefonnummer auf Anfrage</p>
             <p>Entworfen und konstruiert für höchste Leistung.</p>
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">

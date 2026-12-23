@@ -10,7 +10,7 @@
 - **Generator:** [`scripts/build_site.js`](../scripts/build_site.js) generates all **14 HTML files** (`index`, `about`, `air-analyzer`, `blog` across `EN` / `DE` / `IT`, plus `beta.html` and `404.html`) and [`sitemap.xml`](../sitemap.xml).
   - Since the December 2026 audit it also generates the privacy pages and **one static article page per post and language** (`<slug>.html`, `<slug>-de.html`, `<slug>-it.html`) from [`blog-posts.json`](../blog-posts.json) and `posts/*.md`, using the small Markdown renderer inside the script (no dependencies). Unsupported Markdown stops the build.
   - Always edit templates/copy in `scripts/build_site.js` and re-run `node scripts/build_site.js` instead of editing generated HTML files manually.
-- **PWA / Cache Versioning:** Static assets and [`sw.js`](../sw.js) use cache version query parameters (currently `?v=14`).
+- **PWA / Cache Versioning:** Static assets and [`sw.js`](../sw.js) use cache version query parameters (see `scripts/build_site.js` for the current number).
 - **Automated Checks (CI + pre-commit):**
   ```bash
   node scripts/verify_js_syntax.js
@@ -34,7 +34,8 @@
 - **Beta Lab (`beta.html`):** Keep `beta.html` in place unless Daniel explicitly chooses to unpublish/remove it.
 - **Credentials & CV PDF:**
   - External pCloud `"View Certificate (PDF)"` links (including Bilingualism C1) are intentional and verified.
-  - **Never modify, overwrite, or regenerate `Daniel_Karasani_CV.pdf`**—Daniel manages CV PDF edits and GitHub/pCloud uploads manually.
+  - **The CV and the full Air Analyser documentation are not published** (owner decision, 23 Dec 2026). The site shows a greyed-out label and a contact link; Daniel hands the files over on request. Do not add either PDF, or a pCloud link to them, back to the repository or the site. Extracts from the Air Analyser documentation (figures, text) may be used if they show no personal data of third parties and no contact details.
+  - Never edit Daniel's CV itself; offer suggestions only.
 
 ---
 
@@ -45,7 +46,7 @@
 1. **Home street address** — publish city-level location only (`Meran (BZ)` in DE; `Merano (BZ)` in EN/IT).
 2. **Phone number or `wa.me` WhatsApp links** — keep contact via `daniel.karasani@gmail.com`, LinkedIn, and GitHub.
 3. **Plaintext IELTS TRF ID** — never print credential test reference numbers publicly.
-4. **Dr. Schär trademarks, plant imagery, or confidential documentation** — internal AR maintenance diagrams/docs are confidential; only cleared open-source/public-domain/abstract visuals belong on the repo:
+4. **Dr. Schär plant imagery or confidential documentation** — the Dr. Schär logo is allowed in the experience timeline to identify the employer (owner decision, 23 Dec 2026), always together with the trademark notice below the timeline and section 8 of the privacy pages. Do not alter the logo, do not use it elsewhere, and do not add ® or ™ signs whose status has not been checked. Internal AR maintenance diagrams/docs are confidential; only cleared open-source/public-domain/abstract visuals belong on the repo:
    - `images/ar-maintenance-framework.svg` (`960×600` diagram)
    - `images/ar-hololens-public-domain.webp` (U.S. Air Force / DVIDS Public Domain `#8079273`, `960×640`)
    - `images/ar-automation-public-domain.webp` (Wikimedia Commons CC0 1.0 `Robot_arm_operates_machine_in_factory_setting.jpg`, `960×640`)
@@ -124,3 +125,15 @@ Companion textual diff history across legacy backups and `PR #3` lives in [`CONT
 - **Copy corrections (EN / DE / IT):** English pill now cites the unibz C1 certificate (IELTS 6.5 maps to B2, so it is listed only as its own credential); highlight reads `9 Credentials` and the heading `Licences & Certifications` (only four of nine have a verification link); contact button reads `Send Message`; removed skill pills without supporting evidence on the site (`Lean Six Sigma`, `Microsoft Dynamics 365`, `Warehouse Management (WMS)`, `Databases`) and two generic soft skills (`Teamwork`, `Flexibility`).
 - **Accessibility:** language links are at least `24px` wide at the narrowest breakpoint; inline links in article and privacy text are underlined; the blog list has a (visually hidden) `h2`; the Markdown editor page has a title, description, canonical URL, preview tags, an `h1` and a main landmark.
 - **Deliberately not changed (owner decisions still open):** `Political Consulting` focus area (nothing on the site backs it yet); the Dr. Schär logo in the timeline versus guardrail §3.4; the phone number inside `Daniel_Karasani_CV.pdf` and on page 57 of the Air Analyser PDF, which also names four school staff on page 5; Google Fonts still load from Google; the portrait is over-compressed; the Markdown editor's tab and note-list ARIA structure.
+
+## Decision Log (23 Dec 2026: Owner Feedback Round)
+- **Cache Version:** `?v=21` (`styles.css`, `script.js`, `sw.js` `daniel-portfolio-cache-v21`); Markdown editor cache `v4`.
+- **CV and Air Analyser documentation on request:** both PDFs were removed from the site and the branch, and every link to them (local and pCloud) was replaced. Older commits still contain them until the history is rewritten, which needs Daniel's explicit go-ahead. Three more figures were extracted for the case study (program flow, SPI routines, enclosure sketch).
+- **Fonts self-hosted:** Inter and Outfit variable fonts (`fonts/`, SIL OFL 1.1). No request goes to Google.
+- **Markdown editor:** marked, DOMPurify and JSZip are embedded in `index.html` (byte-identical to the former CDN files, apart from the source-map comment), so the single file works offline. Tab bar and note list no longer nest buttons inside ARIA widgets.
+- **Dr. Schär:** Global Production Engineer now lists nine tasks from Daniel's own notes. The private reason for a colleague's absence is deliberately not published.
+- **Octapse:** "Why" and "My Role" follow Daniel's own account. The counts table was removed because the numbers go stale. Competing apps are not named, matching the Octapse website's rule (no comparisons before a lawyer's check). Mockups (`images/octapse-mockup*.webp`) are captures of the drawn previews on the Octapse website and are labelled "Design preview"; replace them with real screenshots after the release.
+- **Skills:** restored where the site backs them, in more precise wording (Dynamics NAV / 365, databases and data migration, inventory and warehouse management, cross-functional teamwork, adaptability). `Lean Six Sigma` stays out because there is no belt certificate; `Lean Manufacturing` covers it. Long lists collapse into native `<details>`, so all entries remain on the page.
+- **Political Consulting:** backed by a new block on the About page. The AI-written manuscript on Italian politics is not mentioned until it has been reviewed (private repository `political-research`).
+- **Portrait:** re-exported at `1200×1178` from the `2086×2048` original in the history.
+- **Open:** the Air Analyser documentation states that sensor read-out was not finished in May 2021, while the case study describes it as working; Daniel has to confirm which is right.

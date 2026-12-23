@@ -4,11 +4,15 @@
 
 Octapse is a note-taking and task app for Linux and Android. Everything you write stays as ordinary Markdown files in a folder you choose. There is no account, and the app works offline. It is in active development: test builds exist for both platforms, and there is no public download yet.
 
-![Octapse preview card: “Your tasks live inside your notes, and Octapse finds them.”](images/octapse-card.webp)
+![Design preview of Octapse: a weekly plan with tasks in the desktop window and the same note on a phone](images/octapse-mockup-en.webp)
+
+*Design preview. Real screenshots will follow once the app is finished.*
 
 ## Why I Am Building It
 
-Octapse continues the idea behind my [Portable Markdown Editor](portable-markdown-editor.html): notes should be plain files that stay readable without any particular app. Octapse takes that idea from a single-file tool to a full application, and adds the part I missed most: tasks that live inside the notes they belong to, collected automatically into one list.
+I am passionate about personal knowledge management: note-taking apps, productivity suites, and everything around them. Yet no app fully satisfied me. Some were missing features I needed; others felt heavy and slow. So I decided to build my own.
+
+Octapse continues the idea behind my [Portable Markdown Editor](portable-markdown-editor.html): notes should be plain files that stay readable without any particular app. It adds the part I missed most: tasks that live inside the notes they belong to, collected automatically into one list.
 
 ## What It Does
 
@@ -17,6 +21,10 @@ Octapse continues the idea behind my [Portable Markdown Editor](portable-markdow
 - **Full-text search** across the whole folder.
 - **Optional modules** planned for the first release, such as Kanban boards, an Eisenhower matrix, a canvas, and mind maps. Each one stays off until it is switched on.
 - **No account and no tracking.** The app works without an internet connection.
+
+![Design preview of two Octapse notes: a lecture note with a formula and a sketch, and an engineering note with a table and a chart](images/octapse-mockup-notes-en.webp)
+
+*Design preview: formulas, sketches, and tables inside ordinary notes.*
 
 ## Design Rules That Do Not Bend
 
@@ -29,27 +37,15 @@ Four rules shape every decision in the project:
 
 ## How It Is Built
 
-The app uses a **Tauri 2** shell with a **Rust** core, a **Svelte 5** interface in strict **TypeScript**, the **CodeMirror 6** editor, and **SQLite FTS5** for search. The interface and the core meet only at one typed contract, which is generated from the Rust side.
+The app is built with **Tauri 2** and a **Rust** core, a **Svelte 5** interface in **TypeScript**, the **CodeMirror 6** editor, and **SQLite FTS5** for search. Tauri uses the web view that is already on the device instead of shipping a whole browser with the app, which helps to keep it light.
 
-| Measure (December 2026) | Count |
-| :--- | :--- |
-| Rust crates in the workspace | 29 |
-| Feature modules | 20 |
-| Architecture decision records | 59 |
-| Continuous-integration workflows | 9 |
-
-Quality is checked by machines before a person looks at it:
-
-- **Compiler-level rules:** `unsafe` code is forbidden, and `unwrap` and `panic` are denied across the Rust workspace.
-- **Dependency checks:** licences and security advisories are verified automatically.
-- **Performance gates:** the measured code paths run in continuous integration against a generated vault of 100,000 notes.
-- **Real-app tests:** the built app is exercised on Linux and on an Android emulator.
+Automatic checks guard the quality: tests of the code, licence and security checks of the libraries it uses, speed checks against a generated folder of 100,000 notes, and tests of the real app on Linux and on an Android emulator.
 
 ## My Role
 
-I am the product owner and architect. I write the specifications and the architecture decisions, define the quality gates, and review every change before it is merged. Most of the implementation is written with AI coding agents that work to those specifications.
+Octapse is my idea. I decide what the app should do, which rules it has to follow, and what comes next.
 
-For me this is engineering practice applied to software: written requirements, documented decisions, and acceptance checks that a change must pass, whoever or whatever wrote it.
+I am not an experienced programmer in modern, efficient languages such as Rust, so I started the project with AI: the code is written with Claude Code, following the direction I set. For me this is engineering practice applied to software: clear requirements, documented decisions, and checks that every version has to pass.
 
 ## Status and Links
 

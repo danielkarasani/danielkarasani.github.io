@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben | Daniel Karasani</title>
-    <meta name="description" content="Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.">
+    <meta name="description" content="Warum mich keine Notiz-App ganz überzeugt hat und wie ich meine eigene entwickle: Aufgaben direkt in Notizen, alles als einfache Markdown-Dateien gespeichert, der Code mit KI nach klaren Regeln geschrieben.">
     <meta name="author" content="Daniel Karasani">
     <link rel="canonical" href="https://danielkarasani.github.io/octapse-de.html">
     <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/octapse.html">
@@ -14,7 +14,7 @@
 
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben | Daniel Karasani">
-    <meta property="og:description" content="Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.">
+    <meta property="og:description" content="Warum mich keine Notiz-App ganz überzeugt hat und wie ich meine eigene entwickle: Aufgaben direkt in Notizen, alles als einfache Markdown-Dateien gespeichert, der Code mit KI nach klaren Regeln geschrieben.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/og/octapse.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <meta property="og:locale:alternate" content="it_IT">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben | Daniel Karasani">
-    <meta name="twitter:description" content="Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.">
+    <meta name="twitter:description" content="Warum mich keine Notiz-App ganz überzeugt hat und wie ich meine eigene entwickle: Aufgaben direkt in Notizen, alles als einfache Markdown-Dateien gespeichert, der Code mit KI nach klaren Regeln geschrieben.">
     <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/octapse.jpg">
 
     <!-- Icons & PWA -->
@@ -37,13 +37,12 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="octapse.html">
     <link rel="prefetch" href="octapse-it.html">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben","description":"Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.","datePublished":"2026-12-21","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/octapse.jpg","mainEntityOfPage":"https://danielkarasani.github.io/octapse-de.html","inLanguage":"de"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben","description":"Warum mich keine Notiz-App ganz überzeugt hat und wie ich meine eigene entwickle: Aufgaben direkt in Notizen, alles als einfache Markdown-Dateien gespeichert, der Code mit KI nach klaren Regeln geschrieben.","datePublished":"2026-12-21","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/octapse.jpg","mainEntityOfPage":"https://danielkarasani.github.io/octapse-de.html","inLanguage":"de"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Octapse","applicationCategory":"ProductivityApplication","operatingSystem":"Linux, Android","url":"https://octapse-site.octapse.workers.dev/de","description":"Eine App für Notizen und Aufgaben unter Linux und Android, die alles als einfache Markdown-Dateien in einem frei gewählten Ordner speichert. Kein Konto, funktioniert offline.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"}}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -133,16 +132,18 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="container reveal active">
             <span class="tagline">Allgemeine Themen · 21. Dezember 2026 · 4 Min. Lesezeit</span>
             <h1>Octapse: Entwicklung einer Local-First-App für Notizen und Aufgaben</h1>
-            <p class="quote">Warum ich eine Notiz- und Aufgaben-App entwickle, die alles als einfache Markdown-Dateien speichert, und wie ich sie als Ingenieurprojekt führe: mit schriftlichen Spezifikationen, Architekturentscheidungen und automatisierten Qualitätsprüfungen.</p>
+            <p class="quote">Warum mich keine Notiz-App ganz überzeugt hat und wie ich meine eigene entwickle: Aufgaben direkt in Notizen, alles als einfache Markdown-Dateien gespeichert, der Code mit KI nach klaren Regeln geschrieben.</p>
         </div>
     </section>
 
     <article class="case-study-body reveal active">
         <div class="post-body">
 <p>Octapse ist eine App für Notizen und Aufgaben unter Linux und Android. Alles Geschriebene bleibt als gewöhnliche Markdown-Datei in einem frei gewählten Ordner. Es gibt kein Benutzerkonto, und die App funktioniert offline. Sie befindet sich in aktiver Entwicklung: Für beide Plattformen existieren Testversionen, einen öffentlichen Download gibt es noch nicht.</p>
-<p><img src="images/octapse-card.webp" alt="Octapse-Vorschaukarte: „Your tasks live inside your notes, and Octapse finds them.“" loading="lazy" decoding="async"></p>
+<p><img src="images/octapse-mockup-de.webp" alt="Designvorschau von Octapse: ein Wochenplan mit Aufgaben im Desktop-Fenster und dieselbe Notiz auf dem Smartphone" loading="lazy" decoding="async"></p>
+<p><em>Designvorschau. Echte Screenshots folgen, sobald die App fertig ist.</em></p>
 <h2>Warum ich Octapse entwickle</h2>
-<p>Octapse führt den Gedanken meines <a href="portable-markdown-editor-de.html">portablen Markdown-Editors</a> weiter: Notizen sollen einfache Dateien sein, die auch ohne eine bestimmte App lesbar bleiben. Octapse überträgt diesen Gedanken von einem Single-File-Werkzeug auf eine vollständige Anwendung und ergänzt, was mir am meisten gefehlt hat: Aufgaben, die in den zugehörigen Notizen stehen und automatisch in einer Liste zusammengeführt werden.</p>
+<p>Persönliches Wissensmanagement ist meine Leidenschaft: Notiz-Apps, Produktivitäts-Suiten und alles, was dazugehört. Dennoch hat mich keine App ganz überzeugt. Manchen fehlten Funktionen, die ich brauche, andere wirkten schwerfällig und langsam. Deshalb habe ich beschlossen, meine eigene zu entwickeln.</p>
+<p>Octapse führt den Gedanken meines <a href="portable-markdown-editor-de.html">portablen Markdown-Editors</a> weiter: Notizen sollen einfache Dateien sein, die auch ohne eine bestimmte App lesbar bleiben. Dazu kommt, was mir am meisten gefehlt hat: Aufgaben, die in den zugehörigen Notizen stehen und automatisch in einer Liste zusammengeführt werden.</p>
 <h2>Was die App kann</h2>
 <ul>
     <li><strong>Notizen in reinem Markdown</strong> mit Live-Vorschau, <code>[[Links]]</code> zwischen Notizen und Rückverweisen.</li>
@@ -151,6 +152,8 @@ html.preloader-skipped #preloader{display:none!important}
     <li><strong>Optionale Module</strong>, die für die erste Version geplant sind, etwa Kanban-Boards, eine Eisenhower-Matrix, ein Canvas und Mindmaps. Jedes Modul bleibt ausgeschaltet, bis es aktiviert wird.</li>
     <li><strong>Kein Konto und kein Tracking.</strong> Die App funktioniert ohne Internetverbindung.</li>
 </ul>
+<p><img src="images/octapse-mockup-notes-de.webp" alt="Designvorschau zweier Octapse-Notizen: eine Vorlesungsnotiz mit Formel und Skizze sowie eine technische Notiz mit Tabelle und Diagramm" loading="lazy" decoding="async"></p>
+<p><em>Designvorschau: Formeln, Skizzen und Tabellen in gewöhnlichen Notizen.</em></p>
 <h2>Entwurfsregeln ohne Ausnahme</h2>
 <p>Vier Regeln prägen jede Entscheidung im Projekt:</p>
 <ol>
@@ -160,26 +163,11 @@ html.preloader-skipped #preloader{display:none!important}
     <li><strong>Der Kern bleibt schlank.</strong> Optionale Funktionen sind eigene Module, von denen der Kern nie abhängt.</li>
 </ol>
 <h2>Technischer Aufbau</h2>
-<p>Die App besteht aus einer <strong>Tauri-2</strong>-Hülle mit <strong>Rust</strong>-Kern, einer <strong>Svelte-5</strong>-Oberfläche in striktem <strong>TypeScript</strong>, dem Editor <strong>CodeMirror 6</strong> und <strong>SQLite FTS5</strong> für die Suche. Oberfläche und Kern begegnen sich ausschließlich an einem typisierten Vertrag, der aus der Rust-Seite generiert wird.</p>
-<table tabindex="0">
-    <thead><tr><th>Kennzahl (Dezember 2026)</th><th>Anzahl</th></tr></thead>
-    <tbody>
-        <tr><td>Rust-Crates im Workspace</td><td>29</td></tr>
-        <tr><td>Funktionsmodule</td><td>20</td></tr>
-        <tr><td>Architekturentscheidungen (ADRs)</td><td>59</td></tr>
-        <tr><td>CI-Workflows</td><td>9</td></tr>
-    </tbody>
-</table>
-<p>Die Qualität wird maschinell geprüft, bevor ein Mensch die Änderung ansieht:</p>
-<ul>
-    <li><strong>Regeln auf Compiler-Ebene:</strong> <code>unsafe</code>-Code ist verboten, <code>unwrap</code> und <code>panic</code> sind im gesamten Rust-Workspace untersagt.</li>
-    <li><strong>Abhängigkeitsprüfungen:</strong> Lizenzen und Sicherheitshinweise werden automatisch kontrolliert.</li>
-    <li><strong>Performance-Prüfungen:</strong> Die gemessenen Codepfade laufen in der Continuous Integration gegen einen generierten Bestand von 100.000 Notizen.</li>
-    <li><strong>Tests an der echten App:</strong> Die gebaute App wird unter Linux und in einem Android-Emulator geprüft.</li>
-</ul>
+<p>Die App besteht aus <strong>Tauri 2</strong> mit einem <strong>Rust</strong>-Kern, einer <strong>Svelte-5</strong>-Oberfläche in <strong>TypeScript</strong>, dem Editor <strong>CodeMirror 6</strong> und <strong>SQLite FTS5</strong> für die Suche. Tauri nutzt die Web-Ansicht, die auf dem Gerät bereits vorhanden ist, statt einen ganzen Browser mitzuliefern. Das hilft, die App schlank zu halten.</p>
+<p>Automatische Prüfungen sichern die Qualität: Tests des Codes, Lizenz- und Sicherheitsprüfungen der verwendeten Bibliotheken, Geschwindigkeitsprüfungen mit einem generierten Ordner von 100.000 Notizen sowie Tests der echten App unter Linux und in einem Android-Emulator.</p>
 <h2>Meine Rolle</h2>
-<p>Ich bin Product Owner und Architekt. Ich schreibe die Spezifikationen und Architekturentscheidungen, lege die Qualitätsprüfungen fest und prüfe jede Änderung vor dem Zusammenführen. Der größte Teil der Implementierung entsteht mit KI-Coding-Agenten, die nach diesen Spezifikationen arbeiten.</p>
-<p>Für mich ist das Ingenieurpraxis, angewandt auf Software: schriftliche Anforderungen, dokumentierte Entscheidungen und Abnahmeprüfungen, die jede Änderung bestehen muss, unabhängig davon, wer oder was sie geschrieben hat.</p>
+<p>Die Idee zu Octapse stammt von mir. Ich entscheide, was die App können soll, welchen Regeln sie folgt und was als Nächstes kommt.</p>
+<p>In modernen, effizienten Sprachen wie Rust bin ich kein erfahrener Programmierer. Deshalb habe ich das Projekt mit KI begonnen: Der Code entsteht mit Claude Code nach meinen Vorgaben. Für mich ist das Ingenieurpraxis, angewandt auf Software: klare Anforderungen, dokumentierte Entscheidungen und Prüfungen, die jede Version bestehen muss.</p>
 <h2>Stand und Links</h2>
 <ul>
     <li><strong>Stand:</strong> in aktiver Entwicklung. Für Linux und Android existieren Testversionen; es gibt noch keinen öffentlichen Download und keinen Veröffentlichungstermin.</li>
@@ -205,7 +193,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.</p>
-            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf</p>
+            <p>Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefonnummer auf Anfrage</p>
             <p>Entworfen und konstruiert für höchste Leistung.</p>
             <p>Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.</p>
             <div class="footer-legal-row">

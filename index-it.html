@@ -37,10 +37,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="index.html">
     <link rel="prefetch" href="index-de.html">
     <link rel="preload" href="images/daniel-karasani-industrial-engineer.webp" as="image" type="image/webp">
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -148,9 +147,9 @@ html.preloader-skipped #preloader{display:none!important}
                     <a href="#contact" class="btn btn-outline">Contatti</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> CV (PDF, EN)</a>
-                    <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Versione Cloud (EN)</a>
-                    <span class="hero-cv-updated">CV: Mag 2026 · Sito: Dic 2026</span>
+                    <span class="on-request"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> CV (PDF) · disponibile su richiesta</span>
+                    <a href="#contact" class="hero-cv-link"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Richieda il CV</a>
+                    <span class="hero-cv-updated">Sito aggiornato: Dic 2026</span>
                 </div>
             </div>
             <div class="hero-image reveal active">
@@ -227,14 +226,14 @@ html.preloader-skipped #preloader{display:none!important}
             <p class="section-lead">Dall’elettronica Assembler e robotica PLC IEC 61131-3 alla progettazione di fabbrica in 3D, intralogistica AGV e ricerca tesi su Realtà Aumentata.</p>
             <article class="project-spotlight">
                 <a href="octapse-it.html" class="project-spotlight-visual" tabindex="-1" aria-hidden="true">
-                    <img src="images/octapse-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+                    <img src="images/octapse-mockup-it.webp" alt="" width="1608" height="1005" loading="lazy" decoding="async">
                 </a>
                 <div class="project-spotlight-content">
                     <span class="project-tagline">Progetto in Corso</span>
                     <h3><img src="images/octapse-mark.svg" alt="" width="30" height="30" class="project-spotlight-mark"> Octapse: Note e Attività Local-First</h3>
                     <p class="project-spotlight-status"><span class="status-dot" aria-hidden="true"></span>In sviluppo attivo · Download pubblico non ancora disponibile</p>
                     <p>Un’app per note e attività per Linux e Android che salva tutto in semplici file Markdown, in una cartella a scelta. Nessun account, funziona offline.</p>
-                    <p class="project-spotlight-role"><strong>Il mio ruolo:</strong> product owner e architetto. Scrivo specifiche, decisioni architetturali e controlli di qualità; l’implementazione avviene con agenti di programmazione IA sotto la mia revisione.</p>
+                    <p class="project-spotlight-role"><strong>Il mio ruolo:</strong> l’idea e la direzione sono mie. Decido che cosa deve fare l’app e quali regole segue; il codice è scritto con un assistente di programmazione IA.</p>
                     <div class="project-spotlight-chips"><span class="role-skill-pill">Tauri 2</span><span class="role-skill-pill">Rust</span><span class="role-skill-pill">Svelte 5</span><span class="role-skill-pill">SQLite FTS5</span></div>
                     <div class="project-spotlight-actions">
                         <a href="octapse-it.html" class="btn">Leggi il Caso di Studio</a>
@@ -360,10 +359,21 @@ html.preloader-skipped #preloader{display:none!important}
                             <span class="date-muted">Giu 2023 – Lug 2025 (2 anni 2 mesi) · Postal, Alto Adige, Italia</span>
                             <ul>
                                 <li>Collaborazione determinante all’implementazione multi-impianto del software di manutenzione (EAM) mediante consolidamento autonomo dei dati anagrafici.</li>
-                                <li>Sviluppo di documentazione utente e video tutorial per aumentare l’adozione e l’efficienza applicativa del software.</li>
-                                <li>Supporto integrale al reparto di ingegneria di produzione nelle attività operative e organizzative di progetto.</li>
+                                <li>Trasferimento dei dati dal precedente sistema Microsoft Dynamics NAV a IFS Ultimo: esportazione, preparazione e importazione con grandi file Excel e SQL.</li>
+                                <li>Sviluppo di processi e funzioni aggiuntivi in Ultimo, con risoluzione degli errori e adattamento dei workflow insieme al supporto Ultimo.</li>
+                                <li>Raccolta e consolidamento dei dati su CO₂ e consumi (elettricità, acqua, energia, rifiuti) di tutti i siti produttivi, in sostituzione di una figura del reparto.</li>
                             </ul>
-                            <div class="role-skills"><span class="role-skill-pill">Software EAM (IFS Ultimo)</span><span class="role-skill-pill">Analisi dei Dati</span><span class="role-skill-pill">Dati Anagrafici</span><span class="role-skill-pill">Documentazione Tecnica</span><span class="role-skill-pill">Ottimizzazione Processi</span></div>
+                            <details class="role-details">
+                                <summary>Mostra altre 5 responsabilità (9 totali)</summary>
+                                <ul>
+                                    <li>Sviluppo di documentazione utente e video tutorial per aumentare l’adozione e l’efficienza applicativa del software.</li>
+                                    <li>Creazione dei layout di linee produttive e macchine per la loro visualizzazione nel sistema di manutenzione.</li>
+                                    <li>Etichettatura delle macchine dello stabilimento di Laives con codici QR di Ultimo, leggibili direttamente con l’app per smartphone.</li>
+                                    <li>Conteggio manuale delle scorte nel magazzino di Postal e poi di Laives, con correzione delle giacenze sul posto e nel sistema.</li>
+                                    <li>Supporto integrale al reparto di ingegneria di produzione nelle attività operative e organizzative di progetto.</li>
+                                </ul>
+                            </details>
+                            <div class="role-skills"><span class="role-skill-pill">Software EAM (IFS Ultimo)</span><span class="role-skill-pill">Migrazione Dati</span><span class="role-skill-pill">SQL</span><span class="role-skill-pill">Microsoft Dynamics NAV</span><span class="role-skill-pill">Dati Anagrafici</span><span class="role-skill-pill">Dati CO₂ e Consumi</span><span class="role-skill-pill">Gestione Scorte</span><span class="role-skill-pill">Documentazione Tecnica</span></div>
                         </div>
                         <div class="sub-role">
                             <div class="role-header">
@@ -529,6 +539,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
         </div>
+        <p class="trademark-note">Nomi e loghi appartengono ai rispettivi titolari e servono solo a identificare i miei datori di lavoro e istituti di formazione. <a href="privacy-it.html">Nota sui marchi</a></p>
     </section>
 
     <section id="education" class="section-alt">
@@ -730,25 +741,37 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Digitalizzazione</span>
                         <span class="skill-tag">Project Management Tecnico</span>
                         <span class="skill-tag">Ottimizzazione Processi</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Mostra altre 6</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Produzione Snella</span>
                         <span class="skill-tag">Smart Manufacturing</span>
                         <span class="skill-tag">FMEA</span>
                         <span class="skill-tag">Documentazione Tecnica</span>
                         <span class="skill-tag">Gestione della Conoscenza</span>
                         <span class="skill-tag">Sviluppo Strategico</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Sistemi Enterprise e BI</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">PowerBI</span>
                         <span class="skill-tag">IFS Ultimo (EAM)</span>
-                        <span class="skill-tag">Microsoft Dynamics NAV</span>
-                        <span class="skill-tag">Microsoft Office 365</span>
-                        <span class="skill-tag">Excel & VBA</span>
+                        <span class="skill-tag">Microsoft Dynamics (NAV / 365)</span>
                         <span class="skill-tag">Analisi dei Dati</span>
-                        <span class="skill-tag">Privacy dei Dati</span>
                     </div>
+                    <details class="role-details tag-details">
+                        <summary>Mostra altre 5</summary>
+                        <div class="skill-tags">
+                        <span class="skill-tag">Excel & VBA</span>
+                        <span class="skill-tag">Database e Migrazione Dati</span>
+                        <span class="skill-tag">Gestione Scorte e Magazzino</span>
+                        <span class="skill-tag">Microsoft Office 365</span>
+                        <span class="skill-tag">Privacy dei Dati</span>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Software, CAD e Hardware</h3>
@@ -757,12 +780,17 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">ANSYS (Base)</span>
                         <span class="skill-tag">MSC Adams</span>
                         <span class="skill-tag">visTABLE</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Mostra altre 5</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Autodesk EAGLE (PCB)</span>
                         <span class="skill-tag">Elettronica</span>
                         <span class="skill-tag">Elettrotecnica</span>
                         <span class="skill-tag">Ingegneria Meccanica</span>
                         <span class="skill-tag">Installazioni Elettriche</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Automazione, Simulazione e Codice</h3>
@@ -771,6 +799,10 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">C# / Visual Basic</span>
                         <span class="skill-tag">SQL</span>
                         <span class="skill-tag">Arduino (C/C++)</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Mostra altre 9</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Assembler</span>
                         <span class="skill-tag">Siemens Step 7 (PLC)</span>
                         <span class="skill-tag">Siemens LOGO!</span>
@@ -780,18 +812,26 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Strumenti Open-Source</span>
                         <span class="skill-tag">Git</span>
                         <span class="skill-tag">Visual Studio</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Analisi e Competenze Trasversali</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Problem Solving Analitico</span>
-                        <span class="skill-tag">Decision Making</span>
+                        <span class="skill-tag">Lavoro di Squadra Interfunzionale</span>
                         <span class="skill-tag">Project Management</span>
+                        <span class="skill-tag">Decision Making</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Mostra altre 4</summary>
+                        <div class="skill-tags">
+                        <span class="skill-tag">Capacità di Adattamento</span>
+                        <span class="skill-tag">Comunicazione</span>
                         <span class="skill-tag">Organizzazione</span>
                         <span class="skill-tag">Gestione del Tempo</span>
-                        <span class="skill-tag">Comunicazione</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Lingue</h3>
@@ -811,30 +851,37 @@ html.preloader-skipped #preloader{display:none!important}
     <section class="section-alt">
         <div class="container reveal">
             <h2>Ambiti di Specializzazione</h2>
-            <div class="keyword-cloud">
-            <span class="keyword-tag">Ingegneria Industriale</span>
-            <span class="keyword-tag">Automazione Industriale</span>
-            <span class="keyword-tag">Trasformazione Digitale</span>
-            <span class="keyword-tag">Innovazione</span>
-            <span class="keyword-tag">Industria 4.0 e 5.0</span>
-            <span class="keyword-tag">Intelligenza Artificiale</span>
-            <span class="keyword-tag">Ottimizzazione dei Processi</span>
-            <span class="keyword-tag">Analisi dei Dati</span>
-            <span class="keyword-tag">Processi Produttivi</span>
-            <span class="keyword-tag">Lean Management</span>
-            <span class="keyword-tag">Miglioramento Continuo</span>
-            <span class="keyword-tag">Smart Maintenance</span>
-            <span class="keyword-tag">Realtà Aumentata e Virtuale</span>
-            <span class="keyword-tag">Robotica</span>
-            <span class="keyword-tag">Sostenibilità</span>
-            <span class="keyword-tag">Economia Circolare</span>
-            <span class="keyword-tag">Nuovi Sistemi Didattici</span>
-            <span class="keyword-tag">Gestione Conoscenza Personale</span>
-            <span class="keyword-tag">Produttività</span>
-            <span class="keyword-tag">Consulenza Politica</span>
-            <span class="keyword-tag">Ricerca Fattuale e Dati</span>
-            <span class="keyword-tag">Ricerca Tematica</span>
-            <span class="keyword-tag">Mentalità Ingegneristica</span>
+            <div class="keyword-wrap">
+                    <div class="keyword-cloud">
+                        <span class="keyword-tag">Ingegneria Industriale</span>
+                        <span class="keyword-tag">Automazione Industriale</span>
+                        <span class="keyword-tag">Trasformazione Digitale</span>
+                        <span class="keyword-tag">Innovazione</span>
+                        <span class="keyword-tag">Industria 4.0 e 5.0</span>
+                        <span class="keyword-tag">Intelligenza Artificiale</span>
+                        <span class="keyword-tag">Ottimizzazione dei Processi</span>
+                        <span class="keyword-tag">Analisi dei Dati</span>
+                        <span class="keyword-tag">Processi Produttivi</span>
+                        <span class="keyword-tag">Lean Management</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Mostra altri 13 ambiti</summary>
+                        <div class="keyword-cloud">
+                        <span class="keyword-tag">Miglioramento Continuo</span>
+                        <span class="keyword-tag">Smart Maintenance</span>
+                        <span class="keyword-tag">Realtà Aumentata e Virtuale</span>
+                        <span class="keyword-tag">Robotica</span>
+                        <span class="keyword-tag">Sostenibilità</span>
+                        <span class="keyword-tag">Economia Circolare</span>
+                        <span class="keyword-tag">Nuovi Sistemi Didattici</span>
+                        <span class="keyword-tag">Gestione Conoscenza Personale</span>
+                        <span class="keyword-tag">Produttività</span>
+                        <span class="keyword-tag">Consulenza Politica</span>
+                        <span class="keyword-tag">Ricerca Fattuale e Dati</span>
+                        <span class="keyword-tag">Ricerca Tematica</span>
+                        <span class="keyword-tag">Mentalità Ingegneristica</span>
+                        </div>
+                    </details>
             </div>
         </div>
     </section>
@@ -881,7 +928,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.</p>
-            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV</p>
+            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Numero di telefono su richiesta</p>
             <p>Progettato e ingegnerizzato per massime prestazioni.</p>
             <p>Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.</p>
             <div class="footer-legal-row">

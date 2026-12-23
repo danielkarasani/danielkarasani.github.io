@@ -2,9 +2,6 @@
 // 0. CENTRALIZED CONFIGURATION
 // ==========================================
 const APP_CONFIG = {
-    cloudCvLink: "https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV",
-    cloudDocLink: "https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk",
-    localCvPath: "Daniel_Karasani_CV.pdf",
     email: "daniel.karasani@gmail.com"
 };
 
@@ -393,22 +390,6 @@ function initDynamicLinksAndDurations() {
     const pageLang = document.documentElement.lang || 'en';
     const langTag = pageLang.toUpperCase();
 
-    document.querySelectorAll('.js-cloud-cv-link').forEach(el => {
-        el.href = APP_CONFIG.cloudCvLink;
-        el.addEventListener('click', () => trackGoatCounterEvent('event/cv-view-cloud', `CV View (Cloud) [${langTag}]`));
-    });
-    document.querySelectorAll('.js-cloud-doc-link').forEach(el => {
-        el.href = APP_CONFIG.cloudDocLink;
-        el.addEventListener('click', () => trackGoatCounterEvent('event/air-analyzer-pdf-cloud', `Air Analyzer PDF (Cloud) [${langTag}]`));
-    });
-    document.querySelectorAll('.js-local-cv-link').forEach(el => {
-        el.href = APP_CONFIG.localCvPath;
-        el.addEventListener('click', () => trackGoatCounterEvent('event/cv-download-local', `CV Download (Local PDF) [${langTag}]`));
-    });
-    document.querySelectorAll('.js-local-doc-link').forEach(el => {
-        el.addEventListener('click', () => trackGoatCounterEvent('event/air-analyzer-pdf-local', `Air Analyzer PDF (Local) [${langTag}]`));
-    });
-
     // Dynamically keep "Present" experience durations accurate
     const now = new Date();
     document.querySelectorAll('[data-duration-start]').forEach(el => {
@@ -578,7 +559,7 @@ function initCommandPalette() {
                 { type: 'link', href: blogFile, label: 'Engineering Blog (The Logic Log)' },
                 { type: 'link', href: `${indexFile}#contact`, label: 'Contact Form' },
                 { type: 'link', href: privacyFile, label: 'Privacy & Legal Notice' },
-                { type: 'link', href: APP_CONFIG.localCvPath, label: 'Download CV (PDF)', blank: true },
+                { type: 'link', href: `${indexFile}#contact`, label: 'Ask for My CV' },
                 { type: 'action', action: 'theme', label: 'Toggle Light / Dark Theme' },
                 { type: 'action', action: 'fx', label: 'Toggle Visual Effects (Full / Minimal)' },
                 { type: 'action', action: 'copy-email', label: `Copy Email (${APP_CONFIG.email})` },
@@ -606,7 +587,7 @@ function initCommandPalette() {
                 { type: 'link', href: blogFile, label: 'Blog (Das Logik-Logbuch)' },
                 { type: 'link', href: `${indexFile}#contact`, label: 'Kontaktformular' },
                 { type: 'link', href: privacyFile, label: 'Datenschutz & Rechtliche Hinweise' },
-                { type: 'link', href: APP_CONFIG.localCvPath, label: 'Lebenslauf (PDF) herunterladen', blank: true },
+                { type: 'link', href: `${indexFile}#contact`, label: 'Lebenslauf anfragen' },
                 { type: 'action', action: 'theme', label: 'Hell- / Dunkelmodus umschalten' },
                 { type: 'action', action: 'fx', label: 'Visuelle Effekte umschalten (Voll / Minimal)' },
                 { type: 'action', action: 'copy-email', label: `E-Mail kopieren (${APP_CONFIG.email})` },
@@ -634,7 +615,7 @@ function initCommandPalette() {
                 { type: 'link', href: blogFile, label: 'Blog (Il Diario della Logica)' },
                 { type: 'link', href: `${indexFile}#contact`, label: 'Modulo di Contatto' },
                 { type: 'link', href: privacyFile, label: 'Informativa Privacy e Note Legali' },
-                { type: 'link', href: APP_CONFIG.localCvPath, label: 'Scarica CV (PDF)', blank: true },
+                { type: 'link', href: `${indexFile}#contact`, label: 'Richieda il CV' },
                 { type: 'action', action: 'theme', label: 'Cambia Tema Chiaro / Scuro' },
                 { type: 'action', action: 'fx', label: 'Attiva/disattiva Effetti Visivi (Completo / Minimale)' },
                 { type: 'action', action: 'copy-email', label: `Copia E-mail (${APP_CONFIG.email})` },
@@ -1625,11 +1606,8 @@ function initBetaLab() {
             intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
             ctaExp: 'View Experience',
             ctaContact: 'Get in Touch',
-            cvLocal: 'Download CV (PDF)',
-            cvCloud: 'Cloud Mirror',
-            cvCloudClassic: 'View in Cloud',
-            cvUpdated: 'CV: May 2026 · Site: Dec 2026',
-            cvUpdatedClassic: 'CV: May 2026 · Site: December 2026',
+            cvRequest: 'Ask for My CV',
+            siteUpdated: 'Site updated: Dec 2026',
             basePhrases: [
                 'Optimising reality.',
                 'Automating processes.',
@@ -1655,11 +1633,8 @@ function initBetaLab() {
             intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code – und verliere dabei nie die unternehmerische Realität aus den Augen.',
             ctaExp: 'Erfahrung ansehen',
             ctaContact: 'Kontakt aufnehmen',
-            cvLocal: 'Lebenslauf (PDF)',
-            cvCloud: 'Cloud-Ansicht',
-            cvCloudClassic: 'In Cloud ansehen',
-            cvUpdated: 'CV: Mai 2026 · Website: Dez. 2026',
-            cvUpdatedClassic: 'CV: Mai 2026 · Website: Dezember 2026',
+            cvRequest: 'Lebenslauf anfragen',
+            siteUpdated: 'Website: Stand Dez. 2026',
             basePhrases: [
                 'Realität optimieren.',
                 'Prozesse automatisieren.',
@@ -1685,11 +1660,8 @@ function initBetaLab() {
             intro: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Amo la sfida tecnica di circuiti, automazione e codice, senza mai perdere di vista la realtà aziendale.',
             ctaExp: 'Vedi Esperienza',
             ctaContact: 'Mi contatti',
-            cvLocal: 'Scarica CV (PDF)',
-            cvCloud: 'Apri in Cloud',
-            cvCloudClassic: 'Visualizza in Cloud',
-            cvUpdated: 'CV: Mag 2026 · Sito: Dic 2026',
-            cvUpdatedClassic: 'CV: Maggio 2026 · Sito: Dicembre 2026',
+            cvRequest: 'Richieda il CV',
+            siteUpdated: 'Sito aggiornato: Dic 2026',
             basePhrases: [
                 'Ottimizzare la realtà.',
                 'Automatizzare i processi.',
@@ -1768,8 +1740,6 @@ function initBetaLab() {
 
     function renderCta(c) {
         if (!elCtaSlot) return;
-        const dlIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>';
-        const extIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
 
         if (state.ctaMode === 'current') {
             elCtaSlot.innerHTML = `
@@ -1778,28 +1748,25 @@ function initBetaLab() {
                     <a href="index.html#contact" class="btn btn-outline">${c.ctaContact}</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="${APP_CONFIG.localCvPath}" target="_blank" rel="noopener noreferrer" class="hero-cv-link">${dlIcon} ${c.cvLocal}</a>
-                    <a href="${APP_CONFIG.cloudCvLink}" target="_blank" rel="noopener noreferrer" class="hero-cv-link">${extIcon} ${c.cvCloud}</a>
-                    <span class="hero-cv-updated">${c.cvUpdated}</span>
+                    <a href="index.html#contact" class="hero-cv-link">${c.cvRequest}</a>
+                    <span class="hero-cv-updated">${c.siteUpdated}</span>
                 </div>`;
         } else if (state.ctaMode === 'classic-13') {
             elCtaSlot.innerHTML = `
                 <div class="hero-buttons-classic">
                     <a href="index.html#contact" class="btn">${c.ctaContact}</a>
-                    <a href="${APP_CONFIG.localCvPath}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${dlIcon} ${c.cvLocal}</a>
-                    <a href="${APP_CONFIG.cloudCvLink}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${extIcon} ${c.cvCloudClassic}</a>
+                    <a href="index.html#contact" class="btn btn-outline">${c.cvRequest}</a>
                 </div>
-                <span class="hero-cv-updated-sub">${c.cvUpdatedClassic}</span>`;
+                <span class="hero-cv-updated-sub">${c.siteUpdated}</span>`;
         } else {
             elCtaSlot.innerHTML = `
                 <div class="hero-buttons-container">
                     <a href="index.html#experience" class="btn">${c.ctaExp}</a>
-                    <a href="${APP_CONFIG.localCvPath}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${dlIcon} ${c.cvLocal}</a>
+                    <a href="index.html#contact" class="btn btn-outline">${c.cvRequest}</a>
                 </div>
                 <div class="hero-cv-meta">
                     <a href="index.html#contact" class="hero-cv-link">${c.ctaContact}</a>
-                    <a href="${APP_CONFIG.cloudCvLink}" target="_blank" rel="noopener noreferrer" class="hero-cv-link">${extIcon} ${c.cvCloud}</a>
-                    <span class="hero-cv-updated">${c.cvUpdated}</span>
+                    <span class="hero-cv-updated">${c.siteUpdated}</span>
                 </div>`;
         }
     }

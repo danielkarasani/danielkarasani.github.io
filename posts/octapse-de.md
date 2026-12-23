@@ -4,11 +4,15 @@
 
 Octapse ist eine App für Notizen und Aufgaben unter Linux und Android. Alles Geschriebene bleibt als gewöhnliche Markdown-Datei in einem frei gewählten Ordner. Es gibt kein Benutzerkonto, und die App funktioniert offline. Sie befindet sich in aktiver Entwicklung: Für beide Plattformen existieren Testversionen, einen öffentlichen Download gibt es noch nicht.
 
-![Octapse-Vorschaukarte: „Your tasks live inside your notes, and Octapse finds them.“](images/octapse-card.webp)
+![Designvorschau von Octapse: ein Wochenplan mit Aufgaben im Desktop-Fenster und dieselbe Notiz auf dem Smartphone](images/octapse-mockup-de.webp)
+
+*Designvorschau. Echte Screenshots folgen, sobald die App fertig ist.*
 
 ## Warum ich Octapse entwickle
 
-Octapse führt den Gedanken meines [portablen Markdown-Editors](portable-markdown-editor-de.html) weiter: Notizen sollen einfache Dateien sein, die auch ohne eine bestimmte App lesbar bleiben. Octapse überträgt diesen Gedanken von einem Single-File-Werkzeug auf eine vollständige Anwendung und ergänzt, was mir am meisten gefehlt hat: Aufgaben, die in den zugehörigen Notizen stehen und automatisch in einer Liste zusammengeführt werden.
+Persönliches Wissensmanagement ist meine Leidenschaft: Notiz-Apps, Produktivitäts-Suiten und alles, was dazugehört. Dennoch hat mich keine App ganz überzeugt. Manchen fehlten Funktionen, die ich brauche, andere wirkten schwerfällig und langsam. Deshalb habe ich beschlossen, meine eigene zu entwickeln.
+
+Octapse führt den Gedanken meines [portablen Markdown-Editors](portable-markdown-editor-de.html) weiter: Notizen sollen einfache Dateien sein, die auch ohne eine bestimmte App lesbar bleiben. Dazu kommt, was mir am meisten gefehlt hat: Aufgaben, die in den zugehörigen Notizen stehen und automatisch in einer Liste zusammengeführt werden.
 
 ## Was die App kann
 
@@ -17,6 +21,10 @@ Octapse führt den Gedanken meines [portablen Markdown-Editors](portable-markdow
 - **Volltextsuche** über den gesamten Ordner.
 - **Optionale Module**, die für die erste Version geplant sind, etwa Kanban-Boards, eine Eisenhower-Matrix, ein Canvas und Mindmaps. Jedes Modul bleibt ausgeschaltet, bis es aktiviert wird.
 - **Kein Konto und kein Tracking.** Die App funktioniert ohne Internetverbindung.
+
+![Designvorschau zweier Octapse-Notizen: eine Vorlesungsnotiz mit Formel und Skizze sowie eine technische Notiz mit Tabelle und Diagramm](images/octapse-mockup-notes-de.webp)
+
+*Designvorschau: Formeln, Skizzen und Tabellen in gewöhnlichen Notizen.*
 
 ## Entwurfsregeln ohne Ausnahme
 
@@ -29,27 +37,15 @@ Vier Regeln prägen jede Entscheidung im Projekt:
 
 ## Technischer Aufbau
 
-Die App besteht aus einer **Tauri-2**-Hülle mit **Rust**-Kern, einer **Svelte-5**-Oberfläche in striktem **TypeScript**, dem Editor **CodeMirror 6** und **SQLite FTS5** für die Suche. Oberfläche und Kern begegnen sich ausschließlich an einem typisierten Vertrag, der aus der Rust-Seite generiert wird.
+Die App besteht aus **Tauri 2** mit einem **Rust**-Kern, einer **Svelte-5**-Oberfläche in **TypeScript**, dem Editor **CodeMirror 6** und **SQLite FTS5** für die Suche. Tauri nutzt die Web-Ansicht, die auf dem Gerät bereits vorhanden ist, statt einen ganzen Browser mitzuliefern. Das hilft, die App schlank zu halten.
 
-| Kennzahl (Dezember 2026) | Anzahl |
-| :--- | :--- |
-| Rust-Crates im Workspace | 29 |
-| Funktionsmodule | 20 |
-| Architekturentscheidungen (ADRs) | 59 |
-| CI-Workflows | 9 |
-
-Die Qualität wird maschinell geprüft, bevor ein Mensch die Änderung ansieht:
-
-- **Regeln auf Compiler-Ebene:** `unsafe`-Code ist verboten, `unwrap` und `panic` sind im gesamten Rust-Workspace untersagt.
-- **Abhängigkeitsprüfungen:** Lizenzen und Sicherheitshinweise werden automatisch kontrolliert.
-- **Performance-Prüfungen:** Die gemessenen Codepfade laufen in der Continuous Integration gegen einen generierten Bestand von 100.000 Notizen.
-- **Tests an der echten App:** Die gebaute App wird unter Linux und in einem Android-Emulator geprüft.
+Automatische Prüfungen sichern die Qualität: Tests des Codes, Lizenz- und Sicherheitsprüfungen der verwendeten Bibliotheken, Geschwindigkeitsprüfungen mit einem generierten Ordner von 100.000 Notizen sowie Tests der echten App unter Linux und in einem Android-Emulator.
 
 ## Meine Rolle
 
-Ich bin Product Owner und Architekt. Ich schreibe die Spezifikationen und Architekturentscheidungen, lege die Qualitätsprüfungen fest und prüfe jede Änderung vor dem Zusammenführen. Der größte Teil der Implementierung entsteht mit KI-Coding-Agenten, die nach diesen Spezifikationen arbeiten.
+Die Idee zu Octapse stammt von mir. Ich entscheide, was die App können soll, welchen Regeln sie folgt und was als Nächstes kommt.
 
-Für mich ist das Ingenieurpraxis, angewandt auf Software: schriftliche Anforderungen, dokumentierte Entscheidungen und Abnahmeprüfungen, die jede Änderung bestehen muss, unabhängig davon, wer oder was sie geschrieben hat.
+In modernen, effizienten Sprachen wie Rust bin ich kein erfahrener Programmierer. Deshalb habe ich das Projekt mit KI begonnen: Der Code entsteht mit Claude Code nach meinen Vorgaben. Für mich ist das Ingenieurpraxis, angewandt auf Software: klare Anforderungen, dokumentierte Entscheidungen und Prüfungen, die jede Version bestehen muss.
 
 ## Stand und Links
 

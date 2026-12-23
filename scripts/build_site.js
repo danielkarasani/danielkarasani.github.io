@@ -144,10 +144,10 @@ const DATA = {
             intro: 'I thrive at the crossroads of electronics, digitalisation, and economics. I love the technical challenge of circuits, automation, and code — while never losing sight of measurable business reality.',
             ctaExp: 'View Experience',
             ctaContact: 'Get in Touch',
-            cvLocal: 'Download CV (PDF)',
-            cvCloud: 'Cloud Mirror',
-            cvNote: '',
-            cvUpdated: 'CV: May 2026 · Site: Dec 2026'
+            cvLabel: 'CV (PDF)',
+            cvAvail: 'available on request',
+            cvRequest: 'Ask for my CV',
+            siteUpdated: 'Site updated: Dec 2026'
         },
         highlights: [
             { value: '4 yrs', label: 'Dr. Schär (1 yr Internship + 3 yrs Dual Study)' },
@@ -179,9 +179,8 @@ const DATA = {
                 title: 'Octapse: Local-First Notes & Tasks',
                 status: 'In active development · No public download yet',
                 desc: 'A note-taking and task app for Linux and Android that keeps everything as plain Markdown files in a folder you choose. No account, works offline.',
-                role: '<strong>My role:</strong> product owner and architect. I write the specifications, architecture decisions, and quality gates; implementation is done with AI coding agents under my review.',
+                role: '<strong>My role:</strong> the idea and the direction are mine. I decide what the app should do and which rules it follows; the code is written with an AI coding assistant.',
                 chips: ['Tauri 2', 'Rust', 'Svelte 5', 'SQLite FTS5'],
-                imgAlt: 'Octapse preview card: Your tasks live inside your notes, and Octapse finds them.',
                 caseHref: 'octapse.html',
                 caseLabel: 'Read Case Study',
                 siteHref: 'https://octapse-site.octapse.workers.dev',
@@ -252,6 +251,8 @@ const DATA = {
         },
         experience: {
             heading: 'Professional Experience',
+            trademarkNote: 'Names and logos belong to their respective owners and are shown only to identify my employers and places of study.',
+            trademarkLink: 'Trademark notice',
             lead: 'Four years of industrial engineering at Dr. Schär (1 yr internship + 3 yrs cooperative dual study) paired with family-business digital administration and hands-on electrical & HVAC traineeships.',
             schaer: {
                 totalDates: 'Jul 2021 – Jul 2025 · 4 yrs (1 yr Internship + 3 yrs Dual Study)',
@@ -262,10 +263,19 @@ const DATA = {
                         meta: 'Jun 2023 – Jul 2025 (2 yrs 2 mos) · Postal (Burgstall), South Tyrol, Italy',
                         bullets: [
                             'Played a key role in the cross-plant implementation of enterprise maintenance software (EAM) through independent consolidation and governance of master data.',
+                            'Moved data from the previous Microsoft Dynamics NAV system into IFS Ultimo, exporting, preparing, and importing it with large Excel files and SQL.',
+                            'Built additional processes and functions in Ultimo, and worked with Ultimo support to resolve errors and adapt workflows.',
+                            'Collected and consolidated CO₂ and resource data (electricity, water, energy, waste) from all production sites while covering for a department colleague.'
+                        ],
+                        moreLabel: 'Show 5 more responsibilities (9 total)',
+                        moreBullets: [
                             'Developed structured user documentation and training video tutorials to strengthen user adoption and day-to-day application efficiency.',
+                            'Created layouts of the production lines and machines so that they could be displayed visually in the maintenance system.',
+                            'Labelled machines at the Laives (Leifers) plant with Ultimo QR codes, so that they can be scanned with the smartphone app.',
+                            'Counted warehouse stock at the Postal (Burgstall) and later the Laives plant, and corrected the inventory on site and in the system.',
                             'Provided integral support to the global production engineering department across operational and organisational project tasks.'
                         ],
-                        skills: ['EAM Software (IFS Ultimo)', 'Data Analysis', 'Master Data', 'Technical Documentation', 'Process Optimisation']
+                        skills: ['EAM Software (IFS Ultimo)', 'Data Migration', 'SQL', 'Microsoft Dynamics NAV', 'Master Data', 'CO₂ & Resource Data', 'Inventory Control', 'Technical Documentation']
                     },
                     {
                         title: 'Global Technical Project Manager',
@@ -423,6 +433,7 @@ const DATA = {
         },
         skills: {
             heading: 'Technical Knowledge & Skills',
+            moreLabel: 'Show {n} more',
             categories: [
                 {
                     title: 'Engineering & Operations',
@@ -430,7 +441,7 @@ const DATA = {
                 },
                 {
                     title: 'Enterprise Systems & BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Data Analysis', 'Data Privacy']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics (NAV / 365)', 'Data Analysis', 'Excel & VBA', 'Databases & Data Migration', 'Inventory & Warehouse Management', 'Microsoft Office 365', 'Data Privacy']
                 },
                 {
                     title: 'Software, CAD & Hardware',
@@ -442,7 +453,7 @@ const DATA = {
                 },
                 {
                     title: 'Analytical & Leadership',
-                    tags: ['Analytical Problem Solving', 'Decision Making', 'Project Management', 'Organisation', 'Time Management', 'Communication']
+                    tags: ['Analytical Problem Solving', 'Cross-Functional Teamwork', 'Project Management', 'Decision Making', 'Adaptability', 'Communication', 'Organisation', 'Time Management']
                 },
                 {
                     title: 'Languages',
@@ -455,6 +466,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Core Expertise & Interests',
+            moreLabel: 'Show {n} more interests',
             tags: ['Industrial Engineering', 'Industrial Automation', 'Digital Transformation', 'Innovation', 'Industry 4.0 & 5.0', 'Artificial Intelligence', 'Process Optimisation', 'Data Analysis', 'Production Processes', 'Lean Management', 'Continuous Improvement', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotics', 'Sustainability', 'Circular Economy', 'New Didactic Systems', 'Personal Knowledge Management', 'Productivity', 'Political Consulting', 'Fact & Data Research', 'Thematic Research', 'Engineering Mindset']
         },
         cta: {
@@ -473,7 +485,7 @@ const DATA = {
         },
         footer: {
             availability: 'Available for projects and collaborations in Merano, South Tyrol and beyond.',
-            location: 'Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV',
+            location: 'Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone number on request',
             tagline: 'Designed & Engineered for Performance.',
             copyright: 'Built by Daniel Karasani &copy; 2026. All rights reserved.',
             privacyBtn: 'Privacy & Legal Notice',
@@ -503,8 +515,8 @@ const DATA = {
                     body: '<p>Messages submitted voluntarily through the homepage contact form (name, email address, and message) are transmitted over encrypted HTTPS via <strong>Web3Forms</strong> solely to respond to your enquiry (Art. 6(1)(b) and Art. 6(1)(f) GDPR) and are never sold or shared with third parties for marketing.</p>'
                 },
                 {
-                    title: '5. External Web Fonts &amp; Third-Party Links',
-                    body: '<p>Display and body typefaces (<code>Inter</code> and <code>Outfit</code>) are served via <strong>Google Fonts</strong>. Articles and case studies are pre-rendered as static pages, so no script libraries are loaded from third-party CDNs. External links (such as LinkedIn, GitHub, and pCloud document previews) lead to independent platforms governed by their own privacy policies.</p>'
+                    title: '5. Fonts &amp; Third-Party Links',
+                    body: '<p>Display and body typefaces (<code>Inter</code> and <code>Outfit</code>) are hosted on this website itself; no connection to Google Fonts is made. Articles and case studies are pre-rendered as static pages, so no script libraries are loaded from third-party CDNs. External links (such as LinkedIn, GitHub, and certificates on pCloud) lead to independent platforms governed by their own privacy policies.</p>'
                 },
                 {
                     title: '6. Browser Local Storage &amp; Service Worker Cache',
@@ -513,6 +525,10 @@ const DATA = {
                 {
                     title: '7. Your Rights Under GDPR (Art. 15–21)',
                     body: '<p>Under Articles 15–21 of the GDPR, you have the right to request access to, rectification or erasure of, or restriction of processing regarding personal data you may have submitted by contacting <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, as well as the right to lodge a complaint with the competent Italian supervisory authority (<em>Garante per la protezione dei dati personali</em>).</p>'
+                },
+                {
+                    title: '8. Trademarks &amp; Logos',
+                    body: '<p>Company, university and product names and logos shown on this website are trademarks or registered trademarks of their respective owners. They are used only to identify the employers, places of study and tools named in my CV. Their use does not imply a partnership with, or an endorsement by, the owners. If you own a mark and would like it changed or removed, please write to <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
                 }
             ],
             ctaHome: 'Back to Home',
@@ -528,6 +544,10 @@ const DATA = {
                 {
                     title: 'Four Years in Industry (2021–2025)',
                     body: 'Over four years at Dr. Schär — beginning with a one-year technical project internship (2021–2022) followed by three years as a dual-study employee (2022–2025) — I balanced the trilingual engineering curriculum at unibz with technical project management and global production engineering. That combination forced me to connect classroom theory directly to international manufacturing lines — consolidating cross-plant master data, authoring technical specifications, building PowerBI dashboards, and rolling out maintenance software across sites.'
+                },
+                {
+                    title: 'Research, Facts & Public Policy',
+                    body: 'I like to go deep into a topic: collect data and statistics, trace claims back to their sources, and work out what is actually true. I care just as much about passing the result on correctly and completely, so that others can form their own opinion. Italian politics is a subject I follow especially closely. This is what I mean by political consulting: thorough, source-based research as a foundation for better decisions.'
                 },
                 {
                     title: 'Current Focus & Next Chapter',
@@ -563,7 +583,10 @@ const DATA = {
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Custom two-layer Main Board V2.0 PCB layout designed in Autodesk EAGLE with NXP MC9S08AW32 and Sensirion sensor headers', cap: 'Main Board V2.0 PCB (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Custom HMI Board V2.0 PCB layout in Autodesk EAGLE with 2.8-inch TFT interface, 7 buttons, LEDs, and custom silkscreen', cap: 'HMI Board V2.0 PCB & Silkscreen' },
                 { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Autodesk EAGLE circuit schematic (Sheet 3/3) detailing SHT85, MPL3115A2, KY-037, SGP30, SPS30, and AD8615 Op-Amp conditioning', cap: 'Sensor Array & AD8615 Schematic (3/3)' },
-                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals', cap: 'System Power & Signal Block Diagram' }
+                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'System power and signal architecture block diagram from 9V input through LM1117 5V/3.3V regulators to MCU and HMI peripherals', cap: 'System Power & Signal Block Diagram' },
+                { src: 'images/air-analyzer-real-program-flow.webp', w: 605, h: 1503, cad: true, alt: 'Program structure drawn as a flow chart: start, indicator LEDs, button routine, sensor reading, TFT routine, other', cap: 'Program Flow (planned structure)' },
+                { src: 'images/air-analyzer-real-spi-code.webp', w: 1438, h: 924, cad: true, alt: 'Assembler excerpt with the SPI interrupt routine and the send routines for TFT commands and data', cap: 'Assembler: SPI Routines for the TFT' },
+                { src: 'images/air-analyzer-real-enclosure-sketch.webp', w: 1540, h: 1408, cad: true, alt: 'Hand-drawn enclosure sketch with dimensions in inches and millimetres', cap: 'Hand Sketch of the Enclosure' }
             ],
             s3Title: 'Industrial-Grade Sensor Array',
             s3List: [
@@ -588,8 +611,8 @@ const DATA = {
                 '<strong>Logged Engineering Effort:</strong> Development, assembly, firmware, and documentation required exactly <strong>192 documented hours</strong>.',
                 '<strong>Scale Economics:</strong> Total Unit #1 R&amp;D cost was calculated at <strong>€3,854.77</strong>, with scaling projections demonstrating steep per-unit cost reduction at 1,000+ units.'
             ],
-            btnLocalPdf: 'Download Full Documentation (PDF · German)',
-            btnCloudPdf: 'View in Cloud (pCloud)'
+            docLabel: 'Full documentation (62 pages, German) · available on request',
+            docRequest: 'Ask for the Documentation'
         },
         blogPage: {
             tagline: 'Engineering Insights & Research',
@@ -691,10 +714,10 @@ const DATA = {
             intro: 'Ich bewege mich an der Schnittstelle von Elektronik, Digitalisierung und Wirtschaft. Ich schätze die technische Herausforderung von Schaltkreisen, Automatisierung und Code – und verliere dabei nie die unternehmerische Realität aus den Augen.',
             ctaExp: 'Erfahrung ansehen',
             ctaContact: 'Kontakt aufnehmen',
-            cvLocal: 'Lebenslauf (PDF, EN)',
-            cvCloud: 'Cloud-Ansicht (EN)',
-            cvNote: '',
-            cvUpdated: 'CV: Mai 2026 · Website: Dez. 2026'
+            cvLabel: 'Lebenslauf (PDF)',
+            cvAvail: 'auf Anfrage erhältlich',
+            cvRequest: 'Lebenslauf anfragen',
+            siteUpdated: 'Website: Stand Dez. 2026'
         },
         highlights: [
             { value: '4 Jahre', label: 'Dr. Schär (1 J. Praktikum + 3 J. Duales Studium)' },
@@ -726,9 +749,8 @@ const DATA = {
                 title: 'Octapse: Local-First-Notizen & Aufgaben',
                 status: 'In aktiver Entwicklung · Noch kein öffentlicher Download',
                 desc: 'Eine App für Notizen und Aufgaben unter Linux und Android, die alles als einfache Markdown-Dateien in einem frei gewählten Ordner speichert. Kein Konto, funktioniert offline.',
-                role: '<strong>Meine Rolle:</strong> Product Owner und Architekt. Ich schreibe Spezifikationen, Architekturentscheidungen und Qualitätsprüfungen; die Implementierung erfolgt mit KI-Coding-Agenten unter meiner Prüfung.',
+                role: '<strong>Meine Rolle:</strong> Idee und Ausrichtung stammen von mir. Ich entscheide, was die App können soll und welchen Regeln sie folgt; der Code entsteht mit einem KI-Programmierassistenten.',
                 chips: ['Tauri 2', 'Rust', 'Svelte 5', 'SQLite FTS5'],
-                imgAlt: 'Octapse-Vorschaukarte: Your tasks live inside your notes, and Octapse finds them.',
                 caseHref: 'octapse-de.html',
                 caseLabel: 'Fallstudie lesen',
                 siteHref: 'https://octapse-site.octapse.workers.dev/de',
@@ -799,6 +821,8 @@ const DATA = {
         },
         experience: {
             heading: 'Berufserfahrung',
+            trademarkNote: 'Namen und Logos gehören ihren jeweiligen Inhabern und dienen nur zur Bezeichnung meiner Arbeitgeber und Ausbildungsstätten.',
+            trademarkLink: 'Markenhinweis',
             lead: 'Vier Jahre Industriepraxis bei Dr. Schär (1 Jahr Praktikum + 3 Jahre berufsbegleitendes duales Studium), kombiniert mit digitaler kaufmännischer Verwaltung im Familienbetrieb und technischen Fachpraktika.',
             schaer: {
                 totalDates: 'Juli 2021 – Juli 2025 · 4 Jahre (1 J. Praktikum + 3 J. Duales Studium)',
@@ -809,10 +833,19 @@ const DATA = {
                         meta: 'Juni 2023 – Juli 2025 (2 Jahre 2 Monate) · Burgstall, Südtirol, Italien',
                         bullets: [
                             'Maßgebliche Mitwirkung an der werksübergreifenden Implementierung der Instandhaltungssoftware (EAM) durch eigenständige Konsolidierung der Stammdaten.',
+                            'Übernahme der Daten aus dem bisherigen System Microsoft Dynamics NAV in IFS Ultimo: Export, Aufbereitung und Import mit umfangreichen Excel-Dateien und SQL.',
+                            'Erweiterung von Ultimo um zusätzliche Prozesse und Funktionen sowie laufende Fehlerbehebung und Anpassung von Workflows gemeinsam mit dem Ultimo-Support.',
+                            'Erhebung und Konsolidierung der CO₂- und Verbrauchsdaten (Strom, Wasser, Energie, Abfälle) aller Produktionsstandorte in Vertretung einer Stelle in der Abteilung.'
+                        ],
+                        moreLabel: '5 weitere Aufgabenbereiche anzeigen (9 gesamt)',
+                        moreBullets: [
                             'Entwicklung von Anwenderdokumentationen und Video-Tutorials zur Steigerung der Nutzerakzeptanz und Anwendungseffizienz.',
+                            'Erstellung der Layouts von Produktionslinien und Maschinen für die visuelle Darstellung im Instandhaltungssystem.',
+                            'Kennzeichnung der Maschinen im Werk Leifers mit Ultimo-QR-Etiketten, damit sie direkt mit der Smartphone-App gescannt werden können.',
+                            'Manuelle Bestandsaufnahme im Lager des Werks Burgstall und später in Leifers, mit Korrektur der Bestände vor Ort und im System.',
                             'Integrale Unterstützung des Fachbereichs bei operativen und organisatorischen Projektaufgaben.'
                         ],
-                        skills: ['EAM-Software (IFS Ultimo)', 'Datenanalyse', 'Stammdaten', 'Technische Dokumentation', 'Prozessoptimierung']
+                        skills: ['EAM-Software (IFS Ultimo)', 'Datenmigration', 'SQL', 'Microsoft Dynamics NAV', 'Stammdaten', 'CO₂- & Verbrauchsdaten', 'Bestandsführung', 'Technische Dokumentation']
                     },
                     {
                         title: 'Global Technical Project Manager',
@@ -970,6 +1003,7 @@ const DATA = {
         },
         skills: {
             heading: 'Technische Kompetenzen',
+            moreLabel: '{n} weitere anzeigen',
             categories: [
                 {
                     title: 'Engineering & Betrieb',
@@ -977,7 +1011,7 @@ const DATA = {
                 },
                 {
                     title: 'Enterprise-Systeme & BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Datenanalyse', 'Datenschutz']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics (NAV / 365)', 'Datenanalyse', 'Excel & VBA', 'Datenbanken & Datenmigration', 'Bestands- & Lagerverwaltung', 'Microsoft Office 365', 'Datenschutz']
                 },
                 {
                     title: 'Software, CAD & Hardware',
@@ -989,7 +1023,7 @@ const DATA = {
                 },
                 {
                     title: 'Analytik & Zusammenarbeit',
-                    tags: ['Analytisches Problemlösen', 'Entscheidungsfähigkeit', 'Projektmanagement', 'Organisationsfähigkeit', 'Zeitmanagement', 'Kommunikation']
+                    tags: ['Analytisches Problemlösen', 'Bereichsübergreifende Teamarbeit', 'Projektmanagement', 'Entscheidungsfähigkeit', 'Anpassungsfähigkeit', 'Kommunikation', 'Organisationsfähigkeit', 'Zeitmanagement']
                 },
                 {
                     title: 'Sprachen',
@@ -1002,6 +1036,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Themenfelder & Expertise',
+            moreLabel: '{n} weitere Themen anzeigen',
             tags: ['Industrieingenieurwesen', 'Automatisierung', 'Digitale Transformation', 'Innovation', 'Industrie 4.0 & 5.0', 'Künstliche Intelligenz', 'Prozessoptimierung', 'Datenanalyse', 'Produktionsprozesse', 'Lean Management', 'Kontinuierliche Verbesserung', 'Smart Maintenance', 'Augmented & Virtual Reality', 'Robotik', 'Nachhaltigkeit', 'Kreislaufwirtschaft', 'Neue Didaktiksysteme', 'Persönliches Wissensmanagement', 'Produktivität', 'Politikberatung', 'Fakten- & Datenrecherche', 'Themenrecherche', 'Engineering-Mindset']
         },
         cta: {
@@ -1020,7 +1055,7 @@ const DATA = {
         },
         footer: {
             availability: 'Verfügbar für Projekte und Kooperationen in Meran, Südtirol und darüber hinaus.',
-            location: 'Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefon / WhatsApp im Lebenslauf',
+            location: 'Meran (BZ), Südtirol, Italien · daniel.karasani@gmail.com · Telefonnummer auf Anfrage',
             tagline: 'Entworfen und konstruiert für höchste Leistung.',
             copyright: 'Entwickelt von Daniel Karasani &copy; 2026. Alle Rechte vorbehalten.',
             privacyBtn: 'Datenschutz & Rechtliche Hinweise',
@@ -1051,7 +1086,7 @@ const DATA = {
                 },
                 {
                     title: '5. Externe Webfonts & Drittanbieter-Links',
-                    body: '<p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) werden über <strong>Google Fonts</strong> bezogen. Artikel und Fallstudien werden als statische Seiten vorgerendert, sodass keine Skriptbibliotheken von Drittanbieter-CDNs geladen werden. Weiterführende Links (etwa zu LinkedIn, GitHub oder Dokumentenvorschauen auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>'
+                    body: '<p>Die Schriften (<code>Inter</code> und <code>Outfit</code>) liegen auf dieser Website selbst; es wird keine Verbindung zu Google Fonts hergestellt. Artikel und Fallstudien werden als statische Seiten vorgerendert, sodass keine Skriptbibliotheken von Drittanbieter-CDNs geladen werden. Weiterführende Links (etwa zu LinkedIn, GitHub oder Zertifikaten auf pCloud) verweisen auf externe Plattformen mit eigenen Datenschutzbestimmungen.</p>'
                 },
                 {
                     title: '6. Lokaler Browserspeicher & Service Worker Cache',
@@ -1060,6 +1095,10 @@ const DATA = {
                 {
                     title: '7. Ihre Betroffenenrechte (Art. 15–21 DSGVO)',
                     body: '<p>Gemäß Art. 15–21 DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung sowie Einschränkung der Verarbeitung Ihrer ggf. übermittelten personenbezogenen Daten per E-Mail an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a> sowie das Recht auf Beschwerde bei der zuständigen italienischen Datenschutzbehörde (<em>Garante per la protezione dei dati personali</em>).</p>'
+                },
+                {
+                    title: '8. Marken &amp; Logos',
+                    body: '<p>Die auf dieser Website gezeigten Namen und Logos von Unternehmen, Hochschulen und Produkten sind Marken oder eingetragene Marken ihrer jeweiligen Inhaber. Sie dienen ausschließlich dazu, die in meinem Werdegang genannten Arbeitgeber, Ausbildungsstätten und Werkzeuge zu bezeichnen. Eine Partnerschaft oder Empfehlung durch die Inhaber ist damit nicht verbunden. Wenn Sie Inhaber einer Marke sind und eine Änderung oder Entfernung wünschen, schreiben Sie bitte an <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
                 }
             ],
             ctaHome: 'Zurück zur Startseite',
@@ -1075,6 +1114,10 @@ const DATA = {
                 {
                     title: 'Vier Jahre Industriepraxis (2021–2025)',
                     body: 'Vier Jahre lang verband ich bei Dr. Schär — zunächst ein Jahr im technischen Projektpraktikum (2021–2022) und anschließend drei Jahre als berufsbegleitender Student im dualen Studium (2022–2025) — das dreisprachige Ingenieurstudium an der unibz mit technischem Projektmanagement und Global Production Engineering. Diese Praxisnähe ermöglichte es mir, Automatisierungskonzepte direkt an internationalen Produktionslinien umzusetzen – von der werksübergreifenden Stammdatenkonsolidierung über technische Pflichtenhefte bis hin zu PowerBI-Dashboards und EAM-Rollouts.'
+                },
+                {
+                    title: 'Recherche, Fakten & Politik',
+                    body: 'Ich gehe Themen gern auf den Grund: Daten und Statistiken sammeln, Behauptungen bis zur Quelle zurückverfolgen und herausfinden, was tatsächlich stimmt. Ebenso wichtig ist mir, die Ergebnisse korrekt und vollständig weiterzugeben, damit sich andere eine eigene Meinung bilden können. Besonders intensiv befasse ich mich mit der italienischen Politik. Das verstehe ich unter Politikberatung: gründliche, quellenbasierte Recherche als Grundlage für bessere Entscheidungen.'
                 },
                 {
                     title: 'Aktueller Fokus & Nächste Schritte',
@@ -1110,7 +1153,10 @@ const DATA = {
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Zweilagiges Hauptplatinen-Layout V2.0 in Autodesk EAGLE mit NXP MC9S08AW32 und Sensirion-Anschlüssen', cap: 'Hauptplatine V2.0 PCB (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'HMI-Platinen-Layout V2.0 in Autodesk EAGLE mit 2,8-Zoll-TFT-Anschluss, 7 Tastern, LEDs und Bestückungsdruck', cap: 'HMI-Platine V2.0 PCB & Bestückungsdruck' },
                 { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Autodesk EAGLE Schaltplan (Blatt 3/3) mit SHT85, MPL3115A2, KY-037, SGP30, SPS30 und AD8615-Operationsverstärker', cap: 'Sensor-Array & AD8615 Schaltplan (3/3)' },
-                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'Blockschaltbild der Stromversorgung und Signalarchitektur vom 9-V-Netzteil über LM1117 5V/3,3V bis zu µC und HMI', cap: 'Anlagenschema & Blockschaltbild' }
+                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'Blockschaltbild der Stromversorgung und Signalarchitektur vom 9-V-Netzteil über LM1117 5V/3,3V bis zu µC und HMI', cap: 'Anlagenschema & Blockschaltbild' },
+                { src: 'images/air-analyzer-real-program-flow.webp', w: 605, h: 1503, cad: true, alt: 'Programmaufbau als Ablaufdiagramm: Start, Kontrolllampen, Tasterroutine, Sensoren-Auslesung, TFT-Routine, Sonstiges', cap: 'Programmablauf (geplanter Aufbau)' },
+                { src: 'images/air-analyzer-real-spi-code.webp', w: 1438, h: 924, cad: true, alt: 'Assembler-Ausschnitt mit SPI-Interrupt-Routine und Senderoutinen für TFT-Befehle und -Daten', cap: 'Assembler: SPI-Routinen für das TFT' },
+                { src: 'images/air-analyzer-real-enclosure-sketch.webp', w: 1540, h: 1408, cad: true, alt: 'Handgezeichnete Gehäuseskizze mit Maßen in Zoll und Millimetern', cap: 'Handskizze des Gehäuses' }
             ],
             s3Title: 'Industrietaugliches Sensor-Array',
             s3List: [
@@ -1135,8 +1181,8 @@ const DATA = {
                 '<strong>Dokumentierter Aufwand:</strong> Entwicklung, Aufbau, Firmware und Dokumentation umfassten exakt <strong>192 Arbeitsstunden</strong>.',
                 '<strong>Skalierungsprognose:</strong> Die gesamten F&amp;E-Kosten für Einheit #1 lagen bei <strong>3.854,77 €</strong>; Serien-Simulationen ab 1.000 Stück zeigten eine drastische Stückkostensenkung.'
             ],
-            btnLocalPdf: 'Vollständige Dokumentation (PDF · Deutsch)',
-            btnCloudPdf: 'In Cloud ansehen (pCloud)'
+            docLabel: 'Vollständige Dokumentation (62 Seiten) · auf Anfrage erhältlich',
+            docRequest: 'Dokumentation anfragen'
         },
         blogPage: {
             tagline: 'Technische Einblicke & Forschung',
@@ -1238,10 +1284,10 @@ const DATA = {
             intro: 'Opero all’incrocio tra elettronica, digitalizzazione ed economia. Amo la sfida tecnica di circuiti, automazione e codice, senza mai perdere di vista la realtà aziendale.',
             ctaExp: 'Esperienza',
             ctaContact: 'Contatti',
-            cvLocal: 'CV (PDF, EN)',
-            cvCloud: 'Versione Cloud (EN)',
-            cvNote: '',
-            cvUpdated: 'CV: Mag 2026 · Sito: Dic 2026'
+            cvLabel: 'CV (PDF)',
+            cvAvail: 'disponibile su richiesta',
+            cvRequest: 'Richieda il CV',
+            siteUpdated: 'Sito aggiornato: Dic 2026'
         },
         highlights: [
             { value: '4 anni', label: 'Dr. Schär (1 anno Tirocinio + 3 anni Studio Duale)' },
@@ -1273,9 +1319,8 @@ const DATA = {
                 title: 'Octapse: Note e Attività Local-First',
                 status: 'In sviluppo attivo · Download pubblico non ancora disponibile',
                 desc: 'Un’app per note e attività per Linux e Android che salva tutto in semplici file Markdown, in una cartella a scelta. Nessun account, funziona offline.',
-                role: '<strong>Il mio ruolo:</strong> product owner e architetto. Scrivo specifiche, decisioni architetturali e controlli di qualità; l’implementazione avviene con agenti di programmazione IA sotto la mia revisione.',
+                role: '<strong>Il mio ruolo:</strong> l’idea e la direzione sono mie. Decido che cosa deve fare l’app e quali regole segue; il codice è scritto con un assistente di programmazione IA.',
                 chips: ['Tauri 2', 'Rust', 'Svelte 5', 'SQLite FTS5'],
-                imgAlt: 'Scheda di anteprima di Octapse: Your tasks live inside your notes, and Octapse finds them.',
                 caseHref: 'octapse-it.html',
                 caseLabel: 'Leggi il Caso di Studio',
                 siteHref: 'https://octapse-site.octapse.workers.dev/it',
@@ -1346,6 +1391,8 @@ const DATA = {
         },
         experience: {
             heading: 'Esperienza Professionale',
+            trademarkNote: 'Nomi e loghi appartengono ai rispettivi titolari e servono solo a identificare i miei datori di lavoro e istituti di formazione.',
+            trademarkLink: 'Nota sui marchi',
             lead: 'Quattro anni di esperienza industriale presso Dr. Schär (1 anno di tirocinio + 3 anni di percorso duale), affiancati dalla gestione amministrativa digitale nell’impresa di famiglia e tirocini tecnici sul campo.',
             schaer: {
                 totalDates: 'Lug 2021 – Lug 2025 · 4 anni (1 anno Tirocinio + 3 anni Studio Duale)',
@@ -1356,10 +1403,19 @@ const DATA = {
                         meta: 'Giu 2023 – Lug 2025 (2 anni 2 mesi) · Postal, Alto Adige, Italia',
                         bullets: [
                             'Collaborazione determinante all’implementazione multi-impianto del software di manutenzione (EAM) mediante consolidamento autonomo dei dati anagrafici.',
+                            'Trasferimento dei dati dal precedente sistema Microsoft Dynamics NAV a IFS Ultimo: esportazione, preparazione e importazione con grandi file Excel e SQL.',
+                            'Sviluppo di processi e funzioni aggiuntivi in Ultimo, con risoluzione degli errori e adattamento dei workflow insieme al supporto Ultimo.',
+                            'Raccolta e consolidamento dei dati su CO₂ e consumi (elettricità, acqua, energia, rifiuti) di tutti i siti produttivi, in sostituzione di una figura del reparto.'
+                        ],
+                        moreLabel: 'Mostra altre 5 responsabilità (9 totali)',
+                        moreBullets: [
                             'Sviluppo di documentazione utente e video tutorial per aumentare l’adozione e l’efficienza applicativa del software.',
+                            'Creazione dei layout di linee produttive e macchine per la loro visualizzazione nel sistema di manutenzione.',
+                            'Etichettatura delle macchine dello stabilimento di Laives con codici QR di Ultimo, leggibili direttamente con l’app per smartphone.',
+                            'Conteggio manuale delle scorte nel magazzino di Postal e poi di Laives, con correzione delle giacenze sul posto e nel sistema.',
                             'Supporto integrale al reparto di ingegneria di produzione nelle attività operative e organizzative di progetto.'
                         ],
-                        skills: ['Software EAM (IFS Ultimo)', 'Analisi dei Dati', 'Dati Anagrafici', 'Documentazione Tecnica', 'Ottimizzazione Processi']
+                        skills: ['Software EAM (IFS Ultimo)', 'Migrazione Dati', 'SQL', 'Microsoft Dynamics NAV', 'Dati Anagrafici', 'Dati CO₂ e Consumi', 'Gestione Scorte', 'Documentazione Tecnica']
                     },
                     {
                         title: 'Global Technical Project Manager',
@@ -1517,6 +1573,7 @@ const DATA = {
         },
         skills: {
             heading: 'Conoscenze e Competenze Tecniche',
+            moreLabel: 'Mostra altre {n}',
             categories: [
                 {
                     title: 'Ingegneria e Operations',
@@ -1524,7 +1581,7 @@ const DATA = {
                 },
                 {
                     title: 'Sistemi Enterprise e BI',
-                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics NAV', 'Microsoft Office 365', 'Excel & VBA', 'Analisi dei Dati', 'Privacy dei Dati']
+                    tags: ['PowerBI', 'IFS Ultimo (EAM)', 'Microsoft Dynamics (NAV / 365)', 'Analisi dei Dati', 'Excel & VBA', 'Database e Migrazione Dati', 'Gestione Scorte e Magazzino', 'Microsoft Office 365', 'Privacy dei Dati']
                 },
                 {
                     title: 'Software, CAD e Hardware',
@@ -1536,7 +1593,7 @@ const DATA = {
                 },
                 {
                     title: 'Analisi e Competenze Trasversali',
-                    tags: ['Problem Solving Analitico', 'Decision Making', 'Project Management', 'Organizzazione', 'Gestione del Tempo', 'Comunicazione']
+                    tags: ['Problem Solving Analitico', 'Lavoro di Squadra Interfunzionale', 'Project Management', 'Decision Making', 'Capacità di Adattamento', 'Comunicazione', 'Organizzazione', 'Gestione del Tempo']
                 },
                 {
                     title: 'Lingue',
@@ -1549,6 +1606,7 @@ const DATA = {
         },
         expertise: {
             heading: 'Ambiti di Specializzazione',
+            moreLabel: 'Mostra altri {n} ambiti',
             tags: ['Ingegneria Industriale', 'Automazione Industriale', 'Trasformazione Digitale', 'Innovazione', 'Industria 4.0 e 5.0', 'Intelligenza Artificiale', 'Ottimizzazione dei Processi', 'Analisi dei Dati', 'Processi Produttivi', 'Lean Management', 'Miglioramento Continuo', 'Smart Maintenance', 'Realtà Aumentata e Virtuale', 'Robotica', 'Sostenibilità', 'Economia Circolare', 'Nuovi Sistemi Didattici', 'Gestione Conoscenza Personale', 'Produttività', 'Consulenza Politica', 'Ricerca Fattuale e Dati', 'Ricerca Tematica', 'Mentalità Ingegneristica']
         },
         cta: {
@@ -1567,7 +1625,7 @@ const DATA = {
         },
         footer: {
             availability: 'Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.',
-            location: 'Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV',
+            location: 'Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Numero di telefono su richiesta',
             tagline: 'Progettato e ingegnerizzato per massime prestazioni.',
             copyright: 'Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.',
             privacyBtn: 'Informativa Privacy e Note Legali',
@@ -1598,7 +1656,7 @@ const DATA = {
                 },
                 {
                     title: '5. Caratteri Web e Link Esterni',
-                    body: '<p>I caratteri tipografici (<code>Inter</code> e <code>Outfit</code>) sono caricati tramite <strong>Google Fonts</strong>. Articoli e casi di studio sono pre-renderizzati come pagine statiche, quindi nessuna libreria di script viene caricata da CDN di terze parti. I collegamenti verso piattaforme esterne (come LinkedIn, GitHub e anteprime documentali su pCloud) rimandano a servizi di terze parti soggetti alle rispettive informative privacy.</p>'
+                    body: '<p>I caratteri tipografici (<code>Inter</code> e <code>Outfit</code>) sono ospitati direttamente su questo sito; non viene stabilita alcuna connessione a Google Fonts. Articoli e casi di studio sono pre-renderizzati come pagine statiche, quindi nessuna libreria di script viene caricata da CDN di terze parti. I collegamenti verso piattaforme esterne (come LinkedIn, GitHub e certificati su pCloud) rimandano a servizi di terze parti soggetti alle rispettive informative privacy.</p>'
                 },
                 {
                     title: '6. Archiviazione Locale e Cache del Browser',
@@ -1607,6 +1665,10 @@ const DATA = {
                 {
                     title: '7. Diritti dell’Interessato (Art. 15–21 GDPR)',
                     body: '<p>Ai sensi degli articoli 15–21 del GDPR, Lei ha il diritto di richiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei dati personali eventualmente inviati scrivendo a <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>, nonché il diritto di proporre reclamo al <em>Garante per la protezione dei dati personali</em>.</p>'
+                },
+                {
+                    title: '8. Marchi e Loghi',
+                    body: '<p>I nomi e i loghi di aziende, università e prodotti mostrati su questo sito sono marchi o marchi registrati dei rispettivi titolari. Sono utilizzati esclusivamente per identificare i datori di lavoro, gli istituti di formazione e gli strumenti citati nel mio percorso. Il loro uso non implica alcuna collaborazione o approvazione da parte dei titolari. Se è titolare di un marchio e ne desidera la modifica o la rimozione, può scrivere a <a href="mailto:daniel.karasani@gmail.com">daniel.karasani@gmail.com</a>.</p>'
                 }
             ],
             ctaHome: 'Torna alla Home',
@@ -1622,6 +1684,10 @@ const DATA = {
                 {
                     title: 'Quattro Anni in Industria (2021–2025)',
                     body: 'Per quattro anni presso Dr. Schär — iniziando con un tirocinio annuale in progetti tecnici (2021–2022) seguito da tre anni come studente lavoratore nel percorso duale (2022–2025) — ho affiancato il percorso universitario trilingue alla unibz alla gestione di progetti tecnici e al Global Production Engineering. Questa esperienza mi ha permesso di applicare i modelli teorici di automazione direttamente sulle linee produttive internazionali — consolidando dati anagrafici multi-impianto, redigendo specifiche tecniche, gestendo dashboard PowerBI e supportando l’implementazione del software di manutenzione.'
+                },
+                {
+                    title: 'Ricerca, Fatti e Politica',
+                    body: 'Mi piace approfondire i temi: raccogliere dati e statistiche, risalire alla fonte delle affermazioni e capire che cosa è realmente vero. Per me è altrettanto importante divulgare i risultati in modo corretto e completo, affinché ciascuno possa formarsi la propria opinione. Seguo con particolare attenzione la politica italiana. È questo che intendo per consulenza politica: una ricerca approfondita e basata sulle fonti, come fondamento per decisioni migliori.'
                 },
                 {
                     title: 'Focus Attuale e Prossimo Capitolo',
@@ -1657,7 +1723,10 @@ const DATA = {
                 { src: 'images/air-analyzer-real-pcb-main.webp', w: 1280, h: 1296, cad: true, alt: 'Layout PCB a doppio strato della Main Board V2.0 in Autodesk EAGLE con NXP MC9S08AW32 e sensori Sensirion', cap: 'PCB Main Board V2.0 (Autodesk EAGLE)' },
                 { src: 'images/air-analyzer-real-pcb-hmi.webp', w: 1280, h: 1289, cad: true, alt: 'Layout PCB della HMI Board V2.0 in Autodesk EAGLE con interfaccia TFT 2,8 pollici, 7 pulsanti, LED e serigrafia', cap: 'PCB HMI Board V2.0 e Serigrafia' },
                 { src: 'images/air-analyzer-real-schematic.webp', w: 1440, h: 995, cad: true, alt: 'Schema elettrico Autodesk EAGLE (Foglio 3/3) con SHT85, MPL3115A2, KY-037, SGP30, SPS30 e amplificatore AD8615', cap: 'Schema Sensori e Op-Amp AD8615 (3/3)' },
-                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'Schema a blocchi di alimentazione e segnali dall’alimentatore 9V ai regolatori LM1117 5V/3,3V fino a µC e HMI', cap: 'Schema a Blocchi di Sistema' }
+                { src: 'images/air-analyzer-real-block-diagram.webp', w: 1135, h: 893, cad: true, alt: 'Schema a blocchi di alimentazione e segnali dall’alimentatore 9V ai regolatori LM1117 5V/3,3V fino a µC e HMI', cap: 'Schema a Blocchi di Sistema' },
+                { src: 'images/air-analyzer-real-program-flow.webp', w: 605, h: 1503, cad: true, alt: 'Struttura del programma come diagramma di flusso: avvio, spie LED, routine dei pulsanti, lettura dei sensori, routine TFT, altro', cap: 'Flusso del Programma (struttura prevista)' },
+                { src: 'images/air-analyzer-real-spi-code.webp', w: 1438, h: 924, cad: true, alt: 'Estratto Assembler con la routine di interrupt SPI e le routine di invio di comandi e dati al TFT', cap: 'Assembler: Routine SPI per il TFT' },
+                { src: 'images/air-analyzer-real-enclosure-sketch.webp', w: 1540, h: 1408, cad: true, alt: 'Schizzo a mano dell’involucro con misure in pollici e millimetri', cap: 'Schizzo a Mano dell’Involucro' }
             ],
             s3Title: 'Array di Sensori di Livello Industriale',
             s3List: [
@@ -1682,8 +1751,8 @@ const DATA = {
                 '<strong>Ore di Sviluppo Documentate:</strong> progettazione, assemblaggio, firmware e documentazione hanno richiesto esattamente <strong>192 ore</strong>.',
                 '<strong>Proiezioni di Scala:</strong> il costo totale di R&amp;S per l’unità #1 è stato stimato in <strong>€3.854,77</strong>, con simulazioni di scala che mostrano una netta riduzione del costo unitario su lotti da 1.000 unità.'
             ],
-            btnLocalPdf: 'Documentazione Completa (PDF · Tedesco)',
-            btnCloudPdf: 'Versione Cloud (pCloud)'
+            docLabel: 'Documentazione completa (62 pagine, in tedesco) · disponibile su richiesta',
+            docRequest: 'Richieda la documentazione'
         },
         blogPage: {
             tagline: 'Approfondimenti di Ingegneria e Ricerca',
@@ -1789,18 +1858,17 @@ function renderHead(d, pageKey, extraHead = '') {
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${prefetches}
 ${extraHead}
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -2170,7 +2238,7 @@ ${renderProjectVisual(pr)}
     const sp = d.projects.spotlight;
     const spotlightHtml = `            <article class="project-spotlight">
                 <a href="${sp.caseHref}" class="project-spotlight-visual" tabindex="-1" aria-hidden="true">
-                    <img src="images/octapse-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+                    <img src="images/octapse-mockup-${d.lang}.webp" alt="" width="1608" height="1005" loading="lazy" decoding="async">
                 </a>
                 <div class="project-spotlight-content">
                     <span class="project-tagline">${sp.kicker}</span>
@@ -2253,18 +2321,32 @@ ${pad}</aside>` : '';
                 </article>`;
     }).join('\n');
 
+    // Long tag lists show the first entries; the rest sits in a native <details>,
+    // so everything stays readable without JavaScript and is opened for print.
+    const collapseTags = (tags, visible, wrapCls, label) => {
+        const cut = tags.length - visible >= 3 ? visible : tags.length;
+        const rest = tags.slice(cut);
+        return `<div class="${wrapCls}">
+                        ${tags.slice(0, cut).join('\n                        ')}
+                    </div>${rest.length ? `
+                    <details class="role-details tag-details">
+                        <summary>${label.replace('{n}', rest.length)}</summary>
+                        <div class="${wrapCls}">
+                        ${rest.join('\n                        ')}
+                        </div>
+                    </details>` : ''}`;
+    };
+
     const skillsHtml = d.skills.categories.map(cat => {
-        const tags = cat.tags.map(t => `<span class="skill-tag${cat.isLang ? ' skill-tag-lang' : ''}">${t}</span>`).join('\n                        ');
+        const tags = cat.tags.map(t => `<span class="skill-tag${cat.isLang ? ' skill-tag-lang' : ''}">${t}</span>`);
         return `                <div class="skill-category">
                     <h3>${cat.title}</h3>
-                    <div class="skill-tags">
-                        ${tags}
-                    </div>
+                    ${collapseTags(tags, 4, 'skill-tags', d.skills.moreLabel)}
                 </div>`;
     }).join('\n');
 
     const verifiedHtml = d.skills.verifiedItems.map(v => `<span class="role-skill-pill">${v}</span>`).join('');
-    const expertiseHtml = d.expertise.tags.map(t => `<span class="keyword-tag">${t}</span>`).join('\n            ');
+    const expertiseHtml = collapseTags(d.expertise.tags.map(t => `<span class="keyword-tag">${t}</span>`), 10, 'keyword-cloud', d.expertise.moreLabel);
 
     return `${renderHead(d, 'index', extraHead)}
 ${renderNav(d, 'index')}
@@ -2286,9 +2368,9 @@ ${renderNav(d, 'index')}
                     <a href="#contact" class="btn btn-outline">${d.hero.ctaContact}</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link">${ICONS.download} ${d.hero.cvLocal}${d.hero.cvNote}</a>
-                    <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link">${ICONS.ext} ${d.hero.cvCloud}${d.hero.cvNote}</a>
-                    <span class="hero-cv-updated">${d.hero.cvUpdated}</span>
+                    <span class="on-request">${ICONS.download} ${d.hero.cvLabel} · ${d.hero.cvAvail}</span>
+                    <a href="#contact" class="hero-cv-link">${ICONS.mail} ${d.hero.cvRequest}</a>
+                    <span class="hero-cv-updated">${d.hero.siteUpdated}</span>
                 </div>
             </div>
             <div class="hero-image reveal active">
@@ -2414,6 +2496,7 @@ ${frigo.bullets.map(b => `                            <li>${b}</li>`).join('\n')
                 </div>
             </article>
         </div>
+        <p class="trademark-note">${d.experience.trademarkNote} <a href="${d.pages.privacy.file}">${d.experience.trademarkLink}</a></p>
     </section>
 
     <section id="education" class="section-alt">
@@ -2494,8 +2577,8 @@ ${skillsHtml}
     <section class="section-alt">
         <div class="container reveal">
             <h2>${d.expertise.heading}</h2>
-            <div class="keyword-cloud">
-            ${expertiseHtml}
+            <div class="keyword-wrap">
+                    ${expertiseHtml}
             </div>
         </div>
     </section>
@@ -2647,8 +2730,8 @@ ${a.s5List.map(i => `            <li>${i}</li>`).join('\n')}
         </ul>
 
         <div class="case-study-actions">
-            <a href="Air Analyzer von Daniel Karasani - Projektdokumentation.pdf" target="_blank" rel="noopener noreferrer" class="btn js-local-doc-link">${ICONS.download} ${a.btnLocalPdf}</a>
-            <a href="https://e.pcloud.link/publink/show?code=XZRdJrZip1FWlOLtK87Iev3mcasHJQRvYPk" target="_blank" rel="noopener noreferrer" class="btn btn-outline js-cloud-doc-link">${ICONS.ext} ${a.btnCloudPdf}</a>
+            <span class="btn btn-unavailable">${a.docLabel}</span>
+            <a href="${d.pages.index.file}#contact" class="btn btn-outline">${ICONS.mail} ${a.docRequest}</a>
         </div>
     </article>
     </main>
@@ -2765,12 +2848,11 @@ function buildBetaPage() {
     <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -2893,7 +2975,7 @@ function buildBetaPage() {
                         <div class="beta-segmented" role="group" aria-label="Hero CTA layout">
                             <button type="button" class="beta-seg-btn" data-beta-cta data-val="current" aria-pressed="false">Current (2 Btns + Strip)</button>
                             <button type="button" class="beta-seg-btn active" data-beta-cta data-val="classic-13" aria-pressed="true">#13 Classic (3 Btns + Sub)</button>
-                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="hybrid" aria-pressed="false">Hybrid (Exp + CV PDF)</button>
+                            <button type="button" class="beta-seg-btn" data-beta-cta data-val="hybrid" aria-pressed="false">Hybrid (Exp + CV request)</button>
                         </div>
                     </div>
                 </div>
@@ -3012,7 +3094,7 @@ ${galleryHtml}
                     <div class="beta-telemetry-card">
                         <div class="beta-telemetry-label">Cookieless Analytics (#5)</div>
                         <div id="tel-gc" class="beta-telemetry-val">Checking...</div>
-                        <div class="beta-telemetry-note">Tracks CV &amp; Air Analyser PDF clicks with zero cookies.</div>
+                        <div class="beta-telemetry-note">Counts page views and events with zero cookies.</div>
                     </div>
                 </div>
 
@@ -3062,7 +3144,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=20">
+    <link rel="stylesheet" href="/styles.css?v=21">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}

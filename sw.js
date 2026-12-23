@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'daniel-portfolio-cache-';
-const CACHE_NAME = 'daniel-portfolio-cache-v20';
+const CACHE_NAME = 'daniel-portfolio-cache-v21';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -23,6 +23,8 @@ const PRECACHE_ASSETS = [
   './manifest.json',
   './DanielKarasani-favcon.svg',
   './favicon.ico',
+  './fonts/inter-latin.woff2',
+  './fonts/outfit-latin.woff2',
   './images/logo-schaer.webp',
   './images/logo-unibz-engineering.webp',
   './images/logo-unibz.webp',
@@ -73,8 +75,7 @@ self.addEventListener('fetch', (event) => {
   // Let browser <link rel="prefetch"> HTML hints use the native HTTP prefetch cache
   if (isSelfOrigin && /\.html?$/i.test(url.pathname) && event.request.mode !== 'navigate') return;
 
-  const isGoogleFont = url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com';
-  if (!isSelfOrigin && !isGoogleFont) return;
+  if (!isSelfOrigin) return;
 
   const isHtmlRequest = event.request.mode === 'navigate';
   const isCoreCodeAsset = isSelfOrigin && /\.(js|css|json)$/i.test(url.pathname);

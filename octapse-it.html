@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Octapse: Sviluppo di un’App Local-First per Note e Attività | Daniel Karasani</title>
-    <meta name="description" content="Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici.">
+    <meta name="description" content="Perché nessuna app per note mi ha soddisfatto del tutto e come sto sviluppando la mia: attività dentro le note, tutto salvato in semplici file Markdown e codice scritto con l’IA secondo regole chiare.">
     <meta name="author" content="Daniel Karasani">
     <link rel="canonical" href="https://danielkarasani.github.io/octapse-it.html">
     <link rel="alternate" hreflang="en" href="https://danielkarasani.github.io/octapse.html">
@@ -14,7 +14,7 @@
 
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Octapse: Sviluppo di un’App Local-First per Note e Attività | Daniel Karasani">
-    <meta property="og:description" content="Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici.">
+    <meta property="og:description" content="Perché nessuna app per note mi ha soddisfatto del tutto e come sto sviluppando la mia: attività dentro le note, tutto salvato in semplici file Markdown e codice scritto con l’IA secondo regole chiare.">
     <meta property="og:image" content="https://danielkarasani.github.io/images/og/octapse.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
     <meta property="og:locale:alternate" content="de_DE">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Octapse: Sviluppo di un’App Local-First per Note e Attività | Daniel Karasani">
-    <meta name="twitter:description" content="Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici.">
+    <meta name="twitter:description" content="Perché nessuna app per note mi ha soddisfatto del tutto e come sto sviluppando la mia: attività dentro le note, tutto salvato in semplici file Markdown e codice scritto con l’IA secondo regole chiare.">
     <meta name="twitter:image" content="https://danielkarasani.github.io/images/og/octapse.jpg">
 
     <!-- Icons & PWA -->
@@ -37,13 +37,12 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="octapse.html">
     <link rel="prefetch" href="octapse-de.html">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Octapse: Sviluppo di un’App Local-First per Note e Attività","description":"Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici.","datePublished":"2026-12-21","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/octapse.jpg","mainEntityOfPage":"https://danielkarasani.github.io/octapse-it.html","inLanguage":"it"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Octapse: Sviluppo di un’App Local-First per Note e Attività","description":"Perché nessuna app per note mi ha soddisfatto del tutto e come sto sviluppando la mia: attività dentro le note, tutto salvato in semplici file Markdown e codice scritto con l’IA secondo regole chiare.","datePublished":"2026-12-21","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"},"image":"https://danielkarasani.github.io/images/og/octapse.jpg","mainEntityOfPage":"https://danielkarasani.github.io/octapse-it.html","inLanguage":"it"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Octapse","applicationCategory":"ProductivityApplication","operatingSystem":"Linux, Android","url":"https://octapse-site.octapse.workers.dev/it","description":"Un’app per note e attività per Linux e Android che salva tutto in semplici file Markdown, in una cartella a scelta. Nessun account, funziona offline.","author":{"@type":"Person","name":"Daniel Karasani","url":"https://danielkarasani.github.io/"}}</script>
     <!-- Privacy-First Cookieless Analytics (GoatCounter) -->
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -133,16 +132,18 @@ html.preloader-skipped #preloader{display:none!important}
         <div class="container reveal active">
             <span class="tagline">Argomenti Generali · 21 Dicembre 2026 · 4 min di lettura</span>
             <h1>Octapse: Sviluppo di un’App Local-First per Note e Attività</h1>
-            <p class="quote">Perché sto sviluppando un’app per note e attività che salva tutto in semplici file Markdown, e come la gestisco da progetto di ingegneria: specifiche scritte, decisioni architetturali documentate e controlli di qualità automatici.</p>
+            <p class="quote">Perché nessuna app per note mi ha soddisfatto del tutto e come sto sviluppando la mia: attività dentro le note, tutto salvato in semplici file Markdown e codice scritto con l’IA secondo regole chiare.</p>
         </div>
     </section>
 
     <article class="case-study-body reveal active">
         <div class="post-body">
 <p>Octapse è un’app per note e attività per Linux e Android. Tutto ciò che si scrive resta in normali file Markdown, in una cartella scelta dall’utente. Non serve alcun account e l’app funziona offline. È in sviluppo attivo: esistono versioni di prova per entrambe le piattaforme, ma non c’è ancora un download pubblico.</p>
-<p><img src="images/octapse-card.webp" alt="Scheda di anteprima di Octapse: «Your tasks live inside your notes, and Octapse finds them.»" loading="lazy" decoding="async"></p>
+<p><img src="images/octapse-mockup-it.webp" alt="Anteprima del design di Octapse: un piano settimanale con attività nella finestra desktop e la stessa nota sul telefono" loading="lazy" decoding="async"></p>
+<p><em>Anteprima del design. Gli screenshot reali arriveranno quando l’app sarà pronta.</em></p>
 <h2>Perché la sto sviluppando</h2>
-<p>Octapse prosegue l’idea del mio <a href="portable-markdown-editor-it.html">Editor Markdown Portatile</a>: le note devono essere semplici file, leggibili anche senza un’app specifica. Octapse porta questa idea da uno strumento in un singolo file a un’applicazione completa e aggiunge ciò che più mi mancava: attività scritte dentro le note a cui appartengono e raccolte automaticamente in un unico elenco.</p>
+<p>Sono appassionato di gestione della conoscenza personale: app per note, suite di produttività e tutto ciò che vi ruota attorno. Eppure nessuna app mi ha soddisfatto del tutto. Ad alcune mancavano funzioni di cui ho bisogno, altre mi sembravano pesanti e lente. Così ho deciso di svilupparne una mia.</p>
+<p>Octapse prosegue l’idea del mio <a href="portable-markdown-editor-it.html">Editor Markdown Portatile</a>: le note devono essere semplici file, leggibili anche senza un’app specifica. A questa idea aggiunge ciò che più mi mancava: attività scritte dentro le note a cui appartengono e raccolte automaticamente in un unico elenco.</p>
 <h2>Che cosa fa</h2>
 <ul>
     <li><strong>Note in Markdown puro</strong> con editor in anteprima dal vivo, <code>[[link]]</code> tra le note e collegamenti inversi.</li>
@@ -151,6 +152,8 @@ html.preloader-skipped #preloader{display:none!important}
     <li><strong>Moduli opzionali</strong> previsti per la prima versione, come bacheche Kanban, matrice di Eisenhower, canvas e mappe mentali. Ogni modulo resta disattivato finché non viene attivato.</li>
     <li><strong>Nessun account e nessun tracciamento.</strong> L’app funziona senza connessione a Internet.</li>
 </ul>
+<p><img src="images/octapse-mockup-notes-it.webp" alt="Anteprima del design di due note in Octapse: una nota di lezione con formula e schizzo e una nota tecnica con tabella e grafico" loading="lazy" decoding="async"></p>
+<p><em>Anteprima del design: formule, schizzi e tabelle dentro normali note.</em></p>
 <h2>Regole di progetto senza eccezioni</h2>
 <p>Quattro regole guidano ogni decisione del progetto:</p>
 <ol>
@@ -160,26 +163,11 @@ html.preloader-skipped #preloader{display:none!important}
     <li><strong>Il nucleo resta snello.</strong> Le funzioni opzionali sono moduli separati, da cui il nucleo non dipende mai.</li>
 </ol>
 <h2>Come è costruita</h2>
-<p>L’app usa un guscio <strong>Tauri 2</strong> con nucleo in <strong>Rust</strong>, un’interfaccia <strong>Svelte 5</strong> in <strong>TypeScript</strong> rigoroso, l’editor <strong>CodeMirror 6</strong> e <strong>SQLite FTS5</strong> per la ricerca. Interfaccia e nucleo si incontrano soltanto in un contratto tipizzato, generato dal lato Rust.</p>
-<table tabindex="0">
-    <thead><tr><th>Indicatore (dicembre 2026)</th><th>Numero</th></tr></thead>
-    <tbody>
-        <tr><td>Crate Rust nel workspace</td><td>29</td></tr>
-        <tr><td>Moduli funzionali</td><td>20</td></tr>
-        <tr><td>Decisioni architetturali (ADR)</td><td>59</td></tr>
-        <tr><td>Workflow di integrazione continua</td><td>9</td></tr>
-    </tbody>
-</table>
-<p>La qualità viene verificata in automatico prima della revisione umana:</p>
-<ul>
-    <li><strong>Regole a livello di compilatore:</strong> il codice <code>unsafe</code> è vietato, <code>unwrap</code> e <code>panic</code> sono negati in tutto il workspace Rust.</li>
-    <li><strong>Controlli sulle dipendenze:</strong> licenze e avvisi di sicurezza vengono verificati automaticamente.</li>
-    <li><strong>Soglie di prestazione:</strong> i percorsi di codice misurati vengono eseguiti in integrazione continua su un archivio generato di 100.000 note.</li>
-    <li><strong>Test sull’app reale:</strong> l’app compilata viene provata su Linux e su un emulatore Android.</li>
-</ul>
+<p>L’app è costruita con <strong>Tauri 2</strong> e un nucleo in <strong>Rust</strong>, un’interfaccia <strong>Svelte 5</strong> in <strong>TypeScript</strong>, l’editor <strong>CodeMirror 6</strong> e <strong>SQLite FTS5</strong> per la ricerca. Tauri usa il componente web già presente sul dispositivo invece di includere un intero browser, il che aiuta a mantenere l’app leggera.</p>
+<p>Controlli automatici tutelano la qualità: test del codice, verifiche di licenze e sicurezza delle librerie utilizzate, prove di velocità su una cartella generata di 100.000 note e test dell’app reale su Linux e su un emulatore Android.</p>
 <h2>Il mio ruolo</h2>
-<p>Sono product owner e architetto. Scrivo le specifiche e le decisioni architetturali, definisco i controlli di qualità e rivedo ogni modifica prima dell’integrazione. La maggior parte dell’implementazione è scritta con agenti di programmazione basati su IA, che lavorano secondo queste specifiche.</p>
-<p>Per me è pratica ingegneristica applicata al software: requisiti scritti, decisioni documentate e verifiche di accettazione che ogni modifica deve superare, chiunque o qualunque cosa l’abbia scritta.</p>
+<p>L’idea di Octapse è mia. Decido che cosa deve fare l’app, quali regole deve seguire e quali sono i prossimi passi.</p>
+<p>Non sono un programmatore esperto in linguaggi moderni ed efficienti come Rust, perciò ho avviato il progetto con l’aiuto dell’IA: il codice è scritto con Claude Code, secondo la direzione che stabilisco. Per me è pratica ingegneristica applicata al software: requisiti chiari, decisioni documentate e verifiche che ogni versione deve superare.</p>
 <h2>Stato e link</h2>
 <ul>
     <li><strong>Stato:</strong> in sviluppo attivo. Esistono versioni di prova per Linux e Android; non ci sono ancora un download pubblico né una data di rilascio.</li>
@@ -205,7 +193,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Disponibile per progetti e collaborazioni a Merano, in Alto Adige e oltre.</p>
-            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Telefono / WhatsApp nel CV</p>
+            <p>Merano (BZ), Alto Adige, Italia · daniel.karasani@gmail.com · Numero di telefono su richiesta</p>
             <p>Progettato e ingegnerizzato per massime prestazioni.</p>
             <p>Sviluppato da Daniel Karasani &copy; 2026. Tutti i diritti riservati.</p>
             <div class="footer-legal-row">

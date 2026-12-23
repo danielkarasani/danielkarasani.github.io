@@ -37,10 +37,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#c89b72">
 
-    <!-- Fonts & Performance Preconnects -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts -->
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="prefetch" href="index-de.html">
     <link rel="prefetch" href="index-it.html">
     <link rel="preload" href="images/daniel-karasani-industrial-engineer.webp" as="image" type="image/webp">
@@ -60,8 +59,8 @@ html.dark-theme #preloader,body.dark-theme #preloader{background:#161210}
 @keyframes loadBar{0%{width:0}100%{width:100%}}
 html.preloader-skipped #preloader{display:none!important}
 .loaded #preloader{opacity:0;visibility:hidden;pointer-events:none}</style>
-    <link rel="stylesheet" href="styles.css?v=20">
-    <script src="script.js?v=20" defer></script>
+    <link rel="stylesheet" href="styles.css?v=21">
+    <script src="script.js?v=21" defer></script>
 
     <script>
         (function(){
@@ -149,9 +148,9 @@ html.preloader-skipped #preloader{display:none!important}
                     <a href="#contact" class="btn btn-outline">Get in Touch</a>
                 </div>
                 <div class="hero-cv-meta">
-                    <a href="Daniel_Karasani_CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-local-cv-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download CV (PDF)</a>
-                    <a href="https://e.pcloud.link/publink/show?code=XZpKJrZH5ORGlFrt08s2ydJNPalt48JPirV" target="_blank" rel="noopener noreferrer" class="hero-cv-link js-cloud-cv-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg> Cloud Mirror</a>
-                    <span class="hero-cv-updated">CV: May 2026 · Site: Dec 2026</span>
+                    <span class="on-request"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> CV (PDF) · available on request</span>
+                    <a href="#contact" class="hero-cv-link"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> Ask for my CV</a>
+                    <span class="hero-cv-updated">Site updated: Dec 2026</span>
                 </div>
             </div>
             <div class="hero-image reveal active">
@@ -228,14 +227,14 @@ html.preloader-skipped #preloader{display:none!important}
             <p class="section-lead">From bare-metal Assembler PCBs and IEC 61131-3 PLC robotics to 3D factory planning, AGV intralogistics, and industrial AR thesis research.</p>
             <article class="project-spotlight">
                 <a href="octapse.html" class="project-spotlight-visual" tabindex="-1" aria-hidden="true">
-                    <img src="images/octapse-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async">
+                    <img src="images/octapse-mockup-en.webp" alt="" width="1608" height="1005" loading="lazy" decoding="async">
                 </a>
                 <div class="project-spotlight-content">
                     <span class="project-tagline">Currently Building</span>
                     <h3><img src="images/octapse-mark.svg" alt="" width="30" height="30" class="project-spotlight-mark"> Octapse: Local-First Notes & Tasks</h3>
                     <p class="project-spotlight-status"><span class="status-dot" aria-hidden="true"></span>In active development · No public download yet</p>
                     <p>A note-taking and task app for Linux and Android that keeps everything as plain Markdown files in a folder you choose. No account, works offline.</p>
-                    <p class="project-spotlight-role"><strong>My role:</strong> product owner and architect. I write the specifications, architecture decisions, and quality gates; implementation is done with AI coding agents under my review.</p>
+                    <p class="project-spotlight-role"><strong>My role:</strong> the idea and the direction are mine. I decide what the app should do and which rules it follows; the code is written with an AI coding assistant.</p>
                     <div class="project-spotlight-chips"><span class="role-skill-pill">Tauri 2</span><span class="role-skill-pill">Rust</span><span class="role-skill-pill">Svelte 5</span><span class="role-skill-pill">SQLite FTS5</span></div>
                     <div class="project-spotlight-actions">
                         <a href="octapse.html" class="btn">Read Case Study</a>
@@ -361,10 +360,21 @@ html.preloader-skipped #preloader{display:none!important}
                             <span class="date-muted">Jun 2023 – Jul 2025 (2 yrs 2 mos) · Postal (Burgstall), South Tyrol, Italy</span>
                             <ul>
                                 <li>Played a key role in the cross-plant implementation of enterprise maintenance software (EAM) through independent consolidation and governance of master data.</li>
-                                <li>Developed structured user documentation and training video tutorials to strengthen user adoption and day-to-day application efficiency.</li>
-                                <li>Provided integral support to the global production engineering department across operational and organisational project tasks.</li>
+                                <li>Moved data from the previous Microsoft Dynamics NAV system into IFS Ultimo, exporting, preparing, and importing it with large Excel files and SQL.</li>
+                                <li>Built additional processes and functions in Ultimo, and worked with Ultimo support to resolve errors and adapt workflows.</li>
+                                <li>Collected and consolidated CO₂ and resource data (electricity, water, energy, waste) from all production sites while covering for a department colleague.</li>
                             </ul>
-                            <div class="role-skills"><span class="role-skill-pill">EAM Software (IFS Ultimo)</span><span class="role-skill-pill">Data Analysis</span><span class="role-skill-pill">Master Data</span><span class="role-skill-pill">Technical Documentation</span><span class="role-skill-pill">Process Optimisation</span></div>
+                            <details class="role-details">
+                                <summary>Show 5 more responsibilities (9 total)</summary>
+                                <ul>
+                                    <li>Developed structured user documentation and training video tutorials to strengthen user adoption and day-to-day application efficiency.</li>
+                                    <li>Created layouts of the production lines and machines so that they could be displayed visually in the maintenance system.</li>
+                                    <li>Labelled machines at the Laives (Leifers) plant with Ultimo QR codes, so that they can be scanned with the smartphone app.</li>
+                                    <li>Counted warehouse stock at the Postal (Burgstall) and later the Laives plant, and corrected the inventory on site and in the system.</li>
+                                    <li>Provided integral support to the global production engineering department across operational and organisational project tasks.</li>
+                                </ul>
+                            </details>
+                            <div class="role-skills"><span class="role-skill-pill">EAM Software (IFS Ultimo)</span><span class="role-skill-pill">Data Migration</span><span class="role-skill-pill">SQL</span><span class="role-skill-pill">Microsoft Dynamics NAV</span><span class="role-skill-pill">Master Data</span><span class="role-skill-pill">CO₂ & Resource Data</span><span class="role-skill-pill">Inventory Control</span><span class="role-skill-pill">Technical Documentation</span></div>
                         </div>
                         <div class="sub-role">
                             <div class="role-header">
@@ -530,6 +540,7 @@ html.preloader-skipped #preloader{display:none!important}
                 </div>
             </article>
         </div>
+        <p class="trademark-note">Names and logos belong to their respective owners and are shown only to identify my employers and places of study. <a href="privacy.html">Trademark notice</a></p>
     </section>
 
     <section id="education" class="section-alt">
@@ -731,25 +742,37 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Digitalisation</span>
                         <span class="skill-tag">Technical Project Management</span>
                         <span class="skill-tag">Process Optimisation</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Show 6 more</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Lean Manufacturing</span>
                         <span class="skill-tag">Smart Manufacturing</span>
                         <span class="skill-tag">FMEA</span>
                         <span class="skill-tag">Technical Documentation</span>
                         <span class="skill-tag">Knowledge Management</span>
                         <span class="skill-tag">Strategic Development</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Enterprise Systems & BI</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">PowerBI</span>
                         <span class="skill-tag">IFS Ultimo (EAM)</span>
-                        <span class="skill-tag">Microsoft Dynamics NAV</span>
-                        <span class="skill-tag">Microsoft Office 365</span>
-                        <span class="skill-tag">Excel & VBA</span>
+                        <span class="skill-tag">Microsoft Dynamics (NAV / 365)</span>
                         <span class="skill-tag">Data Analysis</span>
-                        <span class="skill-tag">Data Privacy</span>
                     </div>
+                    <details class="role-details tag-details">
+                        <summary>Show 5 more</summary>
+                        <div class="skill-tags">
+                        <span class="skill-tag">Excel & VBA</span>
+                        <span class="skill-tag">Databases & Data Migration</span>
+                        <span class="skill-tag">Inventory & Warehouse Management</span>
+                        <span class="skill-tag">Microsoft Office 365</span>
+                        <span class="skill-tag">Data Privacy</span>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Software, CAD & Hardware</h3>
@@ -758,12 +781,17 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">ANSYS (Basic)</span>
                         <span class="skill-tag">MSC Adams</span>
                         <span class="skill-tag">visTABLE</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Show 5 more</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Autodesk EAGLE (PCB)</span>
                         <span class="skill-tag">Electronics</span>
                         <span class="skill-tag">Electrical Engineering</span>
                         <span class="skill-tag">Mechanical Engineering</span>
                         <span class="skill-tag">Electrical Installation</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Automation, Simulation & Code</h3>
@@ -772,6 +800,10 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">C# / Visual Basic</span>
                         <span class="skill-tag">SQL</span>
                         <span class="skill-tag">Arduino (C/C++)</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Show 9 more</summary>
+                        <div class="skill-tags">
                         <span class="skill-tag">Assembly (Assembler)</span>
                         <span class="skill-tag">Siemens Step 7 (PLC)</span>
                         <span class="skill-tag">Siemens LOGO!</span>
@@ -781,18 +813,26 @@ html.preloader-skipped #preloader{display:none!important}
                         <span class="skill-tag">Open-Source Tools</span>
                         <span class="skill-tag">Git</span>
                         <span class="skill-tag">Visual Studio</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Analytical & Leadership</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Analytical Problem Solving</span>
-                        <span class="skill-tag">Decision Making</span>
+                        <span class="skill-tag">Cross-Functional Teamwork</span>
                         <span class="skill-tag">Project Management</span>
+                        <span class="skill-tag">Decision Making</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Show 4 more</summary>
+                        <div class="skill-tags">
+                        <span class="skill-tag">Adaptability</span>
+                        <span class="skill-tag">Communication</span>
                         <span class="skill-tag">Organisation</span>
                         <span class="skill-tag">Time Management</span>
-                        <span class="skill-tag">Communication</span>
-                    </div>
+                        </div>
+                    </details>
                 </div>
                 <div class="skill-category">
                     <h3>Languages</h3>
@@ -812,30 +852,37 @@ html.preloader-skipped #preloader{display:none!important}
     <section class="section-alt">
         <div class="container reveal">
             <h2>Core Expertise & Interests</h2>
-            <div class="keyword-cloud">
-            <span class="keyword-tag">Industrial Engineering</span>
-            <span class="keyword-tag">Industrial Automation</span>
-            <span class="keyword-tag">Digital Transformation</span>
-            <span class="keyword-tag">Innovation</span>
-            <span class="keyword-tag">Industry 4.0 & 5.0</span>
-            <span class="keyword-tag">Artificial Intelligence</span>
-            <span class="keyword-tag">Process Optimisation</span>
-            <span class="keyword-tag">Data Analysis</span>
-            <span class="keyword-tag">Production Processes</span>
-            <span class="keyword-tag">Lean Management</span>
-            <span class="keyword-tag">Continuous Improvement</span>
-            <span class="keyword-tag">Smart Maintenance</span>
-            <span class="keyword-tag">Augmented & Virtual Reality</span>
-            <span class="keyword-tag">Robotics</span>
-            <span class="keyword-tag">Sustainability</span>
-            <span class="keyword-tag">Circular Economy</span>
-            <span class="keyword-tag">New Didactic Systems</span>
-            <span class="keyword-tag">Personal Knowledge Management</span>
-            <span class="keyword-tag">Productivity</span>
-            <span class="keyword-tag">Political Consulting</span>
-            <span class="keyword-tag">Fact & Data Research</span>
-            <span class="keyword-tag">Thematic Research</span>
-            <span class="keyword-tag">Engineering Mindset</span>
+            <div class="keyword-wrap">
+                    <div class="keyword-cloud">
+                        <span class="keyword-tag">Industrial Engineering</span>
+                        <span class="keyword-tag">Industrial Automation</span>
+                        <span class="keyword-tag">Digital Transformation</span>
+                        <span class="keyword-tag">Innovation</span>
+                        <span class="keyword-tag">Industry 4.0 & 5.0</span>
+                        <span class="keyword-tag">Artificial Intelligence</span>
+                        <span class="keyword-tag">Process Optimisation</span>
+                        <span class="keyword-tag">Data Analysis</span>
+                        <span class="keyword-tag">Production Processes</span>
+                        <span class="keyword-tag">Lean Management</span>
+                    </div>
+                    <details class="role-details tag-details">
+                        <summary>Show 13 more interests</summary>
+                        <div class="keyword-cloud">
+                        <span class="keyword-tag">Continuous Improvement</span>
+                        <span class="keyword-tag">Smart Maintenance</span>
+                        <span class="keyword-tag">Augmented & Virtual Reality</span>
+                        <span class="keyword-tag">Robotics</span>
+                        <span class="keyword-tag">Sustainability</span>
+                        <span class="keyword-tag">Circular Economy</span>
+                        <span class="keyword-tag">New Didactic Systems</span>
+                        <span class="keyword-tag">Personal Knowledge Management</span>
+                        <span class="keyword-tag">Productivity</span>
+                        <span class="keyword-tag">Political Consulting</span>
+                        <span class="keyword-tag">Fact & Data Research</span>
+                        <span class="keyword-tag">Thematic Research</span>
+                        <span class="keyword-tag">Engineering Mindset</span>
+                        </div>
+                    </details>
             </div>
         </div>
     </section>
@@ -882,7 +929,7 @@ html.preloader-skipped #preloader{display:none!important}
         </div>
         <div class="footer-details">
             <p class="footer-availability"><span class="availability-dot" aria-hidden="true"></span>Available for projects and collaborations in Merano, South Tyrol and beyond.</p>
-            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone / WhatsApp via CV</p>
+            <p>Merano (BZ), South Tyrol, Italy · daniel.karasani@gmail.com · Phone number on request</p>
             <p>Designed & Engineered for Performance.</p>
             <p>Built by Daniel Karasani &copy; 2026. All rights reserved.</p>
             <div class="footer-legal-row">
