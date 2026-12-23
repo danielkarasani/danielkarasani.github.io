@@ -220,7 +220,7 @@ html.preloader-skipped #preloader{display:none!important}
         <ul>
             <li><strong>Modularer Aufbau:</strong> Eigene Module für Hardware-Initialisierung, Kontrollleuchten, Tasten, Summer und TFT-Grafik.</li>
             <li><strong>Schnittstellen:</strong> Die Platinen stellen I2C, UART und SPI an einem einzigen 8-Bit-Mikrocontroller bereit; das Display wird über SPI angesteuert.</li>
-            <li><strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig. Mit einem Arduino und dessen fertigen Bibliotheken funktionierten die Sensoren einwandfrei.</li>
+            <li><strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Gesamtsystem mit allen Sensoren lief nur mit einem Arduino und dessen fertigen Bibliotheken. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig: Wegen der Corona-Beschränkungen gab es weniger Laborstunden, sodass die Leiterplatten nur eingeschränkt getestet werden konnten und einige Fehler offenblieben.</li>
             <li><strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert – eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.</li>
         </ul>
 

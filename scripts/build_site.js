@@ -602,7 +602,7 @@ const DATA = {
             s4List: [
                 '<strong>Modular Architecture:</strong> Separate modules for hardware initialisation, indicator LEDs, button handling, buzzer, and TFT graphics.',
                 '<strong>Interfaces:</strong> The boards provide I2C, UART, and SPI on a single 8-bit MCU; the display is driven over SPI.',
-                '<strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. Reading the sensors in Assembler was not finished by the end of the school year. With an Arduino and its ready-made libraries, the sensors worked reliably.',
+                '<strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. The complete system, sensors included, ran only with an Arduino and its ready-made libraries. Reading the sensors in Assembler was not finished by the end of the school year: COVID-19 restrictions cut laboratory hours, which limited testing of the PCBs and left some faults unresolved.',
                 '<strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.'
             ],
             s5Title: 'Commercial Viability & Project Management',
@@ -1173,7 +1173,7 @@ const DATA = {
             s4List: [
                 '<strong>Modularer Aufbau:</strong> Eigene Module für Hardware-Initialisierung, Kontrollleuchten, Tasten, Summer und TFT-Grafik.',
                 '<strong>Schnittstellen:</strong> Die Platinen stellen I2C, UART und SPI an einem einzigen 8-Bit-Mikrocontroller bereit; das Display wird über SPI angesteuert.',
-                '<strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig. Mit einem Arduino und dessen fertigen Bibliotheken funktionierten die Sensoren einwandfrei.',
+                '<strong>Projektstand (Mai 2021):</strong> LEDs, Tasten, Summer und Display funktionierten in Assembler. Das Gesamtsystem mit allen Sensoren lief nur mit einem Arduino und dessen fertigen Bibliotheken. Das Auslesen der Sensoren in Assembler wurde bis zum Ende des Schuljahres nicht fertig: Wegen der Corona-Beschränkungen gab es weniger Laborstunden, sodass die Leiterplatten nur eingeschränkt getestet werden konnten und einige Fehler offenblieben.',
                 '<strong>Oszilloskop-Debugging:</strong> Durch Analyse des SPI-Taktsignals wurde ein kritischer TFT-Startfehler identifiziert – eine zu hohe Baudrate schnitt das 5-V-Signal bei 3 V ab und wurde über den internen Takt-Vorteiler behoben.'
             ],
             s5Title: 'Wirtschaftlichkeit & Projektmanagement',
@@ -1744,7 +1744,7 @@ const DATA = {
             s4List: [
                 '<strong>Architettura Modulare:</strong> moduli separati per inizializzazione hardware, LED di stato, pulsanti, buzzer e grafica TFT.',
                 '<strong>Interfacce:</strong> le schede offrono I2C, UART e SPI su un unico microcontrollore a 8 bit; il display è pilotato tramite SPI.',
-                '<strong>Stato del Progetto (maggio 2021):</strong> LED, pulsanti, buzzer e display funzionavano in Assembler. La lettura dei sensori in Assembler non è stata completata entro la fine dell’anno scolastico. Con un Arduino e le sue librerie già pronte, i sensori funzionavano correttamente.',
+                '<strong>Stato del Progetto (maggio 2021):</strong> LED, pulsanti, buzzer e display funzionavano in Assembler. Il sistema completo, sensori inclusi, funzionava solo con un Arduino e le sue librerie già pronte. La lettura dei sensori in Assembler non è stata completata entro la fine dell’anno scolastico: le restrizioni COVID-19 avevano ridotto le ore di laboratorio, limitando i test dei PCB e lasciando irrisolti alcuni problemi.',
                 '<strong>Debug con Oscilloscopio:</strong> risolto un problema critico di avvio del display TFT analizzando il segnale di clock SPI — il baud rate eccessivo tagliava il segnale da 5V a 3V, corretto regolando il prescaler interno del clock.'
             ],
             s5Title: 'Fattibilità Commerciale e Gestione del Progetto',

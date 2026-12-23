@@ -220,7 +220,7 @@ html.preloader-skipped #preloader{display:none!important}
         <ul>
             <li><strong>Architettura Modulare:</strong> moduli separati per inizializzazione hardware, LED di stato, pulsanti, buzzer e grafica TFT.</li>
             <li><strong>Interfacce:</strong> le schede offrono I2C, UART e SPI su un unico microcontrollore a 8 bit; il display è pilotato tramite SPI.</li>
-            <li><strong>Stato del Progetto (maggio 2021):</strong> LED, pulsanti, buzzer e display funzionavano in Assembler. La lettura dei sensori in Assembler non è stata completata entro la fine dell’anno scolastico. Con un Arduino e le sue librerie già pronte, i sensori funzionavano correttamente.</li>
+            <li><strong>Stato del Progetto (maggio 2021):</strong> LED, pulsanti, buzzer e display funzionavano in Assembler. Il sistema completo, sensori inclusi, funzionava solo con un Arduino e le sue librerie già pronte. La lettura dei sensori in Assembler non è stata completata entro la fine dell’anno scolastico: le restrizioni COVID-19 avevano ridotto le ore di laboratorio, limitando i test dei PCB e lasciando irrisolti alcuni problemi.</li>
             <li><strong>Debug con Oscilloscopio:</strong> risolto un problema critico di avvio del display TFT analizzando il segnale di clock SPI — il baud rate eccessivo tagliava il segnale da 5V a 3V, corretto regolando il prescaler interno del clock.</li>
         </ul>
 

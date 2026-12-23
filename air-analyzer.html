@@ -220,7 +220,7 @@ html.preloader-skipped #preloader{display:none!important}
         <ul>
             <li><strong>Modular Architecture:</strong> Separate modules for hardware initialisation, indicator LEDs, button handling, buzzer, and TFT graphics.</li>
             <li><strong>Interfaces:</strong> The boards provide I2C, UART, and SPI on a single 8-bit MCU; the display is driven over SPI.</li>
-            <li><strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. Reading the sensors in Assembler was not finished by the end of the school year. With an Arduino and its ready-made libraries, the sensors worked reliably.</li>
+            <li><strong>Project Status (May 2021):</strong> LEDs, buttons, buzzer, and display worked in Assembler. The complete system, sensors included, ran only with an Arduino and its ready-made libraries. Reading the sensors in Assembler was not finished by the end of the school year: COVID-19 restrictions cut laboratory hours, which limited testing of the PCBs and left some faults unresolved.</li>
             <li><strong>Oscilloscope Debugging:</strong> Resolved a critical TFT startup fault by probing the SPI clock line — discovering excessive baud-rate slew clipping the 5V signal to 3V, fixed by reconfiguring the internal clock prescaler.</li>
         </ul>
 
