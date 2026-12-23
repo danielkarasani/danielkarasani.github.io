@@ -53,7 +53,7 @@
 5. **Arbeitszeugnis personal details (GDPR):** Never publish Daniel's date/place of birth or his supervisor's personal name on the public site or in `_archive/`; keep the reference excerpt attributed solely to `Dr. Schär AG` with full certificate/contact available on request.
 
 > [!WARNING]
-> Legacy pre-audit snapshot refs (`archive/pre-audit-2026-12` branch and `v-archive-2026-12-06` tag at `62ebf3d`) and git commit history prior to `4e329d3` contain unredacted legacy copy/assets. Never copy old files from those refs back onto `main` without stripping PII and confidential visuals first.
+> Legacy pre-audit snapshot refs (`archive/pre-audit-2026-12` branch and `v-archive-2026-12-06` tag at `74d377d`) and git commit history prior to `816f86a` contain unredacted legacy copy/assets. Never copy old files from those refs back onto `main` without stripping PII and confidential visuals first.
 
 ---
 
@@ -61,10 +61,10 @@
 
 | Ref / Commit | Meaning |
 | :--- | :--- |
-| `62ebf3d` (`archive/pre-audit-2026-12`, `v-archive-2026-12-06`) | Pre-audit repository state prior to December 2026 overhaul |
-| `4e329d3` | Removed legacy `archive/` folder, fixed street address leak, compressed portrait WebP (`1.84 MB` → `29.1 KB`), fixed DE/IT register & language auto-redirect, fixed `404.html` & scroll-spy, added `#fx-toggle` |
-| `0f05525` | Replaced branded AR renders with open-source/public-domain/SVG visuals, added Expected Mar 2027 + TU Wien M.Sc. plan, removed IELTS TRF ID & phone/WhatsApp |
-| `3b89a24` (`PR #3`) | Merged `fix/bugs-i18n-privacy-fx-toggle` into `main` (`2026-12-06T23:39:11Z`) and deployed to GitHub Pages |
+| `74d377d` (`archive/pre-audit-2026-12`, `v-archive-2026-12-06`) | Pre-audit repository state prior to December 2026 overhaul |
+| `816f86a` | Removed legacy `archive/` folder, fixed street address leak, compressed portrait WebP (`1.84 MB` → `29.1 KB`), fixed DE/IT register & language auto-redirect, fixed `404.html` & scroll-spy, added `#fx-toggle` |
+| `0808d1f` | Replaced branded AR renders with open-source/public-domain/SVG visuals, added Expected Mar 2027 + TU Wien M.Sc. plan, removed IELTS TRF ID & phone/WhatsApp |
+| `912a9a7` (`PR #3`) | Merged `fix/bugs-i18n-privacy-fx-toggle` into `main` (`2026-12-06T23:39:11Z`) and deployed to GitHub Pages |
 
 Companion textual diff history across legacy backups and `PR #3` lives in [`CONTENT_HISTORY_COMPARISON.md`](./CONTENT_HISTORY_COMPARISON.md).
 
@@ -128,7 +128,7 @@ Companion textual diff history across legacy backups and `PR #3` lives in [`CONT
 
 ## Decision Log (23 Dec 2026: Owner Feedback Round)
 - **Cache Version:** `?v=21` (`styles.css`, `script.js`, `sw.js` `daniel-portfolio-cache-v21`); Markdown editor cache `v4`.
-- **CV and Air Analyser documentation on request:** both PDFs were removed from the site and the branch, and every link to them (local and pCloud) was replaced. Older commits still contain them until the history is rewritten, which needs Daniel's explicit go-ahead. Three more figures were extracted for the case study (program flow, SPI routines, enclosure sketch).
+- **CV and Air Analyser documentation on request:** both PDFs were removed from the site and the branch, and every link to them (local and pCloud) was replaced. With Daniel's go-ahead the history of all branches was rewritten on 23 Dec 2026: both PDFs are gone and the phone number in old page versions is replaced by `[phone removed]`. Commit IDs from before that date no longer match; the IDs in this file were updated. The tag `v-archive-2026-12-06` still holds the old history until Daniel deletes it, and GitHub keeps `refs/pull/1` to `refs/pull/10` until GitHub Support removes them. Never merge or push an old clone. Three more figures were extracted for the case study (program flow, SPI routines, enclosure sketch).
 - **Fonts self-hosted:** Inter and Outfit variable fonts (`fonts/`, SIL OFL 1.1). No request goes to Google.
 - **Markdown editor:** marked, DOMPurify and JSZip are embedded in `index.html` (byte-identical to the former CDN files, apart from the source-map comment), so the single file works offline. Tab bar and note list no longer nest buttons inside ARIA widgets.
 - **Dr. Schär:** Global Production Engineer now lists nine tasks from Daniel's own notes. The private reason for a colleague's absence is deliberately not published.
