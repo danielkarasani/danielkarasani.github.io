@@ -138,3 +138,4 @@ Companion textual diff history across legacy backups and `PR #3` lives in [`CONT
 - **Portrait:** re-exported at `1200×1178` from the `2086×2048` original in the history.
 - **Air Analyser status corrected (confirmed by Daniel):** the sensor read-out in Assembler was not finished by the end of the school year; with Arduino libraries the sensors worked. Do not describe the Assembler firmware as complete.
 - **No em or en dashes on the site (Daniel's request):** website text uses commas, colons, full stops or brackets instead. Date and number ranges use a plain hyphen (`2021-2025`). Do not use a spaced hyphen as a sentence dash either.
+- **Google Search Console:** `google31e4bb61aebb4ada.html` in the repository root proves ownership to Google. Keep it; deleting it ends the verification.
