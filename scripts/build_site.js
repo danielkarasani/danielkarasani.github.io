@@ -1870,8 +1870,8 @@ ${extraHead}
     <script data-goatcounter="https://danielkarasani01.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=23">
-    <script src="script.js?v=23" defer></script>
+    <link rel="stylesheet" href="styles.css?v=24">
+    <script src="script.js?v=24" defer></script>
 
     <script>
         (function(){
@@ -2858,8 +2858,8 @@ function buildBetaPage() {
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style id="critical-path-css">${CRITICAL_CSS}</style>
-    <link rel="stylesheet" href="styles.css?v=23">
-    <script src="script.js?v=23" defer></script>
+    <link rel="stylesheet" href="styles.css?v=24">
+    <script src="script.js?v=24" defer></script>
     <script>
         (function(){
             var t=null,skip=false,fx=null;
@@ -3151,7 +3151,7 @@ function build404Page() {
     <link rel="icon" type="image/svg+xml" href="/DanielKarasani-favcon.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#c89b72">
-    <link rel="stylesheet" href="/styles.css?v=23">
+    <link rel="stylesheet" href="/styles.css?v=24">
     <script>
         (function(){
             var t=null;try{t=localStorage.getItem('theme');}catch(e){}
